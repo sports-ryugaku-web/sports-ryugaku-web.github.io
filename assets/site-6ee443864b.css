@@ -3505,4 +3505,58 @@ b,strong{font-weight:700}
 .ptoc-h span{display:inline;min-width:0;height:auto;white-space:nowrap;font-weight:600}
 /* ニュースは箱で囲まず、上の罫線と余白で区切る */
 #main .nli{background:transparent;border:0!important;border-top:1px solid var(--line)!important;border-radius:0;padding:18px 2px 16px}
+/* ===== 2026-12-09 AI っぽさを抑える・段階2（ホーム）=====
+   紺の全面の帯は、表紙（.kv7）と地図（.h-pac）だけにする。種目・名鑑・20%法案・監修は白地と罫線で区切る */
+#main :is(.h-sports,.h-faces,.h-bill,.tm-home){background:var(--paper,#fff)!important;color:var(--ink);--tx:var(--ink);--tx2:var(--ink2);--acc:var(--tkp);--acc2:var(--tkp-d);border-top:1px solid var(--line)}
+#main .h-faces{background:#f6f4ef!important}
+#main :is(.h-sports,.h-faces,.h-bill,.tm-home) .sec-over{color:var(--ink2)!important}
+#main :is(.h-sports,.h-faces,.h-bill,.tm-home) .sec-h{color:var(--ink)!important}
+#main :is(.h-sports,.h-faces,.h-bill,.tm-home) .lnk{color:var(--nv)}
+#main .h-bill .ans{color:var(--ink)}
+#main .h-bill .ans em{color:var(--tkp)}
+#main .h-bill .h-cta .b1{background:var(--nv)!important;border-color:var(--nv)!important;color:#fff!important;box-shadow:none}@media(hover:hover){#main .h-bill .h-cta .b1:hover{background:var(--k1)!important}}
+#main .h-bill .h-cta .b2{background:transparent;color:var(--nv);border:1px solid var(--nv);backdrop-filter:none}@media(hover:hover){#main .h-bill .h-cta .b2:hover{background:#eef2f6}}
+/* 種目：12枚の箱をやめ、罫線で区切った表に */
+.hs-tw{margin:8px 0 22px;border-top:1px solid var(--ink)}
+.hs-tb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hs-tb thead th{font-size:12px;font-weight:600;color:var(--mut);text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);line-height:1.5;vertical-align:bottom}
+.hs-tb thead th:first-child{text-align:left;padding-left:0}
+.hs-tb thead th small{display:block;font-size:11px;font-weight:400}
+.hs-tb tbody tr{border-bottom:1px solid var(--line)}@media(hover:hover){.hs-tb tbody tr:hover{background:#f7f8fa}}
+.hs-tb th[scope=row]{text-align:left;padding:0;font-weight:inherit}
+.hs-n{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:12px 0;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.hs-pg{flex:none;width:28px;height:28px;display:grid;place-items:center;color:var(--nv)}
+.hs-pg svg{width:24px;height:24px}
+.hs-nm{display:flex;align-items:baseline;gap:8px;font-weight:700;font-size:15.5px;line-height:1.45}
+.hs-nm small{font-size:12px;font-weight:400;color:var(--mut)}
+.hs-v{text-align:right;padding:12px;font-size:16px;white-space:nowrap;color:var(--ink)}
+.hs-v small{font-size:12px;color:var(--mut);margin-left:1px}
+.hs-jp{color:var(--red,#c0392b)}
+.hs-jp .spk{width:56px;height:16px;margin-left:10px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.4}
+.hs-jp .spk circle{fill:currentColor;stroke:none}
+@media(max-width:720px){
+ .hs-tb thead{display:none}
+ .hs-tb tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px;padding:12px 0}
+ .hs-tb th[scope=row]{grid-column:1/-1}
+ .hs-n{padding:0 0 6px}
+ .hs-v{text-align:left;padding:0;font-size:15px;white-space:normal;line-height:1.45}
+ .hs-v::before{content:attr(data-l);display:block;font-size:11px;color:var(--mut);line-height:1.5;margin-bottom:2px}
+ .hs-jp .spk{display:none}
+}
+.hs-tb th,.hs-tb td{background:transparent!important}@media(hover:hover){.hs-tb tbody tr:hover th,.hs-tb tbody tr:hover td{background:#f7f8fa!important}}
+.hs-jp .spk polyline{stroke:currentColor!important}.hs-jp .spk circle{fill:currentColor!important}
+/* 「知りたいことから、探す」：8つの箱をやめ、罫線で区切った文字のリストに */
+#main .hq{background:transparent}
+.hq-g{gap:0 28px;margin-top:16px}
+.hq-g button{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:12px 0 12px;min-height:0;gap:2px}@media(hover:hover){.hq-g button:hover{background:transparent;border-color:var(--nv)}}@media(hover:hover){.hq-g button:hover b{text-decoration:underline;text-underline-offset:3px}}
+.hq-g b{font-weight:600}
+@media(max-width:720px){
+ .hq-g{grid-template-columns:1fr;gap:0}
+ .hq-g button{flex-direction:row;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0}
+ .hq-g span{margin-top:0;flex:none}
+}
+.hs-tb td,.hs-tb th{border:0!important}
+.hs-tw{margin-bottom:8px}
+.hs-nt{font-size:12.5px;color:var(--mut);margin:0 0 22px;line-height:1.6}
+@media(min-width:721px){.hs-nt{display:none}}
 

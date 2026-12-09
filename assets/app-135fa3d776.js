@@ -870,6 +870,12 @@ function spCard(s,i){const sh=spShare(s),jp=s.jp?s.jp[5]:null,dir=s.dir.length,s
  return `<button class="spc" data-go="sp-${s.k}" style="--i:${i%12}"><span class="spc-pg">${pict(s.k)}</span><span class="spc-x">${s.x}</span><span class="spc-n">${s.ja.replace(/^(男子|女子)/,"")}</span>
  <span class="spc-k">${sh!=null?`<span><b>${f1(sh)}<small>%</small></b>留学生の割合</span><span><b>${n0(spIntl(s))}</b>留学生</span>`:`<span class="spc-na">2021-22年度の国別データなし</span>`}</span>
  <span class="spc-j"><span class="spc-o"><i class="jd"></i>日本出身 ${jp!=null?`<b>${jp}</b>人`:"—"}${spark}<small>NCAA集計・21-22年度</small></span><em>名鑑・2026年12月 <b>${dir}</b>人</em></span></button>`}
+/* ホームの種目の一覧（表）。箱を並べず、罫線で区切った行にする（2026-12-09） */
+function spRow(s){const sh=spShare(s),jp=s.jp?s.jp[5]:null;
+ return `<tr><th scope="row"><button type="button" class="hs-n" data-go="sp-${s.k}"><span class="hs-pg" aria-hidden="true">${pict(s.k)}</span><span class="hs-nm"><small>${s.x}</small>${s.ja.replace(/^(男子|女子)/,"")}</span></button></th>
+ <td class="hs-v" data-l="留学生の割合">${sh!=null?`${f1(sh)}<small>%</small>`:"—"}</td><td class="hs-v" data-l="留学生">${sh!=null?n0(spIntl(s)):"—"}</td>
+ <td class="hs-v hs-jp" data-l="日本出身">${jp!=null?`${jp}<small>人</small>`:"—"}${s.jp?sparkSvg(s.jp):""}</td><td class="hs-v" data-l="名鑑">${s.dir.length}<small>人</small></td></tr>`}
+function spTable(list){return `<div class="hs-tw"><table class="hs-tb"><thead><tr><th scope="col">種目</th><th scope="col">留学生の割合</th><th scope="col">留学生</th><th scope="col">日本出身<small>NCAA集計・21-22年度</small></th><th scope="col">名鑑<small>2026年12月</small></th></tr></thead><tbody>${list.map(spRow).join("")}</tbody></table></div><p class="hs-nt">日本出身はNCAAの集計（2021-22年度）、名鑑は2026年12月の人数です。</p>`}
 function sparkSvg(d){const mx=Math.max(1,...d),W=64,H=18,xs=i=>i*W/(d.length-1),ys=v=>H-2-v/mx*(H-4);return `<svg class="spk" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${d.map((v,i)=>`${xs(i).toFixed(1)},${ys(v).toFixed(1)}`).join(" ")}"/><circle cx="${W}" cy="${ys(d[d.length-1]).toFixed(1)}" r="2"/></svg>`}
 VIEWS.sp=()=>{const tot=SP4.reduce((a,s)=>a+(spIntl(s)||0),0),jpt=SP4.reduce((a,s)=>a+(s.jp?s.jp[5]:0),0);
  return `<p class="chn">種目別</p><h1 class="ch1">種目ごとに、世界から集まる選手を見る</h1>
@@ -1067,7 +1073,7 @@ VIEWS.home=()=>{const S=JSUM,jp22=JPC[1][AY],jp17=JPC[1][0],tenis=jpGet(ASIA.jp2
  <nav class="hs7-q" aria-label="よく使うページ"><button type="button" data-go="g-road">進学までの道のり</button><button type="button" data-go="g-elig">成績の基準と計算</button><button type="button" data-go="me-years">残りの出場期間</button><button type="button" data-go="m-calc">費用の計算</button><button type="button" data-go="u-news">最新ニュース</button></nav>
 </div></section>
 `+`
-<section class="h-news bleed-l" id="hnews"><div class="hn-in"><div class="hn-h"><p class="sec-over dk">ニュース</p><h2 class="sec-h dk">いま、何が起きている？</h2><p>規則の改正や議会の動きを、定期的に確かめて載せています。</p><div class="hn-b"><button class="lnk" data-go="u-news">ニュースをすべて見る</button><button class="lnk" data-go="u-rules">来年度から変わる規則</button></div></div>
+<section class="h-news bleed-l" id="hnews"><div class="hn-in"><div class="hn-h"><h2 class="sec-h dk">いま、何が起きている？</h2><p>規則の改正や議会の動きを、定期的に確かめて載せています。</p><div class="hn-b"><button class="lnk" data-go="u-news">ニュースをすべて見る</button><button class="lnk" data-go="u-rules">来年度から変わる規則</button></div></div>
  <ul class="nl hn-l">${[...NEWS.items].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(newsLi).join("")}</ul></div></section>
 <section class="h-pac bleed" id="hpac">
  <div class="hp-in">
@@ -1092,18 +1098,18 @@ VIEWS.home=()=>{const S=JSUM,jp22=JPC[1][AY],jp17=JPC[1][0],tenis=jpGet(ASIA.jp2
   ["m-calc","08","費用","大学ごとの学費と、自分で払う額の計算。"]].map((r,i)=>`<button class="rd" data-go="${r[0]}" style="--i:${i}"><span class="rd-n">${r[1]}</span><b>${r[2]}</b><span>${r[3]}</span><i class="rd-a" aria-hidden="true">→</i></button>`).join("")}</div>
 </section>
 <section class="h-sports bleed">
- <div class="hs-in"><p class="sec-over">種目</p><h2 class="sec-h">種目ごとに、留学生はどれくらい？</h2>
+ <div class="hs-in"><p class="sec-over dk">種目</p><h2 class="sec-h dk">種目ごとに、留学生はどれくらい？</h2>
  <p class="hs-l">${SP4.length}種目それぞれに、留学生の出身国と、日本出身の選手がいる大学の地図があります。</p>
- <div class="hs-grid">${SPORD.filter(s=>s.iy).slice(0,12).map(spCard).join("")}</div>
+ ${spTable(SPORD.filter(s=>s.iy).slice(0,12))}
  <button class="lnk lt" data-go="sp">${SP4.length}種目をすべて見る</button></div>
 </section>
 <section class="h-faces bleed">
- <div class="hf-h"><p class="sec-over">先輩｜選手名鑑</p><h2 class="sec-h">どんな先輩がいる？</h2><p>公式ロスターに載っている日本出身の選手です。名前を押すと、大学公式のプロフィールが開きます。</p></div>
+ <div class="hf-h"><h2 class="sec-h dk">どんな先輩がいる？</h2><p>公式ロスターに載っている日本出身の選手です。名前を押すと、大学公式のプロフィールが開きます。</p></div>
  <div class="hf-strip"><div class="hf-t">${[0,1].map(r=>`<div class="hf-r"${r?' aria-hidden="true"':""}>${H_FACES.map(a=>`<a class="hf" href="${a.u}" target="_blank" rel="noopener"${r?' tabindex="-1"':""} aria-label="${a.n}（${a.s}）の大学公式プロフィール"><span><b>${a.n}</b>${a.s}</span></a>`).join("")}</div>`).join("")}</div></div>
  <button class="lnk lt" data-go="j-people">${S.records}人の名鑑を見る</button>
 </section>
 ${typeof PROS!=="undefined"?`<section class="h-pros bleed">
- <div class="hpr-in"><p class="sec-over dk">先輩｜プロ・日本代表になった先輩</p><h2 class="sec-h dk">NCAAから、<wbr>プロや<wbr><span class="nw">日本代表に</span><wbr><span class="nw">なれる？</span></h2>
+ <div class="hpr-in"><h2 class="sec-h dk">NCAAから、<wbr>プロや<wbr><span class="nw">日本代表に</span><wbr><span class="nw">なれる？</span></h2>
  <p class="ans"><b>答え</b><span>日本で育った${PROS.p.length}人が、NCAAを経てプロや日本代表に</span></p>
  <p class="hpr-l">NBA、MLB、NFL、MLS、ヨーロッパのリーグ、日本のBリーグやWEリーグ、そしてオリンピックや世界選手権の日本代表へ。日本からアメリカの大学、そして世界への道のりを、地図で見られます。</p>
  <ul class="prl">${["rui-hachimura","rintaro-sasaki","kansei-matsuzawa","airi-miyabe"].map(i=>PROS.p.find(p=>p.i===i)).filter(Boolean).map(proCard).join("")}</ul>
@@ -1111,13 +1117,13 @@ ${typeof PROS!=="undefined"?`<section class="h-pros bleed">
  <button class="lnk" data-go="j-pros">${PROS.p.length}人の道のりを見る</button>
  <div class="hpr-more"><button type="button" data-go="j-careers"><small>コーチ・スポーツの仕事・会社・起業</small><b>アスリート以外の道に進んだ先輩${typeof CARS!=="undefined"?` ${CARS.p.length}人`:""}</b></button><button type="button" data-go="j-orgs"><small>出身の高校・クラブから</small><b>どの高校から、どの大学へ</b></button><button type="button" data-go="me-board"><small>目標・志望校・次にやること</small><b>わたしの進捗</b></button></div></div></section>`:""}
 <section class="h-learn bleed-l">
- <p class="sec-over dk">留学生活</p><h2 class="sec-h dk">留学先で、何が壁になる？</h2>
+<h2 class="sec-h dk">留学先で、何が壁になる？</h2>
  <p class="hl-l">言葉、孤独、文化の違い、コーチとの関係。留学生アスリートの適応について、査読付きの学術誌に載った研究から学べます。</p>
  <div class="hl-grid" id="hlgrid"></div>
  <button class="lnk" data-go="l-top">留学生活</button>
 </section>
 <section class="h-bill bleed">
- <div class="hb-in"><p class="sec-over">20%法案</p><h2 class="sec-h two"><span class="nw">20%法案は、</span><br><span class="nw">いまどうなっている？</span></h2><p class="ans"><b>答え</b><span>米議会で、各チームの留学生を<em>20%</em>までにする案が議論されています</span></p>
+ <div class="hb-in"><p class="sec-over dk">20%法案</p><h2 class="sec-h two dk"><span class="nw">20%法案は、</span><br><span class="nw">いまどうなっている？</span></h2><p class="ans"><b>答え</b><span>米議会で、各チームの留学生を<em>20%</em>までにする案が議論されています</span></p>
  <p>2026年12月5日の時点では、上限はまだ法案の中にしかありません。成立しても、適用は2029-30年度からです。進学を考える人に関係する点を、一次資料で確かめました。</p>
  <div class="h-cta"><button class="b1" data-go="b-now">20%法案の現状<small>12月5日時点</small></button><button class="b2" data-go="d-growth">データで読む（全7章）</button></div></div>
 </section>${typeof teamHome==="function"?teamHome():""}`};
