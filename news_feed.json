@@ -1,0 +1,370 @@
+{
+ "asof": "2026-12-05",
+ "items": [
+  {
+   "id": "2026-12-04-fa5d999c",
+   "date": "2026-12-04",
+   "title": "米下院、上院の大学スポーツ法案（S.4668）を修正なしで採決する方針と報道",
+   "sum": "下院の共和党指導部は、上院を通過した Protect College Sports Act を、12月7日の週に修正なしで採決する方針だと報じられました（関係者の話。正式な発表はまだありません）。この場合、留学生を各チーム20%までとする修正案#18は採決されない見込みです。",
+   "cat": "legislation",
+   "div": [
+    "D1",
+    "D2",
+    "D3"
+   ],
+   "sp": [],
+   "sch": [],
+   "conf": [],
+   "src": "Bloomberg Government・CQ-Roll Call（2026年12月4日）",
+   "url": "https://rollcall.com/2026/12/04/college-sports-bill-enters-red-zone-with-house-vote-scheduled-next-week",
+   "page": "b-now"
+  },
+  {
+   "id": "2026-12-03-eb6565f9",
+   "date": "2026-12-03",
+   "title": "D3：年齢ベースの5年ルールなど、2027年1月の総会で審議",
+   "sum": "D3の総会の議案に、年齢ベースの出場期間（2027-3。19歳の基準を外す修正案2027-3-1つき）と、入学前のエージェント契約を認める案（2027-4）が載りました。D3の学長会議は、2027-3には賛否を示さず、運営の組織に回して検討を続けるよう勧めています。",
+   "cat": "rule-proposed",
+   "div": [
+    "D3"
+   ],
+   "sp": [],
+   "sch": [],
+   "conf": [],
+   "src": "NCAA「2027 Division III Official Notice」",
+   "url": "https://ncaaorg.s3.amazonaws.com/governance/d3/legislation/2027/2027D3Gov_OfficialNotice.pdf",
+   "page": "me-years"
+  },
+  {
+   "id": "2026-12-03-2d6547b8",
+   "date": "2026-12-03",
+   "title": "D3：入学を遅らせて試合に出た場合の「1年間の在籍」の罰を廃止",
+   "sum": "猶予期間のあとに組織的な試合に出ると、12か月ごとに1シーズン失う規則は残ります。そのうえで課されていた、さらに1年間の在籍の義務がなくなります（運営評議会がすでに採択し、すぐに適用。1月の総会で追認）。",
+   "cat": "rule-adopted",
+   "div": [
+    "D3"
+   ],
+   "sp": [],
+   "sch": [],
+   "conf": [],
+   "src": "NCAA「2027 Division III Official Notice」付録C",
+   "url": "https://ncaaorg.s3.amazonaws.com/governance/d3/legislation/2027/2027D3Gov_OfficialNotice.pdf",
+   "page": "me-years"
+  },
+  {
+   "id": "2026-11-25-fe185e4d",
+   "date": "2026-11-25",
+   "title": "留学生20%上限の修正案#18、下院の議事運営委員会に提出",
+   "sum": "Walberg議員らが、TEAM USA Act と同じ内容（2029-30年度から各チームの留学生を20%まで）を、大学スポーツ法案の修正案として提出しました。37本の修正案の一つで、「提出」の状態のままです。",
+   "cat": "legislation",
+   "div": [
+    "D1",
+    "D2",
+    "D3"
+   ],
+   "sp": [],
+   "sch": [],
+   "conf": [],
+   "src": "米下院 議事運営委員会",
+   "url": "https://rules.house.gov/bill/119/s-4668",
+   "page": "b-now"
+  },
+  {
+   "id": "2026-11-24-7c02f219",
+   "date": "2026-11-24",
+   "title": "D2：大学がNILの仲介をできる案、2027年1月に採決",
+   "sum": "大学が選手と外部のNIL契約を結びつけられるようにする案（2027-4）と、男子種目（アメフトとバスケットボールを除く）の奨学金の総数60の上限をなくす案（2027-2）が、1月15日の総会で採決されます。大学がNILの対価を払うことは、引き続きできません。",
+   "cat": "rule-proposed",
+   "div": [
+    "D2"
+   ],
+   "sp": [],
+   "sch": [],
+   "conf": [],
+   "src": "NCAA「2027 Division II Official Notice」",
+   "url": "https://ncaaorg.s3.amazonaws.com/governance/d2/legislation/2027/2027D2Gov_OfficialNotice.pdf",
+   "page": "g-visa"
+  },
+  {
+   "id": "2026-11-24-d02156bb",
+   "date": "2026-11-24",
+   "title": "D2：コア科目の「実験の授業」の条件を削除",
+   "sum": "D2の学業基準から、「理科に実験の授業があれば1つ含める」という条件がなくなりました。",
+   "cat": "rule-adopted",
+   "div": [
+    "D2"
+   ],
+   "sp": [],
+   "sch": [],
+   "conf": [],
+   "src": "NCAA「2027 Division II Official Notice」付録",
+   "url": "https://ncaaorg.s3.amazonaws.com/governance/d2/legislation/2027/2027D2Gov_OfficialNotice.pdf",
+   "page": "g-elig"
+  },
+  {
+   "id": "2026-11-16-4c710849",
+   "date": "2026-11-16",
+   "title": "F-1学生の滞在期間を固定する国土安全保障省の規則、連邦地裁が取り消し",
+   "sum": "マサチューセッツ連邦地裁が、F-1学生の「在学中は滞在できる（D/S）」扱いをやめる規則を取り消しました。D/Sは全米で続きますが、政府は控訴するとみられます。F-1の就労の制限は変わりません。",
+   "cat": "visa-nil",
+   "div": [
+    "D1",
+    "D2",
+    "D3",
+    "NAIA"
+   ],
+   "sp": [],
+   "sch": [],
+   "conf": [],
+   "src": "Klasko Immigration Law Partners（法律事務所の解説）",
+   "url": "https://www.klaskolaw.com/duration-of-status-elimination-update-court-vacates-rule/",
+   "page": "g-visa"
+  },
+  {
+   "id": "2026-11-06-3036e6dc",
+   "date": "2026-11-06",
+   "title": "男子サッカーを秋と春の2学期制にする改正、加盟校の投票で取り消し",
+   "sum": "D1が10月に採択した男子サッカーの春の選手権への移行は、加盟校の3分の2以上の賛成で取り消されました。選手権は今までどおり秋です。",
+   "cat": "other",
+   "div": [
+    "D1"
+   ],
+   "sp": [
+    "m-soccer"
+   ],
+   "sch": [],
+   "conf": [],
+   "src": "NCAA",
+   "url": "https://www.ncaa.org/news/ncaa-members-rescind-mens-soccer-season-proposal/",
+   "page": "sp-m-soccer"
+  },
+  {
+   "id": "2026-11-06-7081493e",
+   "date": "2026-11-06",
+   "title": "5シーズン目を認めた仮差し止め、連邦控訴裁が取り消し",
+   "sum": "第10巡回区控訴裁判所が、2022年に高校を卒業した選手に5シーズン目を認めた仮差し止め（Wisne対NCAA）を取り消しました。裁判そのものは続きます。いまの選手の問題で、これから入学する人には直接は関係しません。",
+   "cat": "eligibility",
+   "div": [
+    "D1"
+   ],
+   "sp": [],
+   "sch": [],
+   "conf": [],
+   "src": "Cogent Law Group（判決の要約。判決文は未確認）",
+   "url": "https://cogentlaw.com/latest-news/10th-circuit-vacates-ncaa-eligibility-injunction",
+   "page": "g-elig"
+  },
+  {
+   "id": "2026-11-04-0a6cc664",
+   "date": "2026-11-04",
+   "title": "NAIA、出場を5シーズンに（年齢の時計はなし）",
+   "sum": "NAIAの加盟校が、5シーズン目の出場を認めました。10学期（クォーター制は15回）の在籍の上限は残り、年齢や年数の時計は設けません。2027年秋の試合から使えます。",
+   "cat": "rule-adopted",
+   "div": [
+    "NAIA"
+   ],
+   "sp": [],
+   "sch": [],
+   "conf": [],
+   "src": "NAIA「5 Seasons of Competition FAQs」",
+   "url": "https://www.naia.org/wp-content/uploads/2026/11/5-Seasons-of-Competition-FAQs.pdf",
+   "page": "g-div"
+  },
+  {
+   "id": "2026-10-28-9ab660eb",
+   "date": "2026-10-28",
+   "title": "D3の学長会議、年齢ベースの案に賛否を示さず",
+   "sum": "D3の学長会議は、年齢ベースの出場期間の案に立場を示さず、総会でさらに検討するよう差し戻すことを支持しました。",
+   "cat": "rule-proposed",
+   "div": [
+    "D3"
+   ],
+   "sp": [],
+   "sch": [],
+   "conf": [],
+   "src": "NCAA",
+   "url": "https://www.ncaa.org/news/division-iii-presidents-council-takes-no-position-on-the-age-based-eligibility-proposal/",
+   "page": "g-elig"
+  },
+  {
+   "id": "2026-10-16-4cc58225",
+   "date": "2026-10-16",
+   "title": "NCAA、オハイオ州知事の大統領令をめぐり提訴",
+   "sum": "NCAAが出場資格がないとした選手を、州内の大学が出場させられるようにする州の命令に対し、NCAAが連邦地裁に提訴しました。いまの選手の5シーズン目の問題です。",
+   "cat": "eligibility",
+   "div": [
+    "D1"
+   ],
+   "sp": [],
+   "sch": [],
+   "conf": [],
+   "src": "NCAA",
+   "url": "https://www.ncaa.org/news/ncaa-president-charlie-baker-announces-legal-filing-in-ohio-federal-court/",
+   "page": "u-news"
+  },
+  {
+   "id": "2026-10-07-b319e02e",
+   "date": "2026-10-07",
+   "title": "D1：入学前の賞金・プロチームとの関わりの制限をなくす案",
+   "sum": "5年の出場期間が始まる前なら、経費・賞金・プロチームとの関わりの制限を当てはめない案が出されました。Jリーグやプロのツアーに関わった選手に影響します。2027年1月に採決予定です。",
+   "cat": "rule-proposed",
+   "div": [
+    "D1"
+   ],
+   "sp": [],
+   "sch": [],
+   "conf": [],
+   "src": "NCAA D1 Cabinet 報告（2026年10月6〜7日）",
+   "url": "https://ncaaorg.s3.amazonaws.com/committees/d1/cabinet/Oct2026D1Cabinet_Report.pdf",
+   "page": "g-elig"
+  },
+  {
+   "id": "2026-10-07-c1296e62",
+   "date": "2026-10-07",
+   "title": "D1：公式訪問で、本人と家族など4人までの費用を大学が出せる案",
+   "sum": "公式訪問の交通・宿泊・食事などを、本人に加えて4人まで大学が負担できるようにする案が、1月の審議に入りました。コーチの人数の上限やシーズンの日程も見直されます。",
+   "cat": "rule-proposed",
+   "div": [
+    "D1"
+   ],
+   "sp": [],
+   "sch": [],
+   "conf": [],
+   "src": "NCAA D1 Cabinet 報告（2026年10月6〜7日）",
+   "url": "https://ncaaorg.s3.amazonaws.com/committees/d1/cabinet/Oct2026D1Cabinet_Report.pdf",
+   "page": "g-cal"
+  },
+  {
+   "id": "2026-10-07-3b2d08e9",
+   "date": "2026-10-07",
+   "title": "D1：女子アイスホッケーの解禁日を変更、ほかリクルートの細かい改正",
+   "sum": "女子アイスホッケーの連絡の解禁は、高2（米国の11年生）のレイバーデー翌日の火曜日からになりました。入学を決めた選手に、地元近くの試合の招待券を出せる改正なども採択されています。",
+   "cat": "recruiting",
+   "div": [
+    "D1"
+   ],
+   "sp": [
+    "w-icehockey",
+    "football"
+   ],
+   "sch": [],
+   "conf": [],
+   "src": "NCAA D1 Cabinet 報告（2026年10月6〜7日）",
+   "url": "https://ncaaorg.s3.amazonaws.com/committees/d1/cabinet/Oct2026D1Cabinet_Report.pdf",
+   "page": "sp-w-icehockey"
+  },
+  {
+   "id": "2026-10-07-e1819a88",
+   "date": "2026-10-07",
+   "title": "D1：転校の申請期間（トランスファー・ウィンドウ）を一部変更",
+   "sum": "アメフトは1月1日のあとの最初の平日から10日間になりました。陸上・クロスカントリーと女子体操の期間も変わっています。",
+   "cat": "recruiting",
+   "div": [
+    "D1"
+   ],
+   "sp": [
+    "football",
+    "m-track",
+    "w-track",
+    "m-xc",
+    "w-xc",
+    "w-gymnastics"
+   ],
+   "sch": [],
+   "conf": [],
+   "src": "NCAA",
+   "url": "https://www.ncaa.org/news/division-i-cabinet-approves-new-transfer-windows-in-several-sports/",
+   "page": "g-transfer"
+  },
+  {
+   "id": "2026-09-28-b19e53ff",
+   "date": "2026-09-28",
+   "title": "米上院、大学スポーツ法案（S.4668）を77対22で可決",
+   "sum": "NIL、エージェントの登録、転校、D1・D2の5年の出場期間、大学から選手への支払いの上限（2026-27年度は1校あたり約2,160万ドル）を定める法案です。条文には「大学は国内の学生を優先すべき」とする一文がありますが、数の上限はありません。",
+   "cat": "legislation",
+   "div": [
+    "D1",
+    "D2"
+   ],
+   "sp": [],
+   "sch": [],
+   "conf": [],
+   "src": "米政府出版局（法案本文）／Cozen O'Connor の解説",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119s4668es/html/BILLS-119s4668es.htm",
+   "page": "b-now"
+  },
+  {
+   "id": "2026-09-14-ffc702ae",
+   "date": "2026-09-14",
+   "title": "TEAM USA Act 提出：各チームの留学生を20%までに",
+   "sum": "大学が連邦の奨学金制度（Title IV）に加わる条件として、各チームの留学生を20%まで（10人未満のチームは1人まで）とする法案です。成立すれば2029-30年度から適用されます。",
+   "cat": "legislation",
+   "div": [
+    "D1",
+    "D2",
+    "D3"
+   ],
+   "sp": [],
+   "sch": [],
+   "conf": [],
+   "src": "米政府出版局（H.R.10351 本文）",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr10351ih/xhtml/BILLS-119hr10351ih.html",
+   "page": "b-now"
+  },
+  {
+   "id": "2026-09-09-df56d20b",
+   "date": "2026-09-09",
+   "title": "D1：5年の時計の始まりを明確化（9月〜12月に19歳になる人）",
+   "sum": "5年は、アメリカの学校の年度（8月〜翌7月）で5つ分です。9月1日から12月31日に19歳になる人は、誕生日の翌年の秋学期から時計が動き出します。兵役などの除外は学期単位で扱います。",
+   "cat": "rule-adopted",
+   "div": [
+    "D1"
+   ],
+   "sp": [],
+   "sch": [],
+   "conf": [],
+   "src": "NCAA D1 Cabinet 報告（2026年9月9日）",
+   "url": "https://ncaaorg.s3.amazonaws.com/committees/d1/cabinet/Sep2026D1Cabinet_Report.pdf",
+   "page": "me-years"
+  },
+  {
+   "id": "2026-09-09-33ad3e23",
+   "date": "2026-09-09",
+   "title": "D1：年度の途中で入学した人は、翌年度まで試合に出られない案",
+   "sum": "バスケットボールやアイスホッケー、ゴルフなど、シーズンが学期をまたぐ種目で、1月などに初めて入学した人は翌年度まで出場できなくなる案です。1月12〜13日に採決予定で、バスケットボールだけに絞られる可能性もあります。",
+   "cat": "rule-proposed",
+   "div": [
+    "D1"
+   ],
+   "sp": [
+    "m-basketball",
+    "w-basketball",
+    "m-icehockey",
+    "w-icehockey",
+    "m-golf",
+    "w-golf"
+   ],
+   "sch": [],
+   "conf": [],
+   "src": "NCAA D1 Cabinet 報告（2026年8月・9月）",
+   "url": "https://ncaaorg.s3.amazonaws.com/committees/d1/cabinet/Sep2026D1Cabinet_Report.pdf",
+   "page": "g-road"
+  },
+  {
+   "id": "2026-07-23-e6465753",
+   "date": "2026-07-23",
+   "title": "D1理事会、訴訟があっても年齢ベースの5年ルールは変えないと表明",
+   "sum": "6月に採択した5年の出場期間を見直す予定はないとしました。例外は妊娠・宗教活動・兵役に限られます。",
+   "cat": "eligibility",
+   "div": [
+    "D1"
+   ],
+   "sp": [],
+   "sch": [],
+   "conf": [],
+   "src": "ESPN（AP）",
+   "url": "https://www.espn.com/espn/story/_/id/49435899/no-plans-change-age-based-eligibility",
+   "page": "g-elig"
+  }
+ ]
+}
