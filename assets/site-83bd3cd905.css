@@ -3559,4 +3559,35 @@ b,strong{font-weight:700}
 .hs-tw{margin-bottom:8px}
 .hs-nt{font-size:12.5px;color:var(--mut);margin:0 0 22px;line-height:1.6}
 @media(min-width:721px){.hs-nt{display:none}}
+/* ===== 2026-12-09 AI っぽさを抑える・段階3（ページの頭・数字のタイル・ホームの箱）===== */
+/* ページの頭：グラデーションの重ねをやめ、均一の重ねに。スマホでは低く */
+.phero::after{background:rgba(9,30,52,.74)!important}
+.phero.sp-hero{background:#eef3f8!important}
+@media(max-width:720px){.phero{padding-top:36px!important;padding-bottom:30px!important}}
+/* 数字のタイル：箱をやめ、上下の罫線でつないだ1行に。数字は細めに */
+.kpis4,#main>.panel>.kpis4,.phero.sp-hero .kpis4{background:transparent!important;border:0!important;border-top:1px solid var(--ink)!important;border-bottom:1px solid var(--line)!important;border-radius:0;box-shadow:none!important;gap:0}
+.kpis4>div,#main>.panel>.kpis4>div,.phero.sp-hero .kpis4>div{background:transparent!important;padding:14px 16px 14px 0}
+.kpis4>div+div{border-left:1px solid var(--line);padding-left:16px}
+.kpis4 .v{font-weight:400!important;font-size:clamp(24px,2.6vw,32px)!important;letter-spacing:0!important}
+.phero:not(.sp-hero) .kpis4{border-top-color:rgba(255,255,255,.6)!important;border-bottom-color:rgba(255,255,255,.2)!important}
+.phero:not(.sp-hero) .kpis4>div+div{border-left-color:rgba(255,255,255,.2)}
+@media(max-width:720px){
+ .kpis4>div{padding:12px 10px 12px 0}
+ .kpis4>div:nth-child(odd){border-left:0;padding-left:0}
+ .kpis4>div:nth-child(even){padding-left:12px}
+ .kpis4>div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+.stg-side{box-shadow:none!important}
+.phero::after{background:rgba(9,30,52,.84)!important}
+.phero.sp-hero .kpis4{position:relative;z-index:1;background:#eef3f8!important}
+/* ホーム：プロの先輩は左の太い色線の箱をやめ、上の細い色線と余白で。リーグの札は文字の並びに。下の3つと監修の3人も箱をやめる */
+#main .h-pros .prc{border:0!important;border-top:2px solid currentColor;border-top-color:var(--prc,#9a420f);background:transparent!important;padding:14px 0 6px;box-shadow:none!important}
+#main .h-pros .prl{gap:0 28px}
+#main .h-pros .pr-cl{gap:4px 20px}
+#main .h-pros .pr-cl button{border:0!important;background:transparent!important;padding:2px 0!important;border-radius:0}@media(hover:hover){#main .h-pros .pr-cl button:hover{text-decoration:underline;text-underline-offset:3px}}
+#main .h-pros .hpr-more button,#main .tm-home .tm-hb{border:0!important;border-top:1px solid var(--line)!important;background:transparent!important;border-radius:0;padding-left:0;padding-right:0;box-shadow:none!important}
+#main .h-pros .hpr-more{gap:0 28px}@media(hover:hover){#main .tm-home .tm-hb:hover,#main .h-pros .hpr-more button:hover{border-top-color:var(--nv)!important}}
+#main .h-pros .prc{border-style:solid!important;border-width:2px 0 0!important;border-color:var(--sc,#9a420f)!important}
+#main .h-faces .hf{border:0!important;border-top:2px solid var(--nv)!important;background:transparent!important;box-shadow:none!important}
+#main .h-pros .prl{row-gap:22px}
 
