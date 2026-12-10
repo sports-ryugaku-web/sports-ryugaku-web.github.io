@@ -3590,4 +3590,12 @@ b,strong{font-weight:700}
 #main .h-pros .prc{border-style:solid!important;border-width:2px 0 0!important;border-color:var(--sc,#9a420f)!important}
 #main .h-faces .hf{border:0!important;border-top:2px solid var(--nv)!important;background:transparent!important;box-shadow:none!important}
 #main .h-pros .prl{row-gap:22px}
+/* ===== 2026-12-10 ロゴ（角印）を頭のサイト名の前に（#16）===== */
+#hdr .brand{display:flex;align-items:center;gap:12px}
+#hdr .brand .bmk{width:40px;height:40px;flex:none;display:block}
+@media(max-width:760px){#hdr .brand{gap:10px}#hdr .brand .bmk{width:34px;height:34px}}
+#hdr .brand{flex-wrap:nowrap}#hdr .brand .wm{flex:1 1 0;min-width:0}
+@media(max-width:760px){#hdr .brand .bmk{width:32px;height:32px}}
+/* スマホの幅では、サイト名の1行目が角印の分だけ入らなくなるので、角印は出さない（ファビコンとホーム画面のアイコンで見える） */
+@media(max-width:520px){#hdr .brand .bmk{display:none}}
 
