@@ -4257,7 +4257,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-abclr]");i
 
 /* ---------- 監修者・運営者（c-team）
    事実は筑波大学 研究者情報（TRIOS）・KAKEN・J-STAGEで確かめたもの。山田晋三さんの役職（体育スポーツ局 次長）は監修者本人（松尾）からの情報。
-   顔写真：松尾博一は本人提供の写真。山田晋三は関係者提供の写真（本人の了承を確認すること）。菊地康介は本人の所属チームのプロフィール写真（2026-12-06 ユーザー提供のスクリーンショット）を、顔の大きさをそろえて切り抜いたもの。経歴は KICK-TEE LAB 公式サイト（about.html）による。 ---------- */
+   顔写真：松尾博一は本人提供の写真。山田晋三は関係者提供の写真（本人の了承を確認すること）。菊地康介は本人の所属チームのプロフィール写真（2026-12-06 ユーザー提供のスクリーンショット）を、顔の大きさをそろえて切り抜いたもの。経歴は KICK-TEE LAB 公式サイト（about.html）と researchmap（2026-12-10 確認）、本人からの情報による。GA は 2026年10月〜、TA は 2026年11月〜（本人）。 ---------- */
 const TEAM_LAB={name:"「NCAAでスポーツ留学をしたいと思ったら、最初にみるウェブサイト」運営事務局",mail:"matsuo.lab.tsukuba@gmail.com"};
 const TEAM=[
  {id:"yamada",n:"山田 晋三",r:"やまだ しんぞう",en:"Shinzo Yamada",img:"img/team/yamada.jpg",ini:"山田",
@@ -4308,14 +4308,16 @@ const TEAM=[
    ["報告", "Japan College Sport Research Project : NCAA Convention 2018におけるセミナー", "松元剛・松尾博一・山田幸雄、大学体育研究 40、75–81、2018年", "http://hdl.handle.net/2241/00151275"]],
   src:[["筑波大学 研究者情報（TRIOS）","https://trios.tsukuba.ac.jp/researcher/0000004304"],["researchmap","https://researchmap.jp/matsuo.hirokazu"],["KAKEN 研究者ページ","https://nrid.nii.ac.jp/ja/nrid/1000020835251/"]]},
  {id:"kikuchi",n:"菊地 康介",r:"きくち こうすけ",en:"Kosuke Kikuchi",img:"img/team/kikuchi.jpg",ini:"菊地",
-  role:"制作・調査",pos:["筑波大学大学院 スポーツ・オリンピック学学位プログラム","筑波大学 体育系 リサーチ・アシスタント","KICK-TEE LAB 代表"],
+  role:"制作・調査",pos:["筑波大学大学院 スポーツ・オリンピック学学位プログラム","筑波大学 体育系 リサーチ・アシスタント","筑波大学 体育スポーツ局 大学院生アシスタント・ティーチング・アシスタント","KICK-TEE LAB 代表"],
   prof:"筑波大学大学院で、大学スポーツとスポーツガバナンスを研究しています。科研費プロジェクト「米国NCAAにおける日本人留学生アスリートの競技的・学業的・社会文化的適応過程」の研究補助と、筑波大学 体育スポーツ局での米国の大学スポーツ（NCAA）の調査にあたっています。学部時代は、筑波大学アメリカンフットボール部で選手とスタッフを務め、主務としてチームの運営を担いました。",
-  car:[["2022〜26年","筑波大学 情報学群 知識情報・図書館学類"],["2022〜25年","筑波大学アメリカンフットボール部 選手（WR/RB）・スタッフ（主務）"],["2023〜24年","筑波大学 体育スポーツ局「TSUKUBA LIVE!」 ホームゲームの企画・運営・広報"],["2025年〜","日本アメリカンフットボール協会 強化育成・指導者育成・国際事業の企画"],["2026年3月","KICK-TEE LAB 開業（代表）"],["2026年10月〜","筑波大学大学院 スポーツ・オリンピック学学位プログラム"],["2026年11月〜","筑波大学 体育スポーツ局 大学院生アシスタント（NCAAの調査）"],["2026年12月〜","筑波大学 体育系 リサーチ・アシスタント"]],
+  car:[["2022〜26年","筑波大学 情報学群 知識情報・図書館学類"],["2022〜25年","筑波大学アメリカンフットボール部 選手（WR/RB）・スタッフ（主務）"],["2023〜24年","筑波大学 体育スポーツ局「TSUKUBA LIVE!」 ホームゲームの企画・運営・広報"],["2025年〜","日本アメリカンフットボール協会 強化育成・指導者育成・国際事業の企画"],["2026年3月","KICK-TEE LAB 開業（代表）"],["2026年10月〜","筑波大学大学院 スポーツ・オリンピック学学位プログラム"],["2026年10月〜","筑波大学 体育スポーツ局 大学院生アシスタント（NCAAの調査）"],["2026年11月〜","筑波大学 体育スポーツ局 ティーチング・アシスタント（授業「スポーツが変われば、大学が変わる」）"],["2026年12月〜","筑波大学 体育系 リサーチ・アシスタント"]],
   wh:"研究・活動",
   works:[
    ["研究補助","米国NCAAにおける日本人留学生アスリートの競技的・学業的・社会文化的適応過程","科研費 若手研究（25K20962、研究代表者：松尾博一）、リサーチ・アシスタント、2026年12月〜","https://kaken.nii.ac.jp/ja/grant/KAKENHI-PROJECT-25K20962/"],
-   ["学会発表","アメリカンフットボール試合観戦者の身体知形成プロセス ―『からだメタ認知』の視座に基づく観戦体験の質的構造化―","人工知能学会 第48回身体知研究会、2026年3月",""]],
-  src:[["KICK-TEE LAB プロフィール","https://www.kick-tee-lab.com/about.html"]]}];
+   ["学術調査","2026 NACDA & Affiliates Convention での学術調査（立案・実施）","2026年6月","https://researchmap.jp/kosuke.kikuchi/academic_contribution/54510217"],
+   ["学術調査","2026 NCAA Convention での学術調査（立案・実施）","2026年1月","https://researchmap.jp/kosuke.kikuchi/academic_contribution/54510215"],
+   ["研究会発表","アメリカンフットボール試合観戦者の身体知形成プロセス ―『からだメタ認知』の視座に基づく観戦体験の質的構造化―","菊地康介・松尾博一・松原正樹、人工知能学会 第48回身体知研究会（SIG-SKL-048）、予稿集 48(4)、16–23、2026年3月","https://researchmap.jp/kosuke.kikuchi/published_papers/54510257"]],
+  src:[["researchmap","https://researchmap.jp/kosuke.kikuchi"],["KICK-TEE LAB プロフィール","https://www.kick-tee-lab.com/about.html"]]}];
 const tmEsc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const tmPh=p=>p.img?`<img src="${p.img}" alt="${p.n}の顔写真" width="240" height="240" loading="lazy" decoding="async">`:`<span class="tm-ini" aria-hidden="true">${p.ini}</span>`;
 function tmCard(p){return`<article class="tm-c" id="tm-${p.id}" aria-labelledby="tmn-${p.id}">
