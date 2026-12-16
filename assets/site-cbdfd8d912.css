@@ -3599,3 +3599,17 @@ b,strong{font-weight:700}
 /* スマホの幅では、サイト名の1行目が角印の分だけ入らなくなるので、角印は出さない（ファビコンとホーム画面のアイコンで見える） */
 @media(max-width:520px){#hdr .brand .bmk{display:none}}
 
+/* スマホ：上のタブの列が中身の幅（約730px）に広がり、横にスクロールできなかった（2026-12-15 ペルソナ検証）。
+   列を画面の幅に収め、列の中で横にスクロールさせる。右端は薄くして「続きがある」ことを示す */
+@media (max-width:760px){
+ #hdr .hin{min-width:0;max-width:100%;overflow-x:clip}
+ #hdr nav.l1{min-width:0;width:auto;max-width:calc(100% + 12px);overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+}
+
+/* 残りの出場期間：結果の日付・年度を数字の途中で割らない（.yk span{display:block} を打ち消す）。
+   図の「今日」と「5年の出場期間」の文字を、背景の上で読める色に（2026-12-15 ペルソナ検証） */
+.yk b span.nw{display:inline-block;white-space:nowrap}
+.clk-pin.now span{color:#fff}
+.clk-win::after{color:#9b2318}
+
