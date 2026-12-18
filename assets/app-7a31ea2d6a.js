@@ -1,5 +1,5 @@
 
-/* ===== データ（2026年12月18日時点） ===== */
+/* ===== データ（2026年12月19日時点） ===== */
 const TABS=[{id:"story",jp:"データで見る",sj:"データ"},{id:"timeline",jp:"経緯"},{id:"factcheck",jp:"ファクトチェック",sj:"検証"},{id:"outlook",jp:"見通し"},{id:"sources",jp:"引用元"}];
 
 const SRC=[
@@ -24,6 +24,8 @@ const SRC=[
  {id:"rc14",k:"news",short:"CQ-Roll Call 12/14",title:"Overtime for college sports bill as Rules Committee tees up return to floor｜CQ-Roll Call（2026年12月14日）",url:"https://rollcall.com/2026/12/14/overtime-for-college-sports-bill-as-rules-committee-tees-up-return-to-floor",m:"議事運営委が8対4で新しいルール。修正版に20%上限。本会議は火曜（12月15日）の見込み。上院の共和党指導部は修正版を取り上げない考えと報道"},
  {id:"sdp16",k:"p1",short:"上院 本会議の記録 12/16",title:"Wednesday, December 16, 2026｜U.S. Senate Daily Press（上院記者席の本会議の記録）",url:"https://www.dailypress.senate.gov/wednesday-december-16-2026/",m:"午後11時56分、Thune 院内総務が S.4668 の下院の修正に同意する動議を取り上げ、クローチャーを申し立て、修正の枠を埋めた（fill the tree）"},
  {id:"sdp17",k:"p1",short:"上院 本会議の記録 12/17",title:"Thursday, December 17, 2026｜U.S. Senate Daily Press（上院記者席の本会議の記録）",url:"https://www.dailypress.senate.gov/thursday-december-17-2026/",m:"水曜に申し立てたクローチャーの一覧に S.4668（下院の修正に同意する動議）。12月17日は農業法案のクローチャー可決（92対7）。次の採決は未定"},
+ {id:"sdp18",k:"p1",short:"上院 本会議の記録 12/18",title:"Friday, December 18, 2026｜U.S. Senate Daily Press（上院記者席の本会議の記録）",url:"https://www.dailypress.senate.gov/friday-december-18-2026/",m:"12月18日に採決できる状態になったクローチャーの一覧で、S.4668（下院の修正に同意する動議）は判事3人・指名103件の一括に続く5番目。同日午後4時49分（米東部時間）までの記録に S.4668 の採決はない"},
+ {id:"cq17",k:"news",short:"CQ-Roll Call 12/17",title:"College sports bill finds House end zone — but Senate clock is ticking｜CQ-Roll Call（Jefferson City News Tribune 掲載、2026年12月17日）",url:"https://www.newstribune.com/news/2026/dec/17/college-sports-bill-finds-house-end-zone-but/",m:"Thune 院内総務は採決を約束しておらず、合意がなければ週末まで日程が埋まっていると発言。Cruz 委員長は下院の修正に異論なしと発言"},
  {id:"fos10",k:"news",short:"Front Office Sports 12/10",title:"Protect College Sports Act Fails in House Ahead of New Congress｜Front Office Sports（2026年12月10日）",url:"https://frontofficesports.com/article/protect-college-sports-act-fails-in-house-congress-start-over/",m:"審議のルールが205対220で否決。共和党の12人が反対"},
  {id:"bgov",k:"news",short:"Bloomberg Government 12/4",title:"House Leaders Plan Vote on College Sports Bill Without Changes｜Bloomberg Government（2026年12月4日）",url:"https://news.bgov.com/bloomberg-government-news/house-leaders-plan-vote-on-college-sports-bill-without-changes",m:"上院の法案を修正なしで採決する方針（関係者2人の話）"},
  {id:"wex",k:"news",short:"Washington Examiner",title:"Protect College Sports Act faces House amendments as deadline nears｜Washington Examiner（2026年12月2日）",url:"https://www.washingtonexaminer.com/news/house/4819192/protect-college-sports-act-house-amendments-deadline-nears/",m:"下院採決は12月7日の週が目標。年末休会は下院12月17日・上院12月18日の見込み"},
@@ -62,8 +64,8 @@ const SUMMARY={
  barsSrc:["tfn","des"],
  three:[
   ["NCAAのルールではない","NCAAには、国籍で人数を制限する規則は見当たりません。制限は議会の法案（TEAM USA Act）の中身です。"],
-  ["20%上限を加えた修正版が下院を通過","12月10日に修正なしの審議は否決されました。12月15日、20%上限（TEAM USA Act）を加えた修正版が、218対205で下院を通りました。成立には上院の再可決と大統領の署名が必要です。12月16日、上院で討論の打ち切りが申し立てられました（採決の日時は未定）。"],
-  ["在留4年の規則は、裁判所が無効と判断","留学生の在留を4年までにする国の規則は、11月16日に裁判所が無効と判断しました（控訴の有無は12月18日時点で未確認）。NCAAは年齢による新しい資格ルールを決めています。"]
+  ["下院は通過、上院はまだ採決していない","12月15日、20%上限（TEAM USA Act）を加えた修正版が、218対205で下院を通りました。成立には上院の再可決と大統領の署名が必要です。上院では12月18日に討論打ち切りの採決ができる状態になりましたが、ほかの案件の後に並び、同日夕方（米東部時間）まで採決されていません。"],
+  ["在留4年の規則は、裁判所が無効と判断","留学生の在留を4年までにする国の規則は、11月16日に裁判所が無効と判断しました（控訴の有無は12月19日時点で未確認）。NCAAは年齢による新しい資格ルールを決めています。"]
  ]
 };
 
@@ -81,7 +83,7 @@ const TL=[
  {d:"9月14日",y:"2026年",key:1,h:"TEAM USA Act を提出／同じ日に在留規則が止まる",p:"ウォルバーグ下院議員（H.R. 10351）とハステッド上院議員（S. 5392）が、各チームの留学生を20%までにする法案を出しました。同じ日、連邦地裁は在留規則の発効を止めました。",tags:[LAW],src:["hrapi","hr","aip"]},
  {d:"9月16日",y:"2026年",h:"下院の小委員会で公聴会",p:"題は「奨学金は誰のものか」。法案そのものではなく、大学スポーツの国際化を広く扱う公聴会でした。",tags:[LAW],src:["hear","legis"]},
  {d:"9月28日",y:"2026年",h:"上院が大学スポーツの包括法案を可決",p:"Protect College Sports Act（S. 4668）を77対22で可決しました。留学生の人数制限は入っていません。",tags:[LAW],src:["opb","s4668"]},
- {d:"11月16日",y:"2026年",key:1,h:"裁判所が在留規則を無効にする",p:"連邦地裁は、規則全体を取り消しました。政府が最終判決に控訴したという報道は、12月18日時点で見当たりません。",tags:[LAW],src:["nixon","nafsa"]},
+ {d:"11月16日",y:"2026年",key:1,h:"裁判所が在留規則を無効にする",p:"連邦地裁は、規則全体を取り消しました。政府が最終判決に控訴したという報道は、12月19日時点で見当たりません。",tags:[LAW],src:["nixon","nafsa"]},
  {d:"11月18日ごろ",y:"2026年",h:"議事堂前で制限を求める集会",p:"ウォルバーグ議員が、留学生アスリートを減らす立法を支持する集会を開いたと報じられました。日付は報道によって食い違います。",tags:[TALK],src:["dw"]},
  {d:"11月21日",y:"2026年",key:1,h:"2026年の全米選手権",p:"男子はニューメキシコ大、女子はアラバマ大がともに初優勝しました。優勝した2校とも、得点した選手の多くが留学生でした。個人優勝はルイビル大のエルシンギ・キプルト選手（ケニア）と、ノースカロライナ州立大のハンナ・ゲイプス選手（ニュージーランド）でした。",tags:[TALK],src:["rbr","mh","ss"]},
  {d:"11月25日",y:"2026年",key:1,h:"包括法案に20%上限を入れる修正案",p:"下院の修正案の締め切りまでに、ウォルバーグ議員らが、TEAM USA Actと同じ中身の修正案（#18）を出しました。#18そのものは審議の対象になりませんでしたが、12月14日、同じ中身を加える修正案#63が採択扱いになり、12月15日に下院で可決されました。",tags:[LAW],src:["rules"]},
@@ -93,8 +95,9 @@ const TL=[
  {d:"12月15日",y:"2026年",key:1,h:"下院本会議が、修正版の審議ルールを可決",p:"213対211の僅差で可決されました（その前の手続きの採決は212対211）。これで、20%上限を加える修正案#63が採択扱いとなりました。",tags:[LAW],src:["clk15","yh15"]},
  {d:"12月15日",y:"2026年",key:1,h:"下院が、20%上限を加えた修正版を可決",p:"同じ日の夜（米東部時間）、修正版の法案そのものを218対205で可決しました（共和党の21人が反対、民主党の26人が賛成）。修正案#63の本文では、留学生を各チームの公式ロスターの20%までとし、2029年7月1日に発効、2029-30年度から当てはめます。中身が変わったため、上院がもう一度可決する必要があります。",tags:[LAW],src:["roll364","a63"]},
  {d:"12月16日",y:"2026年",key:1,h:"上院の院内総務が、討論の打ち切りを申し立て",p:"深夜（米東部時間）、多数党の院内総務が、下院の修正に同意する動議を取り上げ、ほかの修正を出せないようにしたうえで、討論を打ち切る手続き（クローチャー）を申し立てました。討論を打ち切るには、上院議員100人のうち60人以上の賛成が必要です。",tags:[LAW],src:["sdp16"]},
+ {d:"12月18日",y:"2026年",key:1,h:"上院で、「討論打ち切り」の採決ができる状態に（未採決）",p:"申し立てから1日おいて、採決できる状態になりました。ただし判事の人事など4件の後の5番目に並び、同じ日の午後5時（米東部時間）ごろまでに、この法案の採決はありませんでした。報道によると、院内総務は、全会一致の合意がなければ、週末まで日程が埋まっていると述べています。",tags:[LAW],src:["sdp18","cq17"]},
  {era:"これから"},
- {d:"12月中",y:"2026年",fut:1,h:"上院がもう一度採決するか（日時は未定）",p:"最終の期限は、議会の会期が終わる2027年1月3日です。12月18日朝（日本時間）の時点で、討論打ち切りの採決の日時は決まっていません（農業法案などの採決が先に控えています）。",src:["sdp17"]},
+ {d:"12月中",y:"2026年",fut:1,h:"上院がもう一度採決するか（日時は未定）",p:"最終の期限は、議会の会期が終わる2027年1月3日です。12月19日朝（日本時間）の時点で、討論打ち切りの採決の日時は決まっていません（判事の人事などの採決が先に並んでいます）。",src:["sdp18","cq17"]},
  {d:"1月3日",y:"2027年",fut:1,h:"いまの議会の会期が終わる",p:"それまでに成立しなかった法案は廃案になり、新しい議会で出し直しになります。",src:[]},
  {d:"秋",y:"2027年",fut:1,h:"NCAAの年齢基準が新入生に適用",p:"2027年秋に初めて入学する選手から、新しい出場資格のルールで数えます。",src:["ncaa"]},
  {d:"7月1日",y:"2029年",fut:1,h:"20%上限の施行予定日（成立した場合）",p:"<span class='nw'>2029-30</span>年度から適用される定めです（12月15日に下院を通った修正案#63の本文で確認）。",src:["a63"]}
@@ -108,7 +111,7 @@ const FC=[
  {v:"ok",q:"適用は2029年からとする報道がある",a:"正しい内容です。法案本文で、2029年7月1日に発効し、<span class='nw'>2029-30</span>年度から適用すると定めています。",src:["hr"]},
  {v:"pt",q:"提出の2日後に、法案の公聴会が開かれた",a:"日付は正しいのですが、言い方に修正が必要です。9月16日に下院の小委員会で公聴会がありましたが、テーマは大学スポーツの国際化全体で、この法案を審議する場ではありませんでした。",src:["hear","legis"]},
  {v:"pt",q:"11月に、議会で支持のイベントがあった",a:"おおむね正しい内容です。ウォルバーグ議員が議事堂の外で集会を開いたと報じられています。日付は11月18日ごろとみられますが、報道によって食い違います。",src:["dw"]},
- {v:"ok",q:"法案が可決されたという報道は見当たらない",a:"正しい内容です。単独の法案は、下院・上院とも委員会に回されたところで止まっています。包括法案に入れた修正版は、12月15日に下院で可決されましたが、12月18日朝の確認時点で、上院の再可決はまだです（12月16日に討論打ち切りの申し立てがありました）。",src:["hrapi","rules","roll364"]},
+ {v:"ok",q:"法案が可決されたという報道は見当たらない",a:"正しい内容です。単独の法案は、下院・上院とも委員会に回されたところで止まっています。包括法案に入れた修正版は、12月15日に下院で可決されましたが、12月19日朝（日本時間）の確認時点で、上院の再可決はまだです（12月16日に討論打ち切りの申し立てがあり、12月18日に採決できる状態になりましたが、同日夕方まで未採決です）。",src:["hrapi","rules","roll364"]},
  {v:"ok",q:"上院は大学スポーツの包括法案「Protect College Sports Act」を可決した",a:"正しい内容です。S. 4668 を9月28日に77対22で可決しました。上院の公式の採決記録そのものは確認できず、報道で確かめています。",src:["opb","s4668"]},
  {v:"ok",q:"ウォルバーグ議員が、包括法案に20%上限を入れるよう求めている",a:"正しい内容です。下院の議事運営委員会の一覧に、修正案#18として載っています。中身はTEAM USA Actと同じです。状態は「提出」のままです。ただし12月14日に採択扱いとなった修正案#63の要約に「TEAM USA Act を加える」とあり、#63の本文にも同じ中身（Sec.128）が入っていることを確かめました。この修正版は12月15日に下院で可決されました。",src:["rules","rc14"]},
  {v:"pt",q:"下院には修正案が34本出ている",a:"数が合いません。報道は34本としていますが、議事運営委員会の一覧には#1〜#37が並び、うち1本は取り下げ済みです。締め切り後の追加や数え方の違いとみられます。",src:["wex","rules"]},
@@ -123,9 +126,9 @@ const FC=[
 ];
 
 const OUTLOOK={
- lead:"焦点は、TEAM USA Act が単独で通るかどうかではありません。年末までに、20%上限を加えた包括法案が成立するかどうかです。12月10日、下院は修正なしの審議を否決し、12月14日、20%上限を加えた修正版が議事運営委員会を通り、12月15日、その修正版が下院で218対205で可決されました。12月16日には、上院で討論を打ち切る手続きが申し立てられました。そこから3つの道すじが考えられます。どれになるかを予想するのではなく、何が起きればどの道に進むのかを整理しました。",
+ lead:"焦点は、TEAM USA Act が単独で通るかどうかではありません。年末までに、20%上限を加えた包括法案が成立するかどうかです。12月10日、下院は修正なしの審議を否決し、12月14日、20%上限を加えた修正版が議事運営委員会を通り、12月15日、その修正版が下院で218対205で可決されました。12月16日には、上院で討論を打ち切る手続きが申し立てられ、12月18日に採決できる状態になりましたが、同日夕方（米東部時間）まで採決されていません。そこから3つの道すじが考えられます。どれになるかを予想するのではなく、何が起きればどの道に進むのかを整理しました。",
  sc:[
-  {tag:"道すじ A",c:"#c8372d",h:"20%上限を入れて年内に成立",p:"次の3つがすべてそろった場合です（1つ目の「下院が修正版を可決する」は、12月15日に済みました）。",li:["下院が修正版を可決する（12月15日に済み）","中身が変わるので、上院がもう一度可決する（12月16日に討論の打ち切りを申し立て。100人のうち<span class='nw'>60人</span>以上の賛成が必要）","1月3日の会期末までに大統領が署名する"]},
+  {tag:"道すじ A",c:"#c8372d",h:"20%上限を入れて年内に成立",p:"次の3つがすべてそろった場合です（1つ目の「下院が修正版を可決する」は、12月15日に済みました）。",li:["下院が修正版を可決する（12月15日に済み）","中身が変わるので、上院がもう一度可決する（12月16日に討論の打ち切りを申し立て、12月18日に採決できる状態に。同日夕方まで未採決。100人のうち<span class='nw'>60人</span>以上の賛成が必要）","1月3日の会期末までに大統領が署名する"]},
   {tag:"道すじ B",c:"#1c4468",h:"包括法案は成立、上限は入らない",p:"大学スポーツの法案は通り、人数制限は外れる場合です。上院が20%上限を外した形で受け入れるなど、両院の調整で上限が落ちた場合です。",li:["20%上限はTEAM USA Actとして新しい議会で出し直し","大学スポーツの枠組みが決まったあとの、追加の論点になる"]},
   {tag:"道すじ C",c:"#6b7681",h:"包括法案も年内に成立しない",p:"上院が修正版を取り上げない、取り上げても可決しない、などで、1月3日の会期末までに成立しない場合です。包括法案もTEAM USA Actも廃案になります。",li:["2027年からの新しい議会で、両方とも出し直し","出し直した法案は、下院・上院の両方で最初から審議される"]}
  ],
@@ -141,16 +144,16 @@ const OUTLOOK={
   ["すでに在籍している人","法案の本文に、すでに在籍している選手を数から外す定め（経過措置）は見当たりません"]
  ],
  watch:[
-  ["上院のもう一度の採決","12月15日、下院は20%上限を加えた修正版を218対205で可決しました。中身が変わったため、上院でもう一度の可決が必要です。最終の期限は、議会の会期が終わる2027年1月3日です。12月16日深夜（米東部時間）、上院の多数党の院内総務が、討論を打ち切る手続き（クローチャー）を申し立てました。打ち切りには上院議員100人のうち60人以上の賛成が必要で、12月18日朝（日本時間）の時点で、採決の日時は決まっていません。"],
-  ["政府が在留規則の判決に控訴するか","最終判決への控訴は12月18日時点で報じられていません。控訴して覆れば、在留4年の問題がもう一度浮上します。"],
+  ["上院のもう一度の採決","12月15日、下院は20%上限を加えた修正版を218対205で可決しました。中身が変わったため、上院でもう一度の可決が必要です。最終の期限は、議会の会期が終わる2027年1月3日です。12月16日深夜（米東部時間）、上院の多数党の院内総務が、討論を打ち切る手続き（クローチャー）を申し立てました。打ち切りには上院議員100人のうち60人以上の賛成が必要です。12月18日に採決できる状態になりましたが、判事の人事など4件の後の5番目に並び、同日午後5時（米東部時間）ごろの時点で未採決です。"],
+  ["政府が在留規則の判決に控訴するか","最終判決への控訴は12月19日時点で報じられていません。控訴して覆れば、在留4年の問題がもう一度浮上します。"],
   ["NCAAの年齢ルールの影響","2027年秋の新入生から適用されます。法案とは別の、NCAA自身のルールです。"]
  ],
  japan:"日本からアメリカの大学に進む選手も、この法案では留学生に数えられます。上限はクロスカントリーだけでなく、すべての競技にかかるので、留学生の多いテニスやゴルフ、アイスホッケーなどへの影響を取り上げる報道もあります。男子サッカーも、ディビジョンIで2022年に入学した1年生の34%が留学生でした（NCAAの集計）。28人のチームなら、留学生は5人まで（28×20%＝5.6人）になります。ただし成立しても、適用は<span class='nw'>2029-30</span>年度からです。すでに在籍している選手を数から外す定めは見当たらないため、いまの高2・高3も、その年度に在籍していれば数に入る可能性があります。いまの高校生が入学を考える時期と重なるので、年末の採決と、新しい議会での動きを見ておく必要があります。",
- caution:"このページは2026年12月18日時点の情報です。年末の採決で状況が大きく変わる可能性があります。道すじはどれが起きるかを予想したものではなく、条件の整理です。"
+ caution:"このページは2026年12月19日時点の情報です。年末の採決で状況が大きく変わる可能性があります。道すじはどれが起きるかを予想したものではなく、条件の整理です。"
 };
 
 const METHOD="このページの記述の一つひとつを、議会の法案本文と審議経過（GovInfo、Congress.gov）、下院の議事運営委員会と教育労働委員会のページ、連邦官報、NCAAの公式発表で確かめました。大会の結果と国籍は、公式の記録で確認できないものは、複数の報道を照らし合わせて確かめています。一次資料で確かめられず、報道一つだけに頼るものは「確認しきれず」とし、このページの本文には使っていません。";
-const FOOT="2026年12月18日時点の情報で作成。法案・規則・裁判は一次資料を優先し、報道で補いました。数字や日付が報道によって異なるものは、本文にその旨を書いています。";
+const FOOT="2026年12月19日時点の情報で作成。法案・規則・裁判は一次資料を優先し、報道で補いました。数字や日付が報道によって異なるものは、本文にその旨を書いています。";
 
 const YEARS=["2011-12", "2012-13", "2013-14", "2014-15", "2015-16", "2016-17", "2017-18", "2018-19", "2019-20", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25"];
 const TOT={"all": [[13403, 444209], [14120, 454127], [14981, 466297], [16563, 475596], [17698, 480975], [18496, 486898], [19632, 492841], [20920, 498740], [21516, 504711], [21334, 493297], [24206, 522165], [25228, 526161], [23071, 541209], [22624, 556687]], "d1": [[8087, 171066], [8247, 173443], [8437, 177981], [9109, 178820], [9808, 179473], [10424, 180675], [11187, 181048], [11719, 182658], [11999, 183755], [12540, 184028], [13556, 188682], [14220, 188541], [13198, 197082], [13458, 202951]], "d2": [[3766, 97257], [4379, 100473], [4973, 105125], [5660, 111563], [6146, 114238], [6264, 116481], [6529, 119762], [7125, 121575], [7403, 125548], [6962, 124957], [8099, 131688], [7981, 134666], [6838, 137938], [5925, 140858]], "d3": [[1550, 175886], [1494, 180211], [1571, 183191], [1794, 185213], [1744, 187264], [1808, 189742], [1916, 192031], [2076, 194507], [2114, 195408], [1832, 184312], [2551, 201795], [3027, 202954], [3035, 206189], [3241, 212878]]};
@@ -193,8 +196,9 @@ const SCHN={"7":"Alabama State University","14":"University at Albany","29":"Uni
 
 /* ニュース・これから変わる規則・更新履歴（定期チェックのタスクが書き足す。asof は最後に確認した日）
  根拠：research/v5/news.md・news.json（2026-12-05） */
-const NEWS={asof:"2026-12-18",
+const NEWS={asof:"2026-12-19",
 items:[
+ {date:"2026-12-18",title:"上院、20%上限入りの大学スポーツ法案（S.4668の修正版）の「討論打ち切り」の採決ができる状態に。12月18日夕方の時点で未採決（まだ未成立）",sum:"12月16日に申し立てた討論打ち切り（クローチャー）は、12月18日に採決できる状態になりました。ただし上院の本会議の記録では、判事の人事など4件の後、5番目に並んでいます。12月18日午後5時（米東部時間）ごろまでに、上院はこの法案の採決をしていません。報道によると、上院の多数党の院内総務は、全会一致の合意がなければ、週末まで日程が埋まっていると述べています。上院が可決し、大統領が署名するまで成立しません。",cat:"legislation",div:["D1","D2","D3"],src:"米上院 記者席の本会議の記録（2026年12月17日・18日）／CQ-Roll Call（2026年12月17日）",url:"https://www.dailypress.senate.gov/friday-december-18-2026/",status:"verified-primary",eff:"成立すれば2029年7月1日発効（2029-30年度から）",pages:["b-now","b-timeline","b-outlook"]},
  {date:"2026-12-16",title:"米上院、20%上限入りの大学スポーツ法案（S.4668の修正版）で討論打ち切りを申し立て（まだ未成立）",sum:"12月16日深夜（米東部時間）、上院の多数党の院内総務が、下院が可決した修正版に同意する動議を取り上げ、ほかの修正を出せないようにしたうえで、討論を打ち切る手続き（クローチャー）を申し立てました。討論を打ち切るには、上院議員100人のうち60人以上の賛成が必要です。12月18日朝（日本時間）の時点で採決の日時は決まっておらず、農業法案などの採決が先に控えています。上院が可決し、大統領が署名するまで成立しません。",cat:"legislation",div:["D1","D2","D3"],src:"米上院 記者席の本会議の記録（2026年12月16日・17日）",url:"https://www.dailypress.senate.gov/wednesday-december-16-2026/",status:"verified-primary",eff:"成立すれば2029年7月1日発効（2029-30年度から）",pages:["b-now","b-timeline","b-outlook"]},
  {date:"2026-12-15",title:"米下院、留学生20%上限を加えた大学スポーツ法案（S.4668の修正版）を218対205で可決（まだ未成立）",sum:"12月15日夜（米東部時間）、下院は修正版の法案を218対205で可決しました（共和党の21人が反対、民主党の26人が賛成）。修正案#63の本文では、各代表チームの公式ロスターのうち、米国籍でも永住者でもない選手を20%まで（10人未満のチームは1人まで）とし、2029年7月1日に発効、2029-30年度から当てはめます。収益分配の上限の開始を2028年1月1日に遅らせる、コーチの違約金に上限を設ける、といった変更も含みます。中身が変わったため、上院がもう一度可決し、大統領が署名するまで成立しません。12月17日朝（日本時間）の時点で、上院の採決の日程は決まっていません。",cat:"legislation",div:["D1","D2","D3"],src:"米下院 採決の記録（Roll Call 364）／修正案#63の本文（下院議事運営委員会）／ESPN・AP（2026年12月15日）",url:"https://clerk.house.gov/Votes/2026364",status:"verified-primary",eff:"成立すれば2029年7月1日発効（2029-30年度から）",pages:["b-now","b-timeline","b-outlook"]},
  {date:"2026-12-15",title:"20%上限の入った大学スポーツ法案、下院で採決の段階に（まだ未成立。審議の進め方を213対211で可決）",sum:"12月14日に議事運営委員会が決めた新しいルール（H.Res.1698）が、本会議で213対211の僅差で可決されました（その前の手続きの採決は212対211）。このルールにより、TEAM USA Act（各チームの留学生を20%まで）を加える修正案#63が採択扱いとなり、修正版の法案そのものの採決に進みます。法案本体の採決は同じ日の夜に予定されていると報じられましたが、（追記：同じ日の夜、法案は218対205で可決されました。上の12月15日の記事を参照。）上院がもう一度可決し、大統領が署名するまでは成立しません。",cat:"legislation",div:["D1","D2","D3"],src:"米下院 共和党クロークルーム（本会議の記録、Roll no. 360・361）／Yahoo Sports（2026年12月15日）",url:"https://repcloakroom.house.gov/floor/tuesday-december-15th-2026/",status:"verified-primary",eff:"成立すれば2029-30年度から（TEAM USA Act の定め）",pages:["b-now","b-timeline","b-outlook"]},
@@ -234,9 +238,13 @@ rules:[
  {sec:"tbd",what:"公式訪問の費用を本人と4人まで、コーチの人数の上限の見直し（D1）",note:"シーズンの日程の統一、シーズン中の海外の試合の制限の撤廃も含みます。",div:["D1"],eff:"採択されれば2027年7月1日",status:"verified-primary",src:"NCAA D1 Cabinet 報告（2026年10月）",url:"https://ncaaorg.s3.amazonaws.com/committees/d1/cabinet/Oct2026D1Cabinet_Report.pdf",date:"2026-10-07",pages:["g-cal"]},
  {sec:"tbd",what:"D3の年齢ベースの出場期間（案2027-3）・入学前のエージェント（案2027-4）",note:"2027年1月15日のD3総会で採決。学長会議は2027-3の差し戻しを勧めています。",div:["D3"],eff:"採択されれば2027-28年度の新入生から",status:"verified-primary",src:"NCAA「2027 Division III Official Notice」",url:"https://ncaaorg.s3.amazonaws.com/governance/d3/legislation/2027/2027D3Gov_OfficialNotice.pdf",date:"2026-12-03",pages:["me-years"]},
  {sec:"tbd",what:"D2：大学によるNILの仲介（案2027-4）、男子の奨学金総数の上限撤廃（案2027-2）",note:"2027年1月15日のD2総会で採決。",div:["D2"],eff:"採択されれば2027年8月1日",status:"verified-primary",src:"NCAA「2027 Division II Official Notice」",url:"https://ncaaorg.s3.amazonaws.com/governance/d2/legislation/2027/2027D2Gov_OfficialNotice.pdf",date:"2026-11-24",pages:["g-visa"]},
- {sec:"tbd",what:"留学生を各チーム20%までとする法案（TEAM USA Act）",note:"12月15日、下院が、TEAM USA Act を加えた修正版の大学スポーツ法案（S.4668）を218対205で可決しました。修正案#63の本文で、公式ロスターの20%まで（10人未満のチームは1人まで）、米国籍・永住者は数えない、2029年7月1日発効を確かめました。成立には、上院がもう一度可決し、大統領が署名する必要があります。12月16日深夜（米東部時間）、上院の多数党の院内総務が、下院の修正に同意する動議について討論の打ち切り（クローチャー。上院議員100人のうち60人以上の賛成が必要）を申し立てました（12月18日朝の時点で、採決の日時は未定）。第119議会が終わる2027年1月3日までに成立しなければ、廃案になります。",div:["D1","D2","D3"],eff:"成立すれば2029-30年度から",status:"verified-primary",src:"米下院 採決の記録（Roll Call 364）・修正案#63の本文／米上院 記者席の本会議の記録（12月16日）",url:"https://clerk.house.gov/Votes/2026364",date:"2026-12-16",pages:["b-now","b-outlook"]}
+ {sec:"tbd",what:"留学生を各チーム20%までとする法案（TEAM USA Act）",note:"12月15日、下院が、TEAM USA Act を加えた修正版の大学スポーツ法案（S.4668）を218対205で可決しました。修正案#63の本文で、公式ロスターの20%まで（10人未満のチームは1人まで）、米国籍・永住者は数えない、2029年7月1日発効を確かめました。成立には、上院がもう一度可決し、大統領が署名する必要があります。12月16日深夜（米東部時間）、上院の多数党の院内総務が、下院の修正に同意する動議について討論の打ち切り（クローチャー。上院議員100人のうち60人以上の賛成が必要）を申し立てました。12月18日に採決できる状態になりましたが、判事の人事など4件の後の5番目に並んでおり、12月18日午後5時（米東部時間）ごろの時点で未採決です。第119議会が終わる2027年1月3日までに成立しなければ、廃案になります。",div:["D1","D2","D3"],eff:"成立すれば2029-30年度から",status:"verified-primary",src:"米下院 採決の記録（Roll Call 364）・修正案#63の本文／米上院 記者席の本会議の記録（12月16日〜18日）",url:"https://clerk.house.gov/Votes/2026364",date:"2026-12-18",pages:["b-now","b-outlook"]}
 ],
 log:[
+ {date:"2026-12-19",route:"me",find:"いつ何をすればいい",what:"「今日」の日付が12月5日に固定されていて、次の解禁日までの日数や「解禁ずみ」の判定、カレンダーの「今日」の印がずれていたのを、見る日の日付で計算するように直しました（ペルソナ検証の指摘）。"},
+ {date:"2026-12-19",route:"b-now",find:"いまどうなっている",what:"12月18日、上院で討論打ち切りが採決できる状態になったものの、5番目に並んでいて同日夕方まで未採決であることを、上院記者席の本会議の記録で確かめて反映しました。"},
+ {date:"2026-12-19",route:"b-timeline",find:"どんな経緯で",what:"12月18日の上院の状況（採決できる状態になったが未採決）を足し、これからの予定を更新。"},
+ {date:"2026-12-19",route:"b-outlook",find:"これから、どうなる",what:"道すじAの2つ目（上院の再可決）に、12月18日の時点でまだ採決されていないことを書き足しました。"},
  {date:"2026-12-18",route:"b-now",find:"いまどうなっている",what:"12月16日深夜（米東部時間）、上院で討論打ち切り（クローチャー）が申し立てられたことを、上院記者席の本会議の記録で確かめて反映しました。"},
  {date:"2026-12-18",route:"b-timeline",find:"どんな経緯で",what:"12月16日の上院の申し立てを足し、これからの予定を更新。"},
  {date:"2026-12-18",route:"b-outlook",find:"これから、どうなる",what:"道すじAの2つ目（上院の再可決）に、討論打ち切りの申し立てと60票の条件を書き足しました。"},
@@ -390,14 +398,15 @@ const VIEWS={
  "b-outlook"(){const O=OUTLOOK;return `<p class="chn">法案の行方</p><h1 class="ch1">これからどうなるか</h1><p class="lead">${O.lead}</p>
   <h2>3つの道すじ</h2><figure class="ux-fig flo" aria-label="どの道すじに進むかの分かれ道"><div class="flo-s">12月15日、下院が<span class="nwr">20%上限を加えた修正版</span>を可決</div><div class="flo-ar"></div>
  <div class="flo-q">上院が、<span class="nwr">下院と同じ中身で可決する？</span></div>
- <div class="flo-br"><div class="flo-c"><p class="flo-l">20%上限を残して可決</p><ol><li>下院が修正版を可決（12月15日、<span class="nw">218対205</span>。済み）</li><li>上院が<span class="nwr">同じ中身で可決</span>（12月16日に討論打ち切りを申し立て）</li><li>1月3日の会期末までに大統領が署名</li></ol><div class="flo-o flo-a"><b>道すじ A</b>20%上限を入れて成立</div></div>
+ <div class="flo-br"><div class="flo-c"><p class="flo-l">20%上限を残して可決</p><ol><li>下院が修正版を可決（12月15日、<span class="nw">218対205</span>。済み）</li><li>上院が<span class="nwr">同じ中身で可決</span>（12月18日に採決できる状態に。同日夕方まで未採決）</li><li>1月3日の会期末までに大統領が署名</li></ol><div class="flo-o flo-a"><b>道すじ A</b>20%上限を入れて成立</div></div>
  <div class="flo-c"><p class="flo-l">20%上限を外して可決</p><ol><li>両院の調整で、20%上限を外した形にする</li><li>両院が同じ中身で可決し、大統領の署名へ</li></ol><div class="flo-o flo-b"><b>道すじ B</b>包括法案は成立、上限は入らない</div></div></div>
  <div class="flo-o flo-cc"><b>道すじ C</b>上院が取り上げない、可決しない、などで1月3日の会期末までに成立しなければ、包括法案もTEAM USA Actも廃案</div>
- <figcaption>どれが起きるかの予想ではなく、条件の整理です（2026年12月18日時点）。</figcaption></figure><div class="grid g3">${O.sc.map(s=>`<div class="sc" style="border-top-color:${s.c}"><span class="pct">${s.tag}</span><h3>${s.h}</h3><p>${s.p}</p><ul>${s.li.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}</div>
+ <figcaption>どれが起きるかの予想ではなく、条件の整理です（2026年12月19日時点）。</figcaption></figure><div class="grid g3">${O.sc.map(s=>`<div class="sc" style="border-top-color:${s.c}"><span class="pct">${s.tag}</span><h3>${s.h}</h3><p>${s.p}</p><ul>${s.li.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}</div>
   <h2>もし20%上限ができたら</h2><div class="tbl"><table><thead><tr>${O.impH.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${O.imp.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
   <h2>注目したいポイント</h2><ol class="watch">${O.watch.map(w=>`<li><b>${w[0]}</b><span>${w[1]}</span></li>`).join("")}</ol>
   <h2>日本の大学・選手にとって</h2><div class="card"><p style="margin:0">${O.japan}</p></div>
   <div class="note" style="margin-top:22px">${O.caution}</div>
+  ${cite("roll364","a63","sdp16","sdp17","sdp18","cq17","rules")}
   ${nextBtn()}`},
  "s-list"(){const g=[["p1","一次情報（議会・裁判所・公式記録など）"],["news","報道"],["op","論評・意見を含む媒体"]];return `<p class="chn">出典</p><h1 class="ch1">引用元</h1><p class="lead">このページで使った情報源です。一次情報を優先し、報道だけで確かめた内容は、本文にそう書いています。</p>
   ${g.map(([k,t])=>{const L=SRC.filter(s=>s.k===k);return L.length?`<h2>${t}</h2><ul class="srcl">${L.map(s=>`<li><span class="k ${k}">${{p1:"一次",news:"報道",op:"論評"}[k]}</span><a href="${s.url}" target="_blank" rel="noopener">${String(s.title).replace(/(\d)(?=[年月日])/g,"$1\u2060")}</a><span class="m">${String(s.m||"").replace(/(\d)(?=[年月日])/g,"$1\u2060")}</span></li>`).join("")}</ul>`:""}).join("")}
@@ -431,6 +440,8 @@ const STORY_SRC={demo:["NCAA Demographics Database（2011-12〜2024-25）","http
  roll364:["米下院 採決の記録 Roll Call 364（2026年12月15日）","https://clerk.house.gov/Votes/2026364"],
  sdp16:["米上院 記者席の本会議の記録（2026年12月16日）","https://www.dailypress.senate.gov/wednesday-december-16-2026/"],
  sdp17:["米上院 記者席の本会議の記録（2026年12月17日）","https://www.dailypress.senate.gov/thursday-december-17-2026/"],
+ sdp18:["米上院 記者席の本会議の記録（2026年12月18日）","https://www.dailypress.senate.gov/friday-december-18-2026/"],
+ cq17:["CQ-Roll Call「College sports bill finds House end zone — but Senate clock is ticking」（2026年12月17日）","https://www.newstribune.com/news/2026/dec/17/college-sports-bill-finds-house-end-zone-but/"],
  a63:["修正案#63の本文（下院議事運営委員会）","https://amendments-rules.house.gov/amendments/S4668_MA_xml261214093258434.pdf"],
  clk15:["米下院 共和党クロークルーム 本会議の記録（2026年12月15日）","https://repcloakroom.house.gov/floor/tuesday-december-15th-2026/"],
  rc14:["CQ-Roll Call（2026年12月14日）","https://rollcall.com/2026/12/14/overtime-for-college-sports-bill-as-rules-committee-tees-up-return-to-floor"],
@@ -477,7 +488,7 @@ VIEWS.home=()=>{const dl=DAYS_LEFT();return `
  <picture><source media="(max-width:700px)" srcset="img/cover_s.jpg"><img class="cimg" src="img/cover.jpg" alt="全米大学クロスカントリー選手権で、大勢の選手がこちらに向かって走ってくる様子" fetchpriority="high" decoding="async"></picture>
  <div class="cshade"></div>
  <div class="cin">
-  <p class="ceyebrow">データレポート｜2026年12月18日</p>
+  <p class="ceyebrow">データレポート｜2026年12月19日</p>
   <h1 class="ctitle"><span class="l1">アメリカの大学スポーツに、</span><span class="l2">世界から1万3千人。</span><span class="l3">その数に、<em>20%</em>の線が引かれようとしている。</span></h1>
   <p class="clead">NCAAディビジョンIの留学生アスリートは13年で1.7倍に増えました。テニスでは3人に1人を超え、全米クロスカントリーの上位40人では7割に達します。米議会はいま、各チームの留学生を20%までにする法案を審議しています。</p>
   <div class="cta"><button class="go1" data-go="d-growth">データで読む<small>全7章・約8分</small></button><button class="go2" data-go="b-now">結論を先に見る</button></div>
@@ -496,7 +507,7 @@ VIEWS.home=()=>{const dl=DAYS_LEFT();return `
  <ol class="tocl">${CHAPS.map((c,i)=>`<li><button data-go="${c[0]}"><span class="tn">${i+1}</span><span class="tt"><b>${c[1]}</b><span>${c[2]}</span></span><span class="ta" aria-hidden="true">→</span></button></li>`).join("")}<li class="jp"><button data-go="j-asia"><span class="tn">日</span><span class="tt"><b>日本・アジア</b><span>アジアと日本の選手、${JSUM.records}人の選手名鑑</span></span><span class="ta" aria-hidden="true">→</span></button></li><li class="last"><button data-go="b-now"><span class="tn">◎</span><span class="tt"><b>結論</b><span>法案はいまどこにあり、いつ決まるのか</span></span><span class="ta" aria-hidden="true">→</span></button></li></ol>
 </section>
 <section class="vbox">
- <div class="verdict v3"><span class="stamp">未成立</span><p>人数の上限は、2026年12月18日の時点で、まだ法案の中にしかありません（下院は可決、上院はまだ）。成立しても、適用は<span class="nw">2029-30</span>年度からです。</p></div>
+ <div class="verdict v3"><span class="stamp">未成立</span><p>人数の上限は、2026年12月19日の時点で、まだ法案の中にしかありません（下院は可決、上院はまだ）。成立しても、適用は<span class="nw">2029-30</span>年度からです。</p></div>
 </section>`};
 
 VIEWS["d-growth"]=()=>`${chHead("d-growth")}
@@ -588,13 +599,13 @@ VIEWS["d-cap"]=()=>`${chHead("d-cap")}
  ${chFoot("d-cap","上限ができれば、日本から渡る選手にも関わります。では、法案はいまどこにあるのでしょうか。")}`;
 
 VIEWS["b-now"]=()=>`<p class="chn">法案はいまどこに</p>
- <h1 class="ch1">20%上限を加えた修正版が下院を通過。上院で採決の手続きへ</h1>
+ <h1 class="ch1">20%上限を加えた修正版が下院を通過。上院はまだ採決していない（<span class="nw">12月18日夕方</span>の時点）</h1>
  <p class="body"><b>まだ決まっていません。</b>成立すれば、<span class="nw">2029-30</span>年度から、各チームの留学生が20%（10人未満のチームは1人）までになります。法案には、すでに在籍している選手を数から外す定めが見当たらないため、その年度に大学にいれば、学年に関係なく数に入る可能性があります。浪人や入学の遅れがなければ、いまの<span class="nw">高1</span>は大学1年目、<span class="nw">高2</span>は2年目、<span class="nw">高3</span>は3年目にあたります。</p>
- <p class="body">議会の動きを順に書くと、次のとおりです。上院を通った大学スポーツの包括法案（S.4668）を、修正なしで審議するルールは、12月10日の下院本会議で205対220で否決されました。これを受けて12月14日、下院の議事運営委員会は、ウォルバーグ議員の修正案（#63）を採択扱いにする新しいルールを8対4で決めました。この修正案は「TEAM USA Act を加える」内容で、各チームの留学生を20%までとする上限が入っています（修正案の本文で、2029年7月1日から、各チームの公式ロスターの20%までとする定めを確かめました）。12月15日、本会議はこの新しいルールを213対211の僅差で可決し、同じ日の夜（米東部時間）、修正版の法案そのものを218対205で可決しました。中身が変わったため、成立には上院がもう一度可決し、大統領が署名する必要があります。上院では12月16日深夜（米東部時間）、多数党の院内総務が、下院の修正に同意する動議を取り上げ、ほかの修正を出せないようにしたうえで、討論を打ち切る手続き（クローチャー）を申し立てました。討論を打ち切るには、上院議員100人のうち60人以上の賛成が必要です。12月18日朝（日本時間）の時点で、採決の日時はまだ決まっていません（農業法案などの採決が先に控えています）。会期末まで、あと${DAYS_LEFT()}日です。</p>
- <div class="verdict v3 lightv"><span class="stamp">未成立</span><p>人数の上限は、2026年12月18日の時点で、まだ法案の中にしかありません（下院は可決、上院はまだ）。成立しても、適用は<span class="nw">2029-30</span>年度からです。年内に決まらなければ、2027年1月3日に議会の会期が終わり、法案は出し直しになります。</p></div>
- <ol class="pipe">${[["法案の提出","2026年9月14日","done"],["上院が包括法案を可決","9月28日（上限なし）","done"],["下院の最初の採決","12月10日、審議のルールを否決","done"],["議事運営委員会","12月14日、20%上限を加えた修正版","done"],["下院のルール採決","12月15日、<span class='nw'>213対211</span>で可決","done"],["下院が修正版を可決","12月15日夜、<span class='nw'>218対205</span>","done"],["上院がもう一度可決","12月16日に討論の打ち切りを申し立て。期限は1月3日","now"],["大統領の署名","1月3日の会期末まで",""],["上限の適用","<span class='nw'>2029-30</span>年度から",""]].map(s=>`<li class="${s[2]}"><b>${s[0]}</b><span>${s[1]}</span></li>`).join("")}</ol>
+ <p class="body">議会の動きを順に書くと、次のとおりです。上院を通った大学スポーツの包括法案（S.4668）を、修正なしで審議するルールは、12月10日の下院本会議で205対220で否決されました。これを受けて12月14日、下院の議事運営委員会は、ウォルバーグ議員の修正案（#63）を採択扱いにする新しいルールを8対4で決めました。この修正案は「TEAM USA Act を加える」内容で、各チームの留学生を20%までとする上限が入っています（修正案の本文で、2029年7月1日から、各チームの公式ロスターの20%までとする定めを確かめました）。12月15日、本会議はこの新しいルールを213対211の僅差で可決し、同じ日の夜（米東部時間）、修正版の法案そのものを218対205で可決しました。中身が変わったため、成立には上院がもう一度可決し、大統領が署名する必要があります。上院では12月16日深夜（米東部時間）、多数党の院内総務が、下院の修正に同意する動議を取り上げ、ほかの修正を出せないようにしたうえで、討論を打ち切る手続き（クローチャー）を申し立てました。討論を打ち切るには、上院議員100人のうち60人以上の賛成が必要です。12月18日に採決できる状態になりましたが、判事の人事など4件の後の5番目に並び、同日午後5時（米東部時間）ごろの時点で、まだ採決されていません。会期末まで、あと${DAYS_LEFT()}日です。</p>
+ <div class="verdict v3 lightv"><span class="stamp">未成立</span><p>人数の上限は、2026年12月19日の時点で、まだ法案の中にしかありません（下院は可決、上院はまだ）。成立しても、適用は<span class="nw">2029-30</span>年度からです。年内に決まらなければ、2027年1月3日に議会の会期が終わり、法案は出し直しになります。</p></div>
+ <ol class="pipe">${[["法案の提出","2026年9月14日","done"],["上院が包括法案を<span class='nw'>可決</span>","9月28日（上限なし）","done"],["下院の最初の採決","12月10日、審議のルールを否決","done"],["議事運営委員会","12月14日、20%上限を加えた修正版","done"],["下院のルール採決","12月15日、<span class='nw'>213対211</span>で可決","done"],["下院が修正版を可決","12月15日夜、<span class='nw'>218対205</span>","done"],["上院がもう一度可決","12月18日に討論打ち切りの採決ができる状態に（同日夕方まで未採決）。期限は1月3日","now"],["大統領の署名","1月3日の会期末まで",""],["上限の適用","<span class='nw'>2029-30</span>年度から",""]].map(s=>`<li class="${s[2]}"><b>${s[0]}</b><span>${s[1]}</span></li>`).join("")}</ol>
  <h2>3行でいうと</h2><div class="grid g3">${SUMMARY.three.map((t,i)=>`<div class="card"><h3>${t[0]}</h3><p style="margin:0;color:var(--ink2);font-size:14.5px">${t[1]}</p></div>`).join("")}</div>
- ${cite("roll364","a63","clk15","sdp16","sdp17","rules","fos10")}
+ ${cite("roll364","a63","clk15","sdp16","sdp17","sdp18","cq17","rules","fos10")}
  <nav class="pn"><button class="pv" data-go="d-cap"><small>前へ</small>20%の線</button><button class="nx" data-go="b-timeline"><small>次へ</small>ここまでの経緯</button></nav>`;
 
 const DEFS=[
@@ -1216,9 +1227,9 @@ ${typeof PROS!=="undefined"?`<section class="h-pros bleed">
  <button class="lnk" data-go="l-top">留学生活</button>
 </section>
 <section class="h-bill bleed">
- <div class="hb-in"><p class="sec-over dk">20%法案</p><h2 class="sec-h two dk"><span class="nw">20%法案は、</span><br><span class="nw">いまどうなっている？</span></h2><p class="ans"><b>答え</b><span>各チームの留学生を<em>20%</em>までにする案を加えた法案が、12月15日に米下院を通り、12月16日に上院で採決の手続きが始まりました（上院の再可決が必要で、成立はしていません）</span></p>
- <p>2026年12月18日の時点では、上限はまだ法案の中にしかありません。成立しても、適用は2029-30年度からです。ただし、すでに在籍している選手を外す定めは見当たらず、いまの高2・高3も対象になる可能性があります。進学を考える人に関係する点を、一次資料で確かめました。</p>
- <div class="h-cta"><button class="b1" data-go="b-now">20%法案の現状<small>12月18日時点</small></button><button class="b2" data-go="d-growth">データで読む（全7章）</button></div></div>
+ <div class="hb-in"><p class="sec-over dk">20%法案</p><h2 class="sec-h two dk"><span class="nw">20%法案は、</span><br><span class="nw">いまどうなっている？</span></h2><p class="ans"><b>答え</b><span>各チームの留学生を<em>20%</em>までにする案を加えた法案が、12月15日に米下院を通りました。上院では12月18日に採決できる状態になりましたが、同日夕方（米東部時間）まで採決されていません（上院の再可決が必要で、成立はしていません）</span></p>
+ <p>2026年12月19日の時点では、上限はまだ法案の中にしかありません。成立しても、適用は2029-30年度からです。ただし、すでに在籍している選手を外す定めは見当たらず、いまの高2・高3も対象になる可能性があります。進学を考える人に関係する点を、一次資料で確かめました。</p>
+ <div class="h-cta"><button class="b1" data-go="b-now">20%法案の現状<small>12月19日時点</small></button><button class="b2" data-go="d-growth">データで読む（全7章）</button></div></div>
 </section>${typeof teamHome==="function"?teamHome():""}`};
 
 /* 表紙の動き：見出し、太平洋の地図、名鑑の顔写真の流れ */
@@ -1282,7 +1293,8 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
  const t=L.find(x=>b.compareDocumentPosition(x)&Node.DOCUMENT_POSITION_FOLLOWING)||L[L.length-1];t.scrollIntoView({block:"center",behavior:typeof MOT==="function"&&MOT()?"smooth":"auto"});t.classList.remove("cite-hi");void t.offsetWidth;t.classList.add("cite-hi");t.setAttribute("tabindex","-1");t.focus({preventScroll:true})});
 
 /* ---------- 卒業年（日本の3月卒業）。ページをまたいで同じ値を使う ---------- */
-const TODAY=new Date(2026,11,5);
+/* 今日（見る人の端末の日付の0時）。以前は2026年12月5日に固定していて、カウントダウンや「今日」の印がずれていた（2026-12-19 ペルソナ検証で修正） */
+const TODAY=(d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()))(new Date());
 let GY=(()=>{try{const v=+localStorage.getItem("beyond_gy");if(v>=2016&&v<=2032)return v}catch(e){}return 2029})();
 const GRADE_OF=g=>({2027:"高3",2028:"高2",2029:"高1",2030:"中3",2031:"中2",2032:"中1"})[g]||(g<2027?"卒業ずみ":"");
 function setGY(v){GY=+v;try{localStorage.setItem("beyond_gy",GY)}catch(e){}document.querySelectorAll("[data-gyr]").forEach(el=>{const f=GYR[el.dataset.gyr];if(f){f(el);if(typeof phrases==="function")phrases(el)}});document.querySelectorAll(".gysel button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.gy===GY))}
@@ -3006,8 +3018,9 @@ const QS={
 const ANS=new Set(["g-div","g-transfer","j-people","j-pros","j-careers","j-staff","j-map","j-orgs","j-track","j-schools","j-japan","j-asia","l-model","d-growth","d-sports","d-rookies","d-world","d-rules","d-top","d-cap","b-now"]);
 function nameApply(p){if(!p||cur==="home")return;const r=RT[cur];if(!r)return;const G=GROUPS.find(g=>g.id===r.g),sport=cur.startsWith("sp-");
  const ey=p.querySelector(".chn");if(ey)ey.textContent=sport?G.jp:`${G.jp}｜${r.jp}`;
- const h=p.querySelector("h1");if(h&&QS[cur]){const old=h.textContent.replace(/\s+/g," ").trim();h.textContent=QS[cur];
-  if(ANS.has(cur)&&old&&old!==QS[cur])h.insertAdjacentHTML("afterend",`<p class="ans"><b>答え</b><span>${old}</span></p>`)}
+ const h=p.querySelector("h1");if(h&&QS[cur]){const old=h.textContent.replace(/\s+/g," ").trim(),oldH=h.innerHTML.trim();h.textContent=QS[cur];
+  /* 答えには元の見出しのHTMLを使う（改行しない指定 .nw などを残すため） */
+  if(ANS.has(cur)&&old&&old!==QS[cur])h.insertAdjacentHTML("afterend",`<p class="ans"><b>答え</b><span>${oldH}</span></p>`)}
  // 前へ／次へ
  p.querySelectorAll("nav.pn button[data-go]").forEach(b=>{const t=RT[b.dataset.go];if(!t)return;const sm=b.querySelector("small"),lab=sm?sm.outerHTML:"",tg=GROUPS.find(g=>g.id===t.g);
   b.innerHTML=lab+(t.g===r.g||b.dataset.go==="home"?t.jp:`${tg.jp}：${t.jp}`)})}
