@@ -3612,4 +3612,13 @@ b,strong{font-weight:700}
 .yk b span.nw{display:inline-block;white-space:nowrap}
 .clk-pin.now span{color:#fff}
 .clk-win::after{color:#9b2318}
+/* 印刷：ページの頭の写真・写真の出典・前へ／次へを出さず、題と答えを白地・黒字にする（2026-12-20 ペルソナ検証の指摘） */
+@media print{
+ .phero{background:#fff!important;color:#000!important;margin:0 0 12px!important;padding:0!important;overflow:visible!important}
+ .phero::before,.phero::after{display:none!important;content:none!important}
+ .phero *{color:#000!important;text-shadow:none!important}
+ .phc,nav.pn,.pn{display:none!important}
+ .verdict{background:#fff!important;color:#000!important;border:2px solid #000!important;box-shadow:none!important}
+ .verdict *{color:#000!important}
+}
 
