@@ -4228,8 +4228,8 @@ function mqChart(V){if(!V.length)return"";const Q=mqStat(),A=mvAxis(Q.max),P=x=>
  SITE_CFG.repo に、GitHub のリポジトリのURLを入れる（Issues の案内に使う）。空のときは、その案内を出さない。 */
 /* SITE_CFG.sb：アカウント機能。Supabase の Project URL と、公開してよい鍵（anon / publishable key）。service_role の鍵は絶対に入れない。
    SITE_CFG.operator：運営者の氏名（または屋号）と、連絡先。アカウント機能を公開する前に必ず入れる（個人情報保護法 第32条） */
-const SITE_CFG={url:"https://sports-ryugaku-web.github.io/",social:{x:"",instagram:"",tiktok:"",facebook:"",line:"",youtube:""},form:"",repo:"",enacted:"2026年12月5日",sb:{url:"",key:""},mail:false,operator:{name:"「NCAAでスポーツ留学をしたいと思ったら、最初にみるウェブサイト」運営事務局",rep:"",addr:"",contact:"matsuo.lab.tsukuba@gmail.com",url:"",about:"米国の大学（NCAA）でのスポーツ留学を考える中高生と保護者の方に向けて、公開されている情報を日本語でまとめています。監修者・制作者のプロフィールは「監修者・運営者」のページにあります。"}};
-const SITE_NAME="NCAAでスポーツ留学をしたいと思ったら、最初にみるウェブサイト";
+const SITE_CFG={url:"https://sports-ryugaku-web.github.io/",social:{x:"",instagram:"",tiktok:"",facebook:"",line:"",youtube:""},form:"",repo:"",enacted:"2026年12月5日",sb:{url:"",key:""},mail:false,operator:{name:"「Nスポ留学」運営事務局",rep:"",addr:"",contact:"matsuo.lab.tsukuba@gmail.com",url:"",about:"米国の大学（NCAA）でのスポーツ留学を考える中高生と保護者の方に向けて、公開されている情報を日本語でまとめています。監修者・制作者のプロフィールは「監修者・運営者」のページにあります。"}};
+const SITE_NAME="Nスポ留学",SITE_TAG="NCAAでスポーツ留学をしたいと思ったら、最初にみるウェブサイト";
 const abSec=(h,body)=>`<section class="ab-s"><h2>${h}</h2>${body}</section>`;
 const abP=(...L)=>L.map(x=>`<p class="body">${x}</p>`).join("");
 const abL=L=>`<ol class="ab-l">${L.map(x=>`<li>${x}</li>`).join("")}</ol>`;
@@ -4246,7 +4246,7 @@ const AB_KEYS=["beyond_gy","beyond_grades","beyond_money","beyond_prof","beyond_
 
 VIEWS["c-terms"]=()=>`${gHead("このサイト｜免責事項・利用規約","免責事項・利用規約","このサイトを使う前に読んでください。18歳未満の方は、保護者の方と一緒に読んでください。")}
 <h2 class="ab-h">免責事項</h2>
-${abSec("1. このサイトについて",abP(`このサイト「${SITE_NAME}」（以下「本サイト」）は、日本の中学生・高校生と保護者の方に向けて、アメリカの大学スポーツ（NCAAなど）への進学に関する一般的な情報を、日本語でまとめた非公式の情報サイトです。`,"本サイトは、NCAA（全米大学体育協会）、NAIA、各カンファレンス、民間の仲介サービス、各大学、各競技団体、その他の団体とは関係がなく、これらの団体から承認・後援・推薦を受けたものではありません。本サイトに出てくる団体名・大学名・大会名などは、各団体の名称または商標であり、説明のためにだけ使っています。"))}
+${abSec("1. このサイトについて",abP(`このサイト「${SITE_NAME}」（${SITE_TAG}。以下「本サイト」）は、日本の中学生・高校生と保護者の方に向けて、アメリカの大学スポーツ（NCAAなど）への進学に関する一般的な情報を、日本語でまとめた非公式の情報サイトです。`,"本サイトは、NCAA（全米大学体育協会）、NAIA、各カンファレンス、民間の仲介サービス、各大学、各競技団体、その他の団体とは関係がなく、これらの団体から承認・後援・推薦を受けたものではありません。本サイトに出てくる団体名・大学名・大会名などは、各団体の名称または商標であり、説明のためにだけ使っています。"))}
 ${abSec("2. 情報の正確さ",abP("本サイトは、公式の資料（NCAAの規則・発表、米国政府の発表など）と、信頼できる報道をもとに作っています。ただし、NCAAの規則、ビザ・在留の制度、法案、大学の費用などは、ひんぱんに変わります。各ページの「〇年〇月〇日時点」の表示より後に変わっていることがあります。","本サイトは、内容が正確・完全・最新であることを保証しません。"))}
 ${abSec("3. 専門家の助言ではありません",abP("本サイトの内容は一般的な情報です。法律、ビザ・在留資格、税金、お金の運用、医療についての、あなた個人に向けた助言ではありません。","出場資格の判定はNCAA Eligibility Centerと各大学が、ビザ・在留資格の判断は米国政府と大学の留学生担当（DSO）が、税金は税務当局と税の専門家が行います。出願・契約・書類の提出・お金の支払いの前に、必ず志望校の担当者と公式の情報で確かめてください。必要なときは、弁護士・税理士などの専門家に相談してください。"))}
 ${abSec("4. 計算ツールについて",abP("出場期間、コアGPA、費用などの計算ツールは、入力した条件に、公開されている規則・データを機械的に当てはめた「目安」を出すものです。実際の結果は、学校の成績の換算方法、大学の判断、規則の例外などによって変わります。計算結果だけを根拠に、進路やお金のことを決めないでください。"))}
@@ -4320,7 +4320,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-abclr]");i
 /* ---------- 監修者・運営者（c-team）
    事実は筑波大学 研究者情報（TRIOS）・KAKEN・J-STAGEで確かめたもの。山田晋三さんの役職（体育スポーツ局 次長）は監修者本人（松尾）からの情報。
    顔写真：松尾博一は本人提供の写真。山田晋三は関係者提供の写真（本人の了承を確認すること）。菊地康介は本人の所属チームのプロフィール写真（2026-12-06 ユーザー提供のスクリーンショット）を、顔の大きさをそろえて切り抜いたもの。経歴は KICK-TEE LAB 公式サイト（about.html）と researchmap（2026-12-10 確認）、本人からの情報による。GA は 2026年10月〜、TA は 2026年11月〜（本人）。 ---------- */
-const TEAM_LAB={name:"「NCAAでスポーツ留学をしたいと思ったら、最初にみるウェブサイト」運営事務局",mail:"matsuo.lab.tsukuba@gmail.com"};
+const TEAM_LAB={name:"「Nスポ留学」運営事務局",mail:"matsuo.lab.tsukuba@gmail.com"};
 const TEAM=[
  {id:"yamada",n:"山田 晋三",r:"やまだ しんぞう",en:"Shinzo Yamada",img:"img/team/yamada.jpg",ini:"山田",
   role:"運営代表",pos:["筑波大学 体育スポーツ局 次長","筑波大学 准教授"],
@@ -4962,7 +4962,7 @@ function nav(instant){const g=RT[cur].g,G=GROUPS.find(x=>x.id===g);LAST[g]=cur;
   if(many&&MOT()&&!instant)l2.animate([{opacity:0,transform:"translateY(-6px)"},{opacity:1,transform:"none"}],{duration:380,easing:EASE});instant=true}
  l2.querySelectorAll("button").forEach(b=>b.dataset.go===cur?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
  slideInd(l2,instant);centerIn(l2,l2.querySelector("[aria-current]"),instant);centerIn(l1,l1.querySelector("[aria-selected=true]"),instant);
- document.title=(cur==="home"?"NCAAでスポーツ留学をしたいと思ったら、最初にみるウェブサイト":`${typeof seoTitle==="function"?seoTitle(cur):RT[cur].jp}｜NCAAでスポーツ留学をしたいと思ったら、最初にみるウェブサイト`);
+ document.title=(cur==="home"?`${SITE_NAME}｜${SITE_TAG}`:`${typeof seoTitle==="function"?seoTitle(cur):RT[cur].jp}｜${SITE_NAME}`);
  document.body.dataset.route=cur;document.body.dataset.group=g;document.querySelectorAll("#bnav [data-bn]").forEach(b=>b.dataset.bn===g?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"))}
 
 function paint(){const m=$("#main");stopFlow&&stopFlow();FX.stop();megaHide();
@@ -5017,7 +5017,7 @@ document.addEventListener("keydown",e=>{const list=e.target.closest("[role=tabli
 let tick=0;addEventListener("scroll",()=>{if(tick)return;tick=requestAnimationFrame(()=>{tick=0;const h=document.documentElement.scrollHeight-innerHeight;$("#prog").style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`;$("#totop").classList.toggle("on",scrollY>500);$("#hdr").classList.toggle("scrolled",scrollY>8)})},{passive:true});
 $("#totop").onclick=()=>scrollTo({top:0,behavior:MOT()?"smooth":"auto"});
 addEventListener("resize",()=>{slideInd($("#tabs"),true);slideInd($("#sub"),true);document.querySelectorAll(".seg,.lay").forEach(x=>slideInd(x,true))});
-$("#ft").innerHTML=FOOT+(typeof shBlock==="function"?shBlock():"")+`<nav class="ft-l" aria-label="このサイトについて">${[["c-index","索引"],["c-team","監修者・運営者"],["c-terms","免責事項・利用規約"],["c-privacy","プライバシー・解析の設定"],["c-rights","権利表記"],["c-remove","削除・訂正のご依頼"]].map(([r,t])=>`<a href="#${r}">${t}</a>`).join("")}</nav><p class="disc">このサイトは、「NCAAでスポーツ留学をしたいと思ったら、最初にみるウェブサイト」運営事務局が運営する情報サイトです。NCAA（全米大学体育協会）、NCSA、米国の各大学とは関係がなく、筑波大学の公式見解を示すものでもありません。規則は毎年変わります。出願・契約の前には、必ずNCAAの公式サイトと志望校の担当者に最新の情報を確かめてください。</p>${typeof AB_OP==="function"&&AB_OP()?`<p class="disc">運営：<a href="#c-team">${acEsc(AB_OP())}</a>　運営代表：山田晋三（筑波大学 体育スポーツ局 次長・准教授）　監修：松尾博一（筑波大学 体育系 助教）　制作・調査：菊地康介</p>`:""}`;
+$("#ft").innerHTML=FOOT+(typeof shBlock==="function"?shBlock():"")+`<nav class="ft-l" aria-label="このサイトについて">${[["c-index","索引"],["c-team","監修者・運営者"],["c-terms","免責事項・利用規約"],["c-privacy","プライバシー・解析の設定"],["c-rights","権利表記"],["c-remove","削除・訂正のご依頼"]].map(([r,t])=>`<a href="#${r}">${t}</a>`).join("")}</nav><p class="disc">このサイトは、「Nスポ留学」運営事務局が運営する情報サイトです。NCAA（全米大学体育協会）、NCSA、米国の各大学とは関係がなく、筑波大学の公式見解を示すものでもありません。規則は毎年変わります。出願・契約の前には、必ずNCAAの公式サイトと志望校の担当者に最新の情報を確かめてください。</p>${typeof AB_OP==="function"&&AB_OP()?`<p class="disc">運営：<a href="#c-team">${acEsc(AB_OP())}</a>　運営代表：山田晋三（筑波大学 体育スポーツ局 次長・准教授）　監修：松尾博一（筑波大学 体育系 助教）　制作・調査：菊地康介</p>`:""}`;
 $("#pdlg").addEventListener("click",e=>{if(e.target.closest("[data-close]")||e.target.id==="pdlg")jClose()});
 /* 画面（ダイアログ）の「閉じる」は、どの種類でも右上の同じ場所に、大きく出す（スクロールしても右上に残る） */
 (()=>{const d=$("#pdlg");if(!d)return;const X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';

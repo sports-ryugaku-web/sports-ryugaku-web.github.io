@@ -2048,7 +2048,7 @@ body *{font-style:normal!important}
  .kv7{min-height:0!important;color:#000!important;background:#fff!important}.kv7::before{display:none}.kv7 *{color:#000!important;opacity:1!important;transform:none!important}
  .h-pac,.dark,[class*="bleed"]{background:#fff!important;color:#000!important}.sec-h{color:#000!important}
  a[href^="http"]::after{content:" （" attr(href) "）";font-size:8pt;color:#444;word-break:break-all}
- body::after{content:"NCAAでスポーツ留学をしたいと思ったら、最初にみるウェブサイト ｜ 印刷した日の情報です。最新は公式の資料で確かめてください。";display:block;margin-top:20px;font-size:9pt;color:#444;border-top:1px solid #999;padding-top:8px}}
+ body::after{content:"Nスポ留学（NCAAでスポーツ留学をしたいと思ったら、最初にみるウェブサイト） ｜ 印刷した日の情報です。最新は公式の資料で確かめてください。";display:block;margin-top:20px;font-size:9pt;color:#444;border-top:1px solid #999;padding-top:8px}}
 .gysel b,.gysel small,.kv7-st dd,.kv7-st dt{white-space:nowrap}
 @media (max-width:760px){.kv7-st dt{white-space:normal}}
 /* 本文は通常の折り返し（iOS Safari の pretty は段落全体を均そうとして、日本語の文節改行と合わさると行の途中で早く折り返すため） */#main p,#main li,#main h3,#main dd,#pdlg p,#pdlg li{text-wrap:wrap}.v{white-space:nowrap}
@@ -3621,4 +3621,38 @@ b,strong{font-weight:700}
  .verdict{background:#fff!important;color:#000!important;border:2px solid #000!important;box-shadow:none!important}
  .verdict *{color:#000!important}
 }
+
+/* サイト名「Nスポ留学」＋説明（もとの長い名前）。2026-12-20 開発環境で試す（Issue #42） */
+#hdr .wm{gap:2px}
+#hdr .wm b{font-size:22px;letter-spacing:.06em;line-height:1.15;white-space:nowrap}
+#hdr .wm small{font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.35;color:#4f5b66;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+@media(min-width:761px) and (max-width:1180px){#hdr .wm b{font-size:19px}#hdr .wm small{font-size:10px}}
+@media(max-width:760px){#hdr .wm b{font-size:19px;white-space:nowrap}#hdr .brand .wm small{display:block;font-size:10px;line-height:1.4}}
+
+/* ===== デザイン A「信頼・公式感」（藍と朱）2026-12-20 =====
+   主役＝藍 #1F3A63（ロゴ・主なボタン・リンク）、差し色＝朱 #B4471E（今いる場所の印・注意。点で使う）、文字＝墨 #1C2430。
+   前の紫（--tkp）・水色（--tkb）は、ここで藍・朱に置きかえる（前の指定は消さずに上書き）。
+   暗い面（表紙・紺の帯など）では、朱を明るくした #F2A688 に切りかえる。 */
+:root{--ai:#1f3a63;--ai-d:#172d4d;--shu:#b4471e;--shu-d:#93391a;--shu-l:#f2a688;--sumi:#1c2430;
+ --tkp:var(--ai);--tkp-d:var(--ai-d);--tkb:var(--shu);--tkb-d:var(--shu-d);--acc:var(--ai);--acc2:#2c4f80;
+ --sky:var(--ai);--nv:var(--ai);--ink:var(--sumi)}
+:is(.kv7,.h-pac,.h-sports,.h-bill,.h-pros,.h-faces,.lx-f,.clk,.cd,.phero,#pdlg .pdh,#pdlg .jdh,.spc,.mapw,.cope-p,.cope button[aria-selected=true],.three,.ucv,.calw,.cal-ax,.wc.night,.smap,.tm-home){--tkb:var(--shu-l);--acc:var(--shu-l);--acc2:#f7c4ae}
+#hdr .wm b{color:var(--ai)}
+.lnk0{border-bottom-color:rgba(31,58,99,.45)}
+.schall circle{fill:rgba(31,58,99,.55)}
+.spc .spc-ph.none{background:var(--ai)}
+/* 暗い面の水色の文字 → 明るい朱。白い面の水色 → 藍（グラフの色分けは変えない） */
+.phero .chn,.phero .chn .gl,.phero.sp-hero .chn,nav.pn button.nx small,dl.pr-st dt,button.pcite small,.cd .cd-l{color:var(--shu-l)}
+.phero .sp-wm{color:rgba(255,255,255,.08)}
+.sel2 .b p,.xch i{color:var(--ai)}
+li.rd-st .rd-dot i{border-color:var(--ai)!important}
+.yr-empty{border-color:#cfd6de}
+.clk{border-bottom-color:rgba(255,255,255,.14)}
+.clk p.mut2 button.lnk0{border-bottom-color:rgba(242,166,136,.7)!important}
+#hdr nav .ind{background:var(--shu)!important}
+button[data-bn][aria-current=page]{background:#f1f3f6!important}
+/* 大きな見出し（26px 前後の h2）も明朝体に。小さな見出し（17〜19px）はゴシックのまま */
+:is(section.panel,section.amt7,section.tz-now,section.tm-op,section.phlist,section.pr-x,div.me-r,div.ab-box,div.hs7-t,div.hq-in,div.kp)>h2,div:not([class])>h2.kp{font-family:var(--serif);font-weight:600;letter-spacing:.02em}
+/* 暗い面の上の差し色は明るい朱に（コントラストを保つ） */
+.crit b,.rd-st.now .rd-g span,.lone .hot b,.bry .bry-o b{color:var(--shu-l)!important}
 
