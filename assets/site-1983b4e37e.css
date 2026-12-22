@@ -3656,3 +3656,6 @@ button[data-bn][aria-current=page]{background:#f1f3f6!important}
 /* 暗い面の上の差し色は明るい朱に（コントラストを保つ） */
 .crit b,.rd-st.now .rd-g span,.lone .hot b,.bry .bry-o b{color:var(--shu-l)!important}
 
+/* 2026-12-23 分かれ道：道すじCを枝に入れたときの色（道すじBはなくなったので灰色の注記） */
+.flo-x{background:#f6efdf;color:#5a4410}
+
