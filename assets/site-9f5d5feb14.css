@@ -3612,6 +3612,7 @@ b,strong{font-weight:700}
 .yk b span.nw{display:inline-block;white-space:nowrap}
 .clk-pin.now span{color:#fff}
 .clk-win::after{color:#9b2318}
+.clk .clk-win::after{color:#ffd9d4} /* 出場資格の図は暗い地（2026-12-24 ペルソナ検証） */
 /* 印刷：ページの頭の写真・写真の出典・前へ／次へを出さず、題と答えを白地・黒字にする（2026-12-20 ペルソナ検証の指摘） */
 @media print{
  .phero{background:#fff!important;color:#000!important;margin:0 0 12px!important;padding:0!important;overflow:visible!important}
