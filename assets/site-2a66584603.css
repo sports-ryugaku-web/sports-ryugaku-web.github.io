@@ -3659,4 +3659,8 @@ button[data-bn][aria-current=page]{background:#f1f3f6!important}
 
 /* 2026-12-23 分かれ道：道すじCを枝に入れたときの色（道すじBはなくなったので灰色の注記） */
 .flo-x{background:#f6efdf;color:#5a4410}
+/* 注目したいポイント：1つの項目の中の段落（2026-12-28） */
+.watch .wt{display:block}
+.watch .wt+.wt{margin-top:.8em}
+.watch .wt b{font-size:14px}
 
