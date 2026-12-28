@@ -3663,4 +3663,6 @@ button[data-bn][aria-current=page]{background:#f1f3f6!important}
 .watch .wt{display:block}
 .watch .wt+.wt{margin-top:.8em}
 .watch .wt b{font-size:14px}
+/* 単位の図の「≒」：濃紺の地に濃紺の文字で読めなかったので白にし、光る影をなくす（2026-12-29） */
+.xch>i{color:#fff;text-shadow:none}
 
