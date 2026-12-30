@@ -405,6 +405,7 @@ const SEO_T={
 "me":"NCAA進学プラン：種目と卒業年から、いつ何をするかがわかる",
 "me-board":"わたしの進捗：志望校とやることをまとめる",
 "me-years":"NCAAの残りの出場期間を計算する（D1・D2の5年ルール）",
+"c-about":"Nスポ留学とは：アメリカの大学（NCAA）へのスポーツ留学の情報サイト",
 "g-road":"NCAAへの進学スケジュール：高1から渡米まで、いつ何をするか",
 "g-elig":"NCAAの出場資格：GPA・コア科目16単位と日本の評定の換算",
 "g-cal":"NCAAのリクルート解禁日：コーチと連絡できるのはいつから（種目別）",
@@ -3092,6 +3093,7 @@ const QS={
  "g-work":"学生ビザで、どんな仕事ならできる？",
  "g-nil":"留学生がNILをするとき、何に気をつける？",
  "g-terms":"この言葉、どういう意味？",
+ "c-about":"「Nスポ留学」は、どんなサイト？",
  "c-index":"どこに、何が書いてある？",
  "c-team":"だれが作って、だれが監修している？",
  "m-aid":"奨学金は、どこまで出る？",
@@ -4508,7 +4510,39 @@ VIEWS["c-team"]=()=>`${gHead("このサイト｜監修者・運営者","監修�
 const teamHome=()=>`<section class="tm-home" aria-labelledby="tmhh"><div class="tm-home-in"><p class="sec-over dk">運営・監修・制作</p><h2 class="sec-h dk two" id="tmhh"><span class="nw">大学スポーツの研究者が、</span><br><span class="nw">監修しています</span></h2>
  <ul class="tm-hl">${TEAM.map(p=>`<li><button type="button" data-go="c-team" class="tm-hb"><span class="tm-ph sm">${tmPh(p)}</span><span><b>${p.n}</b><small>${p.role}｜${p.id==="kikuchi"?"筑波大学大学院 スポーツ・オリンピック学学位プログラム":p.pos[0]+(p.id==="yamada"?"・准教授":"")}</small></span></button></li>`).join("")}</ul>
  <p class="tm-hop">運営：${TEAM_LAB.name}<br>連絡先：<a class="mail" href="mailto:${TEAM_LAB.mail}">${TEAM_LAB.mail}</a></p>
- <button class="lnk" data-go="c-team">運営代表・監修者・制作者のプロフィールと研究業績</button></div></section>`;
+ <button class="lnk" data-go="c-about">「Nスポ留学」とは</button> <button class="lnk" data-go="c-team">運営代表・監修者・制作者のプロフィールと研究業績</button></div></section>`;
+
+/* ---------- 「Nスポ留学」とは（c-about）
+   サイトの名前で検索した人に、何のサイトで、だれが作り、何ができるかを伝えるページ（2026-12-30）。
+   書いてよいのは、ほかのページや免責・規約にすでにあることだけ。数は変わるので書かない ---------- */
+const abGo=(r,t)=>`<button class="lnk0" data-go="${r}">${t}</button>`;
+VIEWS["c-about"]=()=>`${gHead("このサイト｜Nスポ留学とは","「Nスポ留学」とは",`「${SITE_NAME}」は、アメリカの大学でスポーツを続けたい日本の中高生と、その保護者・指導者のための情報サイトです。NCAA（全米大学体育協会）を中心に、出場資格・リクルートの時期・費用・留学生活を、日本語で説明しています。だれでも無料で読めます。`)}
+<h2 class="ab-h">このサイトでわかること</h2>
+<ul class="ab-u ab-w">
+<li>${abGo("g-road","いつ、何をするか")}：高校1年生から渡米までの道のり</li>
+<li>${abGo("g-elig","試合に出るための条件")}：成績（GPA）、高校の卒業、アマチュア資格</li>
+<li>${abGo("g-cal","コーチと連絡できる時期")}：種目ごとのリクルートの解禁日</li>
+<li>${abGo("g-div","D1・D2・D3の違い")}：NAIA・短大との比べ方</li>
+<li>${abGo("m-aid","奨学金")}と${abGo("m-calc","費用の計算")}：自分で払う額の目安</li>
+<li>${abGo("sp","種目ごとのページ")}：留学生の割合と、日本出身の選手の人数</li>
+<li>${abGo("u-news","最新ニュース")}と${abGo("u-rules","規則の改正")}：これから何が変わるか</li>
+</ul>
+<h2 class="ab-h">だれが作っている？</h2>
+<p class="body">${TEAM_LAB.name}が運営しています。運営代表は山田晋三、監修は松尾博一（筑波大学 体育系 助教）、制作と調査は菊地康介です。経歴と研究業績は、${abGo("c-team","監修者と運営者のページ")}にあります。</p>
+<h2 class="ab-h">大切にしていること</h2>
+<ul class="ab-u">
+<li>規則や費用は、NCAAや米国政府などの公式の資料で確かめ、確認した日付と、もとの資料へのリンクをつけます（${abGo("s-list","出典一覧")}）。</li>
+<li>特定の大学・エージェント・サービスを勧めません。</li>
+<li>このサイトの独自の推定には、推定だとわかる印をつけます（${abGo("c-method","データの調べ方")}）。</li>
+<li>まちがいが見つかったら直し、${abGo("u-log","更新履歴")}に残します。</li>
+</ul>
+<h2 class="ab-h">よくある質問</h2>
+${abSec("NCAAの公式サイトですか？",abP("いいえ。非公式の情報サイトです。NCAA、NAIA、米国の各大学とは関係がありません。出願や契約の前には、NCAAの公式サイトと志望校の担当者に、最新の情報を確かめてください。"))}
+${abSec("どの種目がわかりますか？",abP(`NCAAの種目を、種目ごとのページにまとめています。${abGo("sp","種目一覧")}から選んでください。`))}
+${abSec("まだ中学生ですが、読んでも役に立ちますか？",abP(`はい。NCAAの成績の条件は、中学3年生からの科目も関係します。まず${abGo("g-elig","出場資格")}を読んでください。`))}
+${abSec("前とアドレスや名前が変わりましたか？",abP(`前の名前は「${SITE_TAG}」です。いまの名前は「${SITE_NAME}」で、2026年12月30日から、アドレスも nsporyugaku.com になりました。前のアドレスを開いても、このサイトに移ります。`))}
+${abSec("問い合わせ先は？",abP(`<a class="mail" href="mailto:${TEAM_LAB.mail}">${TEAM_LAB.mail}</a> にお送りください。載っている情報の訂正や削除のご依頼は、${abGo("c-remove","削除・訂正のページ")}をご覧ください。`))}
+${typeof gNext==="function"?gNext():""}`;
 
 /* ---------- SNSで共有する（ページの下）。
    外部のスクリプトは読み込まない（押したときに、各SNSの共有画面を開くだけ。押すまで何も送らない）。
@@ -5047,7 +5081,7 @@ const GROUPS=[
  {id:"news",jp:"ニュース",subs:[["u-news","最新ニュース"],["u-rules","規則の改正"],["u-log","更新履歴"]]},
  {id:"data",jp:"データ",subs:CHAPS.map((c,i)=>[c[0],c[1],i+1])},
  {id:"bill",jp:"20%法案",sj:"法案",subs:[["b-now","現状"],["b-timeline","経緯"],["b-outlook","見通し"]]},
- {id:"check",jp:"このサイト",sj:"このサイト",subs:[["c-index","索引"],["c-team","監修者・運営者"],["c-method","調べ方"],["s-list","出典一覧"],["c-terms","免責・規約"],["c-privacy","プライバシー"],["c-rights","権利表記"],["c-remove","削除・訂正"]]}];
+ {id:"check",jp:"このサイト",sj:"このサイト",subs:[["c-about","Nスポ留学とは"],["c-index","索引"],["c-team","監修者・運営者"],["c-method","調べ方"],["s-list","出典一覧"],["c-terms","免責・規約"],["c-privacy","プライバシー"],["c-rights","権利表記"],["c-remove","削除・訂正"]]}];
 const RT={},ORDER=[];GROUPS.forEach(g=>g.subs.forEach(s=>{RT[s[0]]={g:g.id,jp:s[1],n:s[2]};ORDER.push(s[0])}));
 /* アカウントの画面（タブには出さない画面も、URLで開けるようにする） */
 ["a-acc","a-reset","a-newpw","a-unsub"].forEach(id=>{if(!RT[id])RT[id]={g:"me",jp:{"a-acc":"アカウント","a-reset":"パスワードの再設定","a-newpw":"新しいパスワード","a-unsub":"メールの配信を止める"}[id]}});
@@ -5128,7 +5162,7 @@ document.addEventListener("keydown",e=>{const list=e.target.closest("[role=tabli
 let tick=0;addEventListener("scroll",()=>{if(tick)return;tick=requestAnimationFrame(()=>{tick=0;const h=document.documentElement.scrollHeight-innerHeight;$("#prog").style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`;$("#totop").classList.toggle("on",scrollY>500);$("#hdr").classList.toggle("scrolled",scrollY>8)})},{passive:true});
 $("#totop").onclick=()=>scrollTo({top:0,behavior:MOT()?"smooth":"auto"});
 addEventListener("resize",()=>{slideInd($("#tabs"),true);slideInd($("#sub"),true);document.querySelectorAll(".seg,.lay").forEach(x=>slideInd(x,true))});
-$("#ft").innerHTML=FOOT+(typeof shBlock==="function"?shBlock():"")+`<nav class="ft-l" aria-label="このサイトについて">${[["c-index","索引"],["c-team","監修者・運営者"],["c-terms","免責事項・利用規約"],["c-privacy","プライバシー・解析の設定"],["c-rights","権利表記"],["c-remove","削除・訂正のご依頼"]].map(([r,t])=>`<a href="#${r}">${t}</a>`).join("")}</nav><p class="disc">このサイトは、「Nスポ留学」運営事務局が運営する情報サイトです。NCAA（全米大学体育協会）、NCSA、米国の各大学とは関係がなく、筑波大学の公式見解を示すものでもありません。規則は毎年変わります。出願・契約の前には、必ずNCAAの公式サイトと志望校の担当者に最新の情報を確かめてください。</p>${typeof AB_OP==="function"&&AB_OP()?`<p class="disc">運営：<a href="#c-team">${acEsc(AB_OP())}</a>　運営代表：山田晋三（筑波大学 体育スポーツ局 次長・准教授）　監修：松尾博一（筑波大学 体育系 助教）　制作・調査：菊地康介</p>`:""}`;
+$("#ft").innerHTML=FOOT+(typeof shBlock==="function"?shBlock():"")+`<nav class="ft-l" aria-label="このサイトについて">${[["c-about","Nスポ留学とは"],["c-index","索引"],["c-team","監修者・運営者"],["c-terms","免責事項・利用規約"],["c-privacy","プライバシー・解析の設定"],["c-rights","権利表記"],["c-remove","削除・訂正のご依頼"]].map(([r,t])=>`<a href="#${r}">${t}</a>`).join("")}</nav><p class="disc">このサイトは、「Nスポ留学」運営事務局が運営する情報サイトです。NCAA（全米大学体育協会）、NCSA、米国の各大学とは関係がなく、筑波大学の公式見解を示すものでもありません。規則は毎年変わります。出願・契約の前には、必ずNCAAの公式サイトと志望校の担当者に最新の情報を確かめてください。</p>${typeof AB_OP==="function"&&AB_OP()?`<p class="disc">運営：<a href="#c-team">${acEsc(AB_OP())}</a>　運営代表：山田晋三（筑波大学 体育スポーツ局 次長・准教授）　監修：松尾博一（筑波大学 体育系 助教）　制作・調査：菊地康介</p>`:""}`;
 $("#pdlg").addEventListener("click",e=>{if(e.target.closest("[data-close]")||e.target.id==="pdlg")jClose()});
 /* 画面（ダイアログ）の「閉じる」は、どの種類でも右上の同じ場所に、大きく出す（スクロールしても右上に残る） */
 (()=>{const d=$("#pdlg");if(!d)return;const X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
