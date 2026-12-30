@@ -3674,4 +3674,10 @@ button[data-bn][aria-current=page]{background:#f1f3f6!important}
 .pre1{animation:pre1 1ms linear 3s both}@keyframes pre1{from{visibility:hidden}to{visibility:visible}}
 /* よくある質問 */
 .ab-s h3{font-size:17px;margin:0 0 6px}.fq-r{margin:6px 0 0;font-size:14px;line-height:1.9}
+/* HTML に最初から入っている上の写真：動かすのは app.js が描いてから */
+.pre0 .phero::before{animation:none}.pre0 a.btn7{text-align:center;text-decoration:none}
+.kv7.still,.kv7.still *{transition:none!important}
+.pre0{min-height:100vh}
+/* アドレスに # がついているときは、別のページを開くことがあるので、入れてある見出しを見せずに待つ（JS が動かないときのために、8秒たったら見せる） */
+.hs .pre0,.hs #tabs,.hs #sub{animation:pre1 1ms linear 8s both}
 

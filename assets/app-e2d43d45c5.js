@@ -1358,7 +1358,7 @@ ${typeof PROS!=="undefined"?`<section class="h-pros bleed">
 
 /* 表紙の動き：見出し、太平洋の地図、名鑑の顔写真の流れ */
 function homeSetup(){const h=$("#hhero");if(!h)return;
- const img=h.querySelector(".kv7-ph img"),on=()=>h.classList.add("on");if(!MOT())h.classList.add("on","still");else if(!img||img.complete)requestAnimationFrame(on);else{img.addEventListener("load",on,{once:true});setTimeout(on,900)}
+ const img=h.querySelector(".kv7-ph img"),on=()=>h.classList.add("on");if(!MOT()||PRE0)h.classList.add("on","still");else if(!img||img.complete)requestAnimationFrame(on);else{img.addEventListener("load",on,{once:true});setTimeout(on,900)}
  if(typeof hlCards==="function")hlCards();
  pacMap()}
 function pacMap(){const box=$("#pacbox"),w=$("#pacw");if(!box)return;const G=GW,J=G.jpn;w.style.aspectRatio=`${PVB[2]} / ${PVB[3]}`;
@@ -5162,7 +5162,9 @@ function nav(instant){const g=RT[cur].g,G=GROUPS.find(x=>x.id===g);LAST[g]=cur;
  document.title=(cur==="home"?`${SITE_NAME}｜${SITE_TAG}`:`${typeof seoTitle==="function"?seoTitle(cur):RT[cur].jp}｜${SITE_NAME}`);
  document.body.dataset.route=cur;document.body.dataset.group=g;document.querySelectorAll("#bnav [data-bn]").forEach(b=>b.dataset.bn===g?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"))}
 
-function paint(){const m=$("#main");stopFlow&&stopFlow();FX.stop();megaHide();
+/* 公開版は、上の写真と見出しが HTML に最初から入っている（.pre0）。そのときは、同じものをもう一度動かして見せない */
+let PRE0=false;
+function paint(){const m=$("#main");PRE0=!!m.querySelector(".pre0")&&!document.documentElement.classList.contains("hs");document.documentElement.classList.remove("hs");stopFlow&&stopFlow();FX.stop();megaHide();
  m.innerHTML=`<section class="panel" role="tabpanel" aria-labelledby="tab-${RT[cur].g}">${VIEWS[cur]()}</section>`;
  m.querySelectorAll("table.stack").forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]))});
  pheroWrap(m);m.querySelectorAll(".nw").forEach(n=>{const t=n.previousSibling;if(t&&t.nodeType===3&&/[぀-ヿ㐀-鿿]$/.test(t.nodeValue))n.before(document.createElement("wbr"))});phrasesLazy(m);drawCharts(m);if($("#wmap"))worldMap();if($("#umap"))usMap();m.querySelectorAll(".seg,.lay").forEach(x=>slideInd(x,true));motion(m);
