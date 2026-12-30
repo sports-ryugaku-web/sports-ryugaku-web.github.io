@@ -450,6 +450,12 @@ const SEO_T={
 function seoTitle(r){if(SEO_T[r])return SEO_T[r];
  if(r.startsWith("sp-")&&typeof SP4!=="undefined"){const s=SP4.find(x=>"sp-"+x.k===r);if(s)return `NCAAの${s.ja}：${s.iy?"留学生の割合と":""}日本出身の選手`}
  return RT[r]?RT[r].jp:""}
+/* 検索結果に出る説明文。種目のページは、本文の書き出しがどれも同じなので、その種目の数字で作る（数字は 2021-22年度、D1・D2。ページの表と同じ SP4）。ほかのページは空を返し、page_meta.js が本文から作る */
+function seoDesc(r){
+ if(r==="u-log")return `「${SITE_NAME}」の更新履歴です。NCAAの規則の改正、留学生に関わる法案、費用や奨学金の情報を、いつ、どのページで直したかを新しい順に並べています。`;
+ const s=r.startsWith("sp-")&&typeof SP4!=="undefined"&&SP4.find(x=>"sp-"+x.k===r);if(!s)return "";
+ const all=s.ay&&sum2(s.ay[5]),it=spIntl(s),jp=s.jp&&s.jp[5];
+ return `アメリカの大学（NCAA）の${s.ja}でプレーしたい中高生へ。`+(all&&it!=null?`2021-22年度のD1・D2の選手${all.toLocaleString("en-US")}人のうち、留学生は${it.toLocaleString("en-US")}人（${(it/all*100).toFixed(1)}%）`+(jp?`、日本出身は${jp}人です。`:"です。"):"")+`${it!=null?"国別の人数と推移、":""}日本出身の選手について各大学の名簿で調べたことをまとめています。`}
 
 /* ===== アプリ本体（データは data.js） ===== */
 const $=s=>document.querySelector(s);
