@@ -1297,7 +1297,7 @@ footer a{color:#fff}
 .yr-n{list-style:none;margin:0;padding:0}
 .yr-n li{position:relative;padding:8px 0 8px 22px;font-size:14.5px;color:var(--ink2);line-height:1.8;border-bottom:1px solid var(--line)}
 .yr-n li::before{content:"";position:absolute;left:4px;top:17px;width:8px;height:8px;border-radius:50%;background:var(--sky)}
-.yr-n li.hl{color:var(--nv);font-weight:700}
+.yr-n li.yr-now{color:var(--nv);font-weight:700}
 @media (max-width:760px){.yk.main{grid-column:auto}}
 
 /* ---------- ニュース・規則・履歴 ---------- */
@@ -3665,4 +3665,9 @@ button[data-bn][aria-current=page]{background:#f1f3f6!important}
 .watch .wt b{font-size:14px}
 /* 単位の図の「≒」：濃紺の地に濃紺の文字で読めなかったので白にし、光る影をなくす（2026-12-29） */
 .xch>i{color:#fff;text-shadow:none}
+
+/* 2026-12-30 選んだ学年ボタンの小さい字：紺の地に赤茶では読めない（比2.7）ので白に。種目ページの「コーチと話せるのはいつから」の上に余白 */
+.gysel button[aria-pressed=true] small{color:#fff!important}
+.calc .gysel button[aria-pressed=true] small,.clk .gysel button[aria-pressed=true] small{color:var(--tkb)!important}
+#sprec>h2:first-child{margin-top:44px!important}
 
