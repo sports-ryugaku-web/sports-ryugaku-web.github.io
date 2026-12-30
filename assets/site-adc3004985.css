@@ -3680,4 +3680,7 @@ button[data-bn][aria-current=page]{background:#f1f3f6!important}
 .pre0{min-height:100vh}
 /* アドレスに # がついているときは、別のページを開くことがあるので、入れてある見出しを見せずに待つ（JS が動かないときのために、8秒たったら見せる） */
 .hs .pre0,.hs #tabs,.hs #sub{animation:pre1 1ms linear 8s both}
+/* はじめての方へ（g-start） */
+.st-sp{line-height:2.1}.st-t th[scope=row],.st-t td .lnk0{white-space:nowrap}.st-t+.fq-r{margin-top:12px}
+@media (max-width:430px){.kv7-eb{flex-direction:column;align-items:flex-start}.kv7-eb span+span::before{display:none}}
 

@@ -402,33 +402,36 @@ const PH=[{"key": "hero1", "sport": "general", "title": "File:Michigan Stadium, 
    - 「日本人」は使わない（CLAUDE.md の決まり。「日本出身」と書く）
    - ここにないページは、ページの名前（RT[r].jp）を使う
    app.js（ブラウザの題名）と export_public.py（公開版の入口の HTML。page_meta.js 経由）の両方がこれを読む。2026-12-09 */
+const SEO_HOME="アメリカの大学へのスポーツ留学（NCAA）の条件・費用・奨学金";/* トップの題名。shell.html の <title> と同じにする */
+/* NCAA を知らない中高生は「アメリカ スポーツ留学」「アメリカ 大学 スポーツ推薦」「アメリカ 大学 サッカー」のように調べる（Google の検索候補で確かめた。2026-12-30）。題名には「アメリカの大学」「スポーツ留学」を先に、NCAA も必ず入れる */
 const SEO_T={
+"g-start":"アメリカのスポーツ留学とは？大学への入り方・費用・奨学金（NCAA）",
 "me":"NCAA進学プラン：種目と卒業年から、いつ何をするかがわかる",
 "me-board":"わたしの進捗：志望校とやることをまとめる",
 "me-years":"NCAAの残りの出場期間を計算する（D1・D2の5年ルール）",
 "c-about":"Nスポ留学とは：アメリカの大学（NCAA）へのスポーツ留学の情報サイト",
-"g-road":"NCAAへの進学スケジュール：高1から渡米まで、いつ何をするか",
-"g-elig":"NCAAの出場資格：GPA・コア科目16単位と日本の評定の換算",
+"g-road":"アメリカの大学へのスポーツ留学：高1から渡米まで、いつ何をするか（NCAA）",
+"g-elig":"アメリカの大学スポーツに出る条件：NCAAの出場資格・GPA・コア科目",
 "g-cal":"NCAAのリクルート解禁日：コーチと連絡できるのはいつから（種目別）",
-"g-div":"NCAAのD1・D2・D3の違い：強さ・奨学金・学業、NAIA・短大との比べ方",
-"g-transfer":"日本の大学からNCAAへ：編入の単位と出場できる年数",
+"g-div":"NCAAとは？D1・D2・D3の違いと、NAIA・短大との比べ方",
+"g-transfer":"日本の大学からアメリカの大学（NCAA）へ：編入の単位と出場できる年数",
 "g-visa":"学生ビザ（F-1）でスポーツ留学：できること・できないこと",
 "g-work":"学生ビザで働けるのはどんな仕事？CPT・OPTの決まり",
 "g-nil":"留学生のNIL：学生ビザで気をつけること",
 "g-faq":"スポーツ留学のよくある質問：成績・英語・費用・奨学金・コーチへの連絡",
 "g-terms":"NCAA・スポーツ留学の用語集",
-"m-aid":"NCAAの奨学金はどこまで出る？ディビジョンと競技ごとの違い",
+"m-aid":"アメリカの大学のスポーツ奨学金はどこまで出る？NCAAの区分と競技ごとの違い",
 "m-pay":"NCAAの収益分配とNIL：大学からお金はもらえるか",
 "m-calc":"アメリカの大学へのスポーツ留学の費用：自分で払う額を計算する",
-"m-cost":"アメリカの大学ごとの学費（NCAA加盟校）",
-"sp":"NCAAの種目一覧：種目ごとの留学生の割合と日本出身の選手",
-"j-people":"NCAAでプレーする日本出身の選手（名鑑）",
+"m-cost":"アメリカの大学の学費：大学ごとの1年間の費用（NCAA加盟校など）",
+"sp":"アメリカの大学スポーツの種目一覧（NCAA）：留学生の割合と日本出身の選手",
+"j-people":"アメリカの大学（NCAA）でプレーする日本出身の選手（名鑑）",
 "j-pros":"NCAAからプロ・日本代表になった日本出身の選手",
 "j-careers":"NCAAを経て、競技以外の道に進んだ先輩",
 "j-staff":"アメリカの大学スポーツで働く日本出身のスタッフ",
 "j-map":"NCAAの日本出身選手の出身地マップ（都道府県別）",
 "j-orgs":"NCAAに進んだ選手の出身高校・クラブ",
-"j-track":"NCAAへの進学ルート：日本出身の先輩がたどった道",
+"j-track":"アメリカの大学（NCAA）への進学ルート：日本出身の先輩がたどった道",
 "j-schools":"日本出身の選手がいるアメリカの大学（NCAA）",
 "j-japan":"NCAAの日本出身選手は何人？",
 "j-asia":"NCAAのアジア出身の留学生は何人？",
@@ -449,13 +452,14 @@ const SEO_T={
 "b-now":"留学生20%上限の法案は、いまどうなっている？（米議会）",
 "b-timeline":"留学生20%上限の法案の経緯",
 "b-outlook":"留学生20%上限の法案の見通し"};
-/* 種目のページ（sp-…）：「NCAAの男子サッカー：留学生の割合と日本出身の選手」。国別のデータがない種目は「留学生の割合」を入れない */
+/* 種目のページ（sp-…）：「アメリカの大学の男子サッカー（NCAA）：留学生の割合と日本出身の選手」。国別のデータがない種目は「留学生の割合」を入れない */
 function seoTitle(r){if(SEO_T[r])return SEO_T[r];
- if(r.startsWith("sp-")&&typeof SP4!=="undefined"){const s=SP4.find(x=>"sp-"+x.k===r);if(s)return `NCAAの${s.ja}：${s.iy?"留学生の割合と":""}日本出身の選手`}
+ if(r.startsWith("sp-")&&typeof SP4!=="undefined"){const s=SP4.find(x=>"sp-"+x.k===r);if(s)return `アメリカの大学の${s.ja}（NCAA）：${s.iy?"留学生の割合と":""}日本出身の選手`}
  return RT[r]?RT[r].jp:""}
 /* 検索結果に出る説明文。種目のページは、本文の書き出しがどれも同じなので、その種目の数字で作る（数字は 2021-22年度、D1・D2。ページの表と同じ SP4）。ほかのページは空を返し、page_meta.js が本文から作る */
 /* 主なページの説明文。検索する人の質問から始め、120字までにする。そのページの本文にあることだけを書く。数字や日付を変えたときは、ここも直す（2026-12-30） */
 const SEO_D={
+"g-start":"アメリカのスポーツ留学とは、アメリカの大学のチームで競技を続けながら学ぶことです。必要な成績と英語、スポーツ推薦のしくみ、費用と奨学金、中学生・高校生がいつ何をするかを、日本語でまとめました。",
 "g-faq":"アメリカの大学（NCAA）へのスポーツ留学で、よくある質問に答えます。必要な成績、英語の試験、1年間の費用、奨学金、アルバイト、コーチへの連絡、日本の大学や短大からの進み方がわかります。",
 "g-road":"アメリカの大学（NCAA）へのスポーツ留学は、いつ何をすればいい？日本の高校1年生から8月の入学まで、成績の準備、コーチへの連絡、NCAAへの登録、ビザの申請を、学年の順にまとめています。",
 "g-elig":"アメリカの大学（NCAA）で試合に出るための条件を日本語で説明します。D1はコア科目16単位でGPA 2.3以上、D2は2.2以上。日本の高校の評定の換算、卒業の証明、アマチュア資格、登録の費用も。",
@@ -1273,7 +1277,7 @@ VIEWS.home=()=>{const S=JSUM,jp22=JPC[1][AY],jp17=JPC[1][0],tenis=jpGet(ASIA.jp2
  <picture class="kv7-ph"><source media="(max-width:760px)" srcset="img/kv/kv_m.jpg"><img src="img/kv/kv_l.jpg" alt="大学のフットボール場（写真をモノクロに加工）" width="2000" height="1250" fetchpriority="high" decoding="async"></picture>
  <i class="kv7-lane" aria-hidden="true"></i>
  <div class="kv7-in">
-  <p class="kv7-eb"><span>NCAA進学の情報</span><span>日本の高校生と保護者様へ</span></p>
+  <p class="kv7-eb"><span>アメリカの大学へのスポーツ留学</span><span>日本の高校生と保護者様へ</span></p>
   <h1 class="kv7-h" id="kvh"><span><span>海を越えて、</span></span><span><span>プレーする。</span></span></h1>
   <p class="kv7-lead">アメリカの大学で、スポーツも、勉強も。<br class="pc">そのために必要なことを、日本語で、<span class="nw">裏付けを持って</span>まとめています。</p>
   <div class="kv7-cta"><button type="button" class="btn7 pri" data-kvs>条件を入れて調べる</button><button type="button" class="btn7 ghost" data-go="j-people">先輩${S.records}人を見る</button>${typeof PROS!=="undefined"?`<button type="button" class="btn7 ghost" data-go="j-pros">プロ・日本代表の先輩</button>`:""}</div>
@@ -1287,7 +1291,7 @@ VIEWS.home=()=>{const S=JSUM,jp22=JPC[1][AY],jp17=JPC[1][0],tenis=jpGet(ASIA.jp2
 </section>
 <section class="hq" aria-labelledby="hqh"><div class="hq-in"><h2 id="hqh">知りたいことから、探す</h2>
  <button type="button" class="hq-s" data-srch=""><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><span>サイト内を検索<small class="hq-sx">（奨学金、OPT、大学名、選手名…）</small></span></button>
- <div class="hq-g"><button type="button" data-go="g-road"><b>いつ、何をする？</b><span>道のり ›</span></button><button type="button" data-go="g-elig"><b>成績（GPA）は足りる？</b><span>出場資格 ›</span></button><button type="button" data-go="m-calc"><b>いくらかかる？</b><span>費用の計算 ›</span></button><button type="button" data-go="m-aid"><b>奨学金はもらえる？</b><span>奨学金 ›</span></button><button type="button" data-go="g-work"><b>ビザで働ける？</b><span>学生ビザで働く ›</span></button><button type="button" data-go="me-years"><b>あと何年プレーできる？</b><span>残りの出場期間 ›</span></button><button type="button" data-go="g-cal"><b>コーチといつ話せる？</b><span>解禁日 ›</span></button><button type="button" data-go="l-time"><b>日本と何時間ちがう？</b><span>世界時計 ›</span></button></div><p class="hq-ix"><button type="button" class="lnk0" data-go="c-index">言葉の索引（五十音順）から探す ›</button></p></div></section>
+ <div class="hq-g"><button type="button" data-go="g-start"><b>スポーツ留学って、なに？</b><span>はじめての方へ ›</span></button><button type="button" data-go="g-road"><b>いつ、何をする？</b><span>道のり ›</span></button><button type="button" data-go="g-elig"><b>成績（GPA）は足りる？</b><span>出場資格 ›</span></button><button type="button" data-go="m-calc"><b>いくらかかる？</b><span>費用の計算 ›</span></button><button type="button" data-go="m-aid"><b>奨学金はもらえる？</b><span>奨学金 ›</span></button><button type="button" data-go="g-work"><b>ビザで働ける？</b><span>学生ビザで働く ›</span></button><button type="button" data-go="me-years"><b>あと何年プレーできる？</b><span>残りの出場期間 ›</span></button><button type="button" data-go="g-cal"><b>コーチといつ話せる？</b><span>解禁日 ›</span></button></div><p class="hq-ix"><button type="button" class="lnk0" data-go="c-index">言葉の索引（五十音順）から探す ›</button></p></div></section>
 <section class="hs7" id="hsearch" aria-labelledby="hs7h"><div class="hs7-in">
  <div class="hs7-t"><h2 id="hs7h">まず、あなたのことを教えてください。</h2><p>種目と卒業年から、コーチと連絡できるようになる日、いまやること、同じ種目の先輩が分かります。</p>
   <p class="hs7-what"><b>NCAA</b>　全米大学体育協会。大学はD1・D2・D3に分かれ、D1・D2には競技の奨学金があります。</p></div>
@@ -2556,7 +2560,7 @@ const PHK=Object.fromEntries(PH.map(p=>[p.key,p]));
 // ページの群ごとの見出し写真（候補を順に試す）
 const PH_GRP={me:["library"],guide:["stadium1"],sports:["hero1"],people:["hero1","campus2"],learn:["graduation","library"],news:["stadium2"],data:["stadium2"],bill:["stadium1"],check:["campus2"]};
 // 同じ群の中で写真を変えたいページ
-const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
+const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
 // 種目のキーに写真がないときの代わり
 const PH_ALIAS={"m-xc":["m-track","m-xc2"],"w-xc":["w-track"],"m-track":["m-xc"],"w-track":["w-xc"]};
 // 男女の写真は入れ替えない（男子の種目に女子の写真を出さない）
@@ -3106,6 +3110,7 @@ glWatch();
 const QS={
  me:"わたしは、いつ何をすればいい？",
  "me-years":"あと何年、プレーできる？",
+ "g-start":"アメリカのスポーツ留学とは？",
  "g-road":"進学までに、いつ何をする？",
  "g-elig":"試合に出るための条件は？",
  "g-cal":"コーチと話せるのは、いつから？",
@@ -4596,6 +4601,45 @@ ${fqS("短大から4年制の大学に移る人もいる？",`います。この
 ${fqS("この道を通れば、必ず入学できる？","いいえ。入学を決めるのは大学、出場の資格を決めるのはNCAAなどの団体、ビザを決めるのは米国政府です。このサイトは、特定の大学やエージェントを勧めていません。",["c-about","Nスポ留学とは"],["c-terms","免責・規約"])}
 ${gcite("cbsa","japan","lsdbi")}${gNext()}`};
 
+/* ---------- アメリカのスポーツ留学とは（g-start）
+   NCAA という言葉を知らない中高生と保護者が、「アメリカ スポーツ留学」「アメリカ 大学 スポーツ推薦」などで検索してたどり着くページ（2026-12-30）。
+   書くのは、ほかのページに出典つきで書いてあることだけ。数字や規則を直したときは、ここも直す ---------- */
+const stP=(...L)=>L.map(t=>`<p class="body">${t}</p>`).join("");
+const stSp=()=>["男子","女子","男女"].map(x=>`<h3>${x}</h3><p class="body st-sp">${SP4.filter(s=>s.x===x).map(s=>`<button class="lnk0" data-go="sp-${s.k}">${s.ja}</button>`).join("、")}</p>`).join("");
+VIEWS["g-start"]=()=>{const c=fqMid(),R=Object.fromEntries(JSUM.route.map(x=>[x[0],x[1]])),all=JSUM.route.reduce((t,x)=>t+x[1],0);return `${gHead("進学ガイド｜はじめての方へ","アメリカのスポーツ留学とは？","アメリカの大学に入り、大学のチームで競技を続けながら、学位の取得をめざす留学のことです。どんな人が行けるのか、費用、奨学金、いつから準備するかを、はじめて調べる中学生・高校生と保護者の方に向けて、短くまとめました。")}
+<h2 class="ab-h">アメリカの大学スポーツのしくみ</h2>
+${stP(`アメリカの大学スポーツには、大学の集まりがいくつかあります。いちばん大きいのがNCAA（全米大学体育協会）で、D1・D2・D3の3つの区分に分かれています。2024-25年度の選手は、3つを合わせて約55万7千人。そのうち約2万3千人が留学生です。`,`ほかに、4年制大学のNAIAと、短大のNJCAAがあります。強さだけでなく、奨学金があるか、学業の基準、出場できる期間がちがいます。`)}
+${fqR(["g-div","D1・D2・D3の違い"])}
+<h2 class="ab-h">行くために必要なこと</h2>
+<table class="stack st-t"><thead><tr><th>必要なこと</th><th>中身</th><th>くわしく</th></tr></thead><tbody>
+<tr><th scope="row">学校の成績</th><td>NCAAのD1はGPA 2.3以上、D2は2.2以上。日本の評定に直すと、コア科目（主要な教科）の平均で3.3以上と3.2以上です。中学3年生の成績から見られます。</td><td><button class="lnk0" data-go="g-elig">出場資格</button></td></tr>
+<tr><th scope="row">英語</th><td>NCAAの出場資格に英語の試験はありません。大学に入学するときに、TOEFLなどの点数を大学から求められます。必要な点数は大学ごとにちがいます。</td><td><button class="lnk0" data-go="g-road">道のり</button></td></tr>
+<tr><th scope="row">競技の力</th><td>コーチが最初に見るのは、映像と記録です。必要なレベルは、大学と種目で大きくちがいます。</td><td><button class="lnk0" data-go="sp">種目一覧</button></td></tr>
+<tr><th scope="row">学生ビザ</th><td>大学が出す書類（I-20）をもとに、F-1という学生ビザを申請します。</td><td><button class="lnk0" data-go="g-visa">ビザ・お金</button></td></tr></tbody></table>
+<h2 class="ab-h">スポーツ推薦で入れる？</h2>
+${stP("アメリカでは、大学のコーチが選手を探し、連絡を取り合って、奨学金のオファーを書面で出します。選手のほうから、映像と記録をコーチに送ることもできます。選手からの連絡は、いつでもかまいません。","ただし、コーチに選ばれるだけでは決まりません。入学を許可するのは大学、試合に出る資格を認めるのはNCAAなどの団体で、別々に審査があります。")}
+${fqR(["g-cal","コーチと連絡できる日"],["g-elig","出場資格"])}
+<h2 class="ab-h">費用と奨学金</h2>
+${stP(`このサイトで調べた${c.n}校では、学費・寮と食事・教科書・生活費を合わせた1年間の費用の真ん中の額は、約${(Math.round(c.m/100)*100).toLocaleString("en-US")}ドルです（2024-25年度の公表価格。奨学金をもらう前の額で、渡航費と保険は入っていません）。`,"運動部の奨学金は、D1・D2・NAIAと、短大の1部・2部にあります。D3にはありません。全額もらえる選手もいますが、多くは一部です。")}
+${fqR(["m-calc","自分で払う額を計算する"],["m-aid","奨学金"],["m-cost","大学ごとの学費"])}
+<h2 class="ab-h">中学生・高校生は、いつ何をする？</h2>
+<table class="stack st-t"><thead><tr><th>学年</th><th>すること</th></tr></thead><tbody>
+<tr><th scope="row">中学生</th><td>主要5教科の評定を落とさない。中学3年生からの4年分の成績が見られます。</td></tr>
+<tr><th scope="row">高校1年生</th><td>英語の勉強を続け、試合の映像と記録をためる。</td></tr>
+<tr><th scope="row">高校2年生</th><td>大学のコーチに連絡する。6月15日から、D1の多くの種目で、コーチからメールや電話が来るようになります。</td></tr>
+<tr><th scope="row">高校3年生</th><td>奨学金のオファーを書面で受け取り、大学に出願する。大学から書類（I-20）が届いたら学生ビザを申請し、多くは8月に入学します。</td></tr></tbody></table>
+${fqR(["g-road","進学までの道のり"],["me","自分の予定を出す"])}
+<h2 class="ab-h">日本から行った先輩の道</h2>
+${stP(`このサイトの名鑑には、NCAAでプレーする日本出身の選手が${all}人います。日本から直接入った人が${R["直接"]}人、アメリカの短大を経た人が${R["短大経由"]}人、アメリカのほかの大学から移った人が${R["他大学から"]}人、日本の大学から移った人が${R["日本の大学から"]}人でした（2026年12月、各大学の公式の名簿で調査）。`)}
+${fqR(["j-people","選手名鑑"],["j-track","進学のルート"],["g-transfer","日本の大学から行く"])}
+<h2 class="ab-h">業者に頼まないと、行けない？</h2>
+${stP("いいえ。NCAAへの登録は、本人と家族が公式サイトで行うものです。大学探しやコーチへの連絡を手伝う有料のサービスもありますが、頼むかどうかは自由です。奨学金を出すか、いくら出すかを決めるのは、大学です。このサイトは、特定の大学やエージェントを勧めていません。")}
+${fqR(["m-aid","有料のサービスを使う前に"],["g-faq","よくある質問"])}
+<h2 class="ab-h">種目からさがす</h2>
+${stP("種目ごとに、留学生の割合と、日本出身の選手がいる大学を見られます。")}
+${stSp()}
+${cite("demo")}${gcite("cbsa","japan","saf","naia","lsdbi")}${gNext()}`};
+
 /* ---------- SNSで共有する（ページの下）。
    外部のスクリプトは読み込まない（押したときに、各SNSの共有画面を開くだけ。押すまで何も送らない）。
    共有するURL：SITE_CFG.url（公開先の正式なURL）＋いまのページの #。未設定なら、いま開いているURL。
@@ -5125,7 +5169,7 @@ function countUp(el){const t=el.firstChild;if(!t||t.nodeType!==3)return;const m=
 const GROUPS=[
  {id:"home",jp:"ホーム",subs:[["home","ホーム"]]},
  {id:"me",jp:"マイプラン",sj:"プラン",subs:[["me","進学プラン"],["me-board","わたしの進捗"],["me-years","残りの出場期間"],...(typeof ACC_ON==="function"&&ACC_ON()?[["a-acc","アカウント"]]:[])]},
- {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-road","道のり"],["g-elig","出場資格"],["g-cal","解禁日"],["g-div","D1・D2・D3"],["g-transfer","編入・単位"],["g-visa","ビザ・お金"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-faq","よくある質問"],["g-terms","用語集"]]},
+ {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-road","道のり"],["g-elig","出場資格"],["g-cal","解禁日"],["g-div","D1・D2・D3"],["g-transfer","編入・単位"],["g-visa","ビザ・お金"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-faq","よくある質問"],["g-terms","用語集"]]},
  {id:"money",jp:"お金",sj:"お金",subs:[["m-aid","奨学金"],["m-pay","収益分配・NIL"],["m-calc","費用の計算"],["m-cost","大学ごとの学費"]]},
  {id:"sports",jp:"種目",sj:"種目",subs:[["sp","種目一覧"],...SPORD.map(s=>["sp-"+s.k,s.ja])]},
  {id:"people",jp:"先輩",sj:"先輩",subs:[["j-people","現役の先輩"],["j-pros","プロ・日本代表"],["j-careers","競技以外の道"],["j-staff","大学で働くスタッフ"],["j-map","出身校マップ"],["j-orgs","高校・クラブ"],["j-track","進学のルート"],["j-schools","受け入れ大学"],["j-japan","日本出身の人数"],["j-asia","アジア出身の人数"]]},
@@ -5159,7 +5203,7 @@ function nav(instant){const g=RT[cur].g,G=GROUPS.find(x=>x.id===g);LAST[g]=cur;
   if(many&&MOT()&&!instant)l2.animate([{opacity:0,transform:"translateY(-6px)"},{opacity:1,transform:"none"}],{duration:380,easing:EASE});instant=true}
  l2.querySelectorAll("button").forEach(b=>b.dataset.go===cur?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
  slideInd(l2,instant);centerIn(l2,l2.querySelector("[aria-current]"),instant);centerIn(l1,l1.querySelector("[aria-selected=true]"),instant);
- document.title=(cur==="home"?`${SITE_NAME}｜${SITE_TAG}`:`${typeof seoTitle==="function"?seoTitle(cur):RT[cur].jp}｜${SITE_NAME}`);
+ document.title=(cur==="home"?`${SITE_NAME}｜${SEO_HOME}`:`${typeof seoTitle==="function"?seoTitle(cur):RT[cur].jp}｜${SITE_NAME}`);
  document.body.dataset.route=cur;document.body.dataset.group=g;document.querySelectorAll("#bnav [data-bn]").forEach(b=>b.dataset.bn===g?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"))}
 
 /* 公開版は、上の写真と見出しが HTML に最初から入っている（.pre0）。そのときは、同じものをもう一度動かして見せない */
