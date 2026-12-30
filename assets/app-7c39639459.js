@@ -1,0 +1,5300 @@
+/* 大きなデータは別のファイル。split_data.js を見る */
+var __D=window.__D||{},__DF={"GEO":"d-geo-8ab9abe668.js","ATH":"d-ath-9e38e59e97.js","JGEO":"d-jgeo-9ac4e41888.js","JO":"d-jo-8530230304.js","TRK":"d-trk-7f5fe9c60a.js","TMX":"d-tmx-c80653d472.js","SCHX":"d-schx-44551fda98.js","ORGX":"d-orgx-6c44fcb58f.js","SP4":"d-sp4-947672c51a.js","GW":"d-gw-201e10c6fa.js","GU":"d-gu-84d59830df.js","SCH":"d-sch-1e89b0690f.js","UNIX":"d-unix-513ddb9030.js","UNIM":"d-unim-5c2d1db37e.js","UNIC":"d-unic-a2092784d1.js","MONEY_U":"d-money_u-8fb45b9b98.js","ENG":"d-eng-4fc1f76ec6.js","PROS":"d-pros-c7e433e17c.js","CARS":"d-cars-b84576668d.js","STF":"d-stf-015d5e25b3.js","UTZ":"d-utz-d37cdc3f72.js","GST":"d-gst-70072d315b.js"},__DB=document.currentScript.src.replace(/[^/]*$/,"");
+function __lz(n){Object.defineProperty(window,n,{get(){if(!(n in __D)){const x=new XMLHttpRequest();x.open("GET",__DB+__DF[n],false);try{x.send()}catch(e){}
+ if(x.status===200)(0,eval)(x.responseText);else{let r;try{r=sessionStorage.getItem("__dr");sessionStorage.setItem("__dr","1")}catch(e){r=1}if(!r)location.reload();throw new Error("データを読めませんでした："+n)}}return __D[n]}})}
+addEventListener("load",()=>setTimeout(()=>{try{sessionStorage.removeItem("__dr")}catch(e){}const q=Object.keys(__DF).filter(n=>!(n in __D));(function nx(){const n=q.shift();if(!n)return;if(n in __D)return nx();const s=document.createElement("script");s.src=__DB+__DF[n];s.onload=s.onerror=nx;document.head.appendChild(s)})()},300));
+
+/* ===== データ（2026年12月30日時点） ===== */
+const TABS=[{id:"story",jp:"データで見る",sj:"データ"},{id:"timeline",jp:"経緯"},{id:"factcheck",jp:"ファクトチェック",sj:"検証"},{id:"outlook",jp:"見通し"},{id:"sources",jp:"引用元"}];
+
+const SRC=[
+ {id:"hr",k:"p1",short:"H.R.10351 本文",title:"H.R. 10351（TEAM USA Act）法案本文｜GovInfo",url:"https://www.govinfo.gov/content/pkg/BILLS-119hr10351ih/html/BILLS-119hr10351ih.htm",m:"20%上限・10人未満のチームは1人まで・毎年の報告・2029年7月1日発効"},
+ {id:"hrapi",k:"p1",short:"H.R.10351 審議経過",title:"H.R. 10351 の提出者・審議経過・関連法案｜Congress.gov API",url:"https://api.congress.gov/v3/bill/119/hr/10351",m:"提出・付託の3件のみ。上院の同一法案 S. 5392（Husted）"},
+ {id:"rules",k:"p1",short:"下院議事運営委 S.4668",title:"S. 4668 Protect College Sports Act の修正案一覧｜House Rules Committee",url:"https://rules.house.gov/bill/119/s-4668",m:"修正案#18（Walberg・Harris）＝TEAM USA Actと同じ内容（状態は「提出」のまま）。12月10日、最初のルール（H.Res.1692）は205対220で否決。12月14日、2つ目のルール（H.Res.1698）を8対4で報告。採択扱いの修正案#63の要約に「adds the Team USA Act」"},
+ {id:"s4668",k:"p1",short:"S.4668 本文",title:"S. 4668 Protect College Sports Act of 2026 法案本文｜GovInfo",url:"https://www.govinfo.gov/content/pkg/BILLS-119s4668is/xml/BILLS-119s4668is.xml",m:"2026年6月2日 Cruz 議員ほかが提出"},
+ {id:"hear",k:"p1",short:"下院教育労働委 日程",title:"下院教育労働委員会 公聴会日程（2026年9月16日）",url:"https://edworkforce.house.gov/calendar/",m:"高等教育・労働力開発小委員会「Who Gets the Scholarship?」"},
+ {id:"fr",k:"p1",short:"連邦官報 2026-14439",title:"DHS最終規則「duration of status」の廃止｜連邦官報 91 FR 44976",url:"https://www.govinfo.gov/content/pkg/FR-2026-07-17/html/2026-14439.htm",m:"2026年7月17日公示。F・Jの在留を課程の長さまで、最長4年に"},
+ {id:"ncaa",k:"p1",short:"NCAA 年齢基準",title:"Division I adopts age-based eligibility model｜NCAA.org",url:"https://www.ncaa.org/news/division-i-adopts-age-based-eligibility-model/",m:"2026年6月23日承認"},
+ {id:"ncaa2",k:"p1",short:"NCAA 資格センター",title:"Division I age-based eligibility rules｜NCAA Eligibility Center",url:"https://www.ncaa.org/eligibility-center/division-i-age-based-eligibility-rules/",m:"5年の時計がいつ始まるか"},
+ {id:"nixon",k:"news",short:"Nixon Peabody",title:"Federal court vacates DHS rule replacing duration of status｜Nixon Peabody（2026年11月17日）",url:"https://www.nixonpeabody.com/insights/alerts/2026/11/17/federal-court-vacates-dhs-rule-replacing-duration-of-status-for-f-j-and-i-nonimmigrants",m:"法律事務所の解説。11月16日に規則全体を無効に"},
+ {id:"nafsa",k:"news",short:"NAFSA",title:"Legal defense: duration of status｜NAFSA",url:"https://www.nafsa.org/legal-defense-DS",m:"原告団体の一つ。訴訟の経過"},
+ {id:"aip",k:"news",short:"AIP",title:"Court temporarily blocks rule ending duration of status｜AIP",url:"https://www.aip.org/fyi/court-temporarily-blocks-rule-ending-duration-of-status-for-international-students",m:"9月14日の差し止め"},
+ {id:"ihe",k:"news",short:"Inside Higher Ed",title:"How will new student visa rules impact athletics?｜Inside Higher Ed（2026年7月28日）",url:"https://www.insidehighered.com/news/students/athletics/2026/07/28/how-will-new-student-visa-rules-impact-athletics",m:"NCAAの5年枠と在留4年のずれ。留学生はNCAA全体の約4%、D1では7%"},
+ {id:"opb",k:"news",short:"OPB",title:"Senate passes Protect College Sports Act｜OPB（2026年9月29日）",url:"https://www.opb.org/article/2026/09/29/senate-passes-protect-college-sports-act-bill-s-future-unclear/",m:"上院で77対22で可決"},
+ {id:"rc",k:"news",short:"CQ-Roll Call 12/4",title:"College sports bill enters red zone with House vote scheduled next week｜CQ-Roll Call（2026年12月4日）",url:"https://rollcall.com/2026/12/04/college-sports-bill-enters-red-zone-with-house-vote-scheduled-next-week",m:"下院は来週、上院を通った法案を採決。規則（rule）による審議。下院独自の改訂版は見送り"},
+ {id:"roll364",k:"p1",short:"下院 採決の記録 Roll 364",title:"Roll Call 364｜S. 4668 On Passage｜Clerk of the U.S. House（2026年12月15日）",url:"https://clerk.house.gov/Votes/2026364",m:"S.4668（修正版）の可決：賛成218・反対205（共和191・21、民主26・184、無所属1・0）。12月15日 午後8時38分（米東部時間）"},
+ {id:"a63",k:"p1",short:"修正案#63 本文",title:"Amendment to S. 4668 offered by Mr. Walberg（修正案#63の本文、2026年12月13日付）｜House Rules Committee",url:"https://amendments-rules.house.gov/amendments/S4668_MA_xml261214093258434.pdf",m:"Sec.128：各代表チームの公式ロスターの20%まで（10人未満のチームは1人まで）。米国籍・永住者でない人、外国のオリンピック・パラリンピック委員会から支援を受けた人を数える。2029年7月1日発効、2029-30年度から"},
+ {id:"clk15",k:"p1",short:"下院 本会議の記録 12/15",title:"Tuesday December 15th 2026｜House Republican Cloakroom（本会議の記録）",url:"https://repcloakroom.house.gov/floor/tuesday-december-15th-2026/",m:"H.Res.1698（S.4668の審議ルール）：previous question 212対211（Roll no. 360）、ルール本体 213対211で可決（Roll no. 361）。法案本体は218対205で可決（Roll no. 364）"},
+ {id:"yh15",k:"news",short:"Yahoo Sports 12/15",title:"After slew of modifications, the Protect College Sports Act bill is back up for a House vote｜Yahoo Sports（2026年12月15日）",url:"https://sports.yahoo.com/college-football/article/after-slew-of-modifications-the-protect-college-sports-act-bill-is-back-up-for-a-house-vote--but-it-faces-an-uphill-climb-142506888.html",m:"手続きの採決が通れば、最終の採決は同じ日の午後8時ごろ（米東部時間）の予定。修正版には留学生をロスターの20%までとする上限。下院で可決されれば上院の再承認が必要"},
+ {id:"rc14",k:"news",short:"CQ-Roll Call 12/14",title:"Overtime for college sports bill as Rules Committee tees up return to floor｜CQ-Roll Call（2026年12月14日）",url:"https://rollcall.com/2026/12/14/overtime-for-college-sports-bill-as-rules-committee-tees-up-return-to-floor",m:"議事運営委が8対4で新しいルール。修正版に20%上限。本会議は火曜（12月15日）の見込み。上院の共和党指導部は修正版を取り上げない考えと報道"},
+ {id:"sdp16",k:"p1",short:"上院 本会議の記録 12/16",title:"Wednesday, December 16, 2026｜U.S. Senate Daily Press（上院記者席の本会議の記録）",url:"https://www.dailypress.senate.gov/wednesday-december-16-2026/",m:"午後11時56分、Thune 院内総務が S.4668 の下院の修正に同意する動議を取り上げ、クローチャーを申し立て、修正の枠を埋めた（fill the tree）"},
+ {id:"sdp17",k:"p1",short:"上院 本会議の記録 12/17",title:"Thursday, December 17, 2026｜U.S. Senate Daily Press（上院記者席の本会議の記録）",url:"https://www.dailypress.senate.gov/thursday-december-17-2026/",m:"水曜に申し立てたクローチャーの一覧に S.4668（下院の修正に同意する動議）。12月17日は農業法案のクローチャー可決（92対7）。次の採決は未定"},
+ {id:"sdp18",k:"p1",short:"上院 本会議の記録 12/18",title:"Friday, December 18, 2026｜U.S. Senate Daily Press（上院記者席の本会議の記録）",url:"https://www.dailypress.senate.gov/friday-december-18-2026/",m:"12月18日に採決できる状態になったクローチャーの一覧で、S.4668（下院の修正に同意する動議）は判事3人・指名103件の一括に続く5番目。12月18日中（午後11時15分の散会まで）に S.4668 の採決はない。午後10時19分、人事103件の一括のクローチャーを51対44で可決（討論の時間は土曜午前2時から数える）"},
+ {id:"sdp19",k:"p1",short:"上院 本会議の記録 12/19〜20",title:"Saturday, December 19 – Sunday, December 20, 2026｜U.S. Senate Daily Press（上院記者席の本会議の記録）",url:"https://www.dailypress.senate.gov/saturday-december-19-2026/",m:"12月20日午前0時30分（米東部時間）に人事の一括（S.Res.979）を50対47で承認。午前1時10分からの採決で、S.4668 の下院の修正に同意する動議のクローチャーを71対27で可決。午前1時46分、同意の動議を71対27で可決し、S.4668 が上院を通過"},
+ {id:"const17",k:"p1",short:"合衆国憲法 第1条第7節",title:"The Constitution of the United States: A Transcription｜National Archives（米国立公文書館）",url:"https://www.archives.gov/founding-docs/constitution-transcript",m:"大統領は、法案が届いてから10日以内（日曜を除く）に戻さなければ、署名したのと同じく成立する。ただし議会の閉会で戻せないときは成立しない"},
+ {id:"bs24",k:"p1",short:"議会の公式データ S.4668",title:"Bill Status：S. 4668（119th Congress）｜米政府出版局 GovInfo",url:"https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s4668.xml",m:"12月29日5時35分（協定世界時）の更新分。最新の動きは12月21日「上院の可決を下院に通知」。大統領に提出・成立の記録はない"},
+ {id:"enr",k:"p1",short:"S.4668 確定版の本文",title:"S. 4668 Enrolled Bill（上院・下院が可決し、大統領に送る確定版の本文）｜GovInfo",url:"https://www.govinfo.gov/content/pkg/BILLS-119s4668enr/html/BILLS-119s4668enr.htm",m:"第128条：各代表チームの公式ロスターの20%まで（10人未満のチームは1人まで）、2029年7月1日発効。大学をNCAAに限る定めはない"},
+ {id:"dmn24",k:"news",short:"Dallas Morning News 12/24",title:"Protect College Sports Act hangs one group of athletes out to dry｜The Dallas Morning News（Jefferson City News Tribune 掲載、2026年12月24日）",url:"https://www.newstribune.com/news/2026/dec/24/protect-college-sports-act-hangs-one-group-of/",m:"NHLは「次の議会と協力し、この定めの適切な変更を求める」と声明。大学テニスの団体（ITA）は上限に強く反対。いま在籍している選手を除く定めはないと報道"},
+ {id:"ncaab28",k:"p1",short:"NCAA 12/28",title:"DI Board of Directors takes first steps toward implementing PCSA｜NCAA（2026年12月28日）",url:"https://www.ncaa.org/news/di-board-of-directors-takes-first-steps-toward-implementing-pcsa/",m:"D1理事会が、法案の成立に備えた当面の扱いを決定。法案は1月上旬に成立する見込みと説明"},
+ {id:"ap29",k:"news",short:"AP通信 12/29",title:"Trump to sign Protect College Sports Act into law on Monday｜AP通信（ESPN 掲載、2026年12月29日）",url:"https://www.espn.com/college-sports/story/_/id/50912697/protect-college-sports-act-signed-law-monday",m:"ホワイトハウスは、大統領が1月4日にイーストルームの式典で署名する予定だと明らかにした"},
+ {id:"aa27",k:"news",short:"Awful Announcing 12/27",title:"Donald Trump opts for White House ceremony over on-site CFP signing of PCSA｜Awful Announcing（2026年12月27日）",url:"https://awfulannouncing.com/college-football/donald-trump-not-expected-protect-college-sports-act.html",m:"Yahoo Sports の記者の話として、署名は1月4日にホワイトハウスで行う見込み（暫定）と報道"},
+ {id:"chi27",k:"news",short:"College Hockey Insider 12/27",title:"College hockey coaches continue to react to the international athlete cap in the PCSA｜College Hockey Insider（2026年12月27日）",url:"https://www.collegehockeyinsider.com/p/college-hockey-coaches-continue-to",m:"クーンズ議員が Front Office Sports に、大学全体で30%までとする案や撤廃を挙げ、1月中、遅くとも3月までに見直したいと話した"},
+ {id:"globe26",k:"news",short:"The Boston Globe 12/26",title:"Mark the Protect College Sports Act as one in the win column for NCAA president Charlie Baker｜The Boston Globe（2026年12月26日）",url:"https://www.bostonglobe.com/2026/12/26/sports/christopher-gasper-ncaa-protect-college-sports-act-charlie-baker/",m:"NCAAのベーカー会長は、上限はNCAAが求めたものではないとし、見直される可能性に期待を示した"},
+ {id:"edw32",k:"p1",short:"連邦最高裁 1932年の判決",title:"Edwards v. United States, 286 U.S. 482 (1932)｜Cornell Legal Information Institute",url:"https://www.law.cornell.edu/supremecourt/text/286/482",m:"議会が最終的に閉会したあとでも、法案が届いてから10日以内（日曜を除く）に大統領が署名すれば成立する"},
+ {id:"alaz24",k:"news",short:"Alaz Law 12/24",title:"Duration of Status (D/S) After the 2026 Vacatur｜Alaz Law（2026年12月24日時点の解説）",url:"https://www.alazlaw.com/blog/duration-of-status-2026-f1-j1-explained/",m:"11月16日の判決への控訴は12月24日時点で記録なし。控訴の期限は判決から60日（2027年1月中旬）"},
+ {id:"dnn21",k:"news",short:"Dakota News Now 12/21",title:"Protect College Sports Act draws both praise and concern from Midwest colleges｜Dakota News Now（2026年12月21日）",url:"https://www.dakotanewsnow.com/2026/12/22/protect-college-sports-act-draws-both-praise-concern-midwest-colleges/",m:"NAIAのカンファレンス（GPAC）が、20%上限の入学者数や出場の機会への影響を心配し、NAIA本部などと議員への働きかけを続けると声明"},
+ {id:"cnn24",k:"news",short:"CNN 12/24",title:"A new restriction on international athletes is sending shock waves through college sports｜CNN（Yahoo Sports 掲載、2026年12月24日）",url:"https://sports.yahoo.com/college-sports/articles/restriction-international-athletes-sending-shock-150021068.html",m:"与野党の議員が上限の見直しに前向き。クルーズ議員は、少なくともアイスホッケーの問題は直すと発言"},
+ {id:"eex20",k:"news",short:"ESPN 12/20（解説）",title:"Now that the Protect College Sports Act has passed, what does it actually do?｜ESPN（2026年12月20日）",url:"https://www.espn.com/college-sports/story/_/id/50820581/protect-college-sports-act-explained",m:"留学生の上限は2029年7月1日から。強い反発があるため、それまでに法律から外される可能性もあると報道"},
+ {id:"espn20",k:"news",short:"ESPN 12/20",title:"Senate passes Protect College Sports Act; NCAA calls it 'huge win'｜ESPN（2026年12月20日）",url:"https://www.espn.com/college-sports/story/_/id/50835734/senate-passes-protect-college-sports-act-ncaa-calls-huge-win",m:"上院は12月20日未明に71対27で可決し、法案は大統領へ。ホワイトハウスは近く署名する意向と報道。NCAAのベーカー会長は歓迎の声明"},
+ {id:"yh20",k:"news",short:"Yahoo Sports 12/20",title:"After Senate passage of modified 'Protect College Sports Act,' here's what you need to know｜Yahoo Sports（2026年12月20日）",url:"https://sports.yahoo.com/college-football/article/after-senate-passage-of-modified-protect-college-sports-act-heres-what-you-need-to-know-about-whats-in-the-bill-064613411.html",m:"大統領の署名で成立。1月1日に署名する見込みと報道。留学生の上限20%は2029年から"},
+ {id:"wvva19",k:"news",short:"WVVA（WDBJ7掲載）12/18",title:"Senate expected to vote on college sports overhaul this weekend｜WVVA（WDBJ7 掲載、2026年12月18日米東部時間）",url:"https://www.wdbj7.com/2026/12/19/senate-expected-vote-college-sports-overhaul-this-weekend/",m:"上院は週末に下院の修正版を採決する見込み。下院はクリスマス明けまで休会で、上院がさらに修正すると1月3日までの成立は難しい"},
+ {id:"cq17",k:"news",short:"CQ-Roll Call 12/17",title:"College sports bill finds House end zone — but Senate clock is ticking｜CQ-Roll Call（Jefferson City News Tribune 掲載、2026年12月17日）",url:"https://www.newstribune.com/news/2026/dec/17/college-sports-bill-finds-house-end-zone-but/",m:"Thune 院内総務は採決を約束しておらず、合意がなければ週末まで日程が埋まっていると発言。Cruz 委員長は下院の修正に異論なしと発言"},
+ {id:"fos10",k:"news",short:"Front Office Sports 12/10",title:"Protect College Sports Act Fails in House Ahead of New Congress｜Front Office Sports（2026年12月10日）",url:"https://frontofficesports.com/article/protect-college-sports-act-fails-in-house-congress-start-over/",m:"審議のルールが205対220で否決。共和党の12人が反対"},
+ {id:"bgov",k:"news",short:"Bloomberg Government 12/4",title:"House Leaders Plan Vote on College Sports Bill Without Changes｜Bloomberg Government（2026年12月4日）",url:"https://news.bgov.com/bloomberg-government-news/house-leaders-plan-vote-on-college-sports-bill-without-changes",m:"上院の法案を修正なしで採決する方針（関係者2人の話）"},
+ {id:"wex",k:"news",short:"Washington Examiner",title:"Protect College Sports Act faces House amendments as deadline nears｜Washington Examiner（2026年12月2日）",url:"https://www.washingtonexaminer.com/news/house/4819192/protect-college-sports-act-house-amendments-deadline-nears/",m:"下院採決は12月7日の週が目標。年末休会は下院12月17日・上院12月18日の見込み"},
+ {id:"legis",k:"news",short:"Legis1",title:"International college athletes hearing weighs 20% cap｜Legis1",url:"https://legis1.com/news/international-college-athletes-hearing-weighs-20",m:"9月16日の公聴会と証人"},
+ {id:"nn",k:"news",short:"NewsNation",title:"TEAM USA Act would cap international athletes｜NewsNation",url:"https://www.newsnationnow.com/us-news/sports/team-usa-act-college-sports-tennis/amp/",m:"20%は法案の提案。留学生アスリートは約2万5千人（NCAA調べ）"},
+ {id:"des",k:"news",short:"Deseret News",title:"Surprising change that's disrupting this college sport｜Deseret News（2025年11月20日）",url:"https://www.deseret.com/sports/2025/11/20/nil-changing-the-game-for-colleges-universties/",m:"上位3校の出場21人中18人が外国出身。出場者の外国人比率 男子43%・女子38%（LetsRun集計を引用）"},
+ {id:"tfn",k:"news",short:"Track & Field News",title:"2025 NCAA XC: All-Americans by nationality｜Track & Field News（2025年11月24日）",url:"https://trackandfieldnews.com/?p=157043",m:"上位40人のうち国際選手 男子29人・女子25人"},
+ {id:"wiki25",k:"news",short:"Wikipedia 2025大会",title:"2025 NCAA Division I Cross Country Championships｜Wikipedia",url:"https://en.wikipedia.org/wiki/2025_NCAA_Division_I_Cross_Country_Championships",m:"2025年11月22日、ミズーリ州コロンビア"},
+ {id:"ai",k:"news",short:"Athletics Illustrated",title:"Habtom Samuel wins NCAA Championships｜Athletics Illustrated",url:"https://athleticsillustrated.com/habtom-samuel-wins-ncaa-championships-oklahoma-takes-the-team-title/",m:"男子上位16人のうちアメリカ人は3人"},
+ {id:"rbr",k:"news",short:"RunBlogRun",title:"Alabama women, New Mexico men take first-ever NCAA cross country titles｜RunBlogRun（2026年11月）",url:"https://www.runblogrun.com/2026/11/alabama-women-new-mexico-men-take-first-ever-ncaa-cross-country-titles.html",m:"2026年11月21日、インディアナ州テレホート"},
+ {id:"mh",k:"news",short:"Marathon Handbook",title:"NCAA Cross Country Championships results｜Marathon Handbook",url:"https://marathonhandbook.com/ncaa-mens-cross-country-championships-results/",m:"2026年大会の個人・団体結果"},
+ {id:"lr",k:"news",short:"LetsRun",title:"The end of the 28-year-old freshman: inside the NCAA's new age cap｜LetsRun（2026年7月）",url:"https://www.letsrun.com/news/2026/07/the-end-of-the-28-year-old-freshman-inside-the-ncaas-new-age-cap/",m:"本文は取得できず、検索結果の要約で確認"},
+ {id:"dw",k:"op",short:"Daily Wire",title:"America First? Not at NCAA cross country｜Daily Wire（2026年11月24日）",url:"https://www.dailywire.com/news/america-first-not-at-ncaa-cross-country-where-kenyan-led-schools-ran-off-with-titles",m:"主張のはっきりした媒体。議事堂前の集会の報道"},
+ {id:"ss",k:"op",short:"Sport & State",title:"America First? Not at NCAA Cross Country Championships｜Sport & State（2026年11月24日）",url:"https://sportandstate.com/2026/11/24/america-first-not-at-ncaa-cross-country-championships-where-schools-led-by-kenyans-ran-off-with-mens-womens-titles/",m:"主張のはっきりした媒体"}
+];
+
+const SUMMARY={
+ title:"「NCAAで留学生の人数制限が始まる」は、まだ事実ではない",
+ lead:"NCAAが自分で決めたルールではありません。米議会に「各チームの留学生を20%までにする」法案が出ていて、12月20日までに、この上限を組み込んだ大学スポーツの大きな法案が上院・下院とも可決され、大統領の署名を待っています。",
+ stamp:"未成立",
+ verdict:"人数制限は、議会を通りましたが、まだ成立していません（12月30日の時点で大統領は<span class='nw'>未署名</span>）。成立しても、適用は<span class='nw'>2029-30</span>年度からです。",
+ stats:[
+  {lb:"法案の上限",v:"20",u:"%",nt:"各チームの公式ロスターのうち、留学生が占めてよい割合。10人未満のチームは1人まで"},
+  {lb:"施行予定日（成立すれば）",v:"2029",u:"年7月1日",nt:"<span class='nw'>2029-30</span>年度から適用"},
+  {lb:"2025年 男子上位40人の国際選手",v:"29",u:"人",nt:"オールアメリカン40人のうち（Track & Field News調べ）"},
+  {lb:"上院の可決（12月20日）",v:"71",u:"対27",nt:"下院（12月15日、218対205）と同じ中身。大統領が署名すると成立"}
+ ],
+ why:"長距離、とくにクロスカントリーは、上位を留学生が占める割合が目立って高い種目です。2026年の全米選手権でも、上位を留学生が多く占めました。そのため、人数制限の話はまずこの種目で語られます。ただし法案の上限は、クロスカントリーに限らず、すべての競技のチームにかかります。",
+ bars:[
+  {lb:"2025年 男子 上位40人のうち国際選手",txt:"29 / 40人（72.5%）",pct:72.5,cap:20},
+  {lb:"2025年 女子 上位40人のうち国際選手",txt:"25 / 40人（62.5%）",pct:62.5,cap:20},
+  {lb:"2025年 男子 出場者のうち外国出身",txt:"112 / 261人（43%）",pct:43,cap:20,red:1},
+  {lb:"2025年 女子 出場者のうち外国出身",txt:"99 / 262人（38%）",pct:38,cap:20,red:1}
+ ],
+ barsNote:"赤い縦線が法案の上限20%の位置です。ただし法案は大会の出場者ではなく、チームの公式ロスター全体に対する割合で数えます。この棒は話題の大きさを示すもので、そのまま上限と比べられる数字ではありません。",
+ barsSrc:["tfn","des"],
+ three:[
+  ["NCAAのルールではない","NCAAには、国籍で人数を制限する規則は見当たりません。制限は議会の法案（TEAM USA Act）の中身です。"],
+  ["議会は通過、大統領の署名はまだ","12月15日、20%上限（TEAM USA Act）を加えた修正版が、218対205で下院を通り、12月20日、上院も71対27で同じ中身を可決しました。大統領が署名すると成立します。12月30日の時点で、まだ署名していません。"],
+  ["在留4年の規則は、裁判所が無効と判断","留学生の在留を4年までにする国の規則は、11月16日に裁判所が無効と判断しました（政府が控訴したという報道は、12月30日時点で見当たりません）。NCAAは年齢による新しい資格ルールを決めています。"]
+ ]
+};
+
+const TL_LEAD="年齢の問題をきっかけに広がった議論が、国の法案と規則、裁判にまで広がりました。日付は一次資料で確かめたものを優先し、報道だけのものはそう書いています。";
+const LAW=["法案・規則","law"],TALK=["議論・発言","un"];
+const TL=[
+ {era:"2024〜2025年　きっかけ"},
+ {d:"秋",y:"2024年",h:"年齢の高い新入生の出場資格が議論になる",p:"海外で競技経験を積んでから、年齢が高くなって新入生として出場資格を得る選手の例が報じられ、コーチなどから疑問の声が上がりました。年齢の問題として語られ始めます。",tags:[TALK],src:["lr"]},
+ {d:"11月20日",y:"2025年",h:"出場者の4割が外国出身と報道",p:"Deseret Newsは、LetsRunの集計を引いて、全米選手権の出場者の外国出身者は男子43%・女子38%と報じました。上位3校が大会に出した21人のうち18人が外国出身でした。",tags:[TALK],src:["des"]},
+ {d:"11月22日",y:"2025年",key:1,h:"2025年の全米選手権",p:"男子はオクラホマ州立大が団体優勝し、個人はニューメキシコ大のハブトム・サミュエル選手（エリトリア）。女子はノースカロライナ州立大が団体優勝、個人はアラバマ大のドリス・レムンゴレ選手（ケニア）。上位40人のうち国際選手は男子29人・女子25人でした。",tags:[TALK],src:["wiki25","tfn"]},
+ {era:"2026年　ルール・法案・裁判"},
+ {d:"6月23日",y:"2026年",key:1,h:"NCAAが年齢基準の出場資格を決める",p:"ディビジョンIで、19歳の誕生日の翌年度までに入学すれば最長5年出場できる仕組みを全会一致で承認しました。2027年秋に初めて入学する選手から適用されます。",tags:[LAW],src:["ncaa","ncaa2"]},
+ {d:"7月17日",y:"2026年",h:"国が留学生の在留を「最長4年」にする規則を公示",p:"国土安全保障省（DHS）の最終規則です。9月15日に発効する予定でした。NCAAの5年の出場期間と合わないことが懸念されました。",tags:[LAW],src:["fr","ihe"]},
+ {d:"8月18日",y:"2026年",h:"大学団体などが規則の取り消しを求めて提訴",p:"マサチューセッツ州の連邦地裁に、NAFSAなどが訴えを起こしました。",tags:[LAW],src:["nafsa"]},
+ {d:"9月14日",y:"2026年",key:1,h:"TEAM USA Act を提出／同じ日に在留規則が止まる",p:"ウォルバーグ下院議員（H.R. 10351）とハステッド上院議員（S. 5392）が、各チームの留学生を20%までにする法案を出しました。同じ日、連邦地裁は在留規則の発効を止めました。",tags:[LAW],src:["hrapi","hr","aip"]},
+ {d:"9月16日",y:"2026年",h:"下院の小委員会で公聴会",p:"題は「奨学金は誰のものか」。法案そのものではなく、大学スポーツの国際化を広く扱う公聴会でした。",tags:[LAW],src:["hear","legis"]},
+ {d:"9月28日",y:"2026年",h:"上院が大学スポーツの包括法案を可決",p:"Protect College Sports Act（S. 4668）を77対22で可決しました。留学生の人数制限は入っていません。",tags:[LAW],src:["opb","s4668"]},
+ {d:"11月16日",y:"2026年",key:1,h:"裁判所が在留規則を無効にする",p:"連邦地裁は、規則全体を取り消しました。政府が最終判決に控訴したという報道は、12月30日時点で見当たりません。",tags:[LAW],src:["nixon","nafsa"]},
+ {d:"11月18日ごろ",y:"2026年",h:"議事堂前で制限を求める集会",p:"ウォルバーグ議員が、留学生アスリートを減らす立法を支持する集会を開いたと報じられました。日付は報道によって食い違います。",tags:[TALK],src:["dw"]},
+ {d:"11月21日",y:"2026年",key:1,h:"2026年の全米選手権",p:"男子はニューメキシコ大、女子はアラバマ大がともに初優勝しました。優勝した2校とも、得点した選手の多くが留学生でした。個人優勝はルイビル大のエルシンギ・キプルト選手（ケニア）と、ノースカロライナ州立大のハンナ・ゲイプス選手（ニュージーランド）でした。",tags:[TALK],src:["rbr","mh","ss"]},
+ {d:"11月25日",y:"2026年",key:1,h:"包括法案に20%上限を入れる修正案",p:"下院の修正案の締め切りまでに、ウォルバーグ議員らが、TEAM USA Actと同じ中身の修正案（#18）を出しました。#18そのものは審議の対象になりませんでしたが、12月14日、同じ中身を加える修正案#63が採択扱いになり、12月15日に下院で可決されました。",tags:[LAW],src:["rules"]},
+ {d:"12月2日",y:"2026年",h:"大統領と下院議長が年内の可決を後押し",p:"トランプ大統領とジョンソン下院議長が、会期末までの下院可決を目指していると報じられました。",tags:[TALK],src:["wex"]},
+ {d:"12月4日",y:"2026年",key:1,h:"下院は上院の法案を修正なしで採決する方針と報道",p:"下院の共和党指導部が、上院を通った法案を修正なしで採決する方針だと報じられました（関係者の話）。この場合、20%上限の修正案#18は採決されません。",tags:[LAW],src:["bgov","rc"]},
+ {d:"12月9日",y:"2026年",h:"議事運営委員会が、修正なしの審議ルールを決める",p:"上院の法案を修正なしで審議するルールを、7対6で本会議に送りました。20%上限の修正案#18は、審議の対象に入りませんでした。",tags:[LAW],src:["rules"]},
+ {d:"12月10日",y:"2026年",key:1,h:"下院本会議が、審議のルールを否決",p:"205対220で否決され、法案の採決に進めませんでした。共和党の12人が、修正を認めない進め方に反対しました。",tags:[LAW],src:["rules","fos10"]},
+ {d:"12月14日",y:"2026年",key:1,h:"20%上限を加えた修正版を本会議へ",p:"議事運営委員会が、新しいルールを8対4で決めました。採択扱いとなる修正案#63の要約に「TEAM USA Act を加える」とあります（のちに本文で、2029年7月1日から公式ロスターの20%までとする定めを確認）。収益分配の上限の開始を2028年1月1日に遅らせる変更なども含みます。",tags:[LAW],src:["rules","rc14"]},
+ {d:"12月15日",y:"2026年",key:1,h:"下院本会議が、修正版の審議ルールを可決",p:"213対211の僅差で可決されました（その前の手続きの採決は212対211）。これで、20%上限を加える修正案#63が採択扱いとなりました。",tags:[LAW],src:["clk15","yh15"]},
+ {d:"12月15日",y:"2026年",key:1,h:"下院が、20%上限を加えた修正版を可決",p:"同じ日の夜（米東部時間）、修正版の法案そのものを218対205で可決しました（共和党の21人が反対、民主党の26人が賛成）。修正案#63の本文では、留学生を各チームの公式ロスターの20%までとし、2029年7月1日に発効、2029-30年度から当てはめます。中身が変わったため、上院がもう一度可決する必要があります。",tags:[LAW],src:["roll364","a63"]},
+ {d:"12月16日",y:"2026年",key:1,h:"上院の院内総務が、討論の打ち切りを申し立て",p:"深夜（米東部時間）、多数党の院内総務が、下院の修正に同意する動議を取り上げ、ほかの修正を出せないようにしたうえで、討論を打ち切る手続き（クローチャー）を申し立てました。討論を打ち切るには、上院議員100人のうち60人以上の賛成が必要です。",tags:[LAW],src:["sdp16"]},
+ {d:"12月18日",y:"2026年",key:1,h:"上院で、「討論打ち切り」の採決ができる状態に（未採決）",p:"申し立てから1日おいて、採決できる状態になりました。ただし判事の人事など4件の後の5番目に並び、同じ日の午後5時（米東部時間）ごろまでに、この法案の採決はありませんでした。報道によると、院内総務は、全会一致の合意がなければ、週末まで日程が埋まっていると述べています。",tags:[LAW],src:["sdp18","cq17"]},
+ {d:"12月19日",y:"2026年",key:1,h:"上院は人事の審議が続き、この法案はまだ採決されず",p:"前日の夜（米東部時間）、上院は、先に並んでいた人事103件の一括審議で討論打ち切りを可決しました。その討論の時間は12月20日午前8時（米東部時間。日本時間では同じ日の午後10時）に切れ、この法案はその後に並んでいます。12月19日午後1時半（米東部時間）ごろの時点で、まだ採決されていませんでした。実際には、12月20日午前0時半（米東部時間）に人事の一括が50対47で承認され、続けてこの法案の採決に移りました（下の12月20日）。",tags:[LAW],src:["sdp18","sdp19","wvva19"]},
+  {d:"12月20日",y:"2026年",key:1,h:"上院が、20%上限入りの修正版を71対27で可決",p:"未明（米東部時間。日本時間では同じ日の午後）、人事の一括の承認に続いて、上院は討論打ち切りを71対27で可決し、続けて下院の修正に同意する動議を71対27で可決しました。上院と下院が同じ中身の法案を可決したので、法案は大統領に送られます。",tags:[LAW],src:["sdp19","espn20"]},
+ {era:"これから"},
+ {d:"1月4日（予定）",y:"2027年",fut:1,h:"大統領の署名式",p:"署名すると成立します。12月30日朝（日本時間）の時点で、まだ署名していません。ホワイトハウスは、1月4日（米国時間）に署名式を開く予定だと明らかにしました（12月29日、AP通信）。いまの議会は1月3日までですが、そのあとでも、法案が届いてから10日以内（日曜を除く）なら署名できます。くわしくは、「見通し」のページにまとめています。",src:["bs24","ap29","edw32"]},
+ {d:"秋",y:"2027年",fut:1,h:"NCAAの年齢基準が新入生に適用",p:"2027年秋に初めて入学する選手から、新しい出場資格のルールで数えます。",src:["ncaa"]},
+ {d:"7月1日",y:"2029年",fut:1,h:"20%上限の施行予定日（成立した場合）",p:"<span class='nw'>2029-30</span>年度から適用される定めです（議会を通った確定版の本文で確認）。",src:["enr"]}
+];
+
+const FC_LEAD="この話題でよく語られることと、このページの説明を、議会・裁判所・NCAAの一次資料と、複数の報道で確かめました。一次資料が読めなかったものは「確認しきれず」としています。";
+const FC=[
+ {v:"ok",q:"NCAAには、留学生の人数の上限はない",a:"確認できる範囲で、正しい内容です。NCAAの人数の上限は、ハウス和解に伴うロスター全体の人数だけで、国籍による上限は見当たりません。報道も20%は「法案の提案」として扱っています。",src:["nn"]},
+ {v:"ok",q:"TEAM USA Act は、2026年9月14日に、ウォルバーグ下院議員とハステッド上院議員が出した",a:"正しい内容です。下院は H.R. 10351、上院は同じ中身の S. 5392 です。下院の共同提出者は11月までに5人になりました。正式名は「Training and Education for American Members in University Sports and Athletics Act」です。",src:["hrapi"]},
+ {v:"ok",q:"連邦の資金援助を受ける大学で、各チームの留学生を20%までにする",a:"おおむね正しい内容です。正確には、連邦の学生支援（Title IV、ペル給付奨学金や連邦ローン）に参加する条件として、各チームの公式ロスターに占める留学生を20%以下にします。10人未満のチームは1人まで。比率は毎年報告します。米国籍でなくても永住者は数に入らず、外国のオリンピック委員会から支援を受けている（または過去に受けた）選手は、米国籍や永住権があっても数に入ります。",src:["hr","enr"]},
+ {v:"ok",q:"適用は2029年からとする報道がある",a:"正しい内容です。法案本文で、2029年7月1日に発効し、<span class='nw'>2029-30</span>年度から適用すると定めています。",src:["hr"]},
+ {v:"pt",q:"提出の2日後に、法案の公聴会が開かれた",a:"日付は正しいのですが、言い方に修正が必要です。9月16日に下院の小委員会で公聴会がありましたが、テーマは大学スポーツの国際化全体で、この法案を審議する場ではありませんでした。",src:["hear","legis"]},
+ {v:"pt",q:"11月に、議会で支持のイベントがあった",a:"おおむね正しい内容です。ウォルバーグ議員が議事堂の外で集会を開いたと報じられています。日付は11月18日ごろとみられますが、報道によって食い違います。",src:["dw"]},
+ {v:"pt",q:"法案が可決されたという報道は見当たらない",a:"言い方に修正が必要です。単独の法案は、下院・上院とも委員会に回されたところで止まっています。ただし、包括法案に入れた修正版は、12月15日に下院で218対205、12月20日に上院で71対27で可決されました。まだ成立していません（12月30日の時点で大統領は<span class='nw'>未署名</span>）。",src:["roll364","sdp19"]},
+ {v:"ok",q:"上院は大学スポーツの包括法案「Protect College Sports Act」を可決した",a:"正しい内容です。S. 4668 を9月28日に77対22で可決しました。上院の公式の採決記録そのものは確認できず、報道で確かめています。",src:["opb","s4668"]},
+ {v:"ok",q:"ウォルバーグ議員が、包括法案に20%上限を入れるよう求めている",a:"正しい内容です。下院の議事運営委員会の一覧に、修正案#18として載っています。中身はTEAM USA Actと同じです。状態は「提出」のままです。ただし12月14日に採択扱いとなった修正案#63の要約に「TEAM USA Act を加える」とあり、#63の本文にも同じ中身（Sec.128）が入っていることを確かめました。この修正版は12月15日に下院で可決されました。",src:["rules","rc14"]},
+ {v:"pt",q:"下院には修正案が34本出ている",a:"数が合いません。報道は34本としていますが、議事運営委員会の一覧には#1〜#37が並び、うち1本は取り下げ済みです。締め切り後の追加や数え方の違いとみられます。",src:["wex","rules"]},
+ {v:"ok",q:"大統領と下院議長が、会期中の可決を目指している",a:"そう報じられていることを確認しました。ホワイトハウスは12月10日に、早期の可決を支持する声明を出しました。ただし同じ日、下院は修正なしの審議のルールを否決しました。",src:["wex","fos10"]},
+ {v:"un",q:"2025年の選手権で、男子の上位30人のうち25人が留学生だった",a:"出典の本文が読めず、確認しきれませんでした。LetsRunの集計とされますが、本文は取得できませんでした。別の数え方では、上位40人のうち29人が国際選手（Track & Field News）、上位16人のうちアメリカ人は3人（Athletics Illustrated）で、傾向は合っています。",src:["tfn","ai"]},
+ {v:"un",q:"2025年の選手権で、女子の上位30人のうち21人が留学生だった",a:"出典が見つかりませんでした。確認できたのは、上位40人のうち25人が国際選手という数字です（Track & Field News）。このページでは、こちらを使っています。",src:["tfn"]},
+ {v:"ok",q:"国が留学生の在留を原則4年にする規則を作った",a:"正しい内容です。2026年7月17日に連邦官報で公示されました。課程の長さまで、最長4年です。",src:["fr"]},
+ {v:"ok",q:"裁判所が9月14日に規則を止め、11月16日に無効にした",a:"正しい内容です。マサチューセッツ州の連邦地裁が、9月14日に発効を止め、11月16日に規則全体を取り消しました。政府の控訴は、最初の差し止めに対するものが保留中で、最終判決への控訴は報じられていません。",src:["nixon","aip","nafsa"]},
+ {v:"ok",q:"在留4年の規則は、NCAAの5年の出場期間とずれることが懸念された",a:"そう報じられていることを確認しました。留学生はNCAA全体の約4%、ディビジョンIでは7%です。",src:["ihe"]},
+ {v:"pt",q:"NCAAは2026年6月に、5年・19歳から数え始める年齢ルールを決めた",a:"日付と5年は正しいのですが、「19歳から数える」は不正確です。19歳の誕生日の翌年度までに入学すれば、最長5年出場できます。時計が始まるのは、初めて入学した学期か、19歳の誕生日のあとの年度の初めの、早いほうです。承認は6月23日で、2027年秋に初めて入学する選手から適用されます。",src:["ncaa","ncaa2"]},
+ {v:"un",q:"以前の下院案は、留学生のNIL収入を認める内容だった",a:"条文で確かめられませんでした。人数制限とは別の論点なので、このページには入れていません。",src:[]}
+];
+
+const OUTLOOK={
+ lead:"焦点は、20%上限を加えた包括法案が成立するかどうかです。下院は12月15日に修正版を218対205で可決し、上院も12月20日に71対27で同じ中身を可決しました。残るのは大統領の署名で、12月30日の時点ではまだです。何が起きればどの道に進むのかを、3つの道すじで整理しました（予想ではありません）。",
+ sc:[
+  {tag:"道すじ A",c:"#c8372d",h:"20%上限を入れて成立",p:"次の3つがすべてそろった場合です（1つ目と2つ目は済みました）。",li:["下院が修正版を可決する（12月15日に済み）","中身が変わるので、上院がもう一度可決する（12月20日、<span class='nw'>71対27</span>で済み）","大統領が署名する、または議会の開会中に、署名も拒否もしないまま10日（日曜を除く）が過ぎる（12月30日の時点で<span class='nw'>未署名</span>）"]},
+  {tag:"道すじ B",c:"#1c4468",h:"包括法案は成立、上限は入らない",p:"上院が20%上限を外した形で受け入れるなど、両院の調整で上限が落ちる場合でした。12月20日、上院は20%上限を残したまま可決したので、この道すじは、いまの法案ではなくなりました。",li:["上院は、下院と同じ中身（20%上限入り）で可決した","上限を外すには、成立したあとに別の法律で改める必要がある（ESPNは、2029年7月までに外される可能性もあると報じています）"]},
+  {tag:"道すじ C",c:"#6b7681",h:"包括法案が成立しない",p:"大統領が拒否権を使い、議会が覆さない場合か、議会が閉会していて法案を戻せないまま、大統領が署名しない場合です。ホワイトハウスは、1月4日（米国時間）に署名式を開く予定だと明らかにしています。",li:["拒否権が使われた場合、上院・下院それぞれ3分の2の賛成で覆せる","覆せなければ、新しい議会で出し直しになる"]}
+ ],
+ impH:["項目","議会を通った法案の中身（確定版の本文で確認）"],
+ imp:[
+  ["対象","連邦の学生支援（Title IV）に参加する大学の、すべての競技の代表チーム。NCAAの大学だけに限る定めはなく、この制度に参加するNAIAの大学や短大にも当てはまる書き方です"],
+  ["上限","公式ロスターの20%以下。たとえば17人のチームなら3人まで（17×20%＝3.4人）"],
+  ["小さいチーム","10人未満なら1人まで"],
+  ["数に入る人","米国籍でも永住者でもない人。外国のオリンピック・パラリンピック委員会から、競技のための支援を受けている人・過去に受けた人は、米国籍や永住権があっても数に入る"],
+  ["報告","チームごとの比率を、毎年、教育長官と競技団体に報告"],
+  ["守らないと","連邦の学生支援に参加する条件を満たさなくなる"],
+  ["開始","2029年7月1日発効、<span class='nw'>2029-30</span>年度から"],
+  ["すでに在籍している人","法案の本文に、すでに在籍している選手を数から外す定め（経過措置）は見当たりません"]
+ ],
+ watch:[
+  ["大統領の署名",["<b>いま</b>12月30日朝（日本時間）の時点で、まだ署名していません。ホワイトハウスは、1月4日（米国時間）に署名式を開く予定だと明らかにしました（12月29日、AP通信）。予定なので、変わることもあります。議会の公式データ（12月29日午後、日本時間の更新分）には、法案が大統領に届いた記録はまだありません。","<b>1月4日でも間に合うか</b>いまの議会は1月3日までですが、そのあとでも、法案が届いてから10日以内（日曜を除く）なら大統領は署名できます（1932年の連邦最高裁の判決）。","<b>署名しなかったら</b>議会が開いているあいだに10日（日曜を除く）が過ぎれば、署名したのと同じく成立します。議会が閉会していて法案を戻せないときは、成立しません（合衆国憲法 第1条第7節）。"]],
+  ["成立したあと、上限が見直されるか",["<b>決まっていること</b>上限の見直しは、何も決まっていません。変えるには別の法律が必要で、見直す法案が出たことは、12月30日の時点で確かめられていません。アイスホッケーのほかの種目も見直されるかは、わかっていません。","<b>議員の発言</b>法案をまとめたクルーズ議員（共和党、テキサス州）は、少なくともアイスホッケーについては直すと述べ、来年に話し合うとしています（12月24日、CNN）。法案を支持したクーンズ議員（民主党、デラウェア州）は、1月中、遅くとも3月までに見直したいとし、チームごとの20%ではなく「大学の全チームを合わせて30%まで」とする案や、上限をなくす案を挙げました（Front Office Sports の取材。12月27日の College Hockey Insider が紹介）。","<b>団体の動き</b>NCAAのベーカー会長は、上限はNCAAが求めたものではないとし、見直しに期待を示しました（12月26日、The Boston Globe）。北米プロアイスホッケーリーグ（NHL）は次の議会に変更を求める考えで、大学テニスの団体（ITA）は上限に反対しています（12月24日、The Dallas Morning News）。NAIAのカンファレンスの一つ（GPAC）は、小さな大学への影響を議員に伝えていくとしています（12月21日、Dakota News Now）。"]],
+  ["政府が在留規則の判決に控訴するか","最終判決への控訴は12月30日時点で報じられていません。政府が控訴できる期限は判決から60日で、2027年1月中旬です（法律事務所 Alaz Law の解説）。控訴して覆れば、在留4年の問題がもう一度浮上します。"],
+  ["NCAAの年齢ルールの影響","2027年秋の新入生から適用されます。NCAA自身が決めたルールです。20%上限の入った法案にも、D1・D2の出場期間を5年とする、同じ数え方の定めがあります（第113条）。"]
+ ],
+ japan:"日本からアメリカの大学に進む選手も、この法案では留学生に数えられます。上限はクロスカントリーだけでなく、すべての競技にかかるので、留学生の多いテニスやゴルフ、アイスホッケーなどへの影響を取り上げる報道もあります。男子サッカーも、ディビジョンIで2022年に入学した1年生の34%が留学生でした（NCAAの集計。在籍するD1の全選手では、2024-25年度で19.2%）。28人のチームなら、留学生は5人まで（28×20%＝5.6人）になります。ただし成立しても、適用は<span class='nw'>2029-30</span>年度からです。すでに在籍している選手を数から外す定めは見当たらないため、いまの高1・高2・高3も、その年度に在籍していれば数に入る可能性があります。いまの高校生が入学を考える時期と重なるので、大統領の署名と、その後のNCAAの規則の動きを見ておく必要があります。",
+ caution:"このページは2026年12月30日時点の情報です。大統領の署名で状況が変わります。道すじはどれが起きるかを予想したものではなく、条件の整理です。"
+};
+
+const METHOD="このページの記述の一つひとつを、議会の法案本文と審議経過（GovInfo、Congress.gov）、下院の議事運営委員会と教育労働委員会のページ、連邦官報、NCAAの公式発表で確かめました。大会の結果と国籍は、公式の記録で確認できないものは、複数の報道を照らし合わせて確かめています。一次資料で確かめられず、報道一つだけに頼るものは「確認しきれず」とし、このページの本文には使っていません。";
+const FOOT="2026年12月30日時点の情報で作成。法案・規則・裁判は一次資料を優先し、報道で補いました。数字や日付が報道によって異なるものは、本文にその旨を書いています。";
+
+const YEARS=["2011-12", "2012-13", "2013-14", "2014-15", "2015-16", "2016-17", "2017-18", "2018-19", "2019-20", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25"];
+const TOT={"all": [[13403, 444209], [14120, 454127], [14981, 466297], [16563, 475596], [17698, 480975], [18496, 486898], [19632, 492841], [20920, 498740], [21516, 504711], [21334, 493297], [24206, 522165], [25228, 526161], [23071, 541209], [22624, 556687]], "d1": [[8087, 171066], [8247, 173443], [8437, 177981], [9109, 178820], [9808, 179473], [10424, 180675], [11187, 181048], [11719, 182658], [11999, 183755], [12540, 184028], [13556, 188682], [14220, 188541], [13198, 197082], [13458, 202951]], "d2": [[3766, 97257], [4379, 100473], [4973, 105125], [5660, 111563], [6146, 114238], [6264, 116481], [6529, 119762], [7125, 121575], [7403, 125548], [6962, 124957], [8099, 131688], [7981, 134666], [6838, 137938], [5925, 140858]], "d3": [[1550, 175886], [1494, 180211], [1571, 183191], [1794, 185213], [1744, 187264], [1808, 189742], [1916, 192031], [2076, 194507], [2114, 195408], [1832, 184312], [2551, 201795], [3027, 202954], [3035, 206189], [3241, 212878]]};
+const SPORTS=[{"s":"テニス","g":"男子","n":[[887,2674],[895,2692],[882,2717],[878,2727],[876,2685],[892,2592],[990,2592],[1003,2546],[1026,2511],[1035,2496],[1009,2393],[961,2370],[899,2395],[875,2420]]},{"s":"テニス","g":"女子","n":[[884,2946],[845,2919],[909,2987],[973,2954],[974,2945],[1026,2899],[1068,2864],[1050,2844],[1066,2838],[1141,2873],[1111,2817],[1103,2781],[983,2806],[953,2787]]},{"s":"アイスホッケー","g":"女子","n":[[140,607],[168,611],[158,591],[157,612],[165,596],[171,592],[158,584],[169,588],[176,601],[165,557],[177,621],[187,618],[189,658],[184,654]]},{"s":"スキー","g":"男子","n":[[24,174],[35,161],[29,162],[26,155],[32,152],[31,151],[30,149],[44,149],[41,144],[37,121],[45,145],[52,166],[45,151],[36,148]]},{"s":"アイスホッケー","g":"男子","n":[[185,957],[190,1017],[195,1056],[216,1062],[207,1051],[216,1103],[224,1100],[226,1114],[254,1113],[239,1122],[255,1125],[264,1107],[261,1161],[274,1171]]},{"s":"ゴルフ","g":"女子","n":[[327,2144],[329,2198],[350,2240],[367,2203],[406,2195],[439,2200],[471,2181],[455,2196],[467,2164],[540,2231],[540,2221],[557,2238],[523,2247],[522,2263]]},{"s":"スキー","g":"女子","n":[[21,185],[34,183],[32,180],[24,175],[35,168],[32,163],[28,143],[45,153],[43,150],[42,136],[46,138],[44,140],[45,144],[33,159]]},{"s":"サッカー","g":"男子","n":[[612,5566],[704,5682],[699,5793],[789,5860],[878,5983],[938,5969],[1079,5984],[1174,6044],[1255,6015],[1200,5921],[1327,6392],[1383,6441],[1272,6607],[1327,6901]]},{"s":"フィールドホッケー","g":"女子","n":[[147,1746],[169,1755],[183,1782],[187,1730],[211,1770],[194,1777],[203,1778],[226,1747],[231,1788],[240,1763],[266,1874],[335,1904],[320,1920],[336,1964]]},{"s":"ゴルフ","g":"男子","n":[[319,2943],[312,2972],[353,3000],[380,3001],[382,2984],[388,2937],[401,2917],[402,2912],[408,2903],[480,2959],[484,2937],[505,2868],[486,2949],[474,2952]]},{"s":"フェンシング","g":"女子","n":[[19,388],[20,376],[26,386],[23,387],[31,394],[30,412],[36,416],[40,426],[42,433],[40,406],[48,477],[57,478],[58,446],[71,474]]},{"s":"フェンシング","g":"男子","n":[[17,390],[11,384],[18,396],[25,393],[27,398],[24,387],[25,400],[19,407],[23,376],[23,350],[26,397],[45,393],[37,407],[48,432]]},{"s":"水球","g":"男子","n":[[39,572],[43,581],[40,586],[38,566],[44,574],[56,581],[48,611],[49,603],[48,613],[62,614],[84,667],[92,692],[67,656],[77,714]]},{"s":"水球","g":"女子","n":[[37,697],[40,683],[38,680],[53,659],[48,650],[57,678],[52,729],[60,713],[66,722],[82,730],[88,785],[98,816],[75,778],[84,819]]},{"s":"バスケットボール","g":"女子","n":[[193,4957],[198,5016],[216,5019],[244,5072],[302,5092],[363,5085],[389,5059],[443,5079],[456,5052],[471,5068],[492,5271],[515,5065],[493,5048],[520,5153]]},{"s":"水泳","g":"男子","n":[[254,3821],[247,3873],[239,3901],[302,3888],[296,3781],[298,3854],[319,3763],[311,3771],[311,3757],[310,3708],[348,3826],[358,3821],[356,3790],[349,3940]]},{"s":"水泳","g":"女子","n":[[318,5484],[339,5538],[322,5520],[376,5477],[378,5532],[398,5643],[442,5780],[453,5765],[443,5755],[453,5718],[501,5886],[533,5863],[519,5874],[512,5858]]},{"s":"トライアスロン","g":"女子","n":[[null,null],[null,null],[null,null],[null,null],[null,null],[1,13],[3,19],[4,31],[6,52],[11,56],[13,73],[12,71],[15,106],[12,146]]},{"s":"バスケットボール","g":"男子","n":[[296,5327],[333,5394],[340,5512],[378,5520],[397,5549],[430,5544],[468,5537],[491,5523],[498,5549],[534,5485],[525,5617],[528,5516],[484,5607],[472,5769]]},{"s":"ビーチバレー","g":"女子","n":[[16,204],[24,391],[34,612],[40,709],[64,772],[72,897],[66,935],[81,1068],[67,1068],[76,1097],[75,1112],[84,1156],[93,1269],[96,1284]]},{"s":"陸上（屋外）","g":"女子","n":[[460,12605],[441,12843],[453,13199],[519,13310],[559,13324],[611,13647],[682,13413],[726,13511],[731,13649],[824,13679],[956,13672],[1030,13597],[986,14274],[1030,14593]]},{"s":"サッカー","g":"女子","n":[[437,8544],[427,8728],[427,8954],[450,9095],[495,9273],[570,9302],[619,9357],[667,9474],[692,9680],[678,9740],[786,10230],[749,10214],[667,10471],[746,10902]]},{"s":"クロスカントリー","g":"女子","n":[[234,6073],[220,6038],[205,6114],[236,6114],[238,6020],[268,6053],[316,5946],[320,5987],[316,5850],[324,5701],[382,5896],[407,5789],[412,6071],[421,6338]]},{"s":"ボート","g":"女子","n":[[155,5364],[141,5584],[165,5740],[210,5585],[213,5546],[210,5513],[266,5453],[280,5412],[272,5507],[253,4551],[297,5069],[336,5080],[344,5327],[350,5376]]},{"s":"バレーボール","g":"男子","n":[[19,447],[11,437],[22,456],[17,430],[16,416],[19,443],[20,433],[19,455],[30,446],[30,465],[39,526],[40,528],[34,537],[35,539]]},{"s":"陸上（屋外）","g":"男子","n":[[405,10936],[416,11049],[421,11420],[418,11281],[557,11271],[542,11237],[548,11115],[542,11228],[573,11355],[625,11508],[715,11387],[771,11399],[647,12174],[656,12400]]},{"s":"クロスカントリー","g":"男子","n":[[200,4804],[210,4793],[195,4839],[193,4931],[250,4888],[273,4885],[269,4872],[267,4920],[262,4957],[271,4811],[308,5032],[330,5023],[295,5195],[282,5354]]},{"s":"バレーボール","g":"女子","n":[[203,4943],[182,5044],[229,5205],[237,5249],[277,5315],[272,5424],[277,5460],[307,5567],[285,5572],[322,5639],[314,5910],[345,5791],[322,6036],[338,6454]]},{"s":"ライフル射撃","g":"男女","n":[[5,187],[6,191],[3,197],[4,199],[3,213],[2,209],[4,214],[4,223],[4,98],[3,189],[6,196],[9,187],[8,170],[8,161]]},{"s":"ボウリング","g":"女子","n":[[8,313],[9,287],[7,276],[5,299],[5,283],[10,306],[12,308],[11,325],[13,323],[7,316],[10,331],[14,322],[14,349],[15,360]]},{"s":"体操","g":"男子","n":[[9,317],[7,327],[5,348],[5,304],[2,304],[3,298],[4,320],[7,312],[12,294],[12,280],[12,250],[9,249],[7,259],[10,251]]},{"s":"ラクロス","g":"男子","n":[[71,2644],[73,2697],[81,2922],[77,2991],[99,3024],[121,3177],[117,3265],[115,3345],[112,3469],[121,3425],[120,3550],[133,3547],[120,3733],[125,3776]]},{"s":"体操","g":"女子","n":[[40,1021],[36,1073],[46,1086],[33,1069],[36,1041],[52,1067],[43,1102],[43,1088],[36,1087],[37,1171],[50,1243],[39,1245],[38,1255],[33,1266]]},{"s":"ラグビー","g":"女子","n":[[0,40],[0,37],[0,86],[4,133],[2,184],[3,172],[7,216],[9,225],[12,258],[5,249],[14,281],[12,380],[10,381],[9,389]]},{"s":"馬術","g":"女子","n":[[13,763],[8,721],[8,747],[12,776],[8,701],[10,683],[9,683],[10,706],[6,767],[8,745],[15,758],[9,745],[11,741],[11,756]]},{"s":"野球","g":"男子","n":[[70,10118],[72,10139],[88,10456],[90,10561],[81,10535],[93,10526],[87,10566],[121,10816],[128,10827],[159,11862],[156,11595],[157,11672],[148,12310],[164,12608]]},{"s":"ラクロス","g":"女子","n":[[25,2532],[31,2754],[26,2990],[36,3169],[40,3340],[41,3425],[47,3616],[41,3626],[64,3867],[68,4068],[65,4041],[69,4146],[67,4261],[53,4343]]},{"s":"アメフト","g":"男子","n":[[109,27157],[119,27222],[107,27920],[118,28091],[122,28593],[131,28357],[154,29029],[220,29317],[215,29234],[217,29460],[232,30706],[303,30722],[261,33355],[260,34939]]},{"s":"ソフトボール","g":"女子","n":[[52,5813],[53,5879],[53,6053],[65,6160],[41,6169],[36,6317],[29,6394],[35,6452],[39,6495],[44,6892],[55,6704],[52,6737],[54,6983],[39,6956]]},{"s":"レスリング","g":"男子","n":[[6,2299],[5,2369],[5,2415],[2,2400],[5,2374],[6,2352],[4,2303],[4,2339],[7,2404],[2,2355],[5,2499],[2,2509],[3,2537],[3,2622]]}];
+
+__lz("GEO");
+
+/* 日本・アジア（make_jpdata.py が生成。直接編集しない） */
+const ASIA={"years": ["2016-17", "2017-18", "2018-19", "2019-20", "2020-21", "2021-22"], "intl": [19517, 20632, 21047, 22403, 22850, 23994], "tot": [703, 779, 868, 950, 984, 1105], "c": [["日本", [113, 141, 162, 172, 204, 247], 155, 92], ["インド", [97, 98, 103, 117, 140, 179], 96, 83], ["タイ", [88, 96, 103, 113, 119, 132], 100, 32], ["台湾", [36, 51, 67, 82, 86, 101], 77, 24], ["中国", [97, 108, 122, 115, 99, 98], 75, 23], ["マレーシア", [38, 45, 50, 64, 68, 66], 36, 30], ["フィリピン", [31, 35, 44, 57, 53, 51], 37, 14], ["シンガポール", [48, 48, 40, 42, 39, 47], 36, 11], ["香港", [44, 52, 52, 52, 37, 42], 38, 4], ["インドネシア", [25, 23, 31, 31, 35, 35], 24, 11], ["韓国", [28, 23, 23, 27, 27, 33], 22, 11], ["カザフスタン", [13, 14, 15, 18, 20, 24], 18, 6]], "jp22": [["Women's Tennis", 55], ["Men's Soccer", 52], ["Men's Tennis", 48], ["Women's Soccer", 21], ["Men's Golf", 15], ["Women's Golf", 12], ["Men's Baseball", 8], ["Men's Track & Field", 8], ["Men's Basketball", 6], ["Women's Basketball", 6], ["Men's Swim & Dive", 4], ["Men's Cross Country", 3], ["Men's Football", 2], ["Women's Lacrosse", 2], ["Men's Ice Hockey", 1], ["Men's Water Polo", 1], ["Rifle (Co-ed)", 1], ["Women's Cross Country", 1], ["Women's Ice Hockey", 1], ["Women's Rowing", 1], ["Women's Swim & Dive", 1], ["Women's Track & Field", 1], ["Women's Volleyball", 1], ["Women's Softball", 1]], "jp17": [["Women's Tennis", 24], ["Men's Soccer", 19], ["Men's Tennis", 12], ["Men's Baseball", 9], ["Women's Golf", 9], ["Men's Golf", 6], ["Men's Basketball", 5], ["Men's Swim & Dive", 5], ["Men's Track & Field", 4], ["Women's Swim & Dive", 4], ["Men's Football", 3], ["Women's Cross Country", 3], ["Women's Soccer", 3], ["Women's Track & Field", 3], ["Men's Cross Country", 2], ["Women's Basketball", 2], ["Women's Volleyball", 2], ["Women's Lacrosse", 1], ["Women's Rowing", 1], ["Women's Softball", 1]], "as22": [["Women's Tennis", 245], ["Women's Golf", 204], ["Men's Tennis", 177], ["Men's Golf", 133], ["Men's Soccer", 101], ["Men's Swim & Dive", 38], ["Women's Swim & Dive", 35], ["Women's Soccer", 32], ["Men's Track & Field", 22], ["Women's Track & Field", 22]], "cs22": {"日本": [["Women's Tennis", 55], ["Men's Soccer", 52], ["Men's Tennis", 48], ["Women's Soccer", 21], ["Men's Golf", 15], ["Women's Golf", 12]], "シンガポール": [["Men's Golf", 6], ["Men's Track & Field", 5], ["Women's Swim & Dive", 5], ["Men's Swim & Dive", 4], ["Men's Tennis", 4], ["Women's Golf", 4]], "台湾": [["Women's Golf", 26], ["Women's Tennis", 24], ["Men's Tennis", 23], ["Men's Golf", 11], ["Men's Soccer", 5], ["Men's Basketball", 2]], "香港": [["Men's Tennis", 9], ["Men's Soccer", 5], ["Women's Swim & Dive", 5], ["Women's Fencing", 4], ["Women's Tennis", 4], ["Men's Swim & Dive", 3]], "中国": [["Women's Golf", 22], ["Women's Tennis", 21], ["Men's Golf", 15], ["Men's Swim & Dive", 5], ["Men's Tennis", 5], ["Women's Soccer", 5]], "マレーシア": [["Women's Golf", 24], ["Men's Golf", 15], ["Women's Tennis", 7], ["Men's Soccer", 7], ["Men's Swim & Dive", 5], ["Women's Swim & Dive", 4]], "タイ": [["Women's Golf", 65], ["Men's Golf", 31], ["Women's Tennis", 14], ["Men's Tennis", 9], ["Men's Swim & Dive", 2], ["Women's Swim & Dive", 2]], "フィリピン": [["Women's Golf", 15], ["Men's Golf", 11], ["Men's Tennis", 8], ["Men's Soccer", 5], ["Women's Tennis", 4], ["Men's Swim & Dive", 2]], "インドネシア": [["Women's Golf", 12], ["Men's Golf", 8], ["Women's Tennis", 8], ["Men's Tennis", 3], ["Women's Rowing", 1], ["Women's Track & Field", 1]], "韓国": [["Men's Soccer", 12], ["Men's Golf", 7], ["Women's Tennis", 4], ["Women's Swim & Dive", 3], ["Men's Swim & Dive", 2], ["Men's Track & Field", 1]], "インド": [["Women's Tennis", 78], ["Men's Tennis", 52], ["Women's Golf", 12], ["Men's Golf", 8], ["Women's Track & Field", 6], ["Men's Soccer", 6]], "カザフスタン": [["Women's Tennis", 13], ["Men's Tennis", 5], ["Men's Golf", 2], ["Women's Cross Country", 2], ["Women's Swim & Dive", 2], ["Men's Ice Hockey", 1]]}, "intl22": {"Men's Soccer": 3741, "Women's Tennis": 2361, "Men's Tennis": 2171, "Women's Track & Field": 1732, "Women's Soccer": 1680, "Men's Track & Field": 1396, "Men's Golf": 1149, "Men's Basketball": 1074, "Women's Golf": 1040, "Women's Swim & Dive": 982, "Women's Basketball": 947, "Men's Swim & Dive": 762, "Women's Cross Country": 722, "Men's Cross Country": 662, "Women's Volleyball": 624, "Men's Ice Hockey": 556, "Men's Football": 544, "Women's Field Hockey": 540, "Men's Lacrosse": 450, "Women's Rowing": 448, "Women's Ice Hockey": 364, "Men's Baseball": 344, "Women's Lacrosse": 184, "Women's Water Polo": 171, "Women's Softball": 152, "Men's Water Polo": 129, "Men's Volleyball": 99, "Women's Beach Volleyball": 97, "Women's Skiing": 72, "Women's Gymnastics": 64, "Women's Fencing": 61, "Men's Skiing": 60, "Men's Wrestling": 29, "Women's Bowling": 29, "Men's Fencing": 27, "Men's Gymnastics": 16, "Rifle (Co-ed)": 12}, "all22": {"Men's Football": 42748, "Men's Baseball": 18191, "Women's Track & Field": 17081, "Women's Soccer": 16758, "Men's Track & Field": 14619, "Women's Softball": 12168, "Men's Soccer": 10872, "Men's Basketball": 9826, "Women's Basketball": 9647, "Women's Volleyball": 9488, "Women's Cross Country": 7516, "Men's Cross Country": 6806, "Women's Swim & Dive": 6710, "Women's Lacrosse": 6362, "Men's Lacrosse": 5915, "Men's Golf": 4727, "Men's Swim & Dive": 4315, "Women's Tennis": 4158, "Men's Wrestling": 3809, "Women's Golf": 3575, "Men's Tennis": 3403, "Women's Rowing": 3051, "Women's Field Hockey": 2498, "Men's Ice Hockey": 1686, "Women's Gymnastics": 928, "Women's Ice Hockey": 924, "Women's Water Polo": 833, "Men's Volleyball": 820, "Women's Beach Volleyball": 769, "Women's Bowling": 601, "Men's Water Polo": 526, "Women's Fencing": 292, "Rifle (Co-ed)": 236, "Men's Fencing": 200, "Men's Gymnastics": 168, "Women's Skiing": 156, "Men's Skiing": 135}, "asT": 1123, "asAll": {"Women's Tennis": 245, "Women's Golf": 204, "Men's Tennis": 177, "Men's Golf": 133, "Men's Soccer": 101, "Men's Swim & Dive": 38, "Women's Swim & Dive": 35, "Women's Soccer": 32, "Men's Track & Field": 22, "Women's Track & Field": 22, "Men's Basketball": 14, "Women's Basketball": 13, "Men's Baseball": 12, "Women's Fencing": 11, "Women's Cross Country": 9, "Men's Cross Country": 7, "Women's Rowing": 7, "Women's Volleyball": 7, "Men's Fencing": 6, "Men's Football": 4, "Women's Lacrosse": 4, "Women's Ice Hockey": 3, "Women's Softball": 3, "Men's Volleyball": 3, "Men's Ice Hockey": 2, "Women's Bowling": 2, "Men's Water Polo": 1, "Rifle (Co-ed)": 1, "Women's Gymnastics": 1, "Men's Gymnastics": 1, "Women's Beach Volleyball": 1, "Women's Field Hockey": 1, "Men's Wrestling": 1}};
+const JSUM={"found": 479, "found_gone": 93, "found_unk": 2, "records": 384, "people": 384, "div": {"I": 218, "II": 106, "III": 60}, "sex": {"男子": 224, "女子": 160}, "route": [["直接", 226], ["短大経由", 105], ["他大学から", 47], ["日本の大学から", 6]], "sport": [["男子サッカー", 99], ["女子サッカー", 57], ["男子テニス", 53], ["女子テニス", 51], ["野球", 26], ["女子バレーボール", 16], ["男子陸上", 10], ["男子バスケットボール", 8], ["女子バスケットボール", 8], ["女子競泳", 7], ["女子ゴルフ", 6], ["女子陸上", 6], ["男子競泳", 5], ["男子レスリング", 5], ["男子ゴルフ", 4], ["男子アイスホッケー", 4], ["アメフト", 3], ["男子バレーボール", 3], ["フェンシング", 2], ["女子フラッグフットボール", 2], ["女子レスリング", 2], ["体操", 1], ["水球", 1], ["ソフトボール", 1], ["女子アイスホッケー", 1], ["女子ラクロス", 1], ["男子ラクロス", 1], ["馬術", 1]], "photo": 345, "cur": 384, "gone": 0, "unk": 0, "cur25": 5, "ach_ok": 249, "ach_hidden": 23, "nat": 59, "conf": [["Big 12", 18], ["ACC", 16], ["American", 16], ["Big Ten", 16], ["SEC", 13], ["America East", 10], ["Sun Belt", 9], ["UAC", 9], ["Mountain West", 9], ["A-10", 8], ["Southland", 8], ["Big West", 8]]};
+__lz("ATH");
+
+__lz("JGEO");
+__lz("JO");
+const PSI=[["Marshall University","","NCAA","WV",736.1,294.4,2,0],["Cowley County Community College","","短大","KS",479.3,342.5,1,0],["Iowa Western Community College","","短大","IA",501.4,246.1,1,0],["Monroe Community College","","短大","NY",799.2,175.1,2,0],["Monroe College","","短大","NY",870.7,211.9,1,0],["Northwest College","","短大","WY",293.4,152.8,2,0],["Juniata College","","NCAA","PA",803.7,234.8,1,0],["Murray State College","","短大","OK",485.4,407.5,1,0],["Marshalltown Community College","","短大","IA",549.8,228.6,1,0],["Bellevue University","","NAIA","NE",499.4,248.9,1,0],["Radford University","","NCAA","VA",773.6,318.4,1,0],["Barton College","","NCAA","NC",826.1,341.7,2,0],["Campbell University","","NCAA","NC",812.7,351.8,1,0],["Parkland College","","短大","IL",630.4,266.9,1,0],["Eastern Illinois University","","NCAA","IL",633.6,281.6,1,0],["Garden City Community College","","短大","KS",412.2,319.6,1,0],["Itawamba Community College","","短大","MS",639,400.7,1,0],["Felician University","","NCAA","NJ",867.4,212.7,1,0],["Phoenix College","","短大","AZ",197.1,399,1,0],["Otero College","","短大","CO",364.5,316.5,1,0],["The College of Idaho","","NAIA","ID",162.7,155.2,1,0],["Casper College","","短大","WY",327.5,201.2,1,0],["Angelina College","","短大","TX",522.5,474.4,1,0],["Dallas College","","短大","TX",483,440.8,1,0],["Gamba Osaka Academy","ガンバ大阪アカデミー","日本のクラブ","",187.1,374.2,1,1],["Kawasaki Frontale","川崎フロンターレ","日本のクラブ","",293.8,350.1,1,1],["University of Hawaii at Hilo","","NCAA","HI",326.4,585.3,1,0],["Eastern Florida State College","","短大","FL",804.3,520.6,1,0],["University of Central Arkansas","","NCAA","AR",563.2,386.8,2,0],["Indian Hills Community College","","短大","IA",559.2,250.2,1,0],["Wilmington University","","NCAA","DE",848.5,244.8,1,0],["Virginia Commonwealth University","","NCAA","VA",826.3,299.3,1,0],["University of Nebraska at Omaha","","NCAA","NE",497.9,246.4,1,0],["Arizona Western College","","短大","AZ",149.1,408.5,1,0],["University of Central Florida","","NCAA","FL",792.2,512.6,1,0],["Tyler Junior College","","短大","TX",511.7,450.6,1,0],["Campbellsville University","","NAIA","KY",687.9,325.5,1,0],["University of Memphis","","NCAA","TN",609.5,383.5,1,0],["Navarro College","","短大","TX",488.5,456.6,1,0],["Peninsula College","","短大","WA",84.8,31,1,0],["Salt Lake Community College","","短大","UT",227.3,237.1,1,0],["Valparaiso University","","NCAA","IN",649,234.7,1,0],["Butler Community College","","短大","KS",482.3,325.4,2,0],["University of the Pacific","","NCAA","CA",55,262.2,2,0],["Eastern Arizona College","","短大","AZ",238.2,420.2,1,0],["The University of Tennessee Southern","","NAIA","TN",662.5,377.4,1,0],["Clemson University","","NCAA","SC",740.9,380.3,1,0],["University of Miami","","NCAA","FL",821.1,573.7,2,0],["Baylor University","","NCAA","TX",476.4,468.5,1,0],["University of South Alabama","","NCAA","AL",650.1,481.8,1,0],["Hillsborough Community College","","短大","FL",769.6,531.2,1,0],["University of Louisville","","NCAA","KY",678.4,306.4,1,0],["University of Hawaii at Manoa","","NCAA","HI",267.8,549.4,2,0],["Southern Arkansas University Main Campus","","NCAA","AR",550.1,428.1,1,0],["Ventura College","","短大","CA",70.2,353.8,2,0],["Sendai University","仙台大学","日本の大学","",321.1,269.5,1,1],["Northeastern Junior College","","短大","CO",375.3,256,1,0],["Herkimer County Community College","","短大","NY",841.5,167.8,1,0],["Mid-America Christian University","","NAIA","OK",469.1,381.6,1,0],["Edmonds College","","短大","WA",99,41.8,1,0],["Pima Community College","","短大","AZ",214.9,431,1,0],["Cochise County Community College District","","短大","AZ",224.7,447.7,1,0],["Southwestern Oregon Community College","","短大","OR",41.3,129.3,1,0],["New Mexico Junior College","","短大","NM",361.9,435.9,1,0],["New Mexico Military Institute","","短大","NM",337.9,419,1,0],["The University of Texas at El Paso","","NCAA","TX",296.7,452.4,1,0],["Odessa College","","短大","TX",375.7,457.2,1,0],["Syracuse University","","NCAA","NY",823.3,171.7,1,0],["Central Wyoming College","","短大","WY",293.6,192.6,1,0],["College of Southern Idaho","","短大","ID",193.2,186.5,1,0],["San Diego State University","","NCAA","CA",101.7,396.5,1,0],["Cloud County Community College","","短大","KS",469.2,285.2,1,0],["Basketball Australia Centre of Excellence","","その他","",null,null,2,0],["Boston College","","NCAA","MA",907,168.1,1,0],["Yamanashi Gakuin University","山梨学院大学","日本の大学","",265,346,1,1],["Oklahoma State University-Main Campus","","NCAA","OK",478.6,364,1,0],["Kansas Wesleyan University","","NAIA","KS",469.9,302.2,1,0],["Lone Star Brahmas","","その他","TX",474.7,439.2,1,0],["University of Charleston","","NCAA","WV",750.6,294.3,1,0],["California State University-Dominguez Hills","","NCAA","CA",85.6,367.2,1,0],["Montgomery College","","短大","MD",824.5,263.4,2,0],["Canada College","","短大","CA",35.4,269.4,1,0],["Saginaw Valley State University","","NCAA","MI",694.6,182.5,1,0],["Academy of Art University","","NCAA","CA",35.2,261.2,1,0],["Iowa Lakes Community College","","短大","IA",517.1,197.4,1,0],["Emory & Henry University","","NCAA","VA",752.2,330.2,1,0],["Aoyama Gakuin University","青山学院大学","日本の大学","",293.8,346,1,1],["Ritsumeikan Asia Pacific University","立命館アジア太平洋大学","日本の大学","",84.3,419.7,2,1],["Community College of Baltimore County","","短大","MD",834.9,255.4,1,0],["Lincoln Memorial University","","NCAA","TN",720.1,339.2,1,0],["Colorado State University Pueblo","","NCAA","CO",347,307.2,1,0],["Winthrop University","","NCAA","SC",772.9,369.4,1,0],["University of the Cumberlands","","NAIA","KY",710.7,336.7,1,0],["The University of Texas at Tyler","","NCAA","TX",512.2,451.1,1,0],["St Petersburg College","","短大","FL",766.5,535.4,2,0],["Kinjo Gakuin University","金城学院大学","日本の大学","",222.6,361.1,2,1],["University of North Carolina at Charlotte","","NCAA","NC",777.1,360.3,2,0],["Barton County Community College","","短大","KS",449.9,311.1,1,0],["Los Angeles Mission College","","短大","CA",85,356.5,1,0],["Western Colorado University","","NCAA","CO",306.6,297.5,1,0],["University of South Carolina-Lancaster","","短大","SC",778.1,373.3,1,0],["Tacoma Community College","","短大","WA",92.5,53.3,1,0],["Grand Canyon University","","NCAA","AZ",196.5,398.1,1,0],["Sussex County Community College","","短大","NJ",855.4,210.7,1,0],["Meiji University","明治大学","日本の大学","",295.1,345.1,1,1],["Mt Hood Community College","","短大","OR",83.7,91.5,1,0],["North Arkansas College","","短大","AR",550.8,361,1,0],["Kansai University","関西大学","日本の大学","",187.1,374.2,1,1],["Concordia University-Chicago","","NCAA","IL",635.2,225.9,1,0],["Ellsworth Community College","","短大","IA",543.4,216.8,1,0],["Allen County Community College","","短大","KS",508.7,322.5,1,0],["Georgia Southwestern State University","","NCAA","GA",722.9,443.1,1,0],["Southern Nazarene University","","NCAA","OK",468.2,377.8,1,0],["Colby Community College","","短大","KS",410.3,287.2,1,0],["Cuesta College","","短大","CA",49.1,323.4,1,0],["Northern Essex Community College","","短大","MA",906.2,157.4,1,0],["Iowa Central Community College","","短大","IA",527.9,218,1,0],["Washburn University","","NCAA","KS",503.2,297.4,1,0],["Prince George Spruce Kings","","その他","",null,null,2,0],["Lane Community College","","短大","OR",64.4,121.6,1,0],["Austin Peay State University","","NCAA","TN",653.9,347.6,1,0],["Mount Marty University","","NAIA","SD",474.7,209.4,1,0],["Carolina University","","NAIA","NC",782.8,341.2,1,0],["Clackamas Community College","","短大","OR",79.8,94.9,1,0],["Middlebury College","","NCAA","VT",865.6,139.3,1,0],["Ontario Hockey Academy","","その他","",835.9,122.7,2,0]];
+__lz("TRK");
+
+const JPREF=[["東京都",118],["神奈川県",45],["大阪府",26],["埼玉県",25],["兵庫県",21],["千葉県",21],["愛知県",11],["京都府",10],["奈良県",7],["福岡県",7],["静岡県",7],["岡山県",6],["群馬県",6],["滋賀県",6],["沖縄県",6],["広島県",5],["岐阜県",4],["北海道",4],["福島県",4],["大分県",3],["佐賀県",3],["長野県",3],["鳥取県",3],["宮城県",2],["和歌山県",2],["岩手県",2],["香川県",2],["栃木県",2],["三重県",2],["鹿児島県",1],["熊本県",1],["高知県",1],["青森県",1],["山口県",1],["島根県",1],["愛媛県",1],["新潟県",1],["秋田県",1],["石川県",1]];
+const STX={};
+
+__lz("TMX");
+__lz("SCHX");
+const COACH_SHEET={w:120,h:150,cols:10,rows:4};
+
+const CONFX={"I|Big 12":{"full":"Big 12 Conference","url":"https://big12sports.com/","region":"米国中南部・西部（テキサス、カンザス、アリゾナ、ユタ等）","members":16,"note":"D1のなかでも予算・競技規模が大きい「パワー4」カンファレンスの一つ"},"I|ACC":{"full":"Atlantic Coast Conference","url":"https://theacc.com/","region":"米国東海岸（ノースカロライナ、バージニア等）＋カリフォルニア・テキサス","members":18,"note":"D1のなかでも予算・競技規模が大きい「パワー4」カンファレンスの一つ"},"I|Big East":{"full":"Big East Conference","url":"https://www.bigeast.com/","region":"米国北東部・中西部","members":11},"I|American":{"full":"American Conference","url":"https://theamerican.org/","region":"米国南部（テキサス、フロリダ等）・東部","members":13,"note":"2025年に American Athletic Conference から American Conference に名称変更（サイト表記は American Conference）"},"I|America East":{"full":"America East Conference","url":"https://americaeast.com/","region":"米国北東部（ニューイングランド・ニューヨーク等）","members":9},"I|Big South":{"full":"Big South Conference","url":"https://bigsouthsports.com/","region":"米国南東部（サウスカロライナ、ノースカロライナ、バージニア）","members":9},"I|Sun Belt":{"full":"Sun Belt Conference","url":"https://sunbeltsports.org/","region":"米国南東部・南部","members":14},"I|A-10":{"full":"Atlantic 10 Conference","url":"https://atlantic10.com/","region":"米国東部（ペンシルベニア、バージニア、ニューヨーク等）＋中西部","members":14},"I|OVC":{"full":"Ohio Valley Conference","url":"https://ovcsports.com/","region":"米国中西部・南部（イリノイ、ミズーリ、テネシー等）","members":9},"I|Southland":{"full":"Southland Conference","url":"https://www.southland.org/","region":"米国南部（テキサス、ルイジアナ）","members":12},"I|WCC":{"full":"West Coast Conference","url":"https://wccsports.com/","region":"米国西部（主にカリフォルニア）","members":10},"I|Summit":{"full":"The Summit League","url":"https://thesummitleague.org/","region":"米国中西部（ダコタ両州、ネブラスカ等）","members":8},"I|UAC":{"full":"United Athletic Conference","url":"https://uacsports.com/","region":"米国南部（テキサス、アーカンソー、テネシー等）","members":7},"I|C-USA":{"full":"Conference USA","url":"https://conferenceusa.com/","region":"米国南部・東部ほか広域","members":10},"I|ASUN":{"full":"ASUN Conference","url":"https://asunsports.org/","region":"米国南東部（主にフロリダ）","members":8},"I|Horizon":{"full":"Horizon League","url":"https://horizonleague.org/","region":"米国中西部（オハイオ、ミシガン、ウィスコンシン等）","members":12},"I|CAA":{"full":"Coastal Athletic Association","url":"https://caasports.com/","region":"米国東海岸（ノースカロライナ、バージニア、ニューヨーク等）","members":13},"I|MAAC":{"full":"Metro Conference","url":"https://themetro.org/","region":"米国北東部（ニューヨーク、コネチカット、ニュージャージー等）","members":13,"note":"旧称 Metro Atlantic Athletic Conference（MAAC）。maacsports.com は themetro.org に転送され、サイトは「Metro Conference」と表記"},"I|Ivy":{"full":"The Ivy League","url":"https://ivyleague.com/","region":"米国北東部","members":8},"I|MVC":{"full":"Missouri Valley Conference","url":"https://mvc-sports.com/","region":"米国中西部（イリノイ、インディアナ、アイオワ等）","members":11},"I|SEC":{"full":"Southeastern Conference","url":"https://www.secsports.com/","region":"米国南東部・南部","members":16,"note":"D1のなかでも予算・競技規模が大きい「パワー4」カンファレンスの一つ"},"I|Big Ten":{"full":"Big Ten Conference","url":"https://bigten.org/","region":"米国中西部・北東部＋西海岸","members":18,"note":"D1のなかでも予算・競技規模が大きい「パワー4」カンファレンスの一つ"},"I|Mountain West":{"full":"Mountain West Conference","url":"https://themw.com/","region":"米国西部（ネバダ、カリフォルニア、ハワイ等）","members":10},"I|Pac-12":{"full":"Pac-12 Conference","url":"https://pac-12.com/","region":"米国西部（ワシントン、オレゴン、カリフォルニア等）＋テキサス","members":9,"note":"2024年の大量脱退後、2026-27年度から新加盟校を迎えて再編された"},"I|Big West":{"full":"Big West Conference","url":"https://bigwest.org/","region":"米国西部（主にカリフォルニア）","members":12},"I|SoCon":{"full":"Southern Conference","url":"https://soconsports.com/","region":"米国南東部（サウスカロライナ、テネシー、ノースカロライナ等）","members":11},"I|Big Sky":{"full":"Big Sky Conference","url":"https://bigskyconf.com/","region":"米国西部・山岳部（モンタナ、アイダホ、ユタ等）","members":11},"I|SWAC":{"full":"Southwestern Athletic Conference","url":"https://swac.org/","region":"米国南部（ミシシッピ、アラバマ、ルイジアナ、テキサス等）","members":12,"note":"加盟校はすべて歴史的黒人大学（HBCU）"},"I|MAC":{"full":"Mid-American Conference","url":"https://getsomemaction.com/","region":"米国中西部（オハイオ、ミシガン等）","members":12},"I|NEC":{"full":"Northeast Conference","url":"https://necsports.com/","region":"米国北東部（ニューヨーク、コネチカット等）","members":9},"II|MEC":{"full":"Mountain East Conference","url":"https://mountaineast.org/","region":"米国東部（主にウェストバージニア）","members":12},"II|MIAA":{"full":"Mid-America Intercollegiate Athletics Association","url":"https://themiaa.com/","region":"米国中部（カンザス、ミズーリ、オクラホマ等）","members":14},"II|CCAA":{"full":"California Collegiate Athletic Association","url":"https://goccaa.org/","region":"米国西部（カリフォルニア）","members":15},"II|PacWest":{"full":"Pacific West Conference","url":"https://thepacwest.com/","region":"米国西部（カリフォルニア、ハワイ）","members":10},"II|SAC":{"full":"South Atlantic Conference","url":"https://thesac.com/","region":"米国南東部（サウスカロライナ、テネシー、ノースカロライナ、バージニア）","members":12},"II|GLVC":{"full":"Great Lakes Valley Conference","url":"https://glvcsports.com/","region":"米国中西部（ミズーリ、イリノイ等）","members":15},"II|NSIC":{"full":"Northern Sun Intercollegiate Conference","url":"https://northernsun.org/","region":"米国中西部北部（ミネソタ、ダコタ両州等）","members":16},"II|RMAC":{"full":"Rocky Mountain Athletic Conference","url":"https://rmacsports.org/","region":"米国山岳部（主にコロラド）","members":15},"II|Gulf South":{"full":"Gulf South Conference","url":"https://gscsports.org/","region":"米国南東部（アラバマ、テネシー、ミシシッピ、ジョージア）","members":11},"II|Lone Star":{"full":"Lone Star Conference","url":"https://lonestarconference.org/","region":"米国南部（主にテキサス）＋ニューメキシコ・オクラホマ","members":18},"II|Sunshine State":{"full":"Sunshine State Conference","url":"https://sunshinestateconference.com/","region":"米国南東部（フロリダ）","members":11},"II|Peach Belt":{"full":"Peach Belt Conference","url":"https://peachbeltconference.org/","region":"米国南東部（ジョージア、サウスカロライナ、フロリダ）","members":11},"II|CACC":{"full":"Central Atlantic Collegiate Conference","url":"https://caccathletics.org/","region":"米国北東部・中部大西洋岸（ペンシルベニア、ニュージャージー等）","members":11},"II|ECC":{"full":"East Coast Conference","url":"https://eccsports.org/","region":"米国北東部（主にニューヨーク）","members":9},"II|GLIAC":{"full":"Great Lakes Intercollegiate Athletic Conference","url":"https://gliac.org/","region":"米国中西部（主にミシガン）","members":11},"II|Carolinas":{"full":"Conference Carolinas","url":"https://conferencecarolinas.com/","region":"米国南東部（ノースカロライナ、サウスカロライナ、ジョージア等）","members":16},"II|GAC":{"full":"Great American Conference","url":"https://greatamericanconference.com/","region":"米国南部（アーカンソー、オクラホマ）","members":12},"II|NEC":{"full":"Northeast Conference","url":"https://necsports.com/","region":"米国北東部（ニューヨーク、コネチカット等）","members":9,"note":"Northeast ConferenceはNCAAディビジョンIのカンファレンス"},"II|PSAC":{"full":"Pennsylvania State Athletic Conference","url":"https://psacsports.org/","region":"米国東部（主にペンシルベニア）","members":17},"II|G-MAC":{"full":"Great Midwest Athletic Conference","url":"https://greatmidwestsports.com/","region":"米国中西部（主にオハイオ）","members":13},"II|NE10":{"full":"Northeast-10 Conference","url":"https://northeast10.org/","region":"米国北東部（ニューイングランド・ニューヨーク）","members":10},"II|SIAC":{"full":"Southern Intercollegiate Athletic Conference","url":"https://thesiac.com/","region":"米国南東部（ジョージア、アラバマ等）","members":15,"note":"加盟校の多くが歴史的黒人大学（HBCU）"},"II|GNAC":{"full":"Great Northwest Athletic Conference","url":"https://gnacsports.com/","region":"米国北西部（ワシントン、アラスカ等）＋カナダ","members":10,"note":"カナダのサイモンフレーザー大学が加盟"},"III|Midwest":{"full":"Midwest Conference","url":"https://midwestconference.org/","region":"米国中西部（イリノイ、ウィスコンシン、アイオワ）","members":10},"III|NEWMAC":{"full":"New England Women's and Men's Athletic Conference","url":"https://newmacsports.com/","region":"米国北東部（主にマサチューセッツ）","members":12},"III|A-R-C":{"full":"American Rivers Conference","url":"https://rollrivers.com/","region":"米国中西部（主にアイオワ）","members":8},"III|Centennial":{"full":"Centennial Conference","url":"https://centennial.org/","region":"米国中部大西洋岸（ペンシルベニア、メリーランド）","members":12},"III|NWC":{"full":"Northwest Conference","url":"https://nwcsports.com/","region":"米国北西部（オレゴン、ワシントン）","members":9},"III|Liberty":{"full":"Liberty League","url":"https://libertyleagueathletics.com/","region":"米国北東部（ニューヨーク州）","members":12},"III|NESCAC":{"full":"New England Small College Athletic Conference","url":"https://nescac.com/","region":"米国北東部（ニューイングランド・ニューヨーク）","members":11},"III|SCAC":{"full":"Southern Collegiate Athletic Conference","url":"https://scacsports.com/","region":"米国南部（テキサス、アーカンソー、ルイジアナ）＋コロラド","members":10},"III|SLIAC":{"full":"St. Louis Intercollegiate Athletic Conference","url":"https://sliac.org/","region":"米国中西部・南部（ミズーリ、イリノイ等）","members":9},"III|Skyline":{"full":"Skyline Conference","url":"https://skylineconference.org/","region":"米国北東部（ニューヨーク州）","members":12},"III|UMAC":{"full":"Upper Midwest Athletic Conference","url":"https://umacathletics.com/","region":"米国中西部北部（ミネソタ、ウィスコンシン）","members":7},"III|SCIAC":{"full":"Southern California Intercollegiate Athletic Conference","url":"https://thesciac.org/","region":"米国西部（南カリフォルニア）","members":10},"III|MAC Commonwealth":{"full":"Middle Atlantic Conference (MAC Commonwealth)","url":"https://gomacsports.com/","region":"米国中部大西洋岸（ペンシルベニア、メリーランド等）","members":9,"note":"Middle Atlantic Conference内の部門の一つ（ほかに MAC Freedom がある）"},"III|UAA":{"full":"University Athletic Association","url":"https://uaasports.info/","region":"米国各地の大都市（全国に分散）","members":8},"III|MIAC":{"full":"Minnesota Intercollegiate Athletic Conference","url":"https://miacathletics.com/","region":"米国中西部北部（ミネソタ）","members":13},"III|CCIW":{"full":"College Conference of Illinois & Wisconsin","url":"https://cciw.org/","region":"米国中西部（イリノイ、ウィスコンシン）","members":9},"III|NCAC":{"full":"North Coast Athletic Conference","url":"https://northcoast.org/","region":"米国中西部（主にオハイオ）＋インディアナ","members":9},"III|Empire 8":{"full":"Empire 8 Athletic Conference","url":"https://empire8.com/","region":"米国北東部（ニューヨーク州）","members":12},"III|Michigan Intercollegiate Athletic Association":{"full":"Michigan Intercollegiate Athletic Association","url":"https://miaa.org/","region":"米国中西部（ミシガン、インディアナ）","members":9},"III|NACC":{"full":"Northern Athletics Collegiate Conference","url":"https://naccsports.org/","region":"米国中西部（イリノイ、ウィスコンシン）","members":13},"III|PAC":{"full":"Presidents' Athletic Conference","url":"https://pacathletics.org/","region":"米国東部（ペンシルベニア西部、オハイオ、ウェストバージニア）","members":13}};
+
+const QX={};
+
+__lz("ORGX");
+
+/* v4：種目別ページと地図（v4/make_v4data.py が生成。直接編集しない） */
+const YRS4=["2016-17", "2017-18", "2018-19", "2019-20", "2020-21", "2021-22"];
+__lz("SP4");
+const CT4={"AFGHANISTAN":["アフガニスタン",932.3,187.6,"AFG"],"ALAND ISLANDS":["オーランド諸島",769.6,107.1,"FIN"],"ALBANIA":["アルバニア",803.8,166.9,"ALB"],"ALGERIA":["アルジェリア",772.7,209.3,"DZA"],"ANDORRA":["アンドラ",754.6,161,null],"ANGOLA":["アンゴラ",822.2,335.5,"AGO"],"ANGUILLA":["アンギラ",600,238.7,null],"ANTIGUA & BARBUDA":["アンティグア・バーブーダ",603.6,242.3,null],"ARGENTINA":["アルゼンチン",593.2,403.7,"ARG"],"ARMENIA":["アルメニア",866.6,167.5,"ARM"],"ARUBA":["アルバ",582,256.8,null],"AUSTRALIA":["オーストラリア",163.1,373.6,"AUS"],"AUSTRIA":["オーストリア",778.9,145.3,"AUT"],"AZERBAIJAN":["アゼルバイジャン",872.8,167.7,"AZE"],"BAHAMAS":["バハマ",560.8,212.5,"BHS"],"BAHRAIN":["バーレーン",900.8,213.5,null],"BANGLADESH":["バングラデシュ",44.6,219.5,"BGD"],"BARBADOS":["バルバドス",610.4,254.7,null],"BELARUS":["ベラルーシ",802.1,126,"BLR"],"BELGIUM":["ベルギー",751.3,135.2,"BEL"],"BELIZE":["ベリーズ",530.6,241.9,"BLZ"],"BENIN":["ベナン",780.1,263.8,"BEN"],"BERMUDA":["バミューダ",592.1,193.5,null],"BOLIVIA":["ボリビア",596.1,349.8,"BOL"],"BOSNIA-HERZEGOVINA":["ボスニア・ヘルツェゴビナ",793.1,156.6,"BIH"],"BOTSWANA":["ボツワナ",833.7,367.2,"BWA"],"BRAZIL":["ブラジル",637.8,335.2,"BRA"],"BRITISH VIRGIN ISLANDS":["英領バージン諸島",595.8,238,null],"BRUNEI":["ブルネイ",100.4,282.5,"BRN"],"BULGARIA":["ブルガリア",813.9,161,"BGR"],"BURKINA FASO":["ブルキナファソ",769.2,256.4,"BFA"],"BURUNDI":["ブルンジ",857.1,307.3,"BDI"],"CAMBODIA":["カンボジア",75.6,256.4,"KHM"],"CAMEROON":["カメルーン",809,282.1,"CMR"],"CANADA":["カナダ",495.7,106.7,"CAN"],"CAPE VERDE":["カーボベルデ",707.9,248.6,null],"CAYMAN ISLANDS":["ケイマン諸島",550.7,235.2,null],"CENTRAL AFRICAN REPUBLIC":["中央アフリカ共和国",831.7,274.5,"CAF"],"CHAD":["チャド",822.8,248.5,"TCD"],"CHILE":["チリ",570.8,418.5,"CHL"],"COLOMBIA":["コロンビア",573.7,286,"COL"],"COMMONWEALTH OF DOMINICA":["ドミニカ国",605.1,247.6,null],"CONGO, THE DEMOCRATIC REPUBLIC OF THE":["コンゴ民主共和国",839.9,305.9,"COD"],"COSTA RICA":["コスタリカ",543.6,264.7,"CRI"],"CROATIA":["クロアチア",787.1,150.7,"HRV"],"CUBA":["キューバ",559.3,228.7,"CUB"],"CYPRUS":["キプロス",844.6,185.2,"CYP"],"CZECH REPUBLIC":["チェコ",778.2,138,"CZE"],"DEMOCRATIC YEMEN":["イエメン",901.1,247.3,"YEM"],"DENMARK":["デンマーク",752.8,119.5,"DNK"],"DOMINICAN REPUBLIC":["ドミニカ共和国",579.3,235.8,"DOM"],"EAST TIMOR":["東ティモール",132.4,324.7,"TLS"],"ECUADOR":["エクアドル",560,300.7,"ECU"],"EGYPT":["エジプト",844.4,213.2,"EGY"],"EL SALVADOR":["エルサルバドル",530.3,253.1,"SLV"],"ERITREA":["エリトリア",875.9,246.4,"ERI"],"ESTONIA":["エストニア",786.2,111.4,"EST"],"ETHIOPIA":["エチオピア",881.3,271.1,"ETH"],"FALKLAND ISLANDS":["フォークランド諸島",598.5,460.7,"FLK"],"FIJI":["フィジー",277.8,353.5,"FJI"],"FINLAND":["フィンランド",779.4,98.3,"FIN"],"FRANCE":["フランス",751.8,147.9,"FRA"],"FRENCH GUIANA":["仏領ギアナ",628.8,284.2,null],"FRENCH POLYNESIA":["仏領ポリネシア",366.1,353,null],"GABON":["ガボン",807.5,298.1,"GAB"],"GAMBIA":["ガンビア",731.7,253.3,"GMB"],"GEORGIA":["ジョージア",861.5,163.1,"GEO"],"GERMANY":["ドイツ",762.7,134.7,"DEU"],"GHANA":["ガーナ",771.4,272.1,"GHA"],"GIBRALTAR":["ジブラルタル",743.9,181.3,null],"GREECE":["ギリシャ",809.5,170.6,"GRC"],"GRENADA":["グレナダ",604.7,258.1,null],"GUADELOUPE":["グアドループ",604.4,244.9,null],"GUATEMALA":["グアテマラ",525.9,249,"GTM"],"GUERNSEY":["ガーンジー",735.5,139.3,null],"GUINEA":["ギニア",746.2,262.9,"GIN"],"GUYANA":["ガイアナ",612.8,280.4,"GUY"],"HAITI":["ハイチ",575.1,235.3,"HTI"],"HONDURAS":["ホンジュラス",535.7,249.6,"HND"],"HONG KONG":["香港",108.4,225.5,null],"HUNGARY":["ハンガリー",792.6,146.7,"HUN"],"ICELAND":["アイスランド",676.3,94,"ISL"],"INDIA":["インド",981.3,224.4,"IND"],"INDONESIA":["インドネシア",65.2,299.7,"IDN"],"IRAN":["イラン",905,194,"IRN"],"IRAQ":["イラク",873.3,191,"IRQ"],"IRELAND":["アイルランド",718,128.2,"IRL"],"ISLE OF MAN":["マン島",723.9,124.7,null],"ISRAEL":["イスラエル",854,198,"ISR"],"ITALY":["イタリア",775.5,154,"ITA"],"IVORY COAST (COTE D'IVOIRE)":["コートジボワール",759,272.7,"CIV"],"JAMAICA":["ジャマイカ",561.4,238.9,"JAM"],"JAPAN":["日本",186.7,181.3,"JPN"],"JERSEY":["ジャージー",736.9,140.1,null],"JORDAN":["ヨルダン",858.1,198.4,"JOR"],"KAZAKHSTAN":["カザフスタン",908.7,140.6,"KAZ"],"KENYA":["ケニア",879.2,295,"KEN"],"KOSOVO":["コソボ",803,160.8,"KOS"],"KUWAIT":["クウェート",888.5,202.8,"KWT"],"KYRGYZSTAN":["キルギス",939.4,163.7,"KGZ"],"LAO PEOPLE'S DEMOCRATIC REPUBLIC":["ラオス",74.6,234.8,"LAO"],"LATVIA":["ラトビア",788.7,116.3,"LVA"],"LEBANON":["レバノン",853.1,187.7,"LBN"],"LESOTHO":["レソト",838.1,390.8,"LSO"],"LIBERIA":["リベリア",748.5,276.2,"LBR"],"LIBYA":["リビア",813.6,211.7,"LBY"],"LIECHTENSTEIN":["リヒテンシュタイン",768.3,146.4,null],"LITHUANIA":["リトアニア",789.4,122.1,"LTU"],"LUXEMBOURG":["ルクセンブルク",756,138.5,"LUX"],"MACAU":["マカオ",106.6,225.9,null],"MACEDONIA":["北マケドニア",806.6,163.9,"MKD"],"MADAGASCAR":["マダガスカル",896.9,356,"MDG"],"MALAWI":["マラウイ",864.4,339.3,"MWI"],"MALAYSIA":["マレーシア",98.2,288.7,"MYS"],"MALI":["マリ",765,237.1,"MLI"],"MALTA":["マルタ",795,181.9,null],"MARTINIQUE":["マルティニーク",606.1,250.1,null],"MAURITIUS":["モーリシャス",924.9,361.5,null],"MEXICO":["メキシコ",493.9,220.4,"MEX"],"MICRONESIA":["ミクロネシア連邦",220.7,274.7,null],"MONACO":["モナコ",767.8,157.2,null],"MONTENEGRO":["モンテネグロ",798.4,160.1,"MNE"],"MOROCCO":["モロッコ",743,195.7,"MAR"],"MOZAMBIQUE":["モザンビーク",875.6,341.1,"MOZ"],"MYANMAR":["ミャンマー",58.3,227.9,"MMR"],"NAMIBIA":["ナミビア",815.7,362.3,"NAM"],"NEPAL":["ネパール",33.4,206.4,"NPL"],"NETHERLANDS - HOLLAND":["オランダ",750.4,131.1,"NLD"],"NETHERLANDS ANTILLES":["オランダ領アンティル",584.9,258,null],"NEW CALEDONIA":["ニューカレドニア",244.4,363.8,"NCL"],"NEW ZEALAND":["ニュージーランド",278.5,423.6,"NZL"],"NICARAGUA":["ニカラグア",540.8,256.4,"NIC"],"NIGER":["ニジェール",796.9,241.1,"NER"],"NIGERIA":["ナイジェリア",794.4,266.7,"NGA"],"NORWAY":["ノルウェー",744.4,103.8,"NOR"],"OMAN":["オマーン",922.7,226.2,"OMN"],"PAKISTAN":["パキスタン",944.6,203.1,"PAK"],"PALESTINIAN TERRITORIES":["パレスチナ",853.8,194.7,"PSX"],"PANAMA":["パナマ",553.8,268.9,"PAN"],"PAPUA NEW GUINEA":["パプアニューギニア",181.2,314.8,"PNG"],"PARAGUAY":["パラグアイ",607.2,365.8,"PRY"],"PEOPLE'S REPUBLIC OF CHINA":["中国",98.7,192.9,"CHN"],"PERU":["ペルー",573.9,338,"PER"],"PHILIPPINES":["フィリピン",124,261.1,"PHL"],"POLAND":["ポーランド",784.4,131.5,"POL"],"PORTUGAL":["ポルトガル",733.1,170.2,"PRT"],"QATAR":["カタール",903.2,216.2,"QAT"],"REPUBLIC OF MOLDOVA":["モルドバ",814.2,145.6,"MDA"],"REUNION":["レユニオン",918.8,364,null],"ROMANIA":["ルーマニア",808.4,150.9,"ROU"],"RUSSIA":["ロシア",830.1,112.8,"RUS"],"RWANDA":["ルワンダ",857.7,302.7,"RWA"],"SAINT BARTHELEMY":["サン・バルテルミー",600.7,239.7,null],"SAINT LUCIA":["セントルシア",606.3,252.4,null],"SAINT MARTIN":["サン・マルタン",600.1,239.1,null],"SAMOA":["サモア",303.5,340.5,null],"SAUDI ARABIA":["サウジアラビア",887.3,220.8,"SAU"],"SCOTLAND":["スコットランド",721.3,118,"GBR"],"SENEGAL":["セネガル",731.9,248.5,"SEN"],"SERBIA":["セルビア",800.4,155.7,"SRB"],"SEYCHELLES":["セーシェル",927.1,311.6,null],"SIERRA LEONE":["シエラレオネ",741.8,269.3,"SLE"],"SINGAPORE":["シンガポール",70.6,292.4,null],"SLOVAKIA":["スロバキア",789,141.5,"SVK"],"SLOVENIA":["スロベニア",783.1,149.9,"SVN"],"SOLOMON ISLANDS":["ソロモン諸島",223.6,322.2,"SLB"],"SOUTH AFRICA":["南アフリカ",825.8,391.5,"ZAF"],"SOUTH KOREA":["韓国",160.5,180.5,"KOR"],"SPAIN":["スペイン",744.8,168.7,"ESP"],"SRI LANKA":["スリランカ",8.3,272.6,"LKA"],"ST. KITTS AND NEVIS":["セントクリストファー・ネービス",600.9,241.4,null],"ST. VINCENT & THE GRENADINES":["セントビンセント・グレナディーン",605.8,254.5,null],"SUDAN":["スーダン",851,244.7,"SDN"],"SURINAME":["スリナム",621.1,283.5,"SUR"],"SWEDEN":["スウェーデン",755.6,91,"SWE"],"SWITZERLAND":["スイス",763.8,147.8,"CHE"],"SYRIAN ARAB REPUBLIC":["シリア",857.9,184.9,"SYR"],"TAIWAN":["台湾",127.5,221.3,"TWN"],"TANZANIA, UNITED REPUBLIC OF":["タンザニア",870.2,317,"TZA"],"THAILAND":["タイ",67.8,247.5,"THA"],"TIMOR-LESTE":["東ティモール",132.4,324.7,"TLS"],"TONGA":["トンガ",297.6,364.2,null],"TRINIDAD & TOBAGO":["トリニダード・トバゴ",606.1,262.7,"TTO"],"TUNISIA":["チュニジア",783.5,189.1,"TUN"],"TURKEY":["トルコ",842.2,171.1,"TUR"],"TURKMENISTAN":["トルクメニスタン",902.8,169.5,"TKM"],"TURKS & CAICOS ISLANDS":["タークス・カイコス諸島",575.8,227.6,null],"UGANDA":["ウガンダ",865.5,290.4,"UGA"],"UKRAINE":["ウクライナ",818.9,138.5,"UKR"],"UNITED ARAB EMIRATES":["アラブ首長国連邦",914,221.9,"ARE"],"UNITED KINGDOM":["イギリス",729.4,124.2,"GBR"],"URUGUAY":["ウルグアイ",614.8,401.9,"URY"],"UZBEKISTAN":["ウズベキスタン",912.9,163.6,"UZB"],"VANUATU":["バヌアツ",246.8,345.6,"VUT"],"VENEZUELA":["ベネズエラ",597.1,273.8,"VEN"],"VIETNAM":["ベトナム",84.2,227.5,"VNM"],"YEMEN":["イエメン",896.8,247.9,"YEM"],"YUGOSLAVIA":["旧ユーゴスラビア",799.9,156.3,null],"ZAMBIA":["ザンビア",844.1,343.4,"ZMB"],"ZIMBABWE":["ジンバブエ",851.3,357,"ZWE"]};
+__lz("GW");
+__lz("GU");
+__lz("SCH");
+const ASCH={"78":"128","76":"128","77":"128","691":"768","145":"193","484":"490","725":"87","751":"169","127":"164","175":"229","625":"690","437":"458","400":"404","466":"471","107":"14","108":"14","381":"368","380":"368","379":"368","461":"469","462":"469","94":"1320","93":"1320","430":"456","429":"456","698":"792","699":"792","386":"388","362":"340","150":"201","153":"201","152":"201","151":"201","244":"2743","585":"631","238":"2707","237":"2707","445":"464","7":"1004","373":"355","607":"669","512":"52","239":"2711","707":"797","716":"810","17":"1014","18":"1014","28":"1068","477":"482","479":"482","478":"482","m_yutahata":"275","327":"302","759":"365","195":"235","213":"257","356":"334","51":"110","52":"110","593":"657","270":"28","81":"128","146":"193","486":"490","487":"490","406":"404","405":"404","403":"404","401":"404","402":"404","404":"404","590":"651","210":"254","211":"254","389":"388","602":"664","667":"740","452":"465","460":"466","609":"670","610":"670","653":"731","498":"508","538":"551","740":"99","741":"99","42":"109","164":"202","9":"1004","182":"231","183":"231","345":"316","346":"316","441":"459","605":"667","606":"667","442":"460","595":"659","631":"7","423":"433","516":"522","629":"694","628":"694","336":"306","503":"509","511":"518","300":"301","342":"312","271":"28","122":"157","353":"328","692":"768","758":"255","34":"107","643":"719","636":"706","635":"706","475":"48","603":"664","198":"236","453":"465","582":"626","681":"754","680":"754","500":"508","499":"508","586":"631","13":"101","15":"101","14":"101","421":"43","106":"1395","481":"487","709":"797","148":"198","537":"550","695":"774","427":"454","515":"522","626":"694","526":"539","420":"418","520":"529","282":"29","568":"603","467":"471","639":"716","666":"740","260":"277","261":"277","470":"474","215":"26172","480":"487","279":"28600","718":"817","411":"406","580":"625","535":"550","236":"270","337":"310","171":"222","525":"539","630":"698","563":"596","564":"596","254":"277","256":"277","255":"277","455":"466","749":"1356","20":"102","706":"797","348":"327","79":"128","490":"497","581":"626","8":"1004","616":"678","349":"327","761":"255","623":"688","622":"688","128":"164","592":"651","110":"14","418":"418","351":"328","417":"415","57":"112","539":"554","627":"694","33":"107","377":"367","574":"610","573":"610","760":"365","682":"756","611":"671","638":"716","748":"1356","202":"244","615":"674","752":"107","245":"2743","367":"346","527":"539","341":"311","131":"173","281":"29","502":"509","514":"522","552":"575","633":"702","308":"30136","31":"107","476":"482","463":"47","22":"1028","23":"1028","335":"shawnee","729":"9011","292":"30054","293":"30054","294":"30054","730":"92","739":"98","0":"100","1":"100","311":"30147","233":"2697","232":"2697","234":"2697","89":"13028","3":"1001","2":"1001","4":"1001","70":"1257","374":"356","424":"435","332":"30267","120":"155","242":"2720","19":"1015","97":"1334","205":"24639","58":"11276","189":"23157","92":"1318","544":"560","561":"591","727":"8875","315":"30152","414":"408","203":"246","134":"174","36":"1076","16":"1013","733":"9630","734":"9630","274":"2814","273":"2814","312":"30147","313":"30147","5":"1001","115":"1462","572":"608","124":"159","325":"30193","371":"35","39":"1079","735":"9630","11":"1009","275":"2814","314":"30147","235":"2697","72":"1257","492":"499","298":"30093","287":"30013","35":"1071","91":"1314","409":"405","408":"405","333":"30267","243":"2720","483":"49","192":"233","545":"560","75":"12799","224":"2696","226":"2696","225":"2696","73":"1266","722":"8577","316":"30153","296":"30090","113":"1439","375":"356","251":"2759","250":"2759","177":"230","165":"20576","125":"159","201":"241","249":"2755","648":"728","317":"30153","188":"23121","190":"23157","62":"1156","227":"2696","413":"407","324":"30191","49":"1098","366":"345","330":"30260","68":"1240","304":"30125","562":"591","309":"30138","112":"1433","64":"12","305":"30127","323":"30179","221":"264","613":"673","118":"150","119":"150","675":"750","676":"750","200":"239","48":"1094","553":"580","647":"727","686":"764","179":"23008","541":"555","385":"382","219":"264","218":"264","359":"337","674":"750","620":"686","696":"780","714":"804","533":"549","69":"1254","217":"264","85":"1297","570":"607","102":"137","178":"23008","363":"341","222":"266","129":"166","621":"686","697":"780","370":"348","685":"760","288":"30031","360":"337","365":"344","142":"185","199":"239","555":"581","756":"449","755":"449","473":"479","65":"120","289":"30035","138":"177","443":"461","395":"4","320":"30160","557":"582","426":"45","252":"276","637":"713","684":"760","358":"337","63":"1179","143":"19","678":"750","754":"449"};
+const SCHN={"7":"Alabama State University","14":"University at Albany","29":"University of Arizona","28":"Arizona State University","43":"Austin Peay State University","47":"Ball State University","52":"Bellarmine University","87":"Butler University","101":"California State University, Northridge","102":"California State University, Sacramento","107":"University of California, Berkeley","109":"University of California, Irvine","110":"University of California, Los Angeles","112":"University of California, San Diego","1004":"University of Central Arkansas","128":"University of Central Florida","1014":"College of Charleston (South Carolina)","48":"Charleston Southern University","157":"University of Colorado Boulder","164":"University of Connecticut","169":"Creighton University","173":"Davidson College","193":"Duke University","198":"East Tennessee State University","201":"Eastern Illinois University","202":"Eastern Kentucky University","1068":"Elon University","222":"Fairleigh Dickinson University, Metropolitan Campus","235":"University of Florida","229":"Florida Atlantic University","231":"Florida International University","236":"Fordham University","244":"Furman University","257":"University of Georgia","255":"Georgia Institute of Technology","254":"Georgia State University","270":"Hampton University","275":"Harvard University","277":"University of Hawaii, Manoa","302":"University of Illinois Chicago","301":"University of Illinois Urbana-Champaign","2743":"University of the Incarnate Word","306":"Indiana University, Bloomington","310":"Iona University","312":"University of Iowa","311":"Iowa State University","316":"Jacksonville University","328":"University of Kansas","327":"Kansas State University","334":"University of Kentucky","340":"La Salle University","346":"Lamar University","355":"Liberty University","30136":"Lindenwood University","28600":"Lipscomb University","99":"Long Beach State University","365":"Louisiana State University","671":"University of Louisiana at Lafayette","367":"University of Louisville","388":"Marshall University","368":"University of Massachusetts Lowell","404":"University of Memphis","406":"Mercer University","408":"Mercyhurst University","415":"University of Miami (Florida)","418":"University of Michigan","433":"University of Mississippi","669":"Missouri State University","2707":"University of Missouri-Kansas City","454":"Murray State University","464":"University of Nebraska at Omaha","465":"University of Nevada, Las Vegas","466":"University of Nevada, Reno","469":"University of New Hampshire","471":"New Jersey Institute of Technology","474":"LSU New Orleans","482":"Niagara University","487":"University of North Alabama","456":"University of North Carolina Asheville","490":"North Carolina State University","460":"University of North Carolina Wilmington","458":"The University of North Carolina at Charlotte","459":"The University of North Carolina at Greensboro","2711":"University of North Florida","497":"University of North Texas","508":"Northwestern State University","509":"Northwestern University","518":"The Ohio State University","522":"University of Oklahoma","529":"University of Oregon","539":"Pennsylvania State University","551":"University of Portland","550":"Portland State University","1320":"Presbyterian College","554":"Princeton University","575":"University of Richmond","625":"Samford University","626":"San Diego State University","631":"Santa Clara University","1356":"Seattle University","651":"University of South Florida","657":"University of Southern California","659":"Southern Illinois University at Carbondale","664":"The University of Southern Mississippi","667":"Southern Utah University","596":"St. Bonaventure University","603":"St. John's University (New York)","610":"Saint Mary's College of California","674":"Stanford University","678":"Stetson University","688":"Syracuse University","1395":"Tarleton State University","690":"Temple University","694":"University of Tennessee, Knoxville","26172":"Texas A&M University-Corpus Christi","702":"University of Texas at Arlington","698":"Texas Christian University","670":"Texas State University","706":"University of Texas at San Antonio","716":"Troy University","719":"The University of Tulsa","731":"Utah State University","740":"Virginia Commonwealth University","756":"University of Washington","754":"Washington State University","768":"West Virginia University","774":"Western Michigan University","792":"Winthrop University","797":"University of Wisconsin-Milwaukee","810":"Wright State University","817":"Youngstown State University","12":"University of Alaska Fairbanks","13028":"Anderson University (South Carolina)","35":"Ashland University","30093":"Auburn University at Montgomery","49":"Barry University","92":"California State University, Dominguez Hills","98":"California State University, East Bay","100":"California State University, Los Angeles","1001":"Catawba College","1009":"University of Central Oklahoma","1013":"University of Charleston (West Virginia)","8875":"Chowan University","1015":"Christian Brothers University","20576":"Clayton State University","155":"Colorado School of Mines","2720":"Colorado State University Pueblo","159":"Columbus State University","1028":"Concord University","174":"Davis & Elkins College","30193":"Emmanuel University (Georgia)","1071":"Emporia State University","1076":"Fairmont State University","23157":"Felician University","1079":"University of Findlay","230":"Florida Institute of Technology","233":"Florida Southern College","9011":"Fort Hays State University","241":"Franklin Pierce University","30147":"Fresno Pacific University","246":"Gannon University","1098":"Glenville State University","2697":"University of Hawaii at Hilo","2696":"Hawaii Pacific University","30267":"University of Jamestown","345":"Lake Superior State University","30013":"Lee University","356":"Lincoln University (Missouri)","30138":"McKendree University","405":"Menlo College","407":"Mercy University","1240":"Minnesota State University Moorhead","30125":"Minot State University","435":"Missouri University of Science and Technology","1156":"University of Nebraska at Kearney","8577":"New Mexico Highlands University","1257":"Newberry College","30054":"Newman University","1266":"Northern State University","24639":"Nova Southeastern University","30179":"Oklahoma Christian University","1314":"Pittsburg State University","1318":"Post University","560":"Queens College (New York)","591":"Saginaw Valley State University","30127":"Simon Fraser University","11276":"University of South Carolina Aiken","30152":"Southern Nazarene University","2755":"Southwest Baptist University","30191":"Spring Hill College","1334":"St. Edward's University","608":"Saint Leo University","30090":"Texas A&M International University","499":"Truman State University","30153":"Union University","728":"Upper Iowa University","23121":"University of Texas at Dallas","2814":"Washburn University","1433":"Wayne State College (Nebraska)","1439":"West Virginia State University","9630":"West Virginia Wesleyan College","2759":"Western Colorado University","30260":"Westmont College","12799":"Wheeling University","1462":"Wingate University","4":"Adrian College","19":"Allegheny College","45":"Babson College","120":"Carroll University (Wisconsin)","137":"University of Chicago","150":"Coe College","166":"Cornell College","30035":"Crown College (Minnesota)","177":"DePauw University","185":"Dickinson College","239":"Franklin & Marshall College","1094":"George Fox University","264":"Grinnell College","266":"Gustavus Adolphus College","276":"Haverford College","30160":"Houghton University","337":"Knox College","341":"University of La Verne","344":"Lake Forest College","348":"Lawrence University","1179":"Linfield University","382":"Manhattanville University","449":"Mount Holyoke College","461":"Nazareth University","1254":"Neumann University","479":"New York University","30031":"University of Northwestern-St. Paul","23008":"University of the Ozarks (Arkansas)","1297":"Pacific Lutheran University","549":"Pomona-Pitzer Colleges","555":"Principia College","581":"University of Rochester","580":"Rochester Institute of Technology","582":"Rockford University","673":"Springfield College","607":"St. Lawrence University","686":"Swarthmore College","713":"Trinity College (Connecticut)","727":"Union College (New York)","750":"Wartburg College","760":"Wellesley College","764":"Wesleyan University (Connecticut)","780":"Whitman College","804":"University of Wisconsin-Superior"};
+
+/* ニュース・これから変わる規則・更新履歴（定期チェックのタスクが書き足す。asof は最後に確認した日）
+ 根拠：research/v5/news.md・news.json（2026-12-05） */
+const NEWS={asof:"2026-12-30",
+items:[
+ {date:"2026-12-29",title:"ホワイトハウス、大学スポーツ法案の署名式を1月4日に開く予定と明らかに（まだ未成立）",sum:"留学生20%までの上限が入った大学スポーツ法案（S.4668）に、大統領が1月4日（米国時間）にホワイトハウスの式典で署名する予定だと、ホワイトハウスが明らかにしました（12月29日、AP通信）。12月27日の時点では、記者の話として伝えられていた日付です。署名すれば、法案は成立します。留学生の上限が始まるのは2029-30年度からです。浪人や入学の遅れがなければ、いまの高1が入学する年度にあたります。先に入学した人も、2029-30年度に大学にいれば、数に入る可能性があります。12月30日朝（日本時間）の時点では、まだ署名していません。",cat:"legislation",div:["D1","D2","D3","NAIA"],src:"AP通信（ESPN 掲載、2026年12月29日）",url:"https://www.espn.com/college-sports/story/_/id/50912697/protect-college-sports-act-signed-law-monday",status:"verified-news",eff:"成立すれば2029年7月1日発効（2029-30年度から）",at:{"b-outlook":"注目したいポイント"},pages:["b-now","b-outlook","b-timeline"]},
+ {date:"2026-12-28",title:"NCAAのD1理事会、大学スポーツ法案の成立に備えて最初の決定。いま在籍している選手は、これまでの資格も使える",sum:"いま米国の大学にいる選手に関わる話です。これから入学する人は、NCAAがすでに決めた5年のルールのままです。NCAAのD1理事会は12月28日、大学スポーツ法案（S.4668）の成立に備えて、当面の扱いを決めました。①これまでの規則（5年のうち4シーズン）で出場してきた在籍中の選手は、成立したあとも、その資格を使い切るまで出られます。②2022年秋に入学した選手は、4シーズンを終えていても、成立したあと、成績などの条件を満たし、チームの登録人数に空きがあれば、この年度の残りの試合に出られます。③アメリカンフットボールは、2026-27年度だけ、転校の届け出ができる期間を1月4日から2月8日までにのばします。NCAAは、法案は1月上旬に成立する見込みとしています。まだ成立していません。",cat:"eligibility",div:["D1"],src:"NCAA（2026年12月28日）",url:"https://www.ncaa.org/news/di-board-of-directors-takes-first-steps-toward-implementing-pcsa/",status:"verified-primary",eff:"①②は法案が成立したとき",at:{"g-elig":"5年の時計"},pages:["g-elig","b-now"]},
+ {date:"2026-12-27",title:"大学スポーツ法案への署名は、1月4日にホワイトハウスで行う見込み（報道。まだ未成立）",sum:"留学生20%までの上限が入った大学スポーツ法案（S.4668）に、大統領が1月4日にホワイトハウスで署名する見込みだと、12月27日に報じられました。前は、1月1日にアメフトの試合会場で署名するという見方もありました。1月4日は確定した日ではなく、変わることもあります。いまの議会は1月3日までですが、そのあとでも、法案が届いてから10日以内（日曜を除く）なら署名できます。12月30日朝（日本時間）の時点で、まだ署名の記録はなく、成立していません。成立しても、20%上限が始まるのは2029-30年度からです。（追記：12月29日、ホワイトハウスが1月4日の署名式の予定を明らかにしました。上の12月29日の記事を参照。）",cat:"legislation",div:["D1","D2","D3","NAIA"],src:"Awful Announcing（2026年12月27日。Yahoo Sports の記者の話）",url:"https://awfulannouncing.com/college-football/donald-trump-not-expected-protect-college-sports-act.html",status:"verified-news",at:{"b-outlook":"注目したいポイント"},pages:["b-now","b-outlook","b-timeline"]},
+ {date:"2026-12-27",title:"20%上限、法案を支持した議員が「1月中、遅くとも3月までに見直したい」。NCAAの会長も変更に期待（報道）",sum:"大学スポーツ法案（S.4668）を支持した上院のクーンズ議員は、留学生20%までの上限を早く見直したいと話しました。チームごとの20%ではなく「大学の全チームを合わせて30%まで」とする案や、上限そのものをなくす案を挙げています（Front Office Sports の取材を、College Hockey Insider が紹介）。NCAAのベーカー会長は、上限はNCAAが求めたものではなく、2029年に始まるまでに見直される可能性があると期待を示しました（12月26日、The Boston Globe）。どちらも本人の考えで、上限を変えることが決まったわけではありません。変えるには、別の法律が必要です。",cat:"legislation",div:["D1","D2","D3","NAIA"],src:"College Hockey Insider（2026年12月27日。The Boston Globe のベーカー会長の記事も紹介）",url:"https://www.collegehockeyinsider.com/p/college-hockey-coaches-continue-to",status:"verified-news",at:{"b-outlook":"注目したいポイント"},pages:["b-outlook","b-now"]},
+ {date:"2026-12-24",title:"20%上限、NHLも次の議会に変更を求める考え。大学テニスの団体は反対の声明（報道）",sum:"大学スポーツ法案（S.4668）に入った留学生20%までの上限について、北米プロアイスホッケーリーグ（NHL）が、2027年1月に始まる次の議会に、適切な変更を求めていくと声明を出したと、12月24日に報じられました。大学テニスの団体（ITA）は、テニス部そのものをなくす大学が出るおそれがあるとして反対しています。2022年にD1に入学したテニスの1年生では、男子の64%、女子の61%が留学生でした（NCAAの集計）。いま在籍している選手を数から外す定めはない、とも報じています。上限を変えるかどうかも、ほかの種目がどうなるかも、決まっていません。法案は大統領の署名待ちで、12月30日朝（日本時間）の時点では、まだ成立していません。",cat:"legislation",div:["D1","D2","D3","NAIA"],sp:["m-tennis","w-tennis","m-icehockey","w-icehockey"],src:"The Dallas Morning News（Jefferson City News Tribune 掲載、2026年12月24日）",url:"https://www.newstribune.com/news/2026/dec/24/protect-college-sports-act-hangs-one-group-of/",status:"verified-news",at:{"b-outlook":"注目したいポイント"},pages:["b-outlook","b-now","d-rookies"]},
+ {date:"2026-12-24",title:"20%上限、成立したあとに見直す動き。法案をまとめた議員が「少なくともアイスホッケーは直す」（報道）",sum:"大学スポーツ法案（S.4668）に入った留学生20%までの上限について、与野党の議員が見直しに前向きだと、CNNが12月24日に報じました。法案をまとめた上院のクルーズ議員は、少なくともアイスホッケーについては直すと述べ、来年に話し合うとしています。アイスホッケーには留学生が多く、上限で大きな影響を受けるチームがあるためです。どう直すか、ほかの種目も対象になるかは決まっていません。法案は、12月30日朝（日本時間）の時点で、まだ署名されていません。",cat:"legislation",div:["D1","D2","D3","NAIA"],src:"CNN（Yahoo Sports 掲載、2026年12月24日）",url:"https://sports.yahoo.com/college-sports/articles/restriction-international-athletes-sending-shock-150021068.html",status:"verified-news",at:{"b-outlook":"注目したいポイント"},pages:["b-outlook","b-now"]},
+ {date:"2026-12-24",title:"20%上限入りの大学スポーツ法案（S.4668）、大統領に送る確定版の本文が公開（まだ未成立）",sum:"上院と下院が可決した法案の、確定版の本文が公開されました。第128条に、各チームの留学生を公式ロスターの20%まで（10人未満のチームは1人まで）とし、2029年7月1日に発効する定めがあります。対象は連邦の学生支援（Title IV）に参加する大学で、NCAAの大学だけに限る定めはなく、NAIAの大学や短大にも当てはまる書き方です。外国のオリンピック・パラリンピック委員会から、競技のための支援を受けた人は、米国籍や永住権があっても数に入ります。すでに在籍している選手を数から外す定めは見当たりません。",cat:"legislation",div:["D1","D2","D3","NAIA"],src:"米政府出版局（S. 4668 Enrolled Bill）",url:"https://www.govinfo.gov/content/pkg/BILLS-119s4668enr/html/BILLS-119s4668enr.htm",status:"verified-primary",eff:"成立すれば2029年7月1日発効（2029-30年度から）",at:{"b-outlook":"もし20%上限ができたら"},pages:["b-outlook","b-now","d-cap"]},
+ {date:"2026-12-23",title:"NCAA、大学スポーツ法案が成立したあとの扱いを説明。転校・5年の出場期間・入学前の試合の3点",sum:"NCAAは、大学スポーツ法案（S.4668）に大統領が署名したあとの扱いを説明しました。①転校：署名のあとの最初の転校を、出場資格を失わない「1回目」に数えます。法案では、4年制大学どうしの2回目の転校をすると、ヘッドコーチの退任などの例外を除き、次の1年は試合に出られません。②5年の出場期間：D1・D2が対象で、D3には当てはまりません。③入学前の試合：バスケットボールは、19歳の誕生日か大学へのフルタイム入学の、早いほうより前に出た試合を理由に、プロとは扱われません。ほかの種目にも広げる案を、D1が2027年1月12〜13日に審議します。NCAAの規則の改正は、2月初めと4月に分けて行い、5月初めに臨時の総会をオンラインで開く見込みです。①〜③の法案の定めは、本文（第112条・第113条）でも確かめました。法案は、まだ成立していません。",cat:"eligibility",div:["D1","D2","D3"],src:"Collegiate Water Polo Association（NCAA提供の文章を掲載、2026年12月23日）",url:"https://collegiatewaterpolo.org/national-collegiate-athletic-association-releases-additional-clarification-information-for-protect-college-sports-act/",status:"verified-news",eff:"法案が成立したとき",at:{"g-transfer":"法案が成立すると","g-elig":"アマチュア資格"},pages:["g-elig","g-transfer","u-rules"]},
+ {date:"2026-12-22",title:"NCAA、大学スポーツ法案が成立すれば、裁判中の選手の多くが5シーズン目に出場できると大学に通知（報道）",sum:"NCAAは12月22日、大学スポーツ法案（S.4668）が成立すると、出場資格を裁判で争っている選手の多くが5シーズン目に出場できるようになる、と大学に文書で伝えました。法案も、D1・D2の出場期間を5年と定めています（第113条。大学へのフルタイム入学か、19歳の誕生日のあとの年度の始まりの、早いほうから数えます）。エージェントとの契約などでプロとみなされる選手は、別の手続きが要る場合があります。いまの選手の話です。これから入学する人には、NCAAがすでに決めた、同じ5年の数え方が当てはまります。法案は、大統領の署名待ちです。",cat:"eligibility",div:["D1"],src:"ESPN（2026年12月22日）",url:"https://www.espn.com/college-sports/story/_/id/50862393/ncaa-says-pcsa-clears-disputed-athletes-play-fifth-year",status:"verified-news",eff:"法案が成立したとき",pages:["g-elig","me-years"]},
+ {date:"2026-12-20",title:"米上院、20%上限入りの大学スポーツ法案（S.4668の修正版）を71対27で可決。議会を通過し、大統領の署名待ち（まだ未成立）",sum:"12月20日未明（米東部時間。日本時間では同じ日の午後）、上院は討論打ち切りを71対27で可決し、続けて下院の修正に同意する動議を71対27で可決しました。これで上院と下院が同じ中身の法案を可決し、法案は大統領に送られます。大統領が署名すると成立し、各チームの留学生を公式ロスターの20%まで（2029-30年度から）とする定めも入ります。12月30日朝（日本時間）の時点で、大統領はまだ署名していません。議会の公式データ（12月29日午後、日本時間の更新分）には、法案が大統領に届いた記録はまだありません。ホワイトハウスは、1月4日（米国時間）に署名式を開く予定だと明らかにしました（上の12月29日の記事）。",cat:"legislation",div:["D1","D2","D3","NAIA"],src:"米上院 記者席の本会議の記録（2026年12月19日〜20日）／ESPN・Yahoo Sports（2026年12月20日）",url:"https://www.dailypress.senate.gov/saturday-december-19-2026/",status:"verified-primary",eff:"成立すれば2029年7月1日発効（2029-30年度から）",pages:["b-now","b-timeline","b-outlook"]},
+ {date:"2026-12-19",title:"上院、20%上限入りの大学スポーツ法案（S.4668の修正版）は12月19日午後（米東部時間）の時点でまだ採決されず。先に並ぶ人事の討論は12月20日朝（米東部時間。日本時間の同日夜）まで（まだ未成立）",sum:"12月18日夜（米東部時間）、上院は、先に並んでいた人事103件の一括審議で討論打ち切りを51対44で可決しました。その討論の時間は12月20日午前8時（米東部時間。日本時間では同じ日の午後10時）に切れ、この法案の討論打ち切りの採決はその後に並んでいます。12月19日午後1時半（米東部時間）ごろまでの上院の記録に、この法案の採決はありません。報道では、上院は週末に採決する見込みとされています。上院が可決し、大統領が署名するまで成立しません。（追記：12月20日未明（米東部時間）、上院は71対27で可決しました。上の12月20日の記事を参照。）",cat:"legislation",div:["D1","D2","D3","NAIA"],src:"米上院 記者席の本会議の記録（2026年12月18日・19日）／WVVA（2026年12月18日）",url:"https://www.dailypress.senate.gov/saturday-december-19-2026/",status:"verified-primary",eff:"成立すれば2029年7月1日発効（2029-30年度から）",pages:["b-now","b-timeline","b-outlook"]},
+ {date:"2026-12-18",title:"上院、20%上限入りの大学スポーツ法案（S.4668の修正版）の「討論打ち切り」の採決ができる状態に。12月18日夕方の時点で未採決（まだ未成立）",sum:"12月16日に申し立てた討論打ち切り（クローチャー）は、12月18日に採決できる状態になりました。ただし上院の本会議の記録では、判事の人事など4件の後、5番目に並んでいます。12月18日午後5時（米東部時間）ごろまでに、上院はこの法案の採決をしていません。報道によると、上院の多数党の院内総務は、全会一致の合意がなければ、週末まで日程が埋まっていると述べています。上院が可決し、大統領が署名するまで成立しません。（追記：12月20日未明（米東部時間）、上院は71対27で可決しました。上の12月20日の記事を参照。）",cat:"legislation",div:["D1","D2","D3","NAIA"],src:"米上院 記者席の本会議の記録（2026年12月17日・18日）／CQ-Roll Call（2026年12月17日）",url:"https://www.dailypress.senate.gov/friday-december-18-2026/",status:"verified-primary",eff:"成立すれば2029年7月1日発効（2029-30年度から）",pages:["b-now","b-timeline","b-outlook"]},
+ {date:"2026-12-16",title:"米上院、20%上限入りの大学スポーツ法案（S.4668の修正版）で討論打ち切りを申し立て（まだ未成立）",sum:"12月16日深夜（米東部時間）、上院の多数党の院内総務が、下院が可決した修正版に同意する動議を取り上げ、ほかの修正を出せないようにしたうえで、討論を打ち切る手続き（クローチャー）を申し立てました。討論を打ち切るには、上院議員100人のうち60人以上の賛成が必要です。12月18日朝（日本時間）の時点で採決の日時は決まっておらず、農業法案などの採決が先に控えています。上院が可決し、大統領が署名するまで成立しません。（追記：12月20日未明（米東部時間）、上院は71対27で可決しました。上の12月20日の記事を参照。）",cat:"legislation",div:["D1","D2","D3","NAIA"],src:"米上院 記者席の本会議の記録（2026年12月16日・17日）",url:"https://www.dailypress.senate.gov/wednesday-december-16-2026/",status:"verified-primary",eff:"成立すれば2029年7月1日発効（2029-30年度から）",pages:["b-now","b-timeline","b-outlook"]},
+ {date:"2026-12-15",title:"米下院、留学生20%上限を加えた大学スポーツ法案（S.4668の修正版）を218対205で可決（まだ未成立）",sum:"12月15日夜（米東部時間）、下院は修正版の法案を218対205で可決しました（共和党の21人が反対、民主党の26人が賛成）。修正案#63の本文では、各代表チームの公式ロスターのうち、米国籍でも永住者でもない選手を20%まで（10人未満のチームは1人まで）とし、2029年7月1日に発効、2029-30年度から当てはめます。収益分配の上限の開始を2028年1月1日に遅らせる、コーチの違約金に上限を設ける、といった変更も含みます。中身が変わったため、上院がもう一度可決し、大統領が署名するまで成立しません。12月17日朝（日本時間）の時点で、上院の採決の日程は決まっていません。",cat:"legislation",div:["D1","D2","D3","NAIA"],src:"米下院 採決の記録（Roll Call 364）／修正案#63の本文（下院議事運営委員会）／ESPN・AP（2026年12月15日）",url:"https://clerk.house.gov/Votes/2026364",status:"verified-primary",eff:"成立すれば2029年7月1日発効（2029-30年度から）",pages:["b-now","b-timeline","b-outlook"]},
+ {date:"2026-12-15",title:"20%上限の入った大学スポーツ法案、下院で採決の段階に（まだ未成立。審議の進め方を213対211で可決）",sum:"12月14日に議事運営委員会が決めた新しいルール（H.Res.1698）が、本会議で213対211の僅差で可決されました（その前の手続きの採決は212対211）。このルールにより、TEAM USA Act（各チームの留学生を20%まで）を加える修正案#63が採択扱いとなり、修正版の法案そのものの採決に進みます。法案本体の採決は同じ日の夜に予定されていると報じられましたが、（追記：同じ日の夜、法案は218対205で可決されました。上の12月15日の記事を参照。）上院がもう一度可決し、大統領が署名するまでは成立しません。",cat:"legislation",div:["D1","D2","D3","NAIA"],src:"米下院 共和党クロークルーム（本会議の記録、Roll no. 360・361）／Yahoo Sports（2026年12月15日）",url:"https://repcloakroom.house.gov/floor/tuesday-december-15th-2026/",status:"verified-primary",eff:"成立すれば2029-30年度から（TEAM USA Act の定め）",pages:["b-now","b-timeline","b-outlook"]},
+ {date:"2026-12-14",title:"下院の議事運営委員会、20%上限（TEAM USA Act）を加えた大学スポーツ法案を本会議へ",sum:"12月10日の否決を受けて委員会がもう一度開かれ、新しい審議のルールを8対4で決めました。同時に採択扱いとなるウォルバーグ議員の修正案（#63）の要約には「TEAM USA Act を加える」とあり、各チームの留学生を20%までとする内容が入っています（のちに修正案の本文で確認）。収益分配の上限の開始を2028年1月1日に遅らせる、コーチの違約金に上限を設ける、といった変更も含みます。本会議の採決は12月15日の見込みと報じられています。下院で中身が変わるため、成立には上院がもう一度可決する必要があります。",cat:"legislation",div:["D1","D2","D3","NAIA"],src:"米下院 議事運営委員会／CQ-Roll Call（2026年12月14日）",url:"https://rules.house.gov/bill/119/s-4668",status:"verified-primary",eff:"成立すれば2029-30年度から（TEAM USA Act の定め）",pages:["b-now","b-timeline","b-outlook"]},
+ {date:"2026-12-10",title:"米下院、大学スポーツ法案（S.4668）の審議のルールを205対220で否決",sum:"上院を通った法案を修正なしで審議するためのルール（H.Res.1692）が、本会議で否決されました。共和党の12人が反対に回りました。法案そのものの採決には進んでいません。ホワイトハウスは同じ日、早期の可決を支持する声明を出していました。",cat:"legislation",div:["D1","D2","D3"],src:"米下院 議事運営委員会（採決の記録）／Front Office Sports",url:"https://rules.house.gov/bill/119/s-4668",status:"verified-primary",pages:["b-now","b-timeline"]},
+ {date:"2026-12-04",title:"米下院、上院の大学スポーツ法案（S.4668）を修正なしで採決する方針と報道",sum:"下院の共和党指導部は、上院を通過した Protect College Sports Act を、12月7日の週に修正なしで採決する方針だと報じられました（関係者の話。正式な発表はまだありません）。この場合、留学生を各チーム20%までとする修正案#18は採決されない見込みです。",cat:"legislation",div:["D1","D2","D3"],src:"Bloomberg Government・CQ-Roll Call（2026年12月4日）",url:"https://rollcall.com/2026/12/04/college-sports-bill-enters-red-zone-with-house-vote-scheduled-next-week",status:"verified-news",pages:["b-now"]},
+ {date:"2026-12-03",title:"D3：年齢ベースの5年ルールなど、2027年1月の総会で審議",sum:"D3の総会の議案に、年齢ベースの出場期間（2027-3。19歳の基準を外す修正案2027-3-1つき）と、入学前のエージェント契約を認める案（2027-4）が載りました。D3の学長会議は、2027-3には賛否を示さず、運営の組織に回して検討を続けるよう勧めています。",cat:"rule-proposed",div:["D3"],src:"NCAA「2027 Division III Official Notice」",url:"https://ncaaorg.s3.amazonaws.com/governance/d3/legislation/2027/2027D3Gov_OfficialNotice.pdf",status:"verified-primary",eff:"採択されれば2027-28年度の新入生から",pages:["me-years","g-div"]},
+ {date:"2026-12-03",title:"D3：入学を遅らせて試合に出た場合の「1年間の在籍」の罰を廃止",sum:"猶予期間のあとに組織的な試合に出ると、12か月ごとに1シーズン失う規則は残ります。そのうえで課されていた、さらに1年間の在籍の義務がなくなります（運営評議会がすでに採択し、すぐに適用。1月の総会で追認）。",cat:"rule-adopted",div:["D3"],src:"NCAA「2027 Division III Official Notice」付録C",url:"https://ncaaorg.s3.amazonaws.com/governance/d3/legislation/2027/2027D3Gov_OfficialNotice.pdf",status:"verified-primary",eff:"すぐに適用",pages:["me-years"]},
+ {date:"2026-11-25",title:"留学生20%上限の修正案#18、下院の議事運営委員会に提出",sum:"Walberg議員らが、TEAM USA Act と同じ内容（2029-30年度から各チームの留学生を20%まで）を、大学スポーツ法案の修正案として提出しました。37本の修正案の一つです。その後、12月14日に、TEAM USA Act を加える修正案#63（マネージャーの修正案）が採択扱いとなり、12月15日に下院で可決されました。",cat:"legislation",div:["D1","D2","D3"],src:"米下院 議事運営委員会",url:"https://rules.house.gov/bill/119/s-4668",status:"verified-primary",eff:"成立すれば2029-30年度から",pages:["b-now","b-timeline"]},
+ {date:"2026-11-24",title:"D2：大学がNILの仲介をできる案、2027年1月に採決",sum:"大学が選手と外部のNIL契約を結びつけられるようにする案（2027-4）と、男子種目（アメフトとバスケットボールを除く）の奨学金の総数60の上限をなくす案（2027-2）が、1月15日の総会で採決されます。大学がNILの対価を払うことは、引き続きできません。",cat:"rule-proposed",div:["D2"],src:"NCAA「2027 Division II Official Notice」",url:"https://ncaaorg.s3.amazonaws.com/governance/d2/legislation/2027/2027D2Gov_OfficialNotice.pdf",status:"verified-primary",eff:"採択されれば2027年8月1日",pages:["g-visa"]},
+ {date:"2026-11-24",title:"D2：コア科目の「実験の授業」の条件を削除",sum:"D2の学業基準から、「理科に実験の授業があれば1つ含める」という条件がなくなりました。",cat:"rule-adopted",div:["D2"],src:"NCAA「2027 Division II Official Notice」付録",url:"https://ncaaorg.s3.amazonaws.com/governance/d2/legislation/2027/2027D2Gov_OfficialNotice.pdf",status:"verified-primary",eff:"2026年8月1日",pages:["g-elig"]},
+ {date:"2026-11-16",title:"F-1学生の滞在期間を固定する国土安全保障省の規則、連邦地裁が取り消し",sum:"マサチューセッツ連邦地裁が、F-1学生の「在学中は滞在できる（D/S）」扱いをやめる規則を取り消しました。D/Sは全米で続きます。政府が控訴するとの見方もありましたが、12月30日時点で、この判決への控訴は確かめられていません。控訴の期限は、判決から60日の2027年1月中旬です。F-1の就労の制限は変わりません。",cat:"visa-nil",div:["D1","D2","D3","NAIA"],src:"Klasko Immigration Law Partners（法律事務所の解説）",url:"https://www.klaskolaw.com/duration-of-status-elimination-update-court-vacates-rule/",status:"verified-news",pages:["g-visa"]},
+ {date:"2026-11-06",title:"男子サッカーを秋と春の2学期制にする改正、加盟校の投票で取り消し",sum:"D1が10月に採択した男子サッカーの春の選手権への移行は、加盟校の3分の2以上の賛成で取り消されました。選手権は今までどおり秋です。",cat:"other",div:["D1"],sp:["m-soccer"],src:"NCAA",url:"https://www.ncaa.org/news/ncaa-members-rescind-mens-soccer-season-proposal/",status:"verified-primary",pages:["sp-m-soccer"]},
+ {date:"2026-11-06",title:"5シーズン目を認めた仮差し止め、連邦控訴裁が取り消し",sum:"第10巡回区控訴裁判所が、2022年に高校を卒業した選手に5シーズン目を認めた仮差し止め（Wisne対NCAA）を取り消しました。裁判そのものは続きます。いまの選手の問題で、これから入学する人には直接は関係しません。",cat:"eligibility",div:["D1"],src:"Cogent Law Group（判決の要約。判決文は未確認）",url:"https://cogentlaw.com/latest-news/10th-circuit-vacates-ncaa-eligibility-injunction",status:"verified-news",pages:["g-elig"]},
+ {date:"2026-11-04",title:"NAIA、出場を5シーズンに（年齢の時計はなし）",sum:"NAIAの加盟校が、5シーズン目の出場を認めました。10学期（クォーター制は15回）の在籍の上限は残り、年齢や年数の時計は設けません。2027年秋の試合から使えます。",cat:"rule-adopted",div:["NAIA"],src:"NAIA「5 Seasons of Competition FAQs」",url:"https://www.naia.org/wp-content/uploads/2026/11/5-Seasons-of-Competition-FAQs.pdf",status:"verified-primary",eff:"2027年5月1日",pages:["g-div","me-years"]},
+ {date:"2026-10-28",title:"D3の学長会議、年齢ベースの案に賛否を示さず",sum:"D3の学長会議は、年齢ベースの出場期間の案に立場を示さず、総会でさらに検討するよう差し戻すことを支持しました。",cat:"rule-proposed",div:["D3"],src:"NCAA",url:"https://www.ncaa.org/news/division-iii-presidents-council-takes-no-position-on-the-age-based-eligibility-proposal/",status:"verified-primary",pages:["g-elig"]},
+ {date:"2026-10-16",title:"NCAA、オハイオ州知事の大統領令をめぐり提訴",sum:"NCAAが出場資格がないとした選手を、州内の大学が出場させられるようにする州の命令に対し、NCAAが連邦地裁に提訴しました。いまの選手の5シーズン目の問題です。",cat:"eligibility",div:["D1"],src:"NCAA",url:"https://www.ncaa.org/news/ncaa-president-charlie-baker-announces-legal-filing-in-ohio-federal-court/",status:"verified-primary"},
+ {date:"2026-10-07",title:"D1：入学前の賞金・プロチームとの関わりの制限をなくす案",sum:"5年の出場期間が始まる前なら、経費・賞金・プロチームとの関わりの制限を当てはめない案が出されました。Jリーグやプロのツアーに関わった選手に影響します。2027年1月に採決予定です。",cat:"rule-proposed",div:["D1"],src:"NCAA D1 Cabinet 報告（2026年10月6〜7日）",url:"https://ncaaorg.s3.amazonaws.com/committees/d1/cabinet/Oct2026D1Cabinet_Report.pdf",status:"verified-primary",eff:"2027年8月1日以降に入学する人",pages:["g-elig"]},
+ {date:"2026-10-07",title:"D1：公式訪問で、本人と家族など4人までの費用を大学が出せる案",sum:"公式訪問の交通・宿泊・食事などを、本人に加えて4人まで大学が負担できるようにする案が、1月の審議に入りました。コーチの人数の上限やシーズンの日程も見直されます。",cat:"rule-proposed",div:["D1"],src:"NCAA D1 Cabinet 報告（2026年10月6〜7日）",url:"https://ncaaorg.s3.amazonaws.com/committees/d1/cabinet/Oct2026D1Cabinet_Report.pdf",status:"verified-primary",eff:"採択されれば2027年7月1日",pages:["g-cal"]},
+ {date:"2026-10-07",title:"D1：女子アイスホッケーの解禁日を変更、ほかリクルートの細かい改正",sum:"女子アイスホッケーの連絡の解禁は、高2（米国の11年生）のレイバーデー翌日の火曜日からになりました。入学を決めた選手に、地元近くの試合の招待券を出せる改正なども採択されています。",cat:"recruiting",div:["D1"],sp:["w-icehockey","football"],src:"NCAA D1 Cabinet 報告（2026年10月6〜7日）",url:"https://ncaaorg.s3.amazonaws.com/committees/d1/cabinet/Oct2026D1Cabinet_Report.pdf",status:"verified-primary",eff:"すぐに適用",pages:["sp-w-icehockey","g-cal"]},
+ {date:"2026-10-07",title:"D1：転校の申請期間（トランスファー・ウィンドウ）を一部変更",sum:"アメフトは1月1日のあとの最初の平日から10日間になりました。陸上・クロスカントリーと女子体操の期間も変わっています。",cat:"recruiting",div:["D1"],sp:["football","m-track","w-track","m-xc","w-xc","w-gymnastics"],src:"NCAA",url:"https://www.ncaa.org/news/division-i-cabinet-approves-new-transfer-windows-in-several-sports/",status:"verified-primary",pages:["g-transfer"]},
+ {date:"2026-09-28",title:"米上院、大学スポーツ法案（S.4668）を77対22で可決",sum:"NIL、エージェントの登録、転校、D1・D2の5年の出場期間、大学から選手への支払いの上限（2026-27年度は1校あたり約2,160万ドル）を定める法案です。条文には「大学は国内の学生を優先すべき」とする一文がありますが、数の上限はありません。",cat:"legislation",div:["D1","D2"],src:"米政府出版局（法案本文）／Cozen O'Connor の解説",url:"https://www.govinfo.gov/content/pkg/BILLS-119s4668es/html/BILLS-119s4668es.htm",status:"verified-primary",pages:["b-now","g-visa"]},
+ {date:"2026-09-14",title:"TEAM USA Act 提出：各チームの留学生を20%までに",sum:"大学が連邦の奨学金制度（Title IV）に加わる条件として、各チームの留学生を20%まで（10人未満のチームは1人まで）とする法案です。成立すれば2029-30年度から適用されます。",cat:"legislation",div:["D1","D2","D3"],src:"米政府出版局（H.R.10351 本文）",url:"https://www.govinfo.gov/content/pkg/BILLS-119hr10351ih/xhtml/BILLS-119hr10351ih.html",status:"verified-primary",eff:"成立すれば2029-30年度から",pages:["b-now","d-cap"]},
+ {date:"2026-09-09",title:"D1：5年の時計の始まりを明確化（9月〜12月に19歳になる人）",sum:"5年は、アメリカの学校の年度（8月〜翌7月）で5つ分です。9月1日から12月31日に19歳になる人は、誕生日の翌年の秋学期から時計が動き出します。兵役などの除外は学期単位で扱います。",cat:"rule-adopted",div:["D1"],src:"NCAA D1 Cabinet 報告（2026年9月9日）",url:"https://ncaaorg.s3.amazonaws.com/committees/d1/cabinet/Sep2026D1Cabinet_Report.pdf",status:"verified-primary",pages:["me-years","g-elig"]},
+ {date:"2026-09-09",title:"D1：年度の途中で入学した人は、翌年度まで試合に出られない案",sum:"バスケットボールやアイスホッケー、ゴルフなど、シーズンが学期をまたぐ種目で、1月などに初めて入学した人は翌年度まで出場できなくなる案です。1月12〜13日に採決予定で、バスケットボールだけに絞られる可能性もあります。",cat:"rule-proposed",div:["D1"],sp:["m-basketball","w-basketball","m-icehockey","w-icehockey","m-golf","w-golf"],src:"NCAA D1 Cabinet 報告（2026年8月・9月）",url:"https://ncaaorg.s3.amazonaws.com/committees/d1/cabinet/Sep2026D1Cabinet_Report.pdf",status:"verified-primary",eff:"採択されれば2027年8月1日",pages:["g-road"]},
+ {date:"2026-07-23",title:"D1理事会、訴訟があっても年齢ベースの5年ルールは変えないと表明",sum:"6月に採択した5年の出場期間を見直す予定はないとしました。例外は妊娠・宗教活動・兵役に限られます。",cat:"eligibility",div:["D1"],src:"ESPN（AP）",url:"https://www.espn.com/espn/story/_/id/49435899/no-plans-change-age-based-eligibility",status:"verified-news",pages:["g-elig"]}
+],
+rules:[
+ {sec:"now",what:"年齢ベースの5年の出場期間（D1・D2）",note:"大学へのフルタイム入学か、19歳の誕生日のあとの年度の、早いほうから5年。2026-27年度に初めて入学した人までは、旧ルールと有利なほうを使えます。",div:["D1","D2"],eff:"2026-27年度から",status:"verified-primary",src:"NCAA（2026年6月・8月・9月）",url:"https://www.ncaa.org/eligibility-center/division-i-and-division-ii-age-based-eligibility-rules/",date:"2026-09-09",pages:["me-years","g-elig"]},
+ {sec:"now",what:"入学前のエージェント契約・賞金（D1）",note:"2026年8月1日以降に入学する人は、入学前にプロのエージェントと契約しても出場資格を失いません。",div:["D1"],eff:"2026年8月1日の入学者から",status:"verified-primary",src:"NCAA「DI Preenrollment Athletics Eligibility FAQs」",url:"https://s3.amazonaws.com/fs.ncaa.org/Docs/eligibility_center/ECMIP/Amateurism_Certification/DI_Eligibility_FAQs.pdf",pages:["g-elig"]},
+ {sec:"now",what:"D2のコア科目から「実験の授業」の条件を削除",note:"理科に実験の授業を含める条件がなくなりました。",div:["D2"],eff:"2026年8月1日",status:"verified-primary",src:"NCAA「2027 Division II Official Notice」",url:"https://ncaaorg.s3.amazonaws.com/governance/d2/legislation/2027/2027D2Gov_OfficialNotice.pdf",date:"2026-11-24",pages:["g-elig"]},
+ {sec:"y27",what:"NAIAの出場が5シーズンに",note:"10学期の在籍の上限は残ります。年齢の時計はありません。2027年秋の試合から。",div:["NAIA"],eff:"規則の発効は2027年5月1日（5シーズン目の試合は2027年秋から）",status:"verified-primary",src:"NAIA「5 Seasons of Competition FAQs」",url:"https://www.naia.org/wp-content/uploads/2026/11/5-Seasons-of-Competition-FAQs.pdf",date:"2026-11-04",pages:["me-years","g-div"]},
+ {sec:"y27",what:"2027年秋以降に初めて入学する人は、年齢ベースの5年だけ（D1・D2）",note:"旧ルール（4シーズン）と比べて選ぶことはできなくなります。",div:["D1","D2"],eff:"2027年秋の入学者から",status:"verified-primary",src:"NCAA「Division I adopts age-based eligibility model」",url:"https://www.ncaa.org/news/division-i-adopts-age-based-eligibility-model/",pages:["me-years"]},
+ {sec:"y27",what:"D1アメフトの専任リクルーターを17人に",note:"FBSの大学が学外のリクルート担当を17人まで指定できます。",div:["D1"],eff:"2027年1月1日",status:"verified-primary",src:"NCAA D1 Cabinet 報告（2026年10月）",url:"https://ncaaorg.s3.amazonaws.com/committees/d1/cabinet/Oct2026D1Cabinet_Report.pdf"},
+ {sec:"tbd",what:"年度の途中で入学した人は翌年度まで出場できない（D1・案2026-68）",note:"バスケットボール・アイスホッケー・ゴルフなど。1月入学を考えている人は注意。バスケットボールだけに絞られる可能性があります。",div:["D1"],eff:"採択されれば2027年8月1日",status:"verified-primary",src:"NCAA D1 Cabinet 報告（2026年9月）",url:"https://ncaaorg.s3.amazonaws.com/committees/d1/cabinet/Sep2026D1Cabinet_Report.pdf",date:"2026-09-09",pages:["g-road"]},
+ {sec:"tbd",what:"入学前の経費・賞金・プロチームとの関わりの制限をなくす（D1）",note:"5年の期間が始まる前の活動には、これらの制限を当てはめない案。2027年1月12〜13日に採決予定。バスケットボールは、大学スポーツ法案が成立すれば、19歳の誕生日か大学へのフルタイム入学の、早いほうより前に出た試合を理由に、プロとは扱われなくなります（法案の第113条。12月23日のニュースを参照）。",div:["D1"],eff:"2027年8月1日以降の入学者",status:"verified-primary",src:"NCAA D1 Cabinet 報告（2026年10月）",url:"https://ncaaorg.s3.amazonaws.com/committees/d1/cabinet/Oct2026D1Cabinet_Report.pdf",date:"2026-10-07",pages:["g-elig"]},
+ {sec:"tbd",what:"公式訪問の費用を本人と4人まで、コーチの人数の上限の見直し（D1）",note:"シーズンの日程の統一、シーズン中の海外の試合の制限の撤廃も含みます。",div:["D1"],eff:"採択されれば2027年7月1日",status:"verified-primary",src:"NCAA D1 Cabinet 報告（2026年10月）",url:"https://ncaaorg.s3.amazonaws.com/committees/d1/cabinet/Oct2026D1Cabinet_Report.pdf",date:"2026-10-07",pages:["g-cal"]},
+ {sec:"tbd",what:"D3の年齢ベースの出場期間（案2027-3）・入学前のエージェント（案2027-4）",note:"2027年1月15日のD3総会で採決。学長会議は2027-3の差し戻しを勧めています。",div:["D3"],eff:"採択されれば2027-28年度の新入生から",status:"verified-primary",src:"NCAA「2027 Division III Official Notice」",url:"https://ncaaorg.s3.amazonaws.com/governance/d3/legislation/2027/2027D3Gov_OfficialNotice.pdf",date:"2026-12-03",pages:["me-years"]},
+ {sec:"tbd",what:"D2：大学によるNILの仲介（案2027-4）、男子の奨学金総数の上限撤廃（案2027-2）",note:"2027年1月15日のD2総会で採決。",div:["D2"],eff:"採択されれば2027年8月1日",status:"verified-primary",src:"NCAA「2027 Division II Official Notice」",url:"https://ncaaorg.s3.amazonaws.com/governance/d2/legislation/2027/2027D2Gov_OfficialNotice.pdf",date:"2026-11-24",pages:["g-visa"]},
+ {sec:"tbd",what:"留学生を各チーム20%までとする法案（TEAM USA Act）",note:"12月15日、下院が、TEAM USA Act を加えた修正版の大学スポーツ法案（S.4668）を218対205で可決しました。議会を通った確定版の本文で、公式ロスターの20%まで（10人未満のチームは1人まで）、2029年7月1日発効を確かめました。NCAAの大学だけに限る定めはなく、連邦の学生支援に参加するNAIAの大学や短大にも当てはまる書き方です。12月20日未明（米東部時間）、上院も討論打ち切りを71対27で可決し、続けて下院の修正に同意する動議を71対27で可決しました。上院と下院が同じ中身を可決したので、残るのは大統領の署名です。12月30日朝（日本時間）の時点で、まだ署名していません（ホワイトハウスは、1月4日（米国時間）に署名式を開く予定だと明らかにしています）。まだ成立していません。署名も拒否もしないまま、届いてから10日（日曜を除く）が過ぎたときも成立しますが、議会が閉会していて法案を戻せないときは成立しません。",div:["D1","D2","D3","NAIA"],eff:"成立すれば2029-30年度から",status:"verified-primary",src:"S. 4668 確定版の本文／米下院 採決の記録（Roll Call 364）／米上院 記者席の本会議の記録（12月16日〜20日）／ESPN・Yahoo Sports（12月20日）",url:"https://www.govinfo.gov/content/pkg/BILLS-119s4668enr/html/BILLS-119s4668enr.htm",date:"2026-12-24",pages:["b-now","b-outlook"]},
+ {sec:"tbd",what:"転校は、4年制大学どうしで1回目だけ出場資格を失わない（大学スポーツ法案）",note:"2回目は、転校した次の1年、試合に出られません。ヘッドコーチの退任、競技の廃止、大学院への進学などは例外です（第112条）。いまのD1は、学業などの条件を満たせば、前に転校したことがあっても、すぐ試合に出られます。NCAAは、署名のあとの最初の転校を1回目に数えると説明しています。これまでの転校は数えませんが、2026-27年度の途中に転校する人は1回使ったと数えられると報じられています（12月28日、ESPN）。大統領の署名待ちで、まだ成立していません。",div:["D1","D2","D3"],eff:"法案が成立したとき",status:"verified-primary",src:"S. 4668 確定版の本文／ESPN（12月28日）",url:"https://www.govinfo.gov/content/pkg/BILLS-119s4668enr/html/BILLS-119s4668enr.htm",date:"2026-12-23",pages:["g-transfer"]}
+],
+log:[
+ {date:"2026-12-30",route:"b-now",find:"いまどうなっている",what:"署名の見込みを、ホワイトハウスが明らかにした1月4日（米国時間）の署名式の予定（12月29日、AP通信）に直しました。長かった「いま」の段落を、「いま」と「議会が終わったあとでも署名できるか」に分けました。大統領の署名がまだであることを、ホワイトハウスの発表の一覧（12月29日分まで）と議会の公式データ（12月29日午後、日本時間の更新分）で確かめました。ホーム・データの表紙の確認日も12月30日にしました。"},
+ {date:"2026-12-30",route:"b-timeline",find:"どんな経緯で",what:"これからの予定の「大統領の署名」の日付を、「未定」から「1月4日（予定）」に直しました。"},
+ {date:"2026-12-30",route:"me-years",find:"あと何年、プレーできる",what:"D3・NAIAの残りのシーズンが、多く出ることがあったのを直しました。前の学校で在籍した学期を、始まった学期ごとに1回と数えるようにしました（例：2026年4月に入学し、2027年8月にアメリカの大学へ移ると3学期）。"},
+ {date:"2026-12-30",route:"m-calc",find:"自分で払うのは",what:"「学外に住む」を選んだときに、1年間の費用が、大学の公表している合計より少なく出ていたのを直しました（「そのほかの生活費」が入っていませんでした）。"},
+ {date:"2026-12-30",route:"b-outlook",find:"これから、どうなる",what:"「大統領の署名」に、1月4日の署名式の予定を足しました。在留期間の規則の最終判決に政府が控訴したという報道は、12月30日の時点でも見当たりません。"},
+ {date:"2026-12-29",route:"g-elig",find:"試合に出るための条件",what:"5年の時計の説明に、大学スポーツ法案が成立したあとも、いま在籍している選手は、これまでの規則の資格を使い切るまで出場できること（12月28日、NCAAのD1理事会）を足しました。"},
+ {date:"2026-12-29",route:"g-transfer",find:"時計は進んでいる",what:"大学スポーツ法案が成立したときの転校の数え方（これまでの転校は数えず、2026-27年度の途中の転校は1回に数える、という12月28日のESPNの報道）を足しました。単位の図の「≒」が読みにくかったのも直しました。"},
+ {date:"2026-12-29",route:"b-now",find:"いまどうなっている",what:"大統領の署名がまだであることを、ホワイトハウスの発表の一覧（12月28日分まで）と議会の公式データ（12月29日早朝、日本時間の更新分）で確かめました。NCAAも、1月上旬に成立する見込みとしていることを足しました。ホーム・データの表紙・経緯・見通しの確認日も12月29日にしました。"},
+ {date:"2026-12-28",route:"u-news",find:"いま、何が起きている",what:"12月23日からあとの法案の記事で、「見通し」「編入・単位」「出場資格」のリンクを押すと、ページの先頭ではなく、関係する見出しに着くようにしました。"},
+ {date:"2026-12-28",route:"b-now",find:"いまどうなっている",what:"署名の見込みの日を、1月1日から1月4日（ホワイトハウス。報道、まだ確定ではない）に直しました。長かった「いま」の段落を「いま」「対象」「成立したあと」に分けました。大統領の署名がまだであることを、ホワイトハウスの発表の一覧（12月25日分まで）と議会の公式データ（12月28日早朝、日本時間の更新分）で確かめ、ホーム・データの表紙・経緯・見通しの確認日も12月28日にしました。"},
+ {date:"2026-12-28",route:"b-outlook",find:"これから、どうなる",what:"上限の見直しについて、法案を支持した議員の案（大学全体で30%まで、または撤廃）とNCAAの会長の発言（どちらも報道）を足しました。議会が終わったあとでも、届いてから10日以内なら署名できること（1932年の連邦最高裁の判決）と、在留期間の規則の判決に政府が控訴できる期限（2027年1月中旬）も足しました。"},
+ {date:"2026-12-28",route:"b-timeline",find:"どんな経緯で",what:"これからの予定の「大統領の署名」を、1月4日の見込み（報道）に直しました。"},
+ {date:"2026-12-27",route:"u-rules",what:"大学スポーツ法案の転校の決まり（第112条）を、一覧とカードに足しました。"},
+ {date:"2026-12-27",route:"g-transfer",find:"時計は進んでいる",what:"大学スポーツ法案が成立した場合の転校の回数（1回目は出場資格を失わず、2回目は次の1年、試合に出られない）と、いまのD1の決まりとの違いを足しました。日本の大学からの編入が1回に数えられるかは、NCAAの説明にも法案にも書かれていません。"},
+ {date:"2026-12-27",route:"g-elig",find:"試合に出るための条件",what:"アマチュア資格の表の下に、大学スポーツ法案が成立した場合の賞金と入学前の試合の扱い（法案の第113条）を足しました。"},
+ {date:"2026-12-27",route:"b-now",find:"いまどうなっている",what:"大統領の署名がまだであることを、ホワイトハウスの発表の一覧（12月25日分まで）と議会の公式データ（12月27日早朝、日本時間の更新分）で確かめました。公式データに、法案が大統領に届いた記録はまだありません。ホーム・データの表紙・経緯・見通しの確認日も12月27日にしました。"},
+ {date:"2026-12-26",route:"u-news",find:"いま、何が起きている",what:"分野や区分で絞ったあと、ほかのページから戻ると、一覧は絞られたままなのにボタンが「すべて」に戻っていたのを直しました。"},
+ {date:"2026-12-26",route:"b-outlook",find:"これから、どうなる",what:"「注目したいポイント」に、NHL・大学テニスの団体（ITA）・NAIAのカンファレンスが、上限の変更や影響について声を上げていること（報道）を足しました。在留期間の規則の判決に政府が控訴したという報道は、まだ見当たりません。"},
+ {date:"2026-12-26",route:"b-now",find:"いまどうなっている",what:"大統領の署名がまだであることを、ホワイトハウスの発表の一覧（12月25日分まで）と議会の公式データ（12月25日午後、日本時間の更新分）で確かめました。公式データに、法案が大統領に届いた記録はまだありません。ホーム・データの表紙・経緯・見通しの確認日も12月26日にしました。"},
+ {date:"2026-12-25",route:"b-outlook",find:"これから、どうなる",what:"「もし20%上限ができたら」の表を、議会を通った確定版の本文（第128条）で確かめ直しました。NCAAの大学だけに限る定めがないこと、外国のオリンピック委員会などから支援を受けた人は米国籍や永住権があっても数に入ることを書き足しました。「注目したいポイント」に、上限の見直しに前向きな議員の発言（CNNの報道）を足しました。"},
+ {date:"2026-12-25",route:"b-now",find:"いまどうなっている",what:"大統領の署名がまだであることを、ホワイトハウスの発表の一覧（12月24日分まで）と議会の公式データ（12月24日深夜、日本時間の更新分）で確かめました。長い経過の説明を「いま」「下院」「上院」の3つに分け、いまの状況を先に出しました。NAIAの大学や短大にも当てはまる書き方であることも足しました。ホーム・データの表紙・経緯・見通しの確認日も12月25日にしました。"},
+ {date:"2026-12-25",route:"d-cap",find:"どのチームに効く",what:"上限が、NCAAの大学だけでなくNAIAの大学や短大にも当てはまる書き方であることを、確定版の本文を出典に足しました。"},
+ {date:"2026-12-25",route:"u-rules",what:"20%上限の法案の説明を確定版の本文に合わせ、区分にNAIAを足しました。"},
+ {date:"2026-12-24",route:"g-elig",find:"試合に出るための条件",what:"5年の時計の図で、帯の「5年の出場期間」の文字が帯の色と近くて読みにくかったのを、読める色に直しました。"},
+ {date:"2026-12-24",route:"u-rules",what:"20%上限の法案の説明を、署名がなくても成立する場合があることに合わせて直しました。"},
+ {date:"2026-12-24",route:"b-now",find:"いまどうなっている",what:"大統領の署名がまだであることを、ホワイトハウスの発表の一覧（12月23日分まで）と議会の公式データ（12月24日午前、日本時間の更新分）で確かめました。公式データに、法案が大統領に届いた記録はまだありません。ホーム・データの表紙・経緯・見通しの確認日も12月24日にしました。"},
+ {date:"2026-12-24",route:"b-outlook",find:"これから、どうなる",what:"「注目したいポイント」に、成立したあとに上限が見直される可能性（ESPNの報道）を足しました。在留期間の規則の判決に政府が控訴したという報道は、まだ見当たりません。"},
+ {date:"2026-12-23",route:"b-now",find:"いまどうなっている",what:"大統領の署名がまだであること（ホワイトハウスの大統領の文書の一覧で、12月21日までに署名の記録なし。12月22日（米国時間）までの報道でも署名の知らせなし）を確かめ、確認日を12月23日にしました。署名の期限（届いてから10日以内、日曜を除く）と、議会の閉会中は署名しないと成立しないこと（いまの議会は1月3日まで）を、合衆国憲法を出典に足しました。"},
+ {date:"2026-12-23",route:"b-outlook",find:"これから、どうなる",what:"確認日を12月23日にし、在留期間の規則の判決に政府が控訴したという報道がまだないことを確かめました。「3つの道すじ」の図を、問い（大統領が署名する？）に合わせて「署名する→A／拒否する・閉会中に署名しない→C」に組み直し、なくなった道すじBは注記にしました。"},
+ {date:"2026-12-22",route:"b-timeline",find:"どんな経緯で",what:"大統領の署名がまだであることを確かめ、確認日を12月22日にしました。"},
+ {date:"2026-12-22",route:"b-outlook",find:"これから、どうなる",what:"確認日を12月22日にし、男子サッカーの「1年生の34%」に、在籍するD1の全選手では19.2%（2024-25年度）であることを書き添えました。"},
+ {date:"2026-12-22",route:"d-sports",find:"留学生が多い種目は",what:"男子サッカーの割合（全選手19.2%・1年生34%・出身国の集計34.4%）が、数え方のちがいで変わることを書き添えました。"},
+ {date:"2026-12-22",route:"me",find:"いつ何をすればいい",what:"目指す区分が4つとも選ばれた状態で1つを押すと、それだけが選ばれるようにしました（ホームのフォームも同じ）。"},
+ {date:"2026-12-22",route:"b-now",find:"いまどうなっている",what:"大統領の署名がまだであること（ホワイトハウスの大統領の文書の一覧で、12月21日までに署名の記録なし）を確かめ、確認日を12月22日にしました。"},
+ {date:"2026-12-21",route:"b-now",find:"いまどうなっている",what:"12月20日未明（米東部時間）、上院が20%上限入りの修正版を71対27で可決し、議会を通過したことを、上院記者席の本会議の記録で確かめて反映しました。大統領はまだ署名していません。"},
+ {date:"2026-12-21",route:"b-timeline",find:"どんな経緯で",what:"12月20日の上院の可決（71対27）を足し、これからの予定を「大統領の署名」に更新。"},
+ {date:"2026-12-21",route:"b-outlook",find:"これから、どうなる",what:"道すじAの2つ目（上院の再可決）が済み、残りは大統領の署名だけになったことを反映。道すじB・Cの条件も書き直しました。"},
+ {date:"2026-12-20",route:"b-now",find:"いまどうなっている",what:"12月18日夜に先に並ぶ人事103件の討論打ち切りが可決され、この法案は12月19日午後（米東部時間）の時点でまだ採決されていないことを、上院記者席の本会議の記録で確かめて反映しました。"},
+ {date:"2026-12-20",route:"b-timeline",find:"どんな経緯で",what:"12月19日の上院の状況（人事の採決が続き、この法案は未採決）を足し、これからの予定を更新。"},
+ {date:"2026-12-20",route:"b-outlook",find:"これから、どうなる",what:"道すじAの2つ目（上院の再可決）を、12月19日午後の時点に更新しました。"},
+ {date:"2026-12-19",route:"me",find:"いつ何をすればいい",what:"「今日」の日付が12月5日に固定されていて、次の解禁日までの日数や「解禁ずみ」の判定、カレンダーの「今日」の印がずれていたのを、見る日の日付で計算するように直しました（ペルソナ検証の指摘）。"},
+ {date:"2026-12-19",route:"b-now",find:"いまどうなっている",what:"12月18日、上院で討論打ち切りが採決できる状態になったものの、5番目に並んでいて同日夕方まで未採決であることを、上院記者席の本会議の記録で確かめて反映しました。"},
+ {date:"2026-12-19",route:"b-timeline",find:"どんな経緯で",what:"12月18日の上院の状況（採決できる状態になったが未採決）を足し、これからの予定を更新。"},
+ {date:"2026-12-19",route:"b-outlook",find:"これから、どうなる",what:"道すじAの2つ目（上院の再可決）に、12月18日の時点でまだ採決されていないことを書き足しました。"},
+ {date:"2026-12-18",route:"b-now",find:"いまどうなっている",what:"12月16日深夜（米東部時間）、上院で討論打ち切り（クローチャー）が申し立てられたことを、上院記者席の本会議の記録で確かめて反映しました。"},
+ {date:"2026-12-18",route:"b-timeline",find:"どんな経緯で",what:"12月16日の上院の申し立てを足し、これからの予定を更新。"},
+ {date:"2026-12-18",route:"b-outlook",find:"これから、どうなる",what:"道すじAの2つ目（上院の再可決）に、討論打ち切りの申し立てと60票の条件を書き足しました。"},
+ {date:"2026-12-17",route:"b-now",find:"いまどうなっている",what:"12月15日、下院が20%上限を加えた修正版を218対205で可決したことを反映し、修正案#63の本文で上限の中身と開始時期を確かめました。"},
+ {date:"2026-12-17",route:"b-timeline",find:"どんな経緯で",what:"12月15日の下院の可決（218対205）を足し、上院の見通しを更新。"},
+ {date:"2026-12-17",route:"b-outlook",find:"これから、どうなる",what:"道すじAの1つ目（下院の可決）が済んだことと、上院の日程が未定であることを反映しました。"},
+ {date:"2026-12-16",route:"b-now",find:"いまどうなっている",what:"12月15日、下院が20%上限を加えた修正版の審議ルールを213対211で可決したことを反映しました（法案本体の採決結果は未確認）。"},
+ {date:"2026-12-16",route:"b-timeline",find:"どんな経緯で",what:"12月15日の下院のルール採決（213対211で可決）を足し、これからの予定を更新。"},
+ {date:"2026-12-16",route:"b-outlook",find:"これから、どうなる",what:"道すじAの最初の段階（審議ルールの可決）が済んだことを反映しました。"},
+ {date:"2026-12-15",route:"g-elig",find:"試合に出るための条件",what:"GPAの換算を「コア科目の評定だけの平均」と明記し、調査書の評定平均値とは別の数字であることを書きました。"},
+ {date:"2026-12-15",route:"b-now",find:"いまどうなっている",what:"12月10日の下院での否決と、12月14日に20%上限を加えた修正版が議事運営委員会を通ったことを反映。"},
+ {date:"2026-12-15",route:"b-outlook",find:"これから、どうなる",what:"道すじの条件を、12月14日の修正版（TEAM USA Act を含む）に合わせて書き直しました。"},
+ {date:"2026-12-15",route:"b-timeline",find:"どんな経緯で",what:"12月9日・10日・14日の動きを足し、これからの予定を更新。"},
+ {date:"2026-12-05",route:"j-people",find:"どんな先輩がいる",what:"選手名鑑を、最新ロスターで名前を確認できた384人だけにしました。"},
+ {date:"2026-12-05",route:"me",find:"いつ何をすればいい",what:"条件を選ぶと必要な情報だけが出る「マイプラン」ページを新設。"},
+ {date:"2026-12-05",route:"me-years",find:"あと何年、プレーできる",what:"生年月日などから残りの出場期間を計算するページを新設。9月9日のD1の明確化（5年）と、NAIAの5シーズン化を反映。"},
+ {date:"2026-12-05",route:"g-div",find:"アメリカの短大",what:"名鑑の人数を最新ロスターの人数に合わせ、NAIAの5シーズン化（2027年5月から）を反映。"},
+ {date:"2026-12-05",route:"u-news",what:"最新ニュース、規則の改正、更新履歴のページを新設。"}
+]};
+
+Object.assign(CONFX,{"III|American Southwest Conference": {"full": "American Southwest Conference", "url": "https://ascsports.org/", "members": 6}, "III|Atlantic East Conference": {"full": "Atlantic East Conference", "url": "https://atlanticeast.com", "members": 6}, "|Eastern College Athletic Conference": {"full": "Eastern College Athletic Conference", "url": "https://ecacsports.com/", "members": 220}, "II|Heartland Conference": {"full": "Heartland Conference", "url": "http://heartlandsports.org", "members": 9}, "I|Mid-Eastern Athletic Conference": {"full": "Mid-Eastern Athletic Conference", "url": "https://meacsports.com/index.aspx", "members": 8}, "III|Middle Atlantic Conferences": {"full": "Middle Atlantic Conferences", "url": "https://gomacsports.com/", "members": 18}, "II|Mountain Pacific Sports Federation": {"full": "Mountain Pacific Sports Federation", "url": "https://mpsports.org/", "members": 70}, "III|Northern Collegiate Hockey Association": {"full": "Northern Collegiate Hockey Association", "url": "http://www.nchahockey.org", "members": 10}, "III|Ohio Athletic Conference": {"full": "Ohio Athletic Conference", "url": "https://www.oac.org", "members": 9}});
+__lz("UNIX");
+__lz("UNIM");
+const CONFW={"cf:I|America East": {"fd": 1979, "hq": "Boston, Massachusetts", "cm": "Brad Walker", "w": "https://en.wikipedia.org/wiki/America_East_Conference"}, "cf:I|American": {"fd": 1979, "hq": "Irving, Texas", "cm": "Tim Pernetti", "w": "https://en.wikipedia.org/wiki/American_Conference_%28NCAA%29"}, "cf:III|A-R-C": {"fd": 1922, "hq": "Cedar Rapids, Iowa", "cm": "Marie Stroman", "w": "https://en.wikipedia.org/wiki/American_Rivers_Conference"}, "cf:III|American Southwest Conference": {"hq": "New Braunfels, Texas", "cm": "David Flores", "w": "https://en.wikipedia.org/wiki/American_Southwest_Conference"}, "cf:I|A-10": {"fd": 1976, "hq": "Washington, D.C.", "cm": "Dan Leibovitz", "w": "https://en.wikipedia.org/wiki/Atlantic_10_Conference"}, "cf:I|ACC": {"fd": 1953, "hq": "Charlotte, North Carolina", "cm": "James J. Phillips", "w": "https://en.wikipedia.org/wiki/Atlantic_Coast_Conference"}, "cf:III|Atlantic East Conference": {"fd": 2018, "hq": "Lancaster, Pennsylvania", "cm": "Rebecca Mullen", "w": "https://en.wikipedia.org/wiki/Atlantic_East_Conference"}, "cf:I|Big 12": {"fd": 1994, "hq": "Irving, Texas", "cm": "Brett Yormark", "w": "https://en.wikipedia.org/wiki/Big_12_Conference"}, "cf:I|Big East": {"fd": 1979, "hq": "New York City", "cm": "Tim Brosnan", "w": "https://en.wikipedia.org/wiki/Big_East_Conference"}, "cf:I|Big Sky": {"fd": 1963, "hq": "Farmington, Utah", "cm": "Tom Wistrcill", "w": "https://en.wikipedia.org/wiki/Big_Sky_Conference"}, "cf:I|Big South": {"fd": 1983, "hq": "Charlotte, North Carolina", "cm": "Sherika A. Montgomery", "w": "https://en.wikipedia.org/wiki/Big_South_Conference"}, "cf:I|Big Ten": {"fd": 1896, "hq": "Rosemont, Illinois", "cm": "Tony Petitti", "w": "https://en.wikipedia.org/wiki/Big_Ten_Conference"}, "cf:I|Big West": {"fd": 1969, "hq": "Irvine, California", "cm": "Dan Butterly", "w": "https://en.wikipedia.org/wiki/Big_West_Conference"}, "cf:II|CCAA": {"fd": 1938, "hq": "Aliso Viejo, California", "cm": "Allen Hardison", "w": "https://en.wikipedia.org/wiki/California_Collegiate_Athletic_Association"}, "cf:III|Centennial": {"fd": 1981, "hq": "Lancaster, Pennsylvania", "cm": "Portia Hoeg", "w": "https://en.wikipedia.org/wiki/Centennial_Conference"}, "cf:II|CACC": {"fd": 1961, "hq": "New Haven, Connecticut", "cm": "Daniel Mara", "w": "https://en.wikipedia.org/wiki/Central_Atlantic_Collegiate_Conference"}, "cf:I|CAA": {"fd": 1979, "hq": "Richmond, Virginia", "cm": "Joe D'Antonio", "w": "https://en.wikipedia.org/wiki/Coastal_Athletic_Association"}, "cf:III|CCIW": {"fd": 1946, "hq": "Naperville, Illinois", "cm": "Lexie Vernon", "w": "https://en.wikipedia.org/wiki/College_Conference_of_Illinois_and_Wisconsin"}, "cf:II|Carolinas": {"fd": 1930, "hq": "Greenville, South Carolina", "cm": "Chris Colvin", "w": "https://en.wikipedia.org/wiki/Conference_Carolinas"}, "cf:I|C-USA": {"fd": 1995, "hq": "Dallas, Texas", "cm": "Judy MacLeod", "w": "https://en.wikipedia.org/wiki/Conference_USA"}, "cf:II|ECC": {"fd": 1989, "hq": "Colonia, New Jersey", "cm": "Jessica Grasso", "w": "https://en.wikipedia.org/wiki/East_Coast_Conference"}, "cf:|Eastern College Athletic Conference": {"fd": 1938, "hq": "Danbury, Connecticut", "cm": "Dan Coonan", "w": "https://en.wikipedia.org/wiki/Eastern_College_Athletic_Conference"}, "cf:III|Empire 8": {"fd": 1964, "hq": "Rochester, New York", "cm": "Chuck Mitrano", "w": "https://en.wikipedia.org/wiki/Empire_8"}, "cf:II|GAC": {"fd": 2011, "hq": "Russellville, Arkansas", "cm": "Will Prewitt", "w": "https://en.wikipedia.org/wiki/Great_American_Conference"}, "cf:II|GLIAC": {"fd": 1972, "hq": "Bay City, Michigan", "cm": "Kris Dunbar", "w": "https://en.wikipedia.org/wiki/Great_Lakes_Intercollegiate_Athletic_Conference"}, "cf:II|GLVC": {"fd": 1978, "hq": "Indianapolis, Indiana", "cm": "Jim Naumovich", "w": "https://en.wikipedia.org/wiki/Great_Lakes_Valley_Conference"}, "cf:II|G-MAC": {"fd": 2011, "hq": "Indianapolis, Indiana", "cm": "Tom Daeger", "w": "https://en.wikipedia.org/wiki/Great_Midwest_Athletic_Conference"}, "cf:II|GNAC": {"fd": 2001, "hq": "Portland, Oregon", "cm": "David Haglund", "w": "https://en.wikipedia.org/wiki/Great_Northwest_Athletic_Conference"}, "cf:II|Gulf South": {"fd": 1970, "hq": "Birmingham, Alabama", "cm": "Matt Wilson", "w": "https://en.wikipedia.org/wiki/Gulf_South_Conference"}, "cf:II|Heartland Conference": {"fd": 1999, "hq": "Waco, Texas", "cm": "Tony Stigliano", "w": "https://en.wikipedia.org/wiki/Heartland_Conference"}, "cf:I|Horizon": {"fd": 1979, "hq": "Indianapolis, Indiana", "cm": "Jill Bodensteiner", "w": "https://en.wikipedia.org/wiki/Horizon_League"}, "cf:I|Ivy": {"fd": 1954, "hq": "Princeton, New Jersey", "cm": "Robin Harris", "w": "https://en.wikipedia.org/wiki/Ivy_League"}, "cf:III|Liberty": {"fd": 1995, "hq": "Troy, New York", "cm": "Tracy King", "w": "https://en.wikipedia.org/wiki/Liberty_League"}, "cf:II|Lone Star": {"fd": 1931, "hq": "Richardson, Texas", "cm": "Jay Poerner", "w": "https://en.wikipedia.org/wiki/Lone_Star_Conference"}, "cf:III|Michigan Intercollegiate Athletic Association": {"fd": 1888, "hq": "Jamestown, Michigan", "cm": "Lauren Bryne-Dunn", "w": "https://en.wikipedia.org/wiki/Michigan_Intercollegiate_Athletic_Association"}, "cf:II|MIAA": {"fd": 1912, "hq": "Kansas City, Missouri", "cm": "Mike Racy", "w": "https://en.wikipedia.org/wiki/Mid-America_Intercollegiate_Athletics_Association"}, "cf:I|MAC": {"fd": 1946, "hq": "Cleveland, Ohio", "cm": "Jon Steinbrecher", "w": "https://en.wikipedia.org/wiki/Mid-American_Conference"}, "cf:I|Mid-Eastern Athletic Conference": {"fd": 1970, "hq": "Norfolk, Virginia", "cm": "Sonja O. Stills", "w": "https://en.wikipedia.org/wiki/Mid-Eastern_Athletic_Conference"}, "cf:III|Middle Atlantic Conferences": {"fd": 1912, "hq": "Annville, Pennsylvania", "cm": "Megan Morrison", "w": "https://en.wikipedia.org/wiki/Middle_Atlantic_Conferences"}, "cf:III|Midwest": {"fd": 1921, "hq": "Grinnell, Iowa", "cm": "Heather Benning", "w": "https://en.wikipedia.org/wiki/Midwest_Conference"}, "cf:III|MIAC": {"fd": 1920, "hq": "Bloomington, Minnesota", "cm": "Dan McKane", "w": "https://en.wikipedia.org/wiki/Minnesota_Intercollegiate_Athletic_Conference"}, "cf:I|MVC": {"fd": 1907, "hq": "St. Louis, Missouri", "cm": "Jeff Jackson", "w": "https://en.wikipedia.org/wiki/Missouri_Valley_Conference"}, "cf:II|MEC": {"fd": 2012, "hq": "207 Jefferson Street, Fairmont, West Virginia", "cm": "Reid Amos", "w": "https://en.wikipedia.org/wiki/Mountain_East_Conference"}, "cf:II|Mountain Pacific Sports Federation": {"fd": 1992, "hq": "Seattle, Washington", "cm": "Foti Mellis", "w": "https://en.wikipedia.org/wiki/Mountain_Pacific_Sports_Federation"}, "cf:I|Mountain West": {"fd": 1998, "hq": "Las Vegas, Nevada", "cm": "Gloria Nevarez", "w": "https://en.wikipedia.org/wiki/Mountain_West_Conference"}, "cf:III|NESCAC": {"fd": 1971, "hq": "Hadley, Massachusetts", "cm": "Andrea Savage", "w": "https://en.wikipedia.org/wiki/New_England_Small_College_Athletic_Conference"}, "cf:III|NEWMAC": {"fd": 1985, "hq": "Westwood, Massachusetts", "cm": "Patrick B. Summers", "w": "https://en.wikipedia.org/wiki/New_England_Women%27s_and_Men%27s_Athletic_Conference"}, "cf:III|NCAC": {"fd": 1983, "hq": "Cleveland, Ohio", "cm": "Keri Alexander Luchowski", "w": "https://en.wikipedia.org/wiki/North_Coast_Athletic_Conference"}, "cf:I|NEC": {"fd": 1981, "hq": "Bridgewater, New Jersey", "cm": "Dan Lynch", "w": "https://en.wikipedia.org/wiki/Northeast_Conference"}, "cf:II|NE10": {"fd": 1980, "hq": "Mansfield, Massachusetts", "cm": "Julie Ruppert", "w": "https://en.wikipedia.org/wiki/Northeast-10_Conference"}, "cf:III|NACC": {"fd": 2006, "hq": "Milwaukee, Wisconsin", "cm": "Jeff Ligney", "w": "https://en.wikipedia.org/wiki/Northern_Athletics_Collegiate_Conference"}, "cf:III|Northern Collegiate Hockey Association": {"fd": 1980, "hq": "Adrian, Michigan", "cm": "G. Steven Larson", "w": "https://en.wikipedia.org/wiki/Northern_Collegiate_Hockey_Association"}, "cf:II|NSIC": {"fd": 1932, "hq": "Saint Paul, Minnesota", "cm": "Erin Lind", "w": "https://en.wikipedia.org/wiki/Northern_Sun_Intercollegiate_Conference"}, "cf:III|NWC": {"fd": 1925, "hq": "Hillsboro, Oregon", "cm": "Shana Levine", "w": "https://en.wikipedia.org/wiki/Northwest_Conference"}, "cf:III|Ohio Athletic Conference": {"fd": 1902, "hq": "Westerville, Ohio", "cm": "Bethany Dannelly", "w": "https://en.wikipedia.org/wiki/Ohio_Athletic_Conference"}, "cf:I|OVC": {"fd": 1948, "hq": "Brentwood, Tennessee", "cm": "Matt Wilson", "w": "https://en.wikipedia.org/wiki/Ohio_Valley_Conference"}, "cf:I|Pac-12": {"fd": 1915, "hq": "San Ramon, California", "cm": "Teresa Gould", "w": "https://en.wikipedia.org/wiki/Pac-12_Conference"}, "cf:II|PacWest": {"fd": 1992, "hq": "Irvine, California", "cm": "Brad Jones", "w": "https://en.wikipedia.org/wiki/Pacific_West_Conference"}, "cf:II|Peach Belt": {"fd": 1990, "hq": "Augusta, Georgia", "cm": "Diana Kling", "w": "https://en.wikipedia.org/wiki/Peach_Belt_Conference"}, "cf:II|PSAC": {"fd": 1951, "hq": "Lock Haven, Pennsylvania", "cm": "Steve Murray", "w": "https://en.wikipedia.org/wiki/Pennsylvania_State_Athletic_Conference"}, "cf:III|PAC": {"fd": 1955, "hq": "New Wilmington, Pennsylvania", "cm": "Joe Onderko", "w": "https://en.wikipedia.org/wiki/Presidents%27_Athletic_Conference"}, "cf:II|RMAC": {"fd": 1909, "hq": "Colorado Springs, Colorado", "cm": "Lexie Vernon", "w": "https://en.wikipedia.org/wiki/Rocky_Mountain_Athletic_Conference"}, "cf:III|Skyline": {"fd": 1989, "hq": "New York, New York", "cm": "Melissa Reiley", "w": "https://en.wikipedia.org/wiki/Skyline_Conference"}, "cf:II|SAC": {"fd": 1975, "hq": "Rock Hill, South Carolina", "cm": "Patrick Britz", "w": "https://en.wikipedia.org/wiki/South_Atlantic_Conference"}, "cf:I|SEC": {"fd": 1932, "hq": "Roy F. Kramer Building、2201 Richard Arrington Jr. Blvd.、Birm", "cm": "Greg Sankey", "w": "https://en.wikipedia.org/wiki/Southeastern_Conference"}, "cf:III|SCIAC": {"fd": 1915, "hq": "Laguna Niguel, California", "cm": "Jennifer Dubow", "w": "https://en.wikipedia.org/wiki/Southern_California_Intercollegiate_Athletic_Conference"}, "cf:III|SCAC": {"fd": 1962, "hq": "Suwanee, Georgia", "cm": "D. Dwayne Hanberry", "w": "https://en.wikipedia.org/wiki/Southern_Collegiate_Athletic_Conference"}, "cf:I|SoCon": {"fd": 1921, "hq": "Spartanburg, South Carolina", "cm": "Michael Cross", "w": "https://en.wikipedia.org/wiki/Southern_Conference"}, "cf:II|SIAC": {"fd": 1913, "hq": "Atlanta, Georgia", "cm": "Anthony L. Holloman", "w": "https://en.wikipedia.org/wiki/Southern_Intercollegiate_Athletic_Conference"}, "cf:I|Southland": {"fd": 1963, "hq": "Frisco, Texas", "cm": "Chris Grant", "w": "https://en.wikipedia.org/wiki/Southland_Conference"}, "cf:I|SWAC": {"fd": 1920, "hq": "Birmingham, Alabama", "cm": "Charles McClelland", "w": "https://en.wikipedia.org/wiki/Southwestern_Athletic_Conference"}, "cf:III|SLIAC": {"fd": 1989, "hq": "St. Louis, Missouri", "cm": "Dr. Dick Kaiser", "w": "https://en.wikipedia.org/wiki/St._Louis_Intercollegiate_Athletic_Conference"}, "cf:I|Sun Belt": {"fd": 1976, "hq": "New Orleans, Louisiana", "cm": "Keith Gill", "w": "https://en.wikipedia.org/wiki/Sun_Belt_Conference"}, "cf:II|Sunshine State": {"fd": 1975, "hq": "Orlando, Florida", "cm": "Chris Graham", "w": "https://en.wikipedia.org/wiki/Sunshine_State_Conference"}, "cf:I|Summit": {"fd": 1982, "hq": "Sioux Falls, South Dakota", "cm": "Josh Fenton", "w": "https://en.wikipedia.org/wiki/Summit_League"}, "cf:I|UAC": {"fd": 1962, "hq": "Jacksonville, Florida", "cm": "Jeff Bacon、Rebekah Ray", "w": "https://en.wikipedia.org/wiki/United_Athletic_Conference"}, "cf:III|UAA": {"fd": 1986, "hq": "Rochester, New York", "cm": "Sarah Otey", "w": "https://en.wikipedia.org/wiki/University_Athletic_Association"}, "cf:III|UMAC": {"fd": 1972, "hq": "Saint Paul, Minnesota", "cm": "Mark Becker", "w": "https://en.wikipedia.org/wiki/Upper_Midwest_Athletic_Conference"}, "cf:I|WCC": {"fd": 1952, "hq": "San Mateo, California", "cm": "Stu Jackson", "w": "https://en.wikipedia.org/wiki/West_Coast_Conference"}};
+__lz("UNIC");
+
+/* 自動生成（jp/make_money.py）。手で直さない。出典：米国教育省 NCES「IPEDS」COST1_2024・DRVCOST2024・SFA2324・HD2024 */
+__lz("MONEY_U");
+const MONEY_META={"cy": "2024-25", "ay": "2023-24", "got": "2026-12-05", "n": 611};
+/* 種目ごとの目安（自動生成：jp/make_money.py）。d1o 和解前のD1の奨学金の上限（全額換算）、d1t h=人数制・e=全額換算、d1f 上限÷平均部員数、d1r 和解後の部員数の上限、d2 D2の上限、d2f D2の上限÷平均部員数、na NAIAの上限。rs/nil はCSCの公表（パワー4校、受け取った人の中央値など） */
+const MONEY_SP=[{"k":"baseball","ja":"野球","d1o":11.7,"d1t":"e","d1f":0.28,"d1r":34,"d2":9.0,"d2f":0.19,"na":12,"rs":{"pct":29,"p50":12000,"p75":30000,"n":712,"np50":7500},"nil":{"p50":8000,"p75":20120,"n":711,"np50":1000}},{"k":"m-basketball","ja":"男子バスケットボール","d1o":13,"d1t":"h","d1f":0.8,"d1r":15,"d2":10,"d2f":0.53,"na":8},{"k":"w-basketball","ja":"女子バスケットボール","d1o":15,"d1t":"h","d1f":1.03,"d1r":15,"d2":10,"d2f":0.63,"na":8},{"k":"m-soccer","ja":"男子サッカー","d1o":9.9,"d1t":"e","d1f":0.29,"d1r":28,"d2":9.0,"d2f":0.23,"na":12,"rs":{"pct":14,"p50":1500,"p75":2500,"n":109,"np50":1500},"nil":{"p50":2222,"p75":2613,"n":89,"np50":600}},{"k":"w-soccer","ja":"女子サッカー","d1o":14,"d1t":"e","d1f":0.44,"d1r":28,"d2":9.9,"d2f":0.31,"na":12,"rs":{"pct":17,"p50":1000,"p75":5500,"n":315,"np50":1000},"nil":{"p50":1500,"p75":4975,"n":363,"np50":600}},{"k":"softball","ja":"ソフトボール","d1o":12,"d1t":"e","d1f":0.52,"d1r":25,"d2":7.2,"d2f":0.3,"na":10,"rs":{"pct":23,"p50":6000,"p75":20000,"n":310,"np50":2000},"nil":{"p50":2500,"p75":7448,"n":408,"np50":500}},{"k":"w-volleyball","ja":"女子バレーボール","d1o":12,"d1t":"h","d1f":0.63,"d1r":18,"d2":8.0,"d2f":0.41,"na":8,"rs":{"pct":40,"p50":10000,"p75":25500,"n":466,"np50":3000},"nil":{"p50":3200,"p75":8000,"n":423,"np50":650}},{"k":"m-volleyball","ja":"男子バレーボール","d1o":4.5,"d1t":"e","d1f":0.22,"d1r":18,"d2":4.5,"d2f":0.24,"na":8,"rs":{"pct":null,"p50":null,"p75":null,"n":null,"np50":13500}},{"k":"m-tennis","ja":"男子テニス","d1o":4.5,"d1t":"e","d1f":0.44,"d1r":10,"d2":4.5,"d2f":0.4,"na":5,"rs":{"pct":12,"p50":3000,"p75":9000,"n":66,"np50":6000},"nil":{"p50":7172,"p75":24917,"n":56,"np50":2000}},{"k":"w-tennis","ja":"女子テニス","d1o":8,"d1t":"h","d1f":0.87,"d1r":10,"d2":6.0,"d2f":0.66,"na":5,"rs":{"pct":15,"p50":2000,"p75":6000,"n":96,"np50":3000},"nil":{"p50":1262,"p75":3446,"n":61,"np50":870}},{"k":"m-golf","ja":"男子ゴルフ","d1o":4.5,"d1t":"e","d1f":0.46,"d1r":9,"d2":3.6,"d2f":0.32,"na":5,"rs":{"pct":15,"p50":500,"p75":4500,"n":92,"np50":3000},"nil":{"p50":5000,"p75":12000,"n":117,"np50":1500}},{"k":"w-golf","ja":"女子ゴルフ","d1o":6,"d1t":"e","d1f":0.72,"d1r":9,"d2":5.4,"d2f":0.66,"na":5,"rs":{"pct":15,"p50":1000,"p75":6500,"n":82,"np50":3000},"nil":{"p50":2500,"p75":9438,"n":112,"np50":1000}},{"k":"m-swim","ja":"男子水泳・飛込","d1o":9.9,"d1t":"e","d1f":0.33,"d1r":30,"d2":8.1,"d2f":0.36,"na":8,"rs":{"pct":null,"p50":500,"p75":500,"n":56,"np50":null},"nil":{"p50":825,"p75":3875,"n":70,"np50":1000}},{"k":"w-swim","ja":"女子水泳・飛込","d1o":14,"d1t":"e","d1f":0.47,"d1r":30,"d2":8.1,"d2f":0.4,"na":8,"rs":{"pct":null,"p50":1000,"p75":1000,"n":112,"np50":500},"nil":{"p50":755,"p75":2150,"n":146,"np50":336}},{"k":"m-track","ja":"男子陸上","d1o":12.6,"d1t":"e","d1f":0.3,"d1r":45,"d2":12.6,"d2f":0.3,"na":12,"rs":{"pct":null,"p50":1000,"p75":3500,"n":215,"np50":1000},"nil":{"p50":5000,"p75":22000,"n":129,"np50":440}},{"k":"w-track","ja":"女子陸上","d1o":18,"d1t":"e","d1f":0.43,"d1r":45,"d2":12.6,"d2f":0.39,"na":12,"rs":{"pct":10,"p50":500,"p75":4000,"n":290,"np50":500},"nil":{"p50":2500,"p75":11935,"n":229,"np50":720}},{"k":"w-gym","ja":"女子体操","d1o":12,"d1t":"h","d1f":0.58,"d1r":20,"d2":6.0,"d2f":0.24,"na":null,"rs":{"pct":15,"p50":6000,"p75":14500,"n":93,"np50":1500},"nil":{"p50":2478,"p75":7920,"n":234,"np50":1150}},{"k":"m-wrestling","ja":"レスリング","d1o":9.9,"d1t":"e","d1f":0.28,"d1r":30,"d2":9.0,"d2f":0.25,"na":10,"rs":{"pct":11,"p50":10000,"p75":30500,"n":89,"np50":6000},"nil":{"p50":4500,"p75":13500,"n":145,"np50":2000}},{"k":"m-icehockey","ja":"男子アイスホッケー","d1o":18,"d1t":"e","d1f":0.63,"d1r":26,"d2":13.5,"d2f":0.45,"na":null,"rs":{"pct":56,"p50":6500,"p75":15000,"n":104,"np50":7500},"nil":{"p50":9050,"p75":14832,"n":102,"np50":2000}},{"k":"w-icehockey","ja":"女子アイスホッケー","d1o":18,"d1t":"e","d1f":0.71,"d1r":26,"d2":18.0,"d2f":0.72,"na":null},{"k":"m-lacrosse","ja":"男子ラクロス","d1o":12.6,"d1t":"e","d1f":0.24,"d1r":48,"d2":10.8,"d2f":0.23,"na":12,"rs":{"pct":11,"p50":500,"p75":500,"n":66,"np50":5000}},{"k":"w-lacrosse","ja":"女子ラクロス","d1o":12,"d1t":"e","d1f":0.35,"d1r":38,"d2":9.9,"d2f":0.36,"na":12,"rs":{"pct":null,"p50":500,"p75":4000,"n":90,"np50":500}},{"k":"w-rowing","ja":"女子ボート","d1o":20,"d1t":"e","d1f":0.34,"d1r":68,"d2":20,"d2f":0.88,"na":null,"rs":{"pct":null,"p50":500,"p75":500,"n":146,"np50":500}},{"k":"w-fieldhockey","ja":"女子フィールドホッケー","d1o":12,"d1t":"e","d1f":0.48,"d1r":27,"d2":6.3,"d2f":0.26,"na":null,"rs":{"pct":null,"p50":500,"p75":null,"n":33,"np50":500}},{"k":"football","ja":"アメリカンフットボール","d1o":85,"d1t":"h","d1f":0.58,"d1r":105,"d2":36,"d2f":0.27,"na":24}];
+
+__lz("ENG");
+
+__lz("PROS");
+
+/* アスリート以外の道に進んだ先輩（jp/make_careers.py が research/careers/*.json から生成。直接編集しない） */
+__lz("CARS");
+
+/* NCAAの大学で働く日本出身のスタッフ（jp/make_staff.py が research/careers/staff_*.json から生成。直接編集しない） */
+__lz("STF");
+
+/* ===== 公開用の絞り込み（法務レビュー research/legal/review.md の A1〜A4）=====
+ データ（jp_data.js・track_data.js・stats_data.js・schools_data.js）は定期タスクで作り直されるため、
+ 画面に出す前に、ここで必ず次のとおり絞る。build.py がデータの最後に読み込む。
+  A1 選手・コーチの写真は出さない（大学公式サイトの写真は、許諾のないものを載せない）
+  A2 個人のNIL・収益分配・奨学金・収入は出さない
+  A3 出身地は都道府県まで／国籍は一人ひとりには出さない（人数の集計だけ）／出典のないスタッツは出さない／
+     ロスターから外れた選手は名鑑に出さない（理由を推測させる表示をしない）
+  A4 コーチのメールアドレスは出さない（公式の経歴・スタッフ一覧へのリンクだけ）
+  削除・訂正の依頼で非表示にした人は OPTOUT に書く（定期の更新でも戻さない） */
+const OPTOUT={ath:[],coach:[]};/* 例：ath:["78"]（ATH の i）、coach:["128"]（TMX のキー） */
+(()=>{
+ const LAB=typeof JGEO!=="undefined"&&JGEO.lab||{};
+ const PREF_EN={hokkaido:"北海道",aomori:"青森県",iwate:"岩手県",miyagi:"宮城県",akita:"秋田県",yamagata:"山形県",fukushima:"福島県",ibaraki:"茨城県",tochigi:"栃木県",gunma:"群馬県",saitama:"埼玉県",chiba:"千葉県",tokyo:"東京都",kanagawa:"神奈川県",niigata:"新潟県",toyama:"富山県",ishikawa:"石川県",fukui:"福井県",yamanashi:"山梨県",nagano:"長野県",gifu:"岐阜県",shizuoka:"静岡県",aichi:"愛知県",mie:"三重県",shiga:"滋賀県",kyoto:"京都府",osaka:"大阪府",hyogo:"兵庫県",nara:"奈良県",wakayama:"和歌山県",tottori:"鳥取県",shimane:"島根県",okayama:"岡山県",hiroshima:"広島県",yamaguchi:"山口県",tokushima:"徳島県",kagawa:"香川県",ehime:"愛媛県",kochi:"高知県",fukuoka:"福岡県",saga:"佐賀県",nagasaki:"長崎県",kumamoto:"熊本県",oita:"大分県",miyazaki:"宮崎県",kagoshima:"鹿児島県",okinawa:"沖縄県"};
+ const prefOf=(a,t)=>{if(t&&t.h&&t.h[0])return t.h[0];const s=(a.h||"").toLowerCase();if(!s)return"";
+  if(/japan/.test(s)){for(const k in PREF_EN)if(new RegExp("\\b"+k+"\\b").test(s))return PREF_EN[k];return"日本"}
+  const p=(a.h||"").split(",").map(x=>x.trim()).filter(Boolean);return p.length?p[p.length-1]:""};
+ const hideA=new Set(OPTOUT.ath.map(String));
+ if(typeof ATH!=="undefined")ATH.forEach((a,i)=>{const t=typeof TRK!=="undefined"?TRK[i]:null;
+  a.ph=0;a.nil=0;a.h=prefOf(a,t);
+  if(t&&t.h){const pf=t.h[0],c=LAB[pf];t.h[4]="";if(c){t.h[1]=c[0];t.h[2]=c[1]}}
+  if(/日本国籍/.test(a.b||""))a.b=/競技歴/.test(a.b)?"日本での競技歴（大学の公式ロスターの記載）":"大学の公式ロスターの記載";
+  if(a.b==="japan_comp")a.b="日本での競技歴";
+  if(hideA.has(String(a.i))||a.st==="gone"){a.hide=1}});
+ /* 非表示の人を、名鑑・地図・移籍の記録から外す（TRK は ATH の並びの番号で引くので、並べ直す） */
+ if(typeof ATH!=="undefined"&&ATH.some(a=>a.hide)){const keep=[],T2={};ATH.forEach((a,i)=>{if(!a.hide){if(typeof TRK!=="undefined"&&TRK[i])T2[keep.length]=TRK[i];keep.push(a)}});
+  ATH.splice(0,ATH.length,...keep);if(typeof TRK!=="undefined"){Object.keys(TRK).forEach(k=>delete TRK[k]);Object.assign(TRK,T2)}}
+ if(typeof STX!=="undefined")Object.values(STX).forEach(x=>{if(x&&!x.src)x.st=[]});
+ const hideC=new Set(OPTOUT.coach.map(String));
+ if(typeof TMX!=="undefined")Object.entries(TMX).forEach(([k,t])=>{if(t&&t.co){t.co.ph=null;t.co.em=null;t.co.es=null;if(hideC.has(String(k)))t.co=null}});
+})();
+
+/* geo/make_tz.js が作る。直接編集しない */
+__lz("UTZ");
+const STZ={};
+
+__lz("GST");
+
+const PH=[{"key": "hero1", "sport": "general", "title": "File:Michigan Stadium, University of Michigan, Ann Arbor, Michigan (21123537124).jpg", "author": "Ken Lund from Reno, Nevada, USA", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "source": "https://commons.wikimedia.org/wiki/File:Michigan_Stadium,_University_of_Michigan,_Ann_Arbor,_Michigan_(21123537124).jpg", "focus": "50% 55%", "ja": "満員のミシガン・スタジアムでの大学フットボール"}, {"key": "stadium1", "sport": "general", "title": "File:Fitton Field, Holy Cross football stadium, Worcester MA west view.jpg", "author": "Quintin Soloviev", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "source": "https://commons.wikimedia.org/wiki/File:Fitton_Field,_Holy_Cross_football_stadium,_Worcester_MA_west_view.jpg", "focus": "50% 60%", "ja": "青空の下のホーリークロス大学のフットボール場"}, {"key": "stadium2", "sport": "general", "title": "File:Aerial view of Richmond Spiders football stadium - E. Claiborne Robins Stadium.jpg", "author": "Quintin Soloviev", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Richmond_Spiders_football_stadium_-_E._Claiborne_Robins_Stadium.jpg", "focus": "50% 50%", "ja": "紅葉に囲まれたリッチモンド大学のフットボール場（空撮）"}, {"key": "campus2", "sport": "campus", "title": "File:Stanford University Main Quad May 2011 002.jpg", "author": "King of Hearts", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "source": "https://commons.wikimedia.org/wiki/File:Stanford_University_Main_Quad_May_2011_002.jpg", "focus": "50% 50%", "ja": "晴れた日のスタンフォード大学のメイン・クアッド"}, {"key": "graduation", "sport": "study", "title": "File:View of graduation at Camp Randall Statium.jpg", "author": "Yinan Chen", "license": "Public Domain", "licenseUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/", "source": "https://commons.wikimedia.org/wiki/File:View_of_graduation_at_Camp_Randall_Statium.jpg", "focus": "50% 60%", "ja": "青空の下、キャンプ・ランドール・スタジアムでのウィスコンシン大学マディソン校の卒業式"}, {"key": "library", "sport": "study", "title": "File:Loker Reading Room.jpg", "author": "jerem43", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "source": "https://commons.wikimedia.org/wiki/File:Loker_Reading_Room.jpg", "focus": "50% 50%", "ja": "ハーバード大学ワイドナー図書館のローカー閲覧室"}, {"key": "travel", "sport": "travel", "title": "File:Airplane wing sky and clouds.jpg", "author": "Tobias1984", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "source": "https://commons.wikimedia.org/wiki/File:Airplane_wing_sky_and_clouds.jpg", "focus": "50% 50%", "ja": "飛行機の窓から見た、晴れた雲の上の主翼"}];
+/* 検索結果に出る題名（「｜サイト名」の前の部分）。検索される言葉（NCAA・GPA・奨学金・費用など）を前に置く。
+   - 中身に書いていないことは書かない（題名の言葉は、そのページの本文にあることを確かめてから足す）
+   - 「日本人」は使わない（CLAUDE.md の決まり。「日本出身」と書く）
+   - ここにないページは、ページの名前（RT[r].jp）を使う
+   app.js（ブラウザの題名）と export_public.py（公開版の入口の HTML。page_meta.js 経由）の両方がこれを読む。2026-12-09 */
+const SEO_HOME="アメリカの大学へのスポーツ留学（NCAA）の条件・費用・奨学金";/* トップの題名。shell.html の <title> と同じにする */
+/* NCAA を知らない中高生は「アメリカ スポーツ留学」「アメリカ 大学 スポーツ推薦」「アメリカ 大学 サッカー」のように調べる（Google の検索候補で確かめた。2026-12-30）。題名には「アメリカの大学」「スポーツ留学」を先に、NCAA も必ず入れる */
+const SEO_T={
+"g-start":"アメリカのスポーツ留学とは？大学への入り方・費用・奨学金（NCAA）",
+"me":"NCAA進学プラン：種目と卒業年から、いつ何をするかがわかる",
+"me-board":"わたしの進捗：志望校とやることをまとめる",
+"me-years":"NCAAの残りの出場期間を計算する（D1・D2の5年ルール）",
+"c-about":"Nスポ留学とは：アメリカの大学（NCAA）へのスポーツ留学の情報サイト",
+"g-road":"アメリカの大学へのスポーツ留学：高1から渡米まで、いつ何をするか（NCAA）",
+"g-elig":"アメリカの大学スポーツに出る条件：NCAAの出場資格・GPA・コア科目",
+"g-cal":"NCAAのリクルート解禁日：コーチと連絡できるのはいつから（種目別）",
+"g-div":"NCAAとは？D1・D2・D3の違いと、NAIA・短大との比べ方",
+"g-transfer":"日本の大学からアメリカの大学（NCAA）へ：編入の単位と出場できる年数",
+"g-visa":"学生ビザ（F-1）でスポーツ留学：できること・できないこと",
+"g-work":"学生ビザで働けるのはどんな仕事？CPT・OPTの決まり",
+"g-nil":"留学生のNIL：学生ビザで気をつけること",
+"g-faq":"スポーツ留学のよくある質問：成績・英語・費用・奨学金・コーチへの連絡",
+"g-terms":"NCAA・スポーツ留学の用語集",
+"m-aid":"アメリカの大学のスポーツ奨学金はどこまで出る？NCAAの区分と競技ごとの違い",
+"m-pay":"NCAAの収益分配とNIL：大学からお金はもらえるか",
+"m-calc":"アメリカの大学へのスポーツ留学の費用：自分で払う額を計算する",
+"m-cost":"アメリカの大学の学費：大学ごとの1年間の費用（NCAA加盟校など）",
+"sp":"アメリカの大学スポーツの種目一覧（NCAA）：留学生の割合と日本出身の選手",
+"j-people":"アメリカの大学（NCAA）でプレーする日本出身の選手（名鑑）",
+"j-pros":"NCAAからプロ・日本代表になった日本出身の選手",
+"j-careers":"NCAAを経て、競技以外の道に進んだ先輩",
+"j-staff":"アメリカの大学スポーツで働く日本出身のスタッフ",
+"j-map":"NCAAの日本出身選手の出身地マップ（都道府県別）",
+"j-orgs":"NCAAに進んだ選手の出身高校・クラブ",
+"j-track":"アメリカの大学（NCAA）への進学ルート：日本出身の先輩がたどった道",
+"j-schools":"日本出身の選手がいるアメリカの大学（NCAA）",
+"j-japan":"NCAAの日本出身選手は何人？",
+"j-asia":"NCAAのアジア出身の留学生は何人？",
+"l-top":"スポーツ留学で何が壁になる？留学生アスリートの適応の研究",
+"l-model":"留学生アスリートが新しい環境に慣れていく過程",
+"l-cope":"スポーツ留学の前に準備できること：適応の研究から",
+"l-papers":"留学生アスリートの適応に関する論文一覧",
+"l-time":"アメリカの大学と日本の時差",
+"u-news":"NCAA・大学スポーツの最新ニュース（日本語）",
+"u-rules":"NCAAの規則改正：これから何が変わるか",
+"d-growth":"NCAAの留学生は何人？増え方の推移",
+"d-sports":"NCAAで留学生が多い種目",
+"d-rookies":"NCAAの1年生に占める留学生の割合",
+"d-world":"NCAAの留学生はどの国から来ている？",
+"d-rules":"NCAAの規則が変わると、留学生に何が起きる？",
+"d-top":"NCAAのトップ選手に占める留学生",
+"d-cap":"留学生20%上限は、どのチームに効く？",
+"b-now":"留学生20%上限の法案は、いまどうなっている？（米議会）",
+"b-timeline":"留学生20%上限の法案の経緯",
+"b-outlook":"留学生20%上限の法案の見通し"};
+/* 種目のページ（sp-…）：「アメリカの大学の男子サッカー（NCAA）：留学生の割合と日本出身の選手」。国別のデータがない種目は「留学生の割合」を入れない */
+function seoTitle(r){if(SEO_T[r])return SEO_T[r];
+ if(r.startsWith("sp-")&&typeof SP4!=="undefined"){const s=SP4.find(x=>"sp-"+x.k===r);if(s)return `アメリカの大学の${s.ja}（NCAA）：${s.iy?"留学生の割合と":""}日本出身の選手`}
+ return RT[r]?RT[r].jp:""}
+/* 検索結果に出る説明文。種目のページは、本文の書き出しがどれも同じなので、その種目の数字で作る（数字は 2021-22年度、D1・D2。ページの表と同じ SP4）。ほかのページは空を返し、page_meta.js が本文から作る */
+/* 主なページの説明文。検索する人の質問から始め、120字までにする。そのページの本文にあることだけを書く。数字や日付を変えたときは、ここも直す（2026-12-30） */
+const SEO_D={
+"g-start":"アメリカのスポーツ留学とは、アメリカの大学のチームで競技を続けながら学ぶことです。必要な成績と英語、スポーツ推薦のしくみ、費用と奨学金、中学生・高校生がいつ何をするかを、日本語でまとめました。",
+"g-faq":"アメリカの大学（NCAA）へのスポーツ留学で、よくある質問に答えます。必要な成績、英語の試験、1年間の費用、奨学金、アルバイト、コーチへの連絡、日本の大学や短大からの進み方がわかります。",
+"g-road":"アメリカの大学（NCAA）へのスポーツ留学は、いつ何をすればいい？日本の高校1年生から8月の入学まで、成績の準備、コーチへの連絡、NCAAへの登録、ビザの申請を、学年の順にまとめています。",
+"g-elig":"アメリカの大学（NCAA）で試合に出るための条件を日本語で説明します。D1はコア科目16単位でGPA 2.3以上、D2は2.2以上。日本の高校の評定の換算、卒業の証明、アマチュア資格、登録の費用も。",
+"g-cal":"アメリカの大学（NCAA）のコーチから、いつ連絡が来る？メール・電話、対面、公式訪問、奨学金のオファーの解禁日を種目ごとに一覧にしました。卒業する年を選ぶと、実際の日付で出ます。",
+"g-div":"NCAAのD1・D2・D3は、強さだけのちがいではありません。運動部の奨学金があるか、学業の基準、出場できる期間、コーチと話せる時期、留学生の割合を、NAIA・短大とも比べて日本語で説明します。",
+"g-transfer":"日本の大学や短大から、アメリカの大学（NCAA）に編入してプレーできる？5年の出場期間がいつ始まるか、何年残るか、日本の単位がどう移るか、移ってすぐ試合に出るための条件を説明します。",
+"g-visa":"学生ビザ（F-1）でアメリカにスポーツ留学すると、何ができる？奨学金、学内の仕事、CPT・OPTの実習、NIL、大学からの収益分配について、できることと注意がいることを分けて説明します。",
+"g-work":"アメリカ留学中に学生ビザ（F-1）で働けるのは、決まった形だけです。学内の仕事、CPT、OPTなど、それぞれの条件と手続き、NCAAの選手が気をつけることを、一次資料をもとに説明します。",
+"g-nil":"留学生の選手は、NIL（名前・肖像の利用）で収入を得てよい？NCAAの規則では認められていますが、学生ビザでの扱いは別の問題です。2026年12月時点の状況と、始める前に確かめることをまとめました。",
+"m-aid":"アメリカの大学のスポーツ奨学金は、どこまで出る？「全額」にふくまれるもの、D1・D2・D3・NAIA・短大のちがい、競技ごとの平均、留学生がもらえる競技以外の奨学金、税金を日本語で説明します。",
+"m-pay":"アメリカの大学スポーツでは、大学が選手にお金を払えるようになりました。収益分配とNILのしくみ、競技ごとの全体の分布と、学生ビザの留学生が受け取る前に確かめることを説明します。",
+"m-calc":"アメリカの大学へのスポーツ留学は、いくらかかる？大学・住まい方・奨学金の形を選ぶと、1年間と卒業までに自分で払う額の目安を、円とドルで計算できます。無料で、入れた数字は送られません。",
+"m-cost":"アメリカの大学の学費は、いくら？NCAAなどに入っている大学の、2024-25年度の学費・寮と食事・年間の費用を、高い順・安い順や区分で比べられます。奨学金をもらう前の公表価格です。",
+"j-track":"日本からアメリカの大学（NCAA）に進んだ選手は、どんな道を通った？日本から直接、短大を経由、米国の他大学から移籍、日本の大学からの4つのルートの人数を、公式の名簿をもとに数えました。",
+"l-top":"スポーツ留学で、何が大変？言葉、孤独、文化のちがい、コーチとの関係について、査読つきの学術誌に載った留学生アスリートの研究から、わかっていることを図で説明します。",
+"l-cope":"スポーツ留学の前に、何を準備すればいい？渡る前から競技を終えたあとまでを4つの時期に分け、留学生アスリートの研究をもとに、このサイトが考えた行動をまとめました。",
+"sp":"アメリカの大学スポーツ（NCAA）40種目の一覧です。サッカー、テニス、野球、陸上、ゴルフなど、種目ごとに、留学生の割合と出身国、日本出身の選手がどこでプレーしているかを見られます。"};
+function seoDesc(r){
+ if(SEO_D[r])return SEO_D[r];
+ if(r==="u-log")return `「${SITE_NAME}」の更新履歴です。NCAAの規則の改正、留学生に関わる法案、費用や奨学金の情報を、いつ、どのページで直したかを新しい順に並べています。`;
+ const s=r.startsWith("sp-")&&typeof SP4!=="undefined"&&SP4.find(x=>"sp-"+x.k===r);if(!s)return "";
+ const all=s.ay&&sum2(s.ay[5]),it=spIntl(s),jp=s.jp&&s.jp[5];
+ return `アメリカの大学（NCAA）の${s.ja}でプレーしたい中高生へ。`+(all&&it!=null?`2021-22年度のD1・D2の選手${all.toLocaleString("en-US")}人のうち、留学生は${it.toLocaleString("en-US")}人（${(it/all*100).toFixed(1)}%）`+(jp?`、日本出身は${jp}人です。`:"です。"):"")+`${it!=null?"国別の人数と推移、":""}日本出身の選手について各大学の名簿で調べたことをまとめています。`}
+
+/* ===== アプリ本体（データは data.js） ===== */
+const $=s=>document.querySelector(s);
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const EASE="cubic-bezier(.2,.7,.2,1)";
+const VB={ok:["確認できた","ok"],pt:["修正が必要","pt"],ng:["誤り","ng"],un:["確認しきれず","un"]};
+const bd=k=>`<span class="bd ${VB[k][1]}">${VB[k][0]}</span>`;
+const S=id=>{const s=SRC.find(x=>x.id===id);return s?`<a href="${s.url}" target="_blank" rel="noopener">${s.short}</a>`:""};
+const srcs=ids=>ids&&ids.length?`<div class="src nokp">出典：${ids.map(S).join("")}</div>`:"";
+
+/* ---------- 各画面 ---------- */
+const VIEWS={
+ "b-timeline"(){return `<p class="chn">法案の行方</p><h1 class="ch1">議論の始まりから今まで</h1><p class="lead">${TL_LEAD}</p>
+  <div class="legend"><span><span class="bd law">法案・規則</span></span><span><span class="bd un">議論・発言</span></span><span>赤い丸＝大きな転機</span><span>点線＝これからの予定</span></div>
+  <ol class="tl">${TL.map(e=>e.era?`<li style="display:block;padding:0"><span class="era">${e.era}</span></li>`:`<li class="${e.key?"key":""}${e.fut?" fut":""}"><div class="d">${e.d}<small>${e.y||""}</small></div><span class="dot"></span><div class="c"><h3>${e.h}</h3><p>${e.p}</p><div class="tags">${(e.tags||[]).map(t=>`<span class="bd ${t[1]}">${t[0]}</span>`).join("")}${e.v?bd(e.v):""}</div>${srcs(e.src)}</div></li>`).join("")}</ol>
+  ${nextBtn()}`},
+ "b-outlook"(){const O=OUTLOOK;return `<p class="chn">法案の行方</p><h1 class="ch1">これからどうなるか</h1><p class="lead">${O.lead}</p>
+  <h2>3つの道すじ</h2><figure class="ux-fig flo" aria-label="どの道すじに進むかの分かれ道"><div class="flo-s">12月15日、下院が<span class="nwr">20%上限を加えた修正版</span>を可決</div><div class="flo-ar"></div>
+ <div class="flo-q">上院も、<span class="nwr">下院と同じ中身で可決</span>（12月20日、<span class="nw">71対27</span>）。<span class="nwr">大統領が署名する？</span></div>
+ <div class="flo-br"><div class="flo-c"><p class="flo-l">署名する</p><ol><li>下院が修正版を可決（12月15日、<span class="nw">218対205</span>。済み）</li><li>上院が<span class="nwr">同じ中身で可決</span>（12月20日、<span class="nw">71対27</span>。済み）</li><li>大統領が署名（12月30日の時点で<span class="nw">未署名</span>）</li></ol><div class="flo-o flo-a"><b>道すじ A</b>20%上限を入れて成立</div></div>
+ <div class="flo-c"><p class="flo-l">拒否する、または閉会中に署名しない</p><ol><li>拒否権を使い、議会が覆さない</li><li>または、議会が閉会していて法案を戻せないまま、署名しない（いまの議会は2027年1月3日まで。<span class="nwr">そのあとでも、</span>届いてから10日以内なら署名できる）</li></ol><div class="flo-o flo-x"><b>道すじ C</b>包括法案は成立しない</div></div></div>
+ <div class="flo-o flo-cc"><b>道すじ B</b>20%上限を外して可決する道は、上院が上限を残したまま可決した（12月20日）ため、なくなりました</div>
+ <figcaption>どれが起きるかの予想ではなく、条件の整理です（2026年12月30日時点）。</figcaption></figure><div class="grid g3">${O.sc.map(s=>`<div class="sc" style="border-top-color:${s.c}"><span class="pct">${s.tag}</span><h3>${s.h}</h3><p>${s.p}</p><ul>${s.li.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}</div>
+  <h2>もし20%上限ができたら</h2><div class="tbl"><table><thead><tr>${O.impH.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${O.imp.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+  <h2>注目したいポイント</h2><ol class="watch">${O.watch.map(w=>`<li><b>${w[0]}</b>${[].concat(w[1]).map(x=>`<span class="wt">${x}</span>`).join("")}</li>`).join("")}</ol>
+  <h2>日本の大学・選手にとって</h2><div class="card"><p style="margin:0">${O.japan}</p></div>
+  <div class="note" style="margin-top:22px">${O.caution}</div>
+  ${cite("roll364","enr","a63","ap29","cnn24","dmn24","dnn21","chi27","globe26","sdp16","sdp17","sdp18","sdp19","bs24","espn20","eex20","aa27","yh20","const17","edw32","alaz24","cq17","rules")}
+  ${nextBtn()}`},
+ "s-list"(){const g=[["p1","一次情報（議会・裁判所・公式記録など）"],["news","報道"],["op","論評・意見を含む媒体"]];return `<p class="chn">出典</p><h1 class="ch1">引用元</h1><p class="lead">このページで使った情報源です。一次情報を優先し、報道だけで確かめた内容は、本文にそう書いています。</p>
+  ${g.map(([k,t])=>{const L=SRC.filter(s=>s.k===k);return L.length?`<h2>${t}</h2><ul class="srcl">${L.map(s=>`<li><span class="k ${k}">${{p1:"一次",news:"報道",op:"論評"}[k]}</span><a href="${s.url}" target="_blank" rel="noopener">${String(s.title).replace(/(\d)(?=[年月日])/g,"$1\u2060")}</a><span class="m">${String(s.m||"").replace(/(\d)(?=[年月日])/g,"$1\u2060")}</span></li>`).join("")}</ul>`:""}).join("")}
+  <h2>データの出典（「データで見る」の図表）</h2><ul class="srcl">${Object.values(STORY_SRC).map(s=>`<li><span class="k p1">データ</span><a href="${s[1]}" target="_blank" rel="noopener">${String(s[0]).replace(/(\d)(?=[年月日])/g,"$1\u2060")}</a></li>`).join("")}</ul>
+  ${nextBtn()}`}
+};
+function nextBtn(){const i=ORDER.indexOf(cur),p=ORDER[i-1],n=ORDER[i+1],lb=id=>RT[id].jp;return `<nav class="pn" aria-label="ページの移動">${p?`<button class="pv" data-go="${p}"><small>前へ</small>${lb(p)}</button>`:"<span></span>"}${n?`<button class="nx" data-go="${n}"><small>次へ</small>${lb(n)}</button>`:`<button class="nx" data-go="home"><small>最初へ</small>表紙</button>`}</nav>`}
+VIEWS["c-method"]=()=>`<p class="chn">検証</p><h1 class="ch1">データの定義と調べ方</h1>
+ <p class="body">${METHOD}</p>
+ <h2>数字の数え方</h2>
+ ${uxCmp(["資料","数える単位","対象","年度","使っている章"],[["NCAA Demographics Database", "ビザで滞在している学生（永住権は含まない）。延べ人数", "—", "<span class='nw'>2011-12</span>〜<span class='nw'>2024-25</span>年度", "第1・2・3・6・7章"], ["NCAA<wbr>「留学生<wbr>アスリートの<wbr><span class=\"nw\">傾向」</span>", "入学時の住所が国外にある1年生", "—", "2017年・2022年の入学者", "第3・4・6章"], ["College Hockey Inc.", "選手の出身地", "—", "—", "第4・5章"], ["NCAA<wbr>「Country of Origin <span class=\"nw\">Spreadsheet」</span>", "出身国（home country）。種目ごとに延べで数える", "D1・D2", "<span class='nw'>2016-17</span>〜<span class='nw'>2021-22</span>年度", "日本・アジア"], ["日本出身の選手名鑑", "日本国籍、または日本の中学・高校・クラブでの競技歴", "D1〜D3（1,096校）", "2026年11月に調査、12月5日に照合", "日本・アジア"], ["報道・競技団体", "各媒体の集計", "—", "—", "第4・6・7章"]],{cap:"資料ごとの数え方",note:"数える単位がちがう資料どうしの数字は、そのまま比べたり足したりできません。「—」は、この表では扱っていない項目です。"})}
+ <div class="defs">${DEFS.map(d=>`<div class="def"><b>${d[0]}</b><p>${d[1]}</p></div>`).join("")}</div>
+ ${nextBtn()}`;
+/* ===== データで見る（ストーリー）：一次データ NCAA Demographics Database ほか ===== */
+const B="#2f6fb8",R="#d0402f",G="#9aa6b2",INK="#14202b",MUT="#6b7681",GRID="#e6e9ec";
+const pct=(a,b)=>b?a/b*100:null;
+const f1=x=>x==null?"—":(Math.round(x*10)/10).toFixed(1);
+const n0=x=>x==null?"—":x.toLocaleString("ja-JP");
+const yl=y=>y.replace(/^20(\d\d)-(\d\d)$/,"$1-$2");
+const STORY_SRC={demo:["NCAA Demographics Database（2011-12〜2024-25）","https://ncaaorg.s3.amazonaws.com/research/demographics/data/RES_DemographicsSpreadsheetSport.xlsx"],
+ trends:["NCAA Research「Trends in the Participation of International Student-Athletes」2023年版（第三者が保存した写し）","https://swimswam.com/wp-content/uploads/2026/09/2023RES_ISATrendsDivSprt.pdf"],
+ chi:["College Hockey Inc. メディアキット 2018-19〜2026-27","https://www.collegehockeyinc.com/wp/wp-content/uploads/2026/09/2026-27CHIMediaKit_Men.pdf"],
+ tfn:["Track & Field News（2025年11月24日）","https://trackandfieldnews.com/?p=157043"],
+ lr:["LetsRun 2026年選手権の記事（本文は取得できず、検索結果の要約で確認）","https://www.letsrun.com/news/2026/11/2026-ncaa-xc-elsingi-kipruto-smashes-course-record-28"],
+ des:["Deseret News（2025年11月20日）","https://www.deseret.com/sports/2025/11/20/nil-changing-the-game-for-colleges-universties/"],
+ thn:["The Hockey News（2026年9月16日）","https://thehockeynews.com/womens/college/by-the-numbers-if-new-us-bill-passes-heres-a-look-at-the-impact-to-ncaa-womens-hockey-programs"],
+ bb:["NCAA 発表（2025年3月、バスケットボールの留学生）","https://www.ncaa.org/"],
+ rbr:["RunBlogRun（2026年11月）","https://www.runblogrun.com/2026/11/alabama-women-new-mexico-men-take-first-ever-ncaa-cross-country-titles.html"],
+ hr:["H.R. 10351 法案本文","https://www.govinfo.gov/content/pkg/BILLS-119hr10351ih/html/BILLS-119hr10351ih.htm"],
+ rules:["下院議事運営委員会 S. 4668 修正案一覧・採決の記録","https://rules.house.gov/bill/119/s-4668"],
+ roll364:["米下院 採決の記録 Roll Call 364（2026年12月15日）","https://clerk.house.gov/Votes/2026364"],
+ sdp16:["米上院 記者席の本会議の記録（2026年12月16日）","https://www.dailypress.senate.gov/wednesday-december-16-2026/"],
+ sdp17:["米上院 記者席の本会議の記録（2026年12月17日）","https://www.dailypress.senate.gov/thursday-december-17-2026/"],
+ sdp18:["米上院 記者席の本会議の記録（2026年12月18日）","https://www.dailypress.senate.gov/friday-december-18-2026/"],
+ sdp19:["米上院 記者席の本会議の記録（2026年12月19日・20日）","https://www.dailypress.senate.gov/saturday-december-19-2026/"],
+ const17:["合衆国憲法 第1条第7節（米国立公文書館の転写）","https://www.archives.gov/founding-docs/constitution-transcript"],
+ bs24:["議会の公式データ S.4668 の動き（米政府出版局、2026年12月29日午後、日本時間の更新分）","https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s4668.xml"],
+ enr:["S. 4668 確定版の本文（米政府出版局）","https://www.govinfo.gov/content/pkg/BILLS-119s4668enr/html/BILLS-119s4668enr.htm"],
+ dmn24:["The Dallas Morning News（Jefferson City News Tribune 掲載、2026年12月24日）","https://www.newstribune.com/news/2026/dec/24/protect-college-sports-act-hangs-one-group-of/"],
+ ncaab28:["NCAA「DI Board of Directors takes first steps toward implementing PCSA」（2026年12月28日）","https://www.ncaa.org/news/di-board-of-directors-takes-first-steps-toward-implementing-pcsa/"],
+ ap29:["AP通信（ESPN 掲載、2026年12月29日）","https://www.espn.com/college-sports/story/_/id/50912697/protect-college-sports-act-signed-law-monday"],
+ aa27:["Awful Announcing（2026年12月27日）","https://awfulannouncing.com/college-football/donald-trump-not-expected-protect-college-sports-act.html"],
+ chi27:["College Hockey Insider（2026年12月27日）","https://www.collegehockeyinsider.com/p/college-hockey-coaches-continue-to"],
+ globe26:["The Boston Globe（2026年12月26日）","https://www.bostonglobe.com/2026/12/26/sports/christopher-gasper-ncaa-protect-college-sports-act-charlie-baker/"],
+ edw32:["連邦最高裁 Edwards v. United States（1932年）","https://www.law.cornell.edu/supremecourt/text/286/482"],
+ alaz24:["Alaz Law の解説（2026年12月24日時点）","https://www.alazlaw.com/blog/duration-of-status-2026-f1-j1-explained/"],
+ dnn21:["Dakota News Now（2026年12月21日）","https://www.dakotanewsnow.com/2026/12/22/protect-college-sports-act-draws-both-praise-concern-midwest-colleges/"],
+ cnn24:["CNN（Yahoo Sports 掲載、2026年12月24日）","https://sports.yahoo.com/college-sports/articles/restriction-international-athletes-sending-shock-150021068.html"],
+ eex20:["ESPN 法案の解説（2026年12月20日）","https://www.espn.com/college-sports/story/_/id/50820581/protect-college-sports-act-explained"],
+ espn20:["ESPN（2026年12月20日）","https://www.espn.com/college-sports/story/_/id/50835734/senate-passes-protect-college-sports-act-ncaa-calls-huge-win"],
+ yh20:["Yahoo Sports（2026年12月20日）","https://sports.yahoo.com/college-football/article/after-senate-passage-of-modified-protect-college-sports-act-heres-what-you-need-to-know-about-whats-in-the-bill-064613411.html"],
+ wvva19:["WVVA（WDBJ7 掲載、2026年12月18日）","https://www.wdbj7.com/2026/12/19/senate-expected-vote-college-sports-overhaul-this-weekend/"],
+ cq17:["CQ-Roll Call「College sports bill finds House end zone — but Senate clock is ticking」（2026年12月17日）","https://www.newstribune.com/news/2026/dec/17/college-sports-bill-finds-house-end-zone-but/"],
+ a63:["修正案#63の本文（下院議事運営委員会）","https://amendments-rules.house.gov/amendments/S4668_MA_xml261214093258434.pdf"],
+ clk15:["米下院 共和党クロークルーム 本会議の記録（2026年12月15日）","https://repcloakroom.house.gov/floor/tuesday-december-15th-2026/"],
+ rc14:["CQ-Roll Call（2026年12月14日）","https://rollcall.com/2026/12/14/overtime-for-college-sports-bill-as-rules-committee-tees-up-return-to-floor"],
+ fos10:["Front Office Sports（2026年12月10日）","https://frontofficesports.com/article/protect-college-sports-act-fails-in-house-congress-start-over/"]};
+const cite=(...ks)=>`<p class="cite nokp">出典：${ks.map(k=>`<a href="${STORY_SRC[k][1]}" target="_blank" rel="noopener">${STORY_SRC[k][0].replace(/(\d)-(\d)/g,"$1\u2011$2")}</a>`).join("／")}</p>`;
+
+/* 1年生（2022年入学）の留学生比率。NCAA Trends 2023年版。出身地（住所）が国外の人を数える */
+const FY=[["男子","テニス",64],["女子","テニス",61],["女子","アイスホッケー",41],["男子","アイスホッケー",38],["男子","サッカー",34],["男子","水球",34],["女子","ゴルフ",34],["女子","フィールドホッケー",30],["男子","ゴルフ",26],["女子","水球",20],["女子","クロスカントリー",11],["男子","クロスカントリー",9]];
+/* D1 1年生の留学生、出身国トップ10（2017→2022） */
+const CTRY=[["カナダ",733,687],["イギリス",216,208],["スペイン",131,172],["オーストラリア",169,154],["ドイツ",194,138],["スウェーデン",118,102],["イタリア",66,81],["オランダ",66,78],["ニュージーランド",91,67],["フランス",76,64]];
+const JPN=[["2017",113],["2018",141],["2019",162],["2020",172],["2021",204],["2022",247]];
+const HOCKEY=[["18-19",30],["19-20",29],["20-21",26],["21-22",27],["22-23",27],["23-24",28],["24-25",29],["25-26",36],["26-27",39]];
+const KEN=[["2017",10],["2018",3],["2019",5],["2021",7],["2022",3],["2023",9],["2024",10],["2025",23],["2026",27]];
+const PAIRS=[["種目","国（人数）","数え方"],
+ ["男子アイスホッケー","カナダ 531人・スウェーデン・フィンランド","D1全選手 2024-25"],
+ ["女子アイスホッケー","カナダ 374人（全体の33%）","D1全選手 2025-26"],
+ ["テニス","スペインが男女とも1位（女子33人・男子21人）","D1の1年生 2022"],
+ ["女子サッカー","カナダ 93人","D1の1年生 2022"],
+ ["陸上","男子はジャマイカ 23人、女子はカナダ 55人","D1の1年生 2022"],
+ ["男子バスケットボール","カナダ 163人・オーストラリア 64人・イギリス 41人・ナイジェリア 39人","D1全選手 2024-25"],
+ ["女子バスケットボール","スペイン 163人・カナダ 149人・オーストラリア 113人","D1全選手 2024-25"],
+ ["長距離（クロスカントリー）","ケニア：2026年の男子上位40人のうち27人","選手権の順位"]];
+
+function spLatest(r,i){const x=r.n[i==null?r.n.length-1:i];return pct(x[0],x[1])}
+const OVER=()=>SPORTS.filter(r=>spLatest(r)>20);
+
+/* ===== 表紙と各章（データで見る） ===== */
+const L_=TOT.d1.length-1,D1L=TOT.d1[L_],D1F=TOT.d1[0],D1P=TOT.d1.reduce((m,x,i)=>x[0]>TOT.d1[m][0]?i:m,0);
+const TEN=SPORTS.find(r=>r.s==="テニス"&&r.g==="男子");
+const DAYS_LEFT=()=>Math.max(0,Math.ceil((new Date(2027,0,3)-new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()))/864e5));
+const CHAPS=[
+ ["d-growth","留学生の推移","留学生は、どれくらい増えた？"],
+ ["d-sports","種目別の割合","留学生が多い種目は？"],
+ ["d-rookies","新入生の割合","1年生では、どうなっている？"],
+ ["d-world","出身国","留学生は、どの国から来ている？"],
+ ["d-rules","規則の影響","規則が変わると、何が起きる？"],
+ ["d-top","上位選手","トップの選手では、どうなっている？"],
+ ["d-cap","20%上限の影響","20%の上限は、どのチームに効く？"]];
+function chHead(id){const i=CHAPS.findIndex(c=>c[0]===id);return `<div class="chhead"><span class="chno">第${i+1}章<small>／全${CHAPS.length}章</small></span><div class="chbar"><i style="--w0:${i/CHAPS.length*100}%;width:${(i+1)/CHAPS.length*100}%"></i></div></div><p class="chn">${CHAPS[i][1]}</p>`}
+function chFoot(id,bridge){const i=CHAPS.findIndex(c=>c[0]===id),p=CHAPS[i-1],n=CHAPS[i+1];return `${bridge?`<p class="bridge">${bridge}</p>`:""}<nav class="pn" aria-label="章の移動">${p?`<button class="pv" data-go="${p[0]}"><small>前の章</small>${p[1]}</button>`:`<button class="pv" data-go="u-log"><small>前へ</small>更新履歴</button>`}${n?`<button class="nx" data-go="${n[0]}"><small>次の章</small>${n[1]}：${n[2]}</button>`:`<button class="nx" data-go="b-now"><small>次へ</small>20%法案はいまどこに</button>`}</nav>`}
+
+VIEWS.home=()=>{const dl=DAYS_LEFT();return `
+<section class="cover bleed">
+ <picture><source media="(max-width:700px)" srcset="img/cover_s.jpg"><img class="cimg" src="img/cover.jpg" alt="全米大学クロスカントリー選手権で、大勢の選手がこちらに向かって走ってくる様子" fetchpriority="high" decoding="async"></picture>
+ <div class="cshade"></div>
+ <div class="cin">
+  <p class="ceyebrow">データレポート｜2026年12月30日</p>
+  <h1 class="ctitle"><span class="l1">アメリカの大学スポーツに、</span><span class="l2">世界から1万3千人。</span><span class="l3">その数に、<em>20%</em>の線が引かれようとしている。</span></h1>
+  <p class="clead">NCAAディビジョンIの留学生アスリートは13年で1.7倍に増えました。テニスでは3人に1人を超え、全米クロスカントリーの上位40人では7割に達します。米議会は2026年12月、各チームの留学生を20%までにする定めを加えた法案を可決し、大統領の署名を待っています。</p>
+  <div class="cta"><button class="go1" data-go="d-growth">データで読む<small>全7章・約8分</small></button><button class="go2" data-go="b-now">結論を先に見る</button></div>
+ </div>
+ <p class="credit">写真：2016年 NCAA ディビジョンI クロスカントリー選手権（jenaragon94、<a href="https://commons.wikimedia.org/wiki/File:2016_NCAA_Division_I_Cross_Country_Championships_4320_(30309521814).jpg" target="_blank" rel="noopener">CC BY 2.0</a>）</p>
+</section>
+<section class="kpis">
+ <div class="kpi"><span class="kv nokp"><b class="mo-num">${n0(D1L[0])}</b>人</span><span class="kl">D1の留学生（<span class="nw">2024-25</span>年度）</span></div>
+ <div class="kpi"><span class="kv nokp"><b class="mo-num">123</b></span><span class="kl">選手を送り出す国と地域</span></div>
+ <div class="kpi"><span class="kv nokp"><b class="mo-num">7</b>種目</span><span class="kl">留学生が20%を超える種目</span></div>
+ <div class="kpi hot"><span class="kv nokp"><b class="mo-num">71</b>対27</span><span class="kl">上院の可決（12月20日。大統領は未署名）</span></div>
+</section>
+<p class="trust">NCAAの一次データ14年分、議会の法案本文、裁判所の判断、競技団体の名簿、日本出身の選手${JSUM.records}人の公式ロスターをもとに、出典つきで検証しています。</p>
+<section class="toc">
+ <h2>この資料でわかること</h2>
+ <ol class="tocl">${CHAPS.map((c,i)=>`<li><button data-go="${c[0]}"><span class="tn">${i+1}</span><span class="tt"><b>${c[1]}</b><span>${c[2]}</span></span><span class="ta" aria-hidden="true">→</span></button></li>`).join("")}<li class="jp"><button data-go="j-asia"><span class="tn">日</span><span class="tt"><b>日本・アジア</b><span>アジアと日本の選手、${JSUM.records}人の選手名鑑</span></span><span class="ta" aria-hidden="true">→</span></button></li><li class="last"><button data-go="b-now"><span class="tn">◎</span><span class="tt"><b>結論</b><span>法案はいまどこにあり、いつ決まるのか</span></span><span class="ta" aria-hidden="true">→</span></button></li></ol>
+</section>
+<section class="vbox">
+ <div class="verdict v3"><span class="stamp">未成立</span><p>人数の上限は、議会の上院・下院を通りましたが、2026年12月30日の時点で、大統領はまだ署名していません。成立しても、適用は<span class="nw">2029-30</span>年度からです。</p></div>
+</section>`};
+
+VIEWS["d-growth"]=()=>`${chHead("d-growth")}
+ <h1 class="ch1">ディビジョンIの留学生は、13年で${n0(D1F[0])}人から${n0(D1L[0])}人に</h1>
+ <p class="body">いちばん多かったのは${YEARS[D1P]}年度の${n0(TOT.d1[D1P][0])}人です。その後は少し減りましたが、選手全体に占める割合は${f1(pct(D1F[0],D1F[1]))}%から${f1(pct(D1L[0],D1L[1]))}%に上がりました。およそ15人に1人が留学生です。</p>
+ <div class="fig2"><div class="fh"><b>ディビジョンIの留学生の人数</b><span>延べ人数・年度</span></div><div class="cv" data-c="trend" role="img" aria-label="ディビジョンIの留学生数の推移、2011-12年度8,087人から2024-25年度13,458人"></div></div>
+ <div class="sm3">${[["d1","ディビジョンI"],["d2","ディビジョンII"],["d3","ディビジョンIII"]].map(([k,t])=>`<div class="fig2 sm"><div class="fh"><b>${t}</b><span>${f1(pct(TOT[k][L_][0],TOT[k][L_][1]))}%</span></div><div class="cv" data-c="share" data-k="${k}" role="img" aria-label="${t}の留学生の割合の推移"></div></div>`).join("")}</div>
+ <p class="mut2">下の3つは、選手全体に占める留学生の割合です。縦の目盛りをそろえています。2023-24年度にどの区分でも減っていますが、理由はこのデータからは分かりません。</p>
+ ${tbl("表で見る：年度ごとの人数と割合",["年度","D1 留学生","D1 割合","全体 留学生","全体 割合"],YEARS.map((y,i)=>[y,n0(TOT.d1[i][0]),f1(pct(TOT.d1[i][0],TOT.d1[i][1]))+"%",n0(TOT.all[i][0]),f1(pct(TOT.all[i][0],TOT.all[i][1]))+"%"]))}
+ ${cite("demo")}
+ ${chFoot("d-growth","では、増えた留学生はどの種目にいるのでしょうか。")}`;
+
+VIEWS["d-sports"]=()=>{const over=OVER();return `${chHead("d-sports")}
+ <h1 class="ch1">平均は${f1(pct(D1L[0],D1L[1]))}%。でも${over.length}つの種目は20%を超えている</h1>
+ <p class="body">テニス、アイスホッケー、スキー、女子ゴルフは、20%の線より右にあります。男子サッカー（11.0%→19.2%）とフィールドホッケー（8.4%→17.1%）は、この13年で大きく上がり、線に近づいています。逆に、アメフトや野球にはほとんど留学生がいません。</p>
+ <p class="mut2">男子サッカーの割合は、数え方で変わります。この章は在籍するD1の全選手（2024-25年度）で19.2%。2022年に入学したD1の1年生だけなら34%（次の章）。種目のページの34.4%は、NCAAの「出身国」の集計（D1・D2、2021-22年度）です。年度も対象もちがうので、どれも正しく、比べるときは同じ数え方どうしで見てください。</p>
+ <div class="fig2"><div class="fh"><b>種目ごとの留学生の割合（ディビジョンI）</b><span class="lg2"><i class="o"></i>2011-12　<i class="f"></i>2024-25</span></div>
+  <div class="seg" role="group" aria-label="男女で絞り込む"><button aria-pressed="true" data-gs="">すべて</button><button aria-pressed="false" data-gs="男子">男子</button><button aria-pressed="false" data-gs="女子">女子</button><span class="segi" data-h="1" aria-hidden="true"></span></div>
+  <div class="cv" data-c="dumb" role="img" aria-label="種目ごとの留学生の割合。2011-12年度と2024-25年度の比較"></div></div>
+ ${tbl("表で見る：種目ごとの割合",["種目","2011-12","2024-25","2024-25 人数"],SPORTS.map(r=>[r.g+" "+r.s,r.n[0][1]>=100?f1(spLatest(r,0))+"%":"—",f1(spLatest(r))+"%",n0(r.n[r.n.length-1][0])+" / "+n0(r.n[r.n.length-1][1])]))}
+ ${cite("demo")}
+ ${chFoot("d-sports","ここまでは、在籍しているすべての選手の数字です。入ってきたばかりの1年生だけを見ると、景色が変わります。")}`};
+
+VIEWS["d-rookies"]=()=>`${chHead("d-rookies")}
+ <h1 class="ch1">1年生で見ると、男女のテニスは6割を超えている</h1>
+ <p class="body">2022年に入学した1年生では、20%を超える種目が9つありました。同じ年の在籍選手全体より、どの種目でも高くなっています。ただし1年生と在籍選手全体では数え方が違うため、単純には比べられません。</p>
+ <div class="fig2"><div class="fh"><b>在籍選手全体と1年生の留学生の割合（ディビジョンI・2022年）</b><span class="lg2"><i class="sb"></i>在籍選手全体　<i class="sr"></i>1年生</span></div><div class="cv" data-c="fy" role="img" aria-label="種目ごとに在籍選手全体と1年生の留学生の割合を比べた横棒グラフ"></div></div>
+ <p class="mut2">数え方が少し違います。在籍選手全体はビザで滞在している人（2022-23年度）、1年生は住所が国外の人（2022年入学）を数えています。1年生の数字のほうが、定義の分だけやや高めに出ます。</p>
+ ${cite("demo","trends")}
+ ${chFoot("d-rookies","では、その1年生はどこから来ているのでしょうか。")}`;
+
+const LAYERS={
+ all:{t:"1年生の出身国",cap:"ディビジョンIに2022年に入った留学生の1年生、上位10か国（全3,137人、123の国と地域）",src:["trends"],v:{canada:687,uk:208,spain:172,australia:154,germany:138,sweden:102,italy:81,netherlands:78,nz:67,france:64}},
+ hockey:{t:"男子アイスホッケー",cap:"ディビジョンI男子の全選手、出身国別（2024-25シーズン）。アメリカ出身は1,131人",src:["chi"],v:{canada:531,sweden:58,finland:28,latvia:18,slovakia:14,russia:10,norway:8,czechia:7}},
+ wbb:{t:"女子バスケ",cap:"ディビジョンI女子の全選手、出身国の上位5か国（2024-25シーズン）",src:["bb"],v:{spain:163,canada:149,australia:113,france:36,sweden:35}},
+ mbb:{t:"男子バスケ",cap:"ディビジョンI男子の全選手、出身国の上位5か国（2024-25シーズン）",src:["bb"],v:{canada:163,australia:64,uk:41,nigeria:39,france:36}},
+ xc:{t:"長距離",cap:"2026年の全米クロスカントリー選手権、男子の上位40人のうちケニア出身の選手",src:["lr"],v:{kenya:27}},
+ jpn:{t:"日本",cap:"ディビジョンI・IIの日本出身の選手（2021-22年度、全競技）",src:["coo"],v:{japan:247}}};
+const PLN={usa:"アメリカ",canada:"カナダ",uk:"イギリス",spain:"スペイン",australia:"オーストラリア",germany:"ドイツ",sweden:"スウェーデン",italy:"イタリア",netherlands:"オランダ",nz:"ニュージーランド",france:"フランス",kenya:"ケニア",japan:"日本",nigeria:"ナイジェリア",finland:"フィンランド",latvia:"ラトビア",slovakia:"スロバキア",russia:"ロシア",norway:"ノルウェー",czechia:"チェコ",jamaica:"ジャマイカ",eritrea:"エリトリア"};
+let LAYER="all";
+VIEWS["d-world"]=()=>`${chHead("d-world")}
+ <h1 class="ch1">留学生の1年生の5人に1人はカナダから。種目ごとに「送り出す国」がある</h1>
+ <p class="body">2022年にディビジョンIへ入った留学生の1年生は3,137人で、123の国と地域から来ました。いちばん多いのはカナダで、2割を超えます。種目を切り替えると、ホッケーは北欧、女子バスケはスペイン、長距離はケニアの出身者が多いなど、種目によって出身国の分布が違うことが分かります。</p>
+ <div class="fig2 mapfig"><div class="lay" role="tablist" aria-label="地図に表示する種目">${Object.entries(LAYERS).map(([k,l])=>`<button role="tab" aria-selected="${k===LAYER}" data-layer="${k}">${l.t}</button>`).join("")}<span class="layi" data-h="1" aria-hidden="true"></span></div>
+  <div class="mapgrid" id="wbox"><div class="wmap" id="wmap"></div><div class="mside"><p class="msum" id="wsum"></p><ol class="mlist" id="wlist"></ol></div></div>
+  <p class="mcap" id="mcap"></p></div>
+ <div class="g2x">
+  <div class="fig2"><div class="fh"><b>出身国トップ10の変化（D1の1年生）</b><span class="lg2"><i class="tk"></i>2017年　<i class="sb"></i>2022年</span></div><div class="cv" data-c="ctry" role="img" aria-label="ディビジョンIの留学生1年生の出身国トップ10、2017年と2022年"></div><p class="mut2" style="margin:8px 0 0">スペインは5年で3割増え、ドイツは3割減りました。</p></div>
+  <div class="fig2"><div class="fh"><b>日本からNCAAへ（D1・D2）</b><span>全競技・人数</span></div><div class="cv" data-c="jpn" role="img" aria-label="日本出身の選手数 2017年113人から2022年247人"></div><p class="mut2" style="margin:8px 0 0">5年で2.2倍。種目別の内訳は「日本・アジア」のページで見られます。</p></div>
+ </div>
+ ${cite("trends","chi","bb","lr","coo")}
+ ${chFoot("d-world","国と種目の結びつきは、ルールひとつで強くも弱くもなります。いちばん分かりやすい例がアイスホッケーです。")}`;
+
+VIEWS["d-rules"]=()=>`${chHead("d-rules")}
+ <h1 class="ch1">NCAAが規則を変えた<span class="nw">翌シーズン</span>、カナダ出身の選手が一気に増えた</h1>
+ <p class="body">NCAAは2024年11月、カナダのメジャージュニアリーグ（CHL）でプレーした選手も、大学でプレーできるようにしました。それまで3割弱で安定していたディビジョンI男子のカナダ出身者は、翌シーズンに36%、その次に39%まで上がりました。</p>
+ <div class="fig2"><div class="fh"><b>D1男子アイスホッケーに占めるカナダ出身の選手</b><span>シーズン・%</span></div><div class="cv" data-c="hockey" role="img" aria-label="カナダ出身選手の割合 2018-19年30%から2026-27年39%"></div></div>
+ <p class="mut2">競技団体が出身地で数えた数字です。ビザで数えるNCAAの数字（2024-25年度23.4%）とは数え方が違います。</p>
+ <div class="rulebox"><b>この資料に出てくる3つのルール</b><ol><li><span>NCAAの規則</span>CHL出身者の出場解禁（2024年11月）、年齢による出場資格（2026年6月）</li><li><span>国の規則</span>留学生の在留を最長4年にする規則（2026年7月公示、11月に裁判所が無効に）</li><li><span>議会の法案</span>各チームの留学生を20%までにする法案（2026年12月に議会を通過、大統領の署名待ち）</li></ol></div>
+ ${cite("chi")}
+ ${chFoot("d-rules","規則が流れを変えるのは、ホッケーだけではありません。法案の議論のきっかけになったクロスカントリーでは、偏りが別の形で表れています。")}`;
+
+const USL={
+ y26:{t:"2026年の選手権",cap:"2026年11月21日、インディアナ州テレホートで開かれた選手権。赤い線は、ケニアなど国外から来た選手のいる大学を示します。",pts:[["unm","ニューメキシコ大","男子団体優勝","r"],["bama","アラバマ大","女子団体優勝","r"],["lou","ルイビル大","男子個人優勝 キプルト選手（ケニア）","r"],["ncsu","ノースカロライナ州立大","女子個人優勝 ゲイプス選手（ニュージーランド）","b"],["th","会場：テレホート","","v"]],arcs:[["E","unm"],["E","bama"],["E","lou"],["W","ncsu"]]},
+ y25:{t:"2025年の選手権",cap:"2025年11月22日、ミズーリ州コロンビアで開かれた選手権。大会前の順位で1〜3位の3校が出した21人のうち、18人が外国出身でした。",pts:[["okst","オクラホマ州立大","男子団体優勝","r"],["isu","アイオワ州立大","大会前の順位2位","r"],["unm","ニューメキシコ大","大会前の順位3位。男子個人優勝 サミュエル選手（エリトリア）","r"],["bama","アラバマ大","女子個人優勝 レムンゴレ選手（ケニア）","r"],["ncsu","ノースカロライナ州立大","女子団体優勝","b"],["mizzou","会場：コロンビア","","v"]],arcs:[["E","okst"],["E","isu"],["E","unm"],["E","bama"]]},
+ age:{t:"年齢の議論",cap:"ケニア出身の陸上の選手が、28歳で新入生としてテキサス工科大に入り、翌年ワシントン州立大に移りました。年齢をめぐる議論のきっかけになりました。",pts:[["ttu","テキサス工科大","2024年秋、28歳で入学","r"],["wsu","ワシントン州立大","2025年、29歳の2年生として転校","r"]],arcs:[["E","ttu"],["ttu","wsu"]]}};
+let USLAYER="y26";
+VIEWS["d-top"]=()=>`${chHead("d-top")}
+ <h1 class="ch1">クロスカントリー全体では5%。でも上位40人では7割を超える</h1>
+ <p class="body">クロスカントリーは、種目全体で見ると留学生が少ない種目です。ところが強いチームほど、そして順位が上になるほど、留学生の割合は高くなります。全体の平均だけを見ていると、この差は見えません。</p>
+ <div class="fig2"><div class="fh"><b>男子クロスカントリーの留学生の割合</b><span>段階ごと</span></div>
+  <div class="funnel">${[["在籍選手全体","D1・2024-25年度",5.3],["1年生","D1・2022年入学",9],["全米選手権の出場者","2025年・261人中112人",43],["上位40人（オールアメリカン）","2025年・40人中29人",72.5]].map(s=>`<div class="fs"><div class="fl"><b>${s[0]}</b><span>${s[1]}</span></div><div class="ft"><div class="fb" style="width:${s[2]}%"></div><span class="fv">${s[2]}%</span></div></div>`).join("")}</div>
+  <p class="mut2" style="margin:10px 0 0">4つの段階は、出どころも数え方も違う数字を並べたものです。傾向を見るためのもので、厳密に比べられる値ではありません。</p></div>
+ <div class="fig2 mapfig"><div class="lay" role="tablist" aria-label="地図に表示する内容">${Object.entries(USL).map(([k,l])=>`<button role="tab" aria-selected="${k===USLAYER}" data-uslayer="${k}">${l.t}</button>`).join("")}<span class="layi" data-h="1" aria-hidden="true"></span></div>
+  <div class="mapgrid us" id="ubox"><div class="umap" id="umap"></div><ol class="ulist" id="ulist"></ol></div><p class="mcap" id="ucap"></p></div>
+ 
+ ${cite("demo","trends","des","tfn","lr","rbr")}
+ ${chFoot("d-top","偏りは「種目全体」ではなく「チーム」に表れます。そして法案の上限も、チームごとにかかります。")}`;
+
+VIEWS["d-cap"]=()=>`${chHead("d-cap")}
+ <h1 class="ch1">上限はチームごと。強いチームほど、影響は大きい</h1>
+ <p class="body">TEAM USA Act は、各チームの公式ロスターに占める留学生を20%以下にする内容です。10人未満のチームは1人までです。議会を通った法案の本文も同じ内容で、NCAAの大学だけに限る定めはなく、NAIAの大学や短大にも当てはまる書き方です。種目の平均では20%を下回っていても、留学生の多いチームは大きく減らす必要があります。</p>
+ <div class="caps">
+  ${capCard("男子テニス","10人のチーム",10,Math.round(spLatest(TEN)/10),2,`いまの平均（${f1(spLatest(TEN))}%。D1・<span class="nw">2024-25</span>年度、ビザで数えた割合）なら約4人。上限は2人です。種目のページの割合は、D1・D2の出身国で数えた別の資料の数字なので、値が違います。`)}
+  ${capCard("クロスカントリー","17人のチーム",17,4,3,"17人のチームの上限は3人です。強いチームの中には、得点した5人のうち4人が留学生というチームもあり、その場合はこれを超えます。")}
+  ${capCard("9人以下のチーム","9人のチーム",9,2,1,"10人未満のチームは、20%ではなく1人までになります。")}
+ </div>
+ <div class="fig2"><div class="fh"><b>女子アイスホッケー：20%を超えているチーム</b><span>四角1つ＝1チーム</span></div><div class="waffle">${Array.from({length:45},(_,i)=>`<i class="${i<37?"r":""}" style="--i:${i}"></i>`).join("")}</div><p class="mut2" style="margin:10px 0 0"><span class="key r"></span>20%を超えている <span class="nw">37チーム</span>　<span class="key g"></span>20%以下 <span class="nw">8チーム</span>（ディビジョンI・45チーム・2025-26年度）。報道による集計で、留学生の数え方は書かれていません。</p></div>
+ ${cite("hr","enr","thn","demo","rbr")}
+ ${chFoot("d-cap","上限ができれば、日本から渡る選手にも関わります。では、法案はいまどこにあるのでしょうか。")}`;
+
+VIEWS["b-now"]=()=>`<p class="chn">法案はいまどこに</p>
+ <h1 class="ch1">20%上限を加えた修正版が、上院も通過。あとは大統領の署名（<span class="nw">12月30日</span>の時点で未署名）</h1>
+ <p class="body"><b>まだ成立していません。</b>議会での採決は終わり、大統領が署名すると成立します。成立すれば、<span class="nw">2029-30</span>年度から、各チームの留学生が20%（10人未満のチームは1人）までになります。法案には、すでに在籍している選手を数から外す定めが見当たらないため、その年度に大学にいれば、学年に関係なく数に入る可能性があります。浪人や入学の遅れがなければ、いまの<span class="nw">高1</span>は大学1年目、<span class="nw">高2</span>は2年目、<span class="nw">高3</span>は3年目にあたります。</p>
+ <p class="body"><b>いま：</b>12月30日朝（日本時間）の時点で、大統領はまだ署名していません。ホワイトハウスは、1月4日（米国時間）に署名式を開く予定だと明らかにしました（12月29日、AP通信）。日本では、時刻によって1月5日になります。予定なので、変わることもあります。議会の公式データ（12月29日午後、日本時間の更新分）には、法案が大統領に届いた記録はまだありません。</p>
+ <p class="body"><b>議会が終わったあとでも署名できるか：</b>できます。いまの議会は1月3日で終わりますが、法案が大統領に届いてから10日以内（日曜を除く）なら署名できます。署名の期限や、署名しなかった場合の扱いは、<button type="button" class="lnk0" data-go="b-outlook" data-sec="注目したいポイント">見通し</button>にまとめています。</p>
+ <p class="body"><b>対象：</b>連邦の学生支援に参加する大学です。NCAAの大学だけに限る定めはなく、NAIAの大学や短大にも当てはまる書き方です。</p>
+ <p class="body"><b>成立したあと：</b>上限が見直される可能性もあります。法案を支持した議員の中にも、上限をなくすか、ゆるめるべきだと話す人がいます。ただし、変えるには別の法律が必要で、変わるかどうかは決まっていません。</p>
+ <p class="body"><b>下院：</b>9月に上院を通った大学スポーツの包括法案（S.4668）を、修正なしで審議するルールは、12月10日の下院本会議で205対220で否決されました。これを受けて12月14日、下院の議事運営委員会は、ウォルバーグ議員の修正案（#63）を採択扱いにする新しいルールを8対4で決めました。この修正案は「TEAM USA Act を加える」内容で、各チームの留学生を20%までとする上限が入っています（修正案の本文で、2029年7月1日から、各チームの公式ロスターの20%までとする定めを確かめました）。12月15日、本会議はこの新しいルールを213対211の僅差で可決し、同じ日の夜（米東部時間）、修正版の法案そのものを218対205で可決しました。中身が変わったため、成立には上院がもう一度可決し、大統領が署名する必要がありました。</p>
+ <p class="body"><b>上院：</b>12月16日深夜（米東部時間）、多数党の院内総務が、下院の修正に同意する動議を取り上げ、ほかの修正を出せないようにしたうえで、討論を打ち切る手続き（クローチャー）を申し立てました。討論を打ち切るには、上院議員100人のうち60人以上の賛成が必要です。12月18日に討論打ち切りの採決ができる状態になり、先に並んでいた人事の採決のあと、12月20日の未明（米東部時間。日本時間では同じ日の午後）に採決されました。討論打ち切りは71対27で可決され、続けて下院の修正に同意する動議も71対27で可決されました。これで、上院と下院が同じ中身の法案を可決したことになります。</p>
+ <div class="verdict v3 lightv"><span class="stamp">未成立</span><p>人数の上限は、議会の上院・下院を通りましたが、2026年12月30日の時点で、大統領はまだ署名していません。成立しても、適用は<span class="nw">2029-30</span>年度からです。</p></div>
+ <ol class="pipe">${[["法案の提出","2026年9月14日","done"],["上院が包括法案を<span class='nw'>可決</span>","9月28日（上限なし）","done"],["下院の最初の採決","12月10日、審議のルールを否決","done"],["議事運営委員会","12月14日、20%上限を加えた修正版","done"],["下院のルール採決","12月15日、<span class='nw'>213対211</span>で可決","done"],["下院が修正版を可決","12月15日夜、<span class='nw'>218対205</span>","done"],["上院がもう一度可決","12月20日未明<span class='nw'>（米東部時間）</span>、<span class='nw'>71対27</span>","done"],["大統領の署名","12月30日の時点で<span class='nw'>未署名</span>。<span class='nw'>1月4日</span>に署名式の予定","now"],["上限の適用","<span class='nw'>2029-30</span>年度から",""]].map(s=>`<li class="${s[2]}"><b>${s[0]}</b><span>${s[1]}</span></li>`).join("")}</ol>
+ <h2>3行でいうと</h2><div class="grid g3">${SUMMARY.three.map((t,i)=>`<div class="card"><h3>${t[0]}</h3><p style="margin:0;color:var(--ink2);font-size:14.5px">${t[1]}</p></div>`).join("")}</div>
+ ${cite("roll364","enr","a63","clk15","sdp16","sdp17","sdp18","sdp19","bs24","ap29","edw32","chi27","espn20","yh20","cq17","rules","fos10")}
+ <nav class="pn"><button class="pv" data-go="d-cap"><small>前へ</small>20%の線</button><button class="nx" data-go="b-timeline"><small>次へ</small>ここまでの経緯</button></nav>`;
+
+const DEFS=[
+ ["NCAA Demographics Database（第1・2・3・6・7章）","「留学生」は、ビザで滞在している学生です。永住権を持つ人は含みません。人数は延べ人数で、一人が複数の種目に登録していれば、それぞれで数えます（長距離の選手がクロスカントリーと陸上の両方に登録していれば2人）。対象は2011-12年度から2024-25年度です。"],
+ ["NCAA「留学生アスリートの傾向」（第3・4・6章）","1年生は、入学時の住所が国外にある学生を数えています。2017年と2022年の入学者です。ビザで数える在籍選手全体の数字より、やや高めに出ます。"],
+ ["College Hockey Inc.（第4・5章）","選手の出身地で数えています。アメリカ国籍を持つカナダ育ちの選手はカナダに入るため、NCAAの数字とは一致しません。"],
+ ["報道・競技団体の数字（第4・6・7章）","大会の順位や国籍、チームごとの割合は、各媒体の集計です。"],
+ ["NCAA「Country of Origin Spreadsheet」（日本・アジア）","選手の出身国（home country）で数えています。ディビジョンIとIIの、<span class=\"nw\">2016-17</span>年度から<span class=\"nw\">2021-22</span>年度です。種目別の表は、複数の種目に出ている選手をそれぞれで数えます。同じ選手が毎年数えられるため、年度を足し合わせることはできません。NCAAのサイトからは削除されているため、Internet Archive に保存された同じファイル（手元の原本と中身を照合済み）を出典にしています。"],
+ ["日本出身の選手名鑑（日本・アジア）","2026年11月に、NCAAの全加盟校1,096校（D1〜D3）の公式ロスターを調べました。公式ロスターに、日本の中学・高校・クラブでの競技歴の記載がある人を載せています。ロスターを読めなかった大学が63校あります。2026年12月5日に、全員を各チームの最新ロスターと照らし合わせ、名前を確認できた人だけを載せています。実績は本人の公式プロフィールの記述と1件ずつ確かめました。選手の写真は載せていません。奨学金の有無は載せていません。"],
+ ["地図（第4・6章）","国の位置は、首都付近などの代表点です。選手一人ひとりの出身地ではありません。線の太さは、人数の平方根に比例させています。大学の位置は本部キャンパスです。"]];
+
+/* ===== 地図：人の移動を線と光の粒で描く ===== */
+const SVGNS="http://www.w3.org/2000/svg";
+const MOTION=()=>!(RM||window.__nomotion);
+let FLOW=null;
+function qpt(a,c,b,t){const u=1-t;return [u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]]}
+function ctrl(a,b,lift){const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;let nx=-dy/L,ny=dx/L;if(ny>0){nx=-nx;ny=-ny}return [mx+nx*L*lift,my+ny*L*lift]}
+function mk(tag,at,cls){const e=document.createElementNS(SVGNS,tag);for(const k in at)e.setAttribute(k,at[k]);if(cls)e.setAttribute("class",cls);return e}
+/* 光の粒：線に沿って出身地から大学へ流れる。画面外では止める */
+function startFlow(svg,arcs){stopFlow();if(!MOTION())return;
+ const g=svg.querySelector(".parts"),P=[];
+ arcs.forEach(a=>{for(let k=0;k<a.n;k++){const c=mk("circle",{r:a.r},"pt");c.style.opacity=0;g.appendChild(c);P.push({c,a,o:k/a.n})}});
+ let vis=true,raf=0;const t0=performance.now();
+ const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(tick)});io.observe(svg);
+ function tick(now){raf=0;if(!vis||!svg.isConnected)return;const T=(now-t0)/1000;
+  for(const p of P){const t=(T/p.a.dur+p.o)%1,e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,q=qpt(p.a.A,p.a.C,p.a.B,e);p.c.setAttribute("transform",`translate(${q[0].toFixed(1)} ${q[1].toFixed(1)})`);p.c.style.opacity=(t<.1?t/.1:t>.88?(1-t)/.12:1).toFixed(2)}
+  raf=requestAnimationFrame(tick)}
+ raf=requestAnimationFrame(tick);
+ FLOW={stop(){cancelAnimationFrame(raf);io.disconnect();P.forEach(p=>p.c.remove())}}}
+function stopFlow(){if(FLOW){FLOW.stop();FLOW=null}}
+/* 線を描きながら出す */
+function drawArc(g,A,B,C,cls,w,delay,k){const p=mk("path",{d:`M${A[0]},${A[1]} Q${C[0]},${C[1]} ${B[0]},${B[1]}`},cls);if(w)p.style.strokeWidth=w;if(k)p.dataset.k=k;g.appendChild(p);
+ if(MOTION()){p.setAttribute("pathLength","1");p.style.strokeDasharray=1;p.style.strokeDashoffset=1;p.style.transition=`stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1) ${delay}s,opacity .45s`;{const q=p;requestAnimationFrame(()=>requestAnimationFrame(()=>q.style.strokeDashoffset=0))}}return p}
+function clearOld(el){el.querySelectorAll(".arcs>*,.dots>*,.mlabels>.ml").forEach(x=>{x.classList.add("out");x.removeAttribute("data-k");setTimeout(()=>x.remove(),MOTION()?480:0)})}
+/* 地図と一覧の連動：一方に触れると、もう一方も強調する */
+function linkHover(root){root.addEventListener("pointerover",e=>{const t=e.target.closest("[data-k]");const svg=root.querySelector("svg");if(!svg)return;root.querySelectorAll(".hl").forEach(x=>x.classList.remove("hl"));if(t){svg.classList.add("focus");root.querySelectorAll(`[data-k="${t.dataset.k}"]`).forEach(x=>x.classList.add("hl"))}else svg.classList.remove("focus")});
+ root.addEventListener("pointerleave",()=>{const svg=root.querySelector("svg");svg&&svg.classList.remove("focus");root.querySelectorAll(".hl").forEach(x=>x.classList.remove("hl"))})}
+
+/* ---------- 世界地図（アメリカ中心） ---------- */
+const WV=[140,58,800,420];
+let WRO=null;
+function worldMap(){const box=$("#wbox");if(!box)return;const el=$("#wmap"),L=LAYERS[LAYER],G=GEO.W,hub=G.p.usa,vals=Object.entries(L.v).sort((a,b)=>b[1]-a[1]),mx=vals[0][1],tot=vals.reduce((s,v)=>s+v[1],0);
+ if(!el.firstChild){el.innerHTML=`<svg viewBox="${WV.join(" ")}" aria-hidden="true"><defs><radialGradient id="glow"><stop offset="0" stop-color="#ff7a68" stop-opacity=".85"/><stop offset="1" stop-color="#ff7a68" stop-opacity="0"/></radialGradient></defs><path class="sph" d="${G.sphere}"/><path class="grat" d="${G.grat}"/><path class="land" d="${G.land}"/><path class="usa" d="${G.usa}"/><g class="arcs"></g><g class="parts"></g><g class="dots"></g><circle class="hubg" cx="${hub[0]}" cy="${hub[1]}" r="30" fill="url(#glow)"/><circle class="hub" cx="${hub[0]}" cy="${hub[1]}" r="5"/></svg><div class="mlabels"><span class="hubl" style="left:${(hub[0]-WV[0])/WV[2]*100}%;top:${(hub[1]-WV[1])/WV[3]*100}%">アメリカ</span></div>`;
+  linkHover(box);WRO=new ResizeObserver(()=>wLabels(false));WRO.observe(el)}
+ const svg=el.querySelector("svg"),ga=svg.querySelector(".arcs"),gd=svg.querySelector(".dots");clearOld(el);
+ const arcs=[];
+ vals.slice().reverse().forEach(([k,v],j)=>{const i=vals.length-1-j,A=G.p[k],C=ctrl(A,hub,.22),s=Math.sqrt(v/mx);
+  drawArc(ga,A,hub,C,"arc",1.2+7*s,i*.09,k);
+  const d=mk("circle",{cx:A[0],cy:A[1],r:(2.6+4.5*s).toFixed(1)},"odot");d.style.animationDelay=(i*.09)+"s";d.dataset.k=k;gd.appendChild(d);
+  const hit=mk("circle",{cx:A[0],cy:A[1],r:13,fill:"transparent"});hit.dataset.k=k;hit.dataset.tip=`${PLN[k]}：${n0(v)}人`;gd.appendChild(hit);
+  arcs.push({A,B:hub,C,n:Math.max(1,Math.round(1+5*v/mx)),r:(1.5+1.7*s).toFixed(1),dur:3.4+i*.12})});
+ wLabels(true);
+ const list=$("#wlist");list.innerHTML=vals.map(([k,v],i)=>`<li data-k="${k}" style="--i:${i}"><span class="mr">${i+1}</span><span class="mn">${PLN[k]}</span><span class="mb"><i data-w="${(v/mx*100).toFixed(1)}"></i></span><b>${n0(v)}</b></li>`).join("");
+ requestAnimationFrame(()=>requestAnimationFrame(()=>list.querySelectorAll("i[data-w]").forEach(i=>i.style.width=i.dataset.w+"%")));
+ $("#wsum").innerHTML=vals.length>1?`上位${vals.length}か国で<b>${n0(tot)}</b>人`:`<b>${n0(tot)}</b>人`;
+ $("#mcap").innerHTML=`${L.cap}<span class="mcs nokp">出典：${L.src.map(k=>`<a href="${STORY_SRC[k][1]}" target="_blank" rel="noopener">${STORY_SRC[k][0].replace(/（[^）]*）$/,"")}</a>`).join("／")}</span>`;phrases($("#mcap"));
+ setTimeout(()=>startFlow(svg,arcs),MOTION()?600:0)}
+/* 国名ラベル：大きい順に置き、重なるものは省く（一覧と点の強調で補う） */
+function wLabels(anim){const el=$("#wmap");if(!el)return;const lab=el.querySelector(".mlabels"),W=el.clientWidth,H=W*WV[3]/WV[2];if(!W)return;
+ lab.querySelectorAll(".ml:not(.out)").forEach(x=>x.remove());
+ const L=LAYERS[LAYER],vals=Object.entries(L.v).sort((a,b)=>b[1]-a[1]),hub=GEO.W.p.usa,px=p=>[(p[0]-WV[0])/WV[2]*W,(p[1]-WV[1])/WV[3]*H];
+ const fs=W<560?11:13,hp=px(hub),placed=[[hp[0]-fs*2.6,hp[1]-8,hp[0]+fs*2.6,hp[1]+10+fs*1.5]];
+ vals.forEach(([k,v],i)=>{const p=px(GEO.W.p[k]),w=Math.max(PLN[k].length*fs*1.05,String(n0(v)).length*fs*.7)+10,h=fs*2.9,rt=p[0]+w+10>W;
+  const b=rt?[p[0]-w-10,p[1]-h/2,p[0]-4,p[1]+h/2]:[p[0]+4,p[1]-h/2,p[0]+w+10,p[1]+h/2];
+  if(i>0&&(b[1]<0||b[3]>H)||i>0&&placed.some(q=>!(b[2]<q[0]||b[0]>q[2]||b[3]<q[1]||b[1]>q[3])))return;placed.push(b);
+  const s=document.createElement("span");s.className="ml"+(rt?" rt":"")+(i===0?" top":"");s.dataset.k=k;s.style.left=(p[0]/W*100)+"%";s.style.top=(p[1]/H*100)+"%";s.innerHTML=`<b>${PLN[k]}</b>${n0(v)}人`;
+  if(anim&&MOTION()){s.style.transitionDelay=(.5+i*.07)+"s";lab.appendChild(s);requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add("in")))}else{s.classList.add("in");lab.appendChild(s)}})}
+
+/* ---------- アメリカ地図（州の境界、大学、国外からの流れ） ---------- */
+function usMap(){const box=$("#ubox");if(!box)return;const el=$("#umap"),L=USL[USLAYER],G=GEO.U;
+ if(!el.firstChild){el.innerHTML=`<svg viewBox="0 0 ${G.w} ${G.h}" aria-hidden="true"><path class="nation" d="${G.nation}"/><path class="mesh" d="${G.mesh}"/><g class="arcs"></g><g class="parts"></g><g class="dots"></g></svg><div class="mlabels"></div><span class="edge e">アフリカなど<br>大西洋の向こうから</span><span class="edge w">太平洋の<br>向こうから</span>`;linkHover(box)}
+ const svg=el.querySelector("svg"),ga=svg.querySelector(".arcs"),gd=svg.querySelector(".dots");clearOld(el);
+ const W=[-30,G.h*.62],arcs=[],ms=Math.min(2.2,Math.max(1,.5*G.w/(el.clientWidth||G.w)));let ne=0;
+ el.querySelector(".edge.e").classList.toggle("on",L.arcs.some(a=>a[0]==="E"));el.querySelector(".edge.w").classList.toggle("on",L.arcs.some(a=>a[0]==="W"));
+ L.arcs.forEach(([f,t],i)=>{const ext=f==="E"||f==="W",A=f==="E"?[G.w+30,G.h*(.36+.07*ne++)]:f==="W"?W:G.p[f],B=G.p[t],C=ctrl(A,B,ext?.16:.32);drawArc(ga,A,B,C,"arc"+(f==="W"?" b":"")+(ext?"":" mv"),ext?3:3.5,.15+i*.14,t);arcs.push({A,B,C,n:ext?3:2,r:3.2,dur:3.6+i*.25})});
+ let no=0;const items=L.pts.map(([k,name,txt,c],i)=>{const P=G.p[k],v=c==="v";if(!v)no++;
+  const g=mk("g",{transform:`translate(${P[0]} ${P[1]}) scale(${ms.toFixed(2)})`},"mk "+c);g.dataset.k=k;g.style.setProperty("--d",(.25+i*.1)+"s");
+  g.innerHTML=v?`<polygon points="0,-10 10,0 0,10 -10,0"/>`:`<circle r="13"/><text y="4.5" text-anchor="middle">${no}</text>`;
+  g.dataset.tip=name+(txt?"："+txt:"");gd.appendChild(g);
+  return `<li data-k="${k}" class="${c}" style="--i:${i}"><span class="mr">${v?"":no}</span><span><b>${name}</b>${txt?`<span>${txt}</span>`:""}</span></li>`});
+ $("#ulist").innerHTML=items.join("");
+ $("#ucap").innerHTML=L.cap;phrases($("#ucap"));
+ setTimeout(()=>startFlow(svg,arcs),MOTION()?600:0)}
+
+document.addEventListener("click",e=>{const w=e.target.closest("[data-layer]"),u=e.target.closest("[data-uslayer]");
+ if(w&&w.dataset.layer!==LAYER){LAYER=w.dataset.layer;selTab(w);worldMap()}
+ if(u&&u.dataset.uslayer!==USLAYER){USLAYER=u.dataset.uslayer;selTab(u);usMap()}});
+
+function runner(n,k){return Array.from({length:n},(_,i)=>`<svg viewBox="0 0 24 40" class="rn ${i<k?"r":""}" aria-hidden="true"><circle cx="13" cy="5" r="4.2"/><path d="M12 10 L9 22 L4 30 M9 22 L15 26 L13 38 M12 12 L18 17 L22 15 M12 12 L6 16 L3 21" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`).join("")}
+function capCard(t,sub,n,now,cap,note){const fig=Array.from({length:n},(_,i)=>`<svg viewBox="0 0 20 34" class="pp ${i<now?(i<cap?"r":"r cut"):""}" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M3 32 V19 a7 7 0 0 1 14 0 V32 Z"/></svg>`).join("");
+ return `<div class="cap"><b>${t}</b><span class="cs">${sub}・上限${cap}人</span><div class="row">${fig}</div><p>${note}</p><p class="mut2" style="margin:6px 0 0"><span class="key r"></span>上限内の留学生 <span class="key x"></span>上限を超える分</p></div>`}
+function tbl(t,h,rows){return `<details class="tv"><summary>${t}</summary><div class="tbl"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${i?' class="num"':""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`}
+
+/* ---------- 人型100人 ---------- */
+function people(svg){const p=+svg.dataset.p,full=Math.floor(p),part=p-full;let h="";for(let i=0;i<100;i++){const x=(i%10)*20+10,y=Math.floor(i/10)*22+4;const col=i<full?R:"#d5dbe0";h+=`<g transform="translate(${x-6},${y})"><circle cx="6" cy="3.6" r="3.4" fill="${col}"/><path d="M1 18 V11 a5 5 0 0 1 10 0 V18 Z" fill="${col}"/>${i===full&&part>0?`<clipPath id="pc${p|0}"><rect x="0" y="0" width="${12*part}" height="20"/></clipPath><g clip-path="url(#pc${p|0})"><circle cx="6" cy="3.6" r="3.4" fill="${R}"/><path d="M1 18 V11 a5 5 0 0 1 10 0 V18 Z" fill="${R}"/></g>`:""}</g>`}svg.innerHTML=h;
+ if(!RM&&!window.__nomotion)[...svg.children].slice(0,Math.ceil(p)).forEach((g,i)=>g.animate([{opacity:0,transform:g.getAttribute("transform")+" translate(0,6)"},{opacity:1,transform:g.getAttribute("transform")}],{duration:500,delay:300+i*28,easing:EASE,fill:"backwards"}))}
+
+/* ---------- SVGグラフ（実寸で描く） ---------- */
+const CH={};
+function svgOf(el,H){const W=el.clientWidth;el.style.height=H+"px";return [W,H]}
+function ax(x,y,t,a="middle",c=MUT,s=12){return `<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" font-size="${s}">${t}</text>`}
+/* 文字の幅を測る（グラフの余白と、ラベルのはみ出し・重なりを防ぐため） */
+const TWX=document.createElement("canvas").getContext("2d");let TWF="";
+function tw(t,s=12){if(!TWF)TWF=getComputedStyle(document.body).fontFamily;TWX.font=`${s}px ${TWF}`;return TWX.measureText(String(t).replace(/<[^>]*>/g,"")).width}
+/* ラベルを幅 W の内側に収める（揃え方はそのまま、はみ出す分だけ内側へ寄せる） */
+function axIn(W,x,y,t,a="middle",c=MUT,s=12,pad=2){const w=tw(t,s),l=a==="middle"?x-w/2:a==="end"?x-w:x,d=Math.max(0,pad-l)-Math.max(0,l+w-(W-pad));return ax(x+d,y,t,a,c,s)}
+/* 目盛りの間引き：間隔 dx に幅 lw のラベルが入るように、何個おきに出すか */
+function tickStep(dx,lw,gap=8){return Math.max(1,Math.ceil((lw+gap)/dx))}
+function tickOn(i,L,st){return i===L||(i%st===0&&L-i>=st)}
+/* 横棒グラフの項目名：一番長い名前に合わせて左の余白を決める。幅の4割に入らないときは、スペースで2行に分ける */
+function labFit(names,s,W,cap=.42){const full=Math.max(...names.map(n=>tw(n,s)));if(full+14<=W*cap)return{lab:Math.ceil(full+14),wrap:false};
+ const part=Math.max(...names.map(n=>{const p=n.split(" ");return p.length>1?Math.max(tw(p[0],s),tw(p.slice(1).join(" "),s)):tw(n,s)}));return{lab:Math.ceil(part+14),wrap:true}}
+function axLab(lab,y,t,c,s){if(tw(t,s)<=lab-12||!t.includes(" "))return ax(lab-10,y,t,"end",c,s);const i=t.indexOf(" ");
+ return `<text x="${lab-10}" y="${y}" text-anchor="end" fill="${c}" font-size="${s}"><tspan x="${lab-10}" dy="${-s*.6}">${t.slice(0,i)}</tspan><tspan x="${lab-10}" dy="${s*1.2}">${t.slice(i+1)}</tspan></text>`}
+CH.trend=el=>{const [W,H]=svgOf(el,W0(el)<520?240:300),narrow=W<520,P={l:narrow?44:54,r:16,t:18,b:30},d=TOT.d1.map(x=>x[0]),mx=16000,xs=i=>P.l+i*(W-P.l-P.r)/(d.length-1),ys=v=>H-P.b-v/mx*(H-P.t-P.b);let g="";
+ for(let v=0;v<=mx;v+=4000)g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="${GRID}"/>`+ax(P.l-8,ys(v)+4,v?(v/1000)+"千":"0","end");
+ const st=tickStep(xs(1)-xs(0),tw("00-00",12));YEARS.forEach((y,i)=>{if(tickOn(i,d.length-1,st))g+=axIn(W,xs(i),H-8,yl(y))});
+ const pts=d.map((v,i)=>`${xs(i)},${ys(v)}`).join(" ");
+ g+=`<polygon points="${xs(0)},${ys(0)} ${pts} ${xs(d.length-1)},${ys(0)}" fill="${B}" opacity=".1"/><polyline class="ln" points="${pts}" fill="none" stroke="${B}" stroke-width="2.5" stroke-linejoin="round"/>`;
+ const pk=d.indexOf(Math.max(...d)),L=d.length-1;
+ d.forEach((v,i)=>g+=`<circle cx="${xs(i)}" cy="${ys(v)}" r="${i===pk||i===0||i===L?5:3}" fill="${i===pk||i===L||i===0?B:"#fff"}" stroke="${B}" stroke-width="2"/><rect x="${xs(i)-14}" y="${P.t}" width="28" height="${H-P.t-P.b}" fill="transparent" data-tip="${YEARS[i]}年度：${n0(v)}人（${f1(pct(v,TOT.d1[i][1]))}%）"/>`);
+ g+=ax(xs(0)+8,ys(d[0])-12,n0(d[0])+"人","start",INK,13)+axIn(W,xs(pk),ys(d[pk])-12,"最多 "+n0(d[pk])+"人","middle",INK,13)+ax(xs(L)-2,ys(d[L])+22,n0(d[L])+"人","end",INK,13);
+ el.innerHTML=`<svg width="${W}" height="${H}">${g}</svg>`};
+function W0(el){return el.clientWidth}
+CH.share=el=>{const k=el.dataset.k,[W,H]=svgOf(el,150),P={l:30,r:10,t:12,b:24},d=TOT[k].map(x=>pct(x[0],x[1])),mx=8,xs=i=>P.l+i*(W-P.l-P.r)/(d.length-1),ys=v=>H-P.b-v/mx*(H-P.t-P.b);let g="";
+ [0,4,8].forEach(v=>g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="${GRID}"/>`+ax(P.l-6,ys(v)+4,v+"%","end",MUT,11));
+ g+=ax(xs(0),H-6,yl(YEARS[0]),"start",MUT,11)+ax(xs(d.length-1),H-6,yl(YEARS[d.length-1]),"end",MUT,11);
+ g+=`<polyline class="ln" points="${d.map((v,i)=>`${xs(i)},${ys(v)}`).join(" ")}" fill="none" stroke="${B}" stroke-width="2" stroke-linejoin="round"/>`;
+ d.forEach((v,i)=>g+=`<rect x="${xs(i)-8}" y="${P.t}" width="16" height="${H-P.t-P.b}" fill="transparent" data-tip="${YEARS[i]}年度：${f1(v)}%（${n0(TOT[k][i][0])}人）"/>`);
+ g+=`<circle cx="${xs(d.length-1)}" cy="${ys(d[d.length-1])}" r="4" fill="${B}"/>`;el.innerHTML=`<svg width="${W}" height="${H}">${g}</svg>`};
+let GS="";
+CH.dumb=el=>{const rows=SPORTS.filter(r=>!GS||r.g===GS),W=el.clientWidth,narrow=W<560,fs=narrow?11.5:13,LF=labFit(rows.map(r=>(GS?"":r.g+" ")+r.s),fs,W),lab=LF.lab,rh=LF.wrap?32:narrow?26:24,P={l:lab,r:narrow?44:56,t:30,b:28},H=P.t+rows.length*rh+P.b;el.style.height=H+"px";const mx=40,xs=v=>P.l+v/mx*(W-P.l-P.r);let g="";
+ const tst=tickStep(xs(10)-xs(0),tw("40%",12));for(let v=0;v<=mx;v+=10)g+=`<line x1="${xs(v)}" x2="${xs(v)}" y1="${P.t-6}" y2="${H-P.b}" stroke="${GRID}"/>`+((v/10)%tst===0?axIn(W,xs(v),H-8,v+"%"):"");
+ g+=`<rect x="${xs(20)}" y="${P.t-6}" width="${xs(mx)-xs(20)}" height="${H-P.b-P.t+6}" fill="${R}" opacity=".05"/><line x1="${xs(20)}" x2="${xs(20)}" y1="${P.t-14}" y2="${H-P.b}" stroke="${R}" stroke-width="1.5"/>`+axIn(W,xs(20)+6,P.t-14,"法案の上限 20%","start",R,12);
+ rows.forEach((r,i)=>{const y=P.t+i*rh+rh/2,old=r.n[0][1]>=100,a=old?spLatest(r,0):spLatest(r),b=spLatest(r),hot=b>20,c=r.n[r.n.length-1];
+  g+=`<g class="dr" data-i="${i}">`+axLab(lab,y+4,(GS?"":r.g+" ")+r.s,hot?INK:"#46525e",fs)+`<line x1="${xs(Math.min(a,b))}" x2="${xs(Math.max(a,b))}" y1="${y}" y2="${y}" stroke="${hot?R:B}" stroke-width="2" opacity=".55"/>${old?`<circle cx="${xs(a)}" cy="${y}" r="4.5" fill="#fff" stroke="${G}" stroke-width="2"/>`:""}<circle cx="${xs(b)}" cy="${y}" r="5.5" fill="${hot?R:B}"/>`+ax(xs(Math.max(a,b))+10,y+4,f1(b)+"%","start",hot?INK:MUT,12)+`<rect x="0" y="${y-rh/2}" width="${W}" height="${rh}" fill="transparent" data-tip="${r.g} ${r.s}：${old?f1(a)+"% → ":"2011-12年度は人数が少ないため省略 → "}${f1(b)}%（${n0(c[0])}人 / ${n0(c[1])}人）"/></g>`});
+ el.innerHTML=`<svg width="${W}" height="${H}">${g}</svg>`};
+CH.fy=el=>{const W=el.clientWidth,narrow=W<560,fs=narrow?11.5:13,lab=Math.max(narrow?0:180,labFit(FY.map(f=>f[0]+" "+f[1]),fs,W).lab),rh=34,P={l:lab,r:46,t:10,b:28},H=P.t+FY.length*rh+P.b;el.style.height=H+"px";const mx=70,xs=v=>P.l+v/mx*(W-P.l-P.r),i22=YEARS.indexOf("2022-23");let g="";
+ const tst=Math.max(2,tickStep(xs(10)-xs(0),tw("60%",12)));for(let v=0;v<=mx;v+=10)g+=`<line x1="${xs(v)}" x2="${xs(v)}" y1="${P.t}" y2="${H-P.b}" stroke="${GRID}"/>`+((v/10)%tst===0?axIn(W,xs(v),H-8,v+"%"):"");
+ g+=`<line x1="${xs(20)}" x2="${xs(20)}" y1="${P.t}" y2="${H-P.b}" stroke="${R}" stroke-width="1.5" stroke-dasharray="0"/>`;
+ FY.forEach((f,i)=>{const y=P.t+i*rh,s=SPORTS.find(r=>r.s===f[1]&&r.g===f[0]),all=s?pct(s.n[i22][0],s.n[i22][1]):null;
+  g+=axLab(lab,y+rh/2+4,f[0]+" "+f[1],INK,fs);
+  if(all!=null)g+=`<rect class="hb" x="${xs(0)}" y="${y+5}" width="${xs(all)-xs(0)}" height="10" rx="1" fill="${B}" data-tip="${f[0]} ${f[1]}：在籍選手全体 ${f1(all)}%（2022-23年度）"/>`+ax(xs(all)+6,y+14,f1(all)+"%","start",MUT,11);
+  g+=`<rect class="hb" x="${xs(0)}" y="${y+17}" width="${xs(f[2])-xs(0)}" height="10" rx="1" fill="${R}" data-tip="${f[0]} ${f[1]}：1年生 ${f[2]}%（2022年入学）"/>`+ax(xs(f[2])+6,y+26,f[2]+"%","start",INK,11)});
+ el.innerHTML=`<svg width="${W}" height="${H}">${g}</svg>`};
+/* 狭い画面では国名を棒の上に置き、棒の長さを保つ */
+CH.ctry=el=>{const W=el.clientWidth,lw=Math.ceil(Math.max(...CTRY.map(c=>tw(c[0],13)))+14),top=lw>W*.36,lab=top?8:lw,rh=top?46:30,P={l:lab,r:Math.ceil(Math.max(...CTRY.map(c=>tw(c[2],12)+tw("（-00）",11)))+12),t:6,b:24},H=P.t+CTRY.length*rh+P.b;el.style.height=H+"px";const mx=800,xs=v=>P.l+v/mx*(W-P.l-P.r);let g="";
+ const ts=tickStep(xs(200)-xs(0),tw("800",12)),tst=ts<=1?1:ts<=2?2:4;for(let v=0;v<=mx;v+=200)g+=`<line x1="${xs(v)}" x2="${xs(v)}" y1="${P.t}" y2="${H-P.b}" stroke="${GRID}"/>`+((v/200)%tst===0?axIn(W,xs(v),H-6,v):"");
+ CTRY.forEach((c,i)=>{const y=P.t+i*rh,by=top?y+22:y+8,d=c[2]-c[1];g+=(top?ax(P.l,y+15,c[0],"start",INK,13):ax(lab-10,y+rh/2+4,c[0],"end",INK,13))+`<rect class="hb" x="${xs(0)}" y="${by}" width="${xs(c[2])-xs(0)}" height="14" rx="1" fill="${i===0?R:B}" data-tip="${c[0]}：2017年 ${c[1]}人 → 2022年 ${c[2]}人"/><line x1="${xs(c[1])}" x2="${xs(c[1])}" y1="${by-4}" y2="${by+18}" stroke="${INK}" stroke-width="2"/>`+ax(Math.max(xs(c[2]),xs(c[1]))+8,by+12,c[2]+(d?`<tspan fill="${MUT}" font-size="11">（${d>0?"+":""}${d}）</tspan>`:""),"start",INK,12)});
+ el.innerHTML=`<svg width="${W}" height="${H}">${g}</svg>`};
+CH.jpn=el=>{const [W,H]=svgOf(el,220),P={l:36,r:10,t:22,b:26},mx=250,bw=(W-P.l-P.r)/JPN.length,ys=v=>H-P.b-v/mx*(H-P.t-P.b);let g="";
+ [0,100,200].forEach(v=>g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="${GRID}"/>`+ax(P.l-6,ys(v)+4,v,"end"));
+ JPN.forEach((j,i)=>{const x=P.l+i*bw+bw*.2,w=bw*.6,last=i===JPN.length-1;g+=`<rect class="vb" x="${x}" y="${ys(j[1])}" width="${w}" height="${ys(0)-ys(j[1])}" rx="1" fill="${last?R:B}" data-tip="${j[0]}年：${j[1]}人"/>`+ax(x+w/2,H-8,j[0])+((i===0||last)?ax(x+w/2,ys(j[1])-6,j[1]+"人","middle",INK,12):"")});
+ el.innerHTML=`<svg width="${W}" height="${H}">${g}</svg>`};
+CH.hockey=el=>{const [W,H]=svgOf(el,260),narrow=W<520,P={l:40,r:16,t:30,b:28},mx=45,xs=i=>P.l+i*(W-P.l-P.r)/(HOCKEY.length-1),ys=v=>H-P.b-v/mx*(H-P.t-P.b);let g="";
+ [0,15,30,45].forEach(v=>g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="${GRID}"/>`+ax(P.l-6,ys(v)+4,v+"%","end"));
+ const ev=(xs(6)+xs(7))/2;g+=`<rect x="${ev}" y="${P.t-10}" width="${W-P.r-ev}" height="${H-P.b-P.t+10}" fill="${R}" opacity=".06"/><line x1="${ev}" x2="${ev}" y1="${P.t-16}" y2="${H-P.b}" stroke="${R}" stroke-width="1.5"/>`+ax(ev-6,P.t-6,narrow?"規則変更":"2024年11月 規則変更","end",R,12);
+ const st=tickStep(xs(1)-xs(0),tw("00-00",12));HOCKEY.forEach((h,i)=>{if(tickOn(i,HOCKEY.length-1,st))g+=axIn(W,xs(i),H-8,h[0])});
+ g+=`<polyline class="ln" points="${HOCKEY.map((h,i)=>`${xs(i)},${ys(h[1])}`).join(" ")}" fill="none" stroke="${B}" stroke-width="2.5" stroke-linejoin="round"/>`;
+ HOCKEY.forEach((h,i)=>g+=`<circle cx="${xs(i)}" cy="${ys(h[1])}" r="${i>6?5:3.5}" fill="${i>6?R:"#fff"}" stroke="${i>6?R:B}" stroke-width="2"/><rect x="${xs(i)-14}" y="${P.t}" width="28" height="${H-P.t-P.b}" fill="transparent" data-tip="${h[0]}：${h[1]}%"/>`);
+ g+=ax(xs(8),ys(39)-12,"39%","middle",INK,13)+ax(xs(0),ys(30)-12,"30%","start",INK,13);el.innerHTML=`<svg width="${W}" height="${H}">${g}</svg>`};
+CH.ken=el=>{const [W,H]=svgOf(el,220),P={l:30,r:8,t:22,b:26},mx=30,bw=(W-P.l-P.r)/KEN.length,ys=v=>H-P.b-v/mx*(H-P.t-P.b);let g="";
+ [0,10,20,30].forEach(v=>g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="${GRID}"/>`+ax(P.l-6,ys(v)+4,v,"end"));
+ KEN.forEach((k,i)=>{const x=P.l+i*bw+bw*.18,w=bw*.64,hot=k[1]>=20;if(k[1]!=null)g+=`<rect class="vb" x="${x}" y="${ys(k[1])}" width="${w}" height="${ys(0)-ys(k[1])}" rx="1" fill="${hot?R:B}" data-tip="${k[0]}年：${k[1]}人"/>`+(hot||i===0?ax(x+w/2,ys(k[1])-6,k[1],"middle",INK,12):"");if(i%(W<420?3:1)===0||i===KEN.length-1)g+=ax(x+w/2,H-8,W<420?k[0].slice(2):k[0],"middle",MUT,11)});
+ el.innerHTML=`<svg width="${W}" height="${H}">${g}</svg>`};
+
+let ROs=[];
+function drawCharts(root){ROs.forEach(o=>o.disconnect());ROs=[];
+ root.querySelectorAll("svg.people").forEach(people);
+ root.querySelectorAll(".cv[data-c]").forEach(el=>{const f=CH[el.dataset.c];let w=0;const ro=new ResizeObserver(()=>{if(el.clientWidth===w)return;w=el.clientWidth;f(el);animIn(el)});ro.observe(el);ROs.push(ro)});
+}
+function animIn(el){if(RM||window.__nomotion||el.dataset.seen)return;el.dataset.seen=1;const go=()=>{el.querySelectorAll(".ln").forEach(l=>{const n=l.getTotalLength?l.getTotalLength():0;if(!n)return;l.style.strokeDasharray=n;l.animate([{strokeDashoffset:n},{strokeDashoffset:0}],{duration:1400,easing:EASE}).onfinish=()=>l.style.strokeDasharray=""});el.querySelectorAll(".hb").forEach((b,i)=>b.animate([{transform:"scaleX(0)"},{transform:"none"}],{duration:1000,delay:i*35,easing:EASE,fill:"backwards"}));el.querySelectorAll(".vb").forEach((b,i)=>b.animate([{transform:"scaleY(0)"},{transform:"none"}],{duration:900,delay:i*60,easing:EASE,fill:"backwards"}));el.querySelectorAll(".dr").forEach((r,i)=>r.animate([{opacity:0},{opacity:1}],{duration:700,delay:i*25,easing:EASE,fill:"backwards"}))};
+ const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();go()}},{threshold:.2});io.observe(el)}
+
+/* ---------- ツールチップ ---------- */
+(()=>{const tip=document.createElement("div");tip.id="tip";tip.setAttribute("role","tooltip");document.body.appendChild(tip);
+ const show=(t,x,y)=>{tip.textContent=t;tip.classList.add("on");const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,x-w/2))+"px";tip.style.top=Math.max(8,y-h-14)+"px"};
+ document.addEventListener("pointermove",e=>{const t=e.target.closest&&e.target.closest("[data-tip]");if(t)show(t.dataset.tip,e.clientX,e.clientY);else tip.classList.remove("on")});
+ document.addEventListener("pointerdown",e=>{const t=e.target.closest&&e.target.closest("[data-tip]");if(t)show(t.dataset.tip,e.clientX,e.clientY)});
+ addEventListener("scroll",()=>tip.classList.remove("on"),{passive:true});})();
+
+document.addEventListener("click",e=>{const s=e.target.closest("[data-gs]"),j=e.target.closest("[data-jump]");
+ if(s&&s.dataset.gs!==GS){GS=s.dataset.gs;s.parentNode.querySelectorAll("[data-gs]").forEach(b=>b.setAttribute("aria-pressed",b===s));slideInd(s.parentNode);const el=document.querySelector('[data-c="dumb"]'),h0=el.offsetHeight;CH.dumb(el);
+  if(!RM&&!window.__nomotion){const h1=el.offsetHeight;el.animate([{height:h0+"px"},{height:h1+"px"}],{duration:520,easing:EASE});el.querySelectorAll(".dr").forEach((r,i)=>r.animate([{opacity:0,transform:"translateX(-10px)"},{opacity:1,transform:"none"}],{duration:520,delay:i*28,easing:EASE,fill:"backwards"}))}}
+ if(j){e.preventDefault();const t=document.getElementById(j.dataset.jump);if(t)t.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})}});
+
+const usLoc=(ci,st)=>{const j=st?(USJ[st]||st):"";return ci&&j?`${ci}（${j}）`:(ci||j||"")},usLocS=x=>{if(!x)return"";const m=String(x).match(/^(.*?),?\s*([A-Z]{2})$/);return m&&USJ[m[2]]?usLoc(m[1].trim(),m[2]):x};
+const USJ={AL:"アラバマ州",AK:"アラスカ州",AZ:"アリゾナ州",AR:"アーカンソー州",CA:"カリフォルニア州",CO:"コロラド州",CT:"コネチカット州",DE:"デラウェア州",DC:"ワシントンD.C.",FL:"フロリダ州",GA:"ジョージア州",HI:"ハワイ州",ID:"アイダホ州",IL:"イリノイ州",IN:"インディアナ州",IA:"アイオワ州",KS:"カンザス州",KY:"ケンタッキー州",LA:"ルイジアナ州",ME:"メイン州",MD:"メリーランド州",MA:"マサチューセッツ州",MI:"ミシガン州",MN:"ミネソタ州",MS:"ミシシッピ州",MO:"ミズーリ州",MT:"モンタナ州",NE:"ネブラスカ州",NV:"ネバダ州",NH:"ニューハンプシャー州",NJ:"ニュージャージー州",NM:"ニューメキシコ州",NY:"ニューヨーク州",NC:"ノースカロライナ州",ND:"ノースダコタ州",OH:"オハイオ州",OK:"オクラホマ州",OR:"オレゴン州",PA:"ペンシルベニア州",RI:"ロードアイランド州",SC:"サウスカロライナ州",SD:"サウスダコタ州",TN:"テネシー州",TX:"テキサス州",UT:"ユタ州",VT:"バーモント州",VA:"バージニア州",WA:"ワシントン州",WV:"ウェストバージニア州",WI:"ウィスコンシン州",WY:"ワイオミング州",PR:"プエルトリコ"};
+/* ===== 日本・アジア（データは jp_data.js：ASIA・JSUM・ATH） ===== */
+STORY_SRC.coo=["NCAA「Country of Origin Spreadsheet for Student-Athletes」2023年版（ディビジョンI・II、2016-17〜2021-22年度。NCAAのサイトからは削除済みのため、Internet Archive の保存版）","https://web.archive.org/web/20260317020950/https://ncaaorg.s3.amazonaws.com/research/demographics/data/2023RES_DIandDII-SACountryofOriginData.xlsx"];
+const SPJ={"Women's Tennis":"女子テニス","Men's Tennis":"男子テニス","Women's Golf":"女子ゴルフ","Men's Golf":"男子ゴルフ","Men's Soccer":"男子サッカー","Women's Soccer":"女子サッカー","Men's Baseball":"野球","Men's Track & Field":"男子陸上","Women's Track & Field":"女子陸上","Men's Basketball":"男子バスケットボール","Women's Basketball":"女子バスケットボール","Men's Swim & Dive":"男子競泳・飛込","Women's Swim & Dive":"女子競泳・飛込","Men's Cross Country":"男子クロスカントリー","Women's Cross Country":"女子クロスカントリー","Men's Football":"アメフト","Women's Lacrosse":"女子ラクロス","Men's Ice Hockey":"男子アイスホッケー","Women's Ice Hockey":"女子アイスホッケー","Men's Water Polo":"男子水球","Rifle (Co-ed)":"ライフル射撃","Women's Rowing":"女子ボート","Women's Volleyball":"女子バレーボール","Women's Softball":"ソフトボール"};
+const spj=s=>SPJ[s]||s;
+/* 2024-25年度に留学生が20%を超えているD1の種目（第2章）を、NCAAの種目名に直したもの */
+const OVER_EN=["Men's Tennis","Women's Tennis","Women's Ice Hockey","Men's Skiing","Women's Skiing","Men's Ice Hockey","Women's Golf"];
+const AY=ASIA.years.length-1,AS0=ASIA.tot[0],AS1=ASIA.tot[AY],ASP=i=>ASIA.tot[i]/ASIA.intl[i]*100;
+const JPC=ASIA.c.find(c=>c[0]==="日本"),JP0=JPC[1][0],JP1=JPC[1][AY];
+const jpSum=L=>L.reduce((s,x)=>s+x[1],0),JP22T=jpSum(ASIA.jp22),JP17T=jpSum(ASIA.jp17);
+const jpOver=ASIA.jp22.filter(x=>OVER_EN.includes(x[0])).reduce((s,x)=>s+x[1],0);
+const asOver=Object.entries(ASIA.asAll).filter(x=>OVER_EN.includes(x[0])).reduce((s,x)=>s+x[1],0);
+const jpGet=(L,k)=>(L.find(x=>x[0]===k)||[0,0])[1];
+const JTEN=jpGet(ASIA.jp22,"Women's Tennis")+jpGet(ASIA.jp22,"Men's Tennis"),JSOC=jpGet(ASIA.jp22,"Men's Soccer")+jpGet(ASIA.jp22,"Women's Soccer");
+const ASOC=(ASIA.asAll["Men's Soccer"]||0)+(ASIA.asAll["Women's Soccer"]||0);
+const pc0=(a,b)=>Math.round(a/b*100);
+const DIVJ={I:"D1",II:"D2",III:"D3"};
+
+/* --- アジアの国別：2021-22年度の人数（棒）と2016-17年度（線） --- */
+CH.asia=el=>{const L=ASIA.c.slice(0,11),W=el.clientWidth,lab=Math.max(W<420?84:104,Math.ceil(Math.max(...L.map(c=>tw(c[0],13)))+14)),rh=30,P={l:lab,r:70,t:6,b:24},H=P.t+L.length*rh+P.b;el.style.height=H+"px";const mx=250,xs=v=>P.l+v/mx*(W-P.l-P.r);let g="";
+ for(let v=0;v<=mx;v+=50)g+=`<line x1="${xs(v)}" x2="${xs(v)}" y1="${P.t}" y2="${H-P.b}" stroke="${GRID}"/>`+(v%100===0||W>560?ax(xs(v),H-6,v):"");
+ L.forEach((c,i)=>{const y=P.t+i*rh,a=c[1][0],b=c[1][AY],jp=c[0]==="日本",gr=(b/a).toFixed(1);
+  g+=ax(lab-10,y+rh/2+4,c[0],"end",INK,13)+`<rect class="hb" x="${xs(0)}" y="${y+8}" width="${xs(b)-xs(0)}" height="14" rx="1" fill="${jp?R:B}" data-tip="${c[0]}：2016-17年度 ${a}人 → 2021-22年度 ${b}人（${gr}倍）"/><line x1="${xs(a)}" x2="${xs(a)}" y1="${y+4}" y2="${y+26}" stroke="${INK}" stroke-width="2"/>`+ax(xs(b)+6,y+20,`${b}人`,"start",jp?INK:"#46525e",12)});
+ el.innerHTML=`<svg width="${W}" height="${H}">${g}</svg>`};
+
+/* --- 日本出身：種目別（2016-17と2021-22） --- */
+CH.jpsp=el=>{const keys=[...new Set([...ASIA.jp22.slice(0,8).map(x=>x[0])])],W=el.clientWidth,narrow=W<520,lab=narrow?112:150,rh=34,P={l:lab,r:46,t:6,b:26},H=P.t+keys.length*rh+P.b;el.style.height=H+"px";const mx=60,xs=v=>P.l+v/mx*(W-P.l-P.r);let g="";
+ for(let v=0;v<=mx;v+=10)g+=`<line x1="${xs(v)}" x2="${xs(v)}" y1="${P.t}" y2="${H-P.b}" stroke="${GRID}"/>`+(v%20===0?ax(xs(v),H-8,v):"");
+ keys.forEach((k,i)=>{const y=P.t+i*rh,a=jpGet(ASIA.jp17,k),b=jpGet(ASIA.jp22,k),hot=OVER_EN.includes(k);
+  g+=ax(lab-10,y+rh/2+4,spj(k),"end",INK,narrow?12:13);
+  g+=`<rect class="hb" x="${xs(0)}" y="${y+5}" width="${Math.max(1,xs(a)-xs(0))}" height="10" rx="1" fill="#b8c2cc" data-tip="${spj(k)}：2016-17年度 ${a}人"/>`+ax(xs(a)+6,y+14,a,"start",MUT,11);
+  g+=`<rect class="hb" x="${xs(0)}" y="${y+17}" width="${xs(b)-xs(0)}" height="10" rx="1" fill="${hot?R:B}" data-tip="${spj(k)}：2021-22年度 ${b}人${hot?"（2024-25年度に留学生が20%を超えている種目）":""}"/>`+ax(xs(b)+6,y+26,b,"start",INK,11)});
+ el.innerHTML=`<svg width="${W}" height="${H}">${g}</svg>`};
+
+/* --- 横向きの割合の帯（ロスター調査の内訳） --- */
+function band(title,rows,tot,cols){return `<div class="band"><div class="bh"><b>${title}</b><span>${tot}人</span></div><div class="bbar">${rows.map((r,i)=>`<i class="fill" style="width:${r[1]/tot*100}%;background:${cols[i%cols.length]}" data-tip="${r[0]}：${r[1]}人（${Math.round(r[1]/tot*100)}%）"></i>`).join("")}</div><ul class="bl">${rows.map((r,i)=>`<li><i style="background:${cols[i%cols.length]}"></i>${r[0]} <b>${r[1]}</b></li>`).join("")}</ul></div>`}
+
+/* ---------- アジアから ---------- */
+VIEWS["j-asia"]=()=>`<p class="chn">日本・アジア</p>
+ <h1 class="ch1">アジアからの選手は5年で${(AS1/AS0).toFixed(1)}倍。いちばん多いのは日本</h1>
+ <p class="body">NCAAのディビジョンI・IIで、アジア出身の選手は<span class="nw">2016-17</span>年度の${n0(AS0)}人から、<span class="nw">2021-22</span>年度には${n0(AS1)}人になりました。留学生全体の伸び（${(ASIA.intl[AY]/ASIA.intl[0]).toFixed(2)}倍）より速く、割合は${f1(ASP(0))}%から${f1(ASP(AY))}%に上がっています。国別では日本が${JP1}人で最も多く、出身国ランキングでも35位から21位に上がりました。</p>
+ <div class="grid g3 kp3">
+  <div class="stat"><div class="lb">アジア出身の選手</div><div class="v">${n0(AS1)}<small>人</small></div><div class="nt"><span class="nw">2021-22</span>年度・D1とD2</div></div>
+  <div class="stat"><div class="lb">留学生に占める割合</div><div class="v">${f1(ASP(AY))}<small>%</small></div><div class="nt">5年前は${f1(ASP(0))}%</div></div>
+  <div class="stat"><div class="lb">日本出身の選手</div><div class="v">${JP1}<small>人</small></div><div class="nt">アジアで1位・全体で21位</div></div>
+ </div>
+ <div class="fig2"><div class="fh"><b>アジアの国・地域別の人数（D1・D2）</b><span class="lg2"><i class="tk"></i>2016-17年度　<i class="sb"></i>2021-22年度</span></div><div class="cv" data-c="asia" role="img" aria-label="アジアの国と地域別の選手数。2016-17年度と2021-22年度の比較。日本が113人から247人で最多"></div>
+  <p class="mut2" style="margin:8px 0 0">伸びが最も大きいのは台湾（${ASIA.c.find(c=>c[0]==="台湾")[1][0]}人→${ASIA.c.find(c=>c[0]==="台湾")[1][AY]}人）、中国は横ばいです。</p></div>
+ ${tbl("表で見る：アジアの国・地域別の人数",["国・地域",...ASIA.years.map(y=>y.replace(/^20(\d\d)-(\d\d)$/,"$1-$2")),"うちD1","うちD2"],ASIA.c.map(c=>[c[0],...c[1],c[2],c[3]]))}
+ <h2>国によって、選ぶ種目がちがう</h2>
+ <p class="body">アジアの選手が多いのは、テニスとゴルフです。この2つは、留学生がすでに20%を超えている種目と重なります。アジア出身の選手（種目別の延べ${n0(ASIA.asT)}人）のうち、${pc0(asOver,ASIA.asT)}%にあたる${asOver}人が、そうした種目にいます。その中で日本は、サッカーが多い点がほかの国とちがいます。アジア出身のサッカー選手${ASOC}人のうち、${JSOC}人が日本出身です。</p>
+ <div class="cgrid">${ASIA.c.slice(0,8).map(c=>{const sp=ASIA.cs22[c[0]]||[],t=sp.slice(0,3);return `<div class="cc${c[0]==="日本"?" jp":""}"><b>${c[0]}</b><ol>${t.map(x=>`<li><span>${spj(x[0])}</span><em>${x[1]}</em></li>`).join("")}</ol></div>`}).join("")}</div>
+ <p class="mut2" style="margin:8px 0 0">各国の上位3種目（<span class="nw">2021-22</span>年度、D1とD2の合計）。種目別の数字は、2つの種目に出ている選手をそれぞれで数えます。</p>
+ ${cite("coo")}
+ <div class="note" style="margin-top:18px">この表は、選手の「出身国（home country）」で数えています。ビザや入学時の住所で数える第1〜3章の数字とは、数え方がちがいます。ディビジョンIIIは入っていません。年度の数字を足し合わせることはできません（同じ選手が毎年数えられるため）。</div>
+ <nav class="pn"><button class="pv" data-go="j-japan"><small>前へ</small>日本出身の選手</button><button class="nx" data-go="l-top"><small>次へ</small>研究から学ぶ：適応の壁</button></nav>`;
+
+/* ---------- 日本出身 ---------- */
+VIEWS["j-japan"]=()=>{const S=JSUM,T=S.records,D=S.div,SX=S.sex,sp=S.sport,top=sp.slice(0,6),rest=T-top.reduce((s,x)=>s+x[1],0);
+ return `<p class="chn">日本・アジア</p>
+ <h1 class="ch1">日本出身は5年で${(JP1/JP0).toFixed(1)}倍。7割がテニスとサッカー</h1>
+ ${dataKey()}
+ <h2 class="dh">NCAA集計で見る、5年間の推移${DBG.old}</h2>
+ <p class="body">ディビジョンI・IIの日本出身の選手は、<span class="nw">2016-17</span>年度の${JP0}人から<span class="nw">2021-22</span>年度の${JP1}人に増えました。種目別に見ると、テニス（男女${JTEN}人）とサッカー（男女${JSOC}人）で、全体の${pc0(JTEN+JSOC,JP22T)}%を占めます。女子テニスは${jpGet(ASIA.jp17,"Women's Tennis")}人から${jpGet(ASIA.jp22,"Women's Tennis")}人、男子サッカーは${jpGet(ASIA.jp17,"Men's Soccer")}人から${jpGet(ASIA.jp22,"Men's Soccer")}人に増えました。</p>
+ <div class="fig2"><div class="fh"><b>日本出身の選手、種目別（D1・D2）</b><span class="lg2"><i class="gy"></i>2016-17年度　<i class="sb"></i>2021-22年度　<i class="rd"></i>留学生20%超えの種目</span></div><div class="cv" data-c="jpsp" role="img" aria-label="日本出身の選手の種目別人数。女子テニス24人から55人、男子サッカー19人から52人、男子テニス12人から48人"></div></div>
+ ${tbl("表で見る：日本出身の選手、種目別",["種目","2016-17","2021-22"],[...new Set([...ASIA.jp22.map(x=>x[0]),...ASIA.jp17.map(x=>x[0])])].map(k=>[spj(k),jpGet(ASIA.jp17,k),jpGet(ASIA.jp22,k)]))}
+ <h2 class="dh">20%の上限と、日本の選手${DBG.old}</h2>
+ <div class="verdict v3 lightv"><span class="stamp">${pc0(jpOver,JP22T)}%</span><p>日本出身の選手の${pc0(jpOver,JP22T)}%（${jpOver}人）は、留学生がすでに20%を超えている種目にいます。男女のテニスと女子ゴルフが中心です。上限ができた場合、影響が大きいと考えられるのはこれらの種目です（成立しても、適用は2029-30年度からです）。ただし法案が数えるのは、アメリカの国籍も永住権も持たない選手です。日本出身でも、アメリカ国籍や永住権を持つ選手は数に入りません。</p></div>
+ <figure class="ux-fig ovb" aria-label="日本出身の選手${JP22T}人の内訳"><div class="ovb-bar"><i class="ovb-a" style="width:${pc0(jpOver,JP22T)}%"><b>${jpOver}人</b></i><i class="ovb-b" style="width:${100-pc0(jpOver,JP22T)}%"><b>${JP22T-jpOver}人</b></i></div>
+ <figcaption><span class="ovb-k ovb-ka"></span>留学生がすでに20%を超えている種目　<span class="ovb-k ovb-kb"></span>それ以外の種目（合計${JP22T}人）</figcaption></figure>
+ <p class="mut2">日本出身の人数は<span class="nw">2021-22</span>年度、20%を超えているかどうかはD1の<span class="nw">2024-25</span>年度（第2章）で判定しています。年度がちがう2つの資料を組み合わせた目安です。</p>
+ ${cite("coo","demo")}
+ <h2 class="dh">いまのロスターで数えると${DBG.now}</h2>
+ <p class="body">NCAAの数字は<span class="nw">2021-22</span>年度までで止まっています。そこで、全加盟校（D1〜D3）の公式ロスターを調べ、日本の学校やクラブでの競技歴があるか、日本国籍が確認できる選手を数えました。各チームの最新ロスター（<span class="nw">2026年12月5日</span>時点）で名前を確認できた人だけを載せています。</p>
+ <div class="grid g3 kp3">
+  <div class="stat"><div class="lb">日本出身の学生アスリート</div><div class="v">${T}<small>人</small></div><div class="nt">D1 ${D.I}・D2 ${D.II}・D3 ${D.III}</div></div>
+  <div class="stat"><div class="lb">男子・女子</div><div class="v">${SX["男子"]}<small>人</small>・${SX["女子"]}<small>人</small></div><div class="nt">最新ロスターで確認（12月5日）</div></div>
+  <div class="stat"><div class="lb">日本の学校・クラブでの競技歴</div><div class="v">${S.records}<small>人</small></div><div class="nt">公式ロスターの記載で判断</div></div>
+ </div>
+ <div class="fig2">${band("種目",[...top.map(x=>[x[0],x[1]]),["その他",rest]],T,[R,"#e58a7f",B,"#7fa6d4","#2f8f6a","#8c6bb1","#b8c2cc"])}${band("男女",[["男子",SX["男子"]],["女子",SX["女子"]]],T,[B,R])}${band("NCAAまでの道のり",S.route.map(r=>[{直接:"日本の高校などから直接",短大経由:"短大（JUCO）を経由",他大学から:"米国の他大学から転校",日本の大学から:"日本の大学から"}[r[0]]||r[0],r[1]]),T,[B,"#e5a03b","#2f8f6a","#8c6bb1"])}</div>
+ <div class="note">この${T}人は、NCAAの「出身国」の数字（<span class="nw">2021-22</span>年度247人、D1とD2のみ）とは数え方も年度もちがうため、そのまま比べることはできません。国籍を確認できたのは${S.nat}人だけで、日本で育った外国籍の選手や、アメリカ国籍を持つ選手も含みます。ロスターを読めなかった大学が63校あります。2つの種目に載っている人は、1人として数えています。</div>
+ <nav class="pn"><button class="pv" data-go="j-schools"><small>前へ</small>受け入れ大学</button><button class="nx" data-go="j-asia"><small>次へ</small>アジアから</button></nav>`};
+
+/* ---------- 選手名鑑 ---------- */
+const JF={q:"",d:"",x:"",sp:"",cur:false};let JLIST=[],JSHOWN=0,JIO=null;
+const jInit=n=>{const p=n.replace(/^J\. /,"").split(/\s+/);return (p[0][0]+(p.length>1?p[p.length-1][0]:"")).toUpperCase()};
+/* 写真のない選手は、種目の色の帯＋ピクトグラム＋頭文字で表す（灰色の箱だと「画像切れ」に見えるため） */
+const SPC={soccer:"#0f5c4a",tennis:"#3f5f14",golf:"#1f5a3c",baseball:"#8a1c24",softball:"#9a3412",basketball:"#9a420f",volleyball:"#7a4f00",beach:"#0e6574",run:"#4c2a85",xc:"#4c2a85",swim:"#0b4f8a",football:"#5b3418",flag:"#5b3418",wrestling:"#6b1f4f",icehockey:"#1e3a5f"};
+const spKeyJa=ja=>{const s=typeof SP4!=="undefined"&&SP4.find(x=>x.ja===ja);return s?s.k:""};
+const spCol=k=>SPC[(typeof PGK!=="undefined"&&PGK[k])||""]||"#0b2a4a";
+// 写真のないカードの色帯：カードではフルネーム（漢字の表記があれば併記）を大きく出す。プロフィールの画面では名前は見出しにあるので、帯には出さない
+const fnFit=n=>{const cw=c=>/[ijl'.]/.test(c)?.3:/[ftr]/.test(c)?.42:/[mw]/.test(c)?.92:/[MW]/.test(c)?1:/[A-Z]/.test(c)?.7:.6;return Math.max(1,...String(n||"").split(/\s+/).map(w=>[...w].reduce((t,c)=>t+cw(c),0)*1.08)).toFixed(2)}; // いちばん長い単語の幅（文字の大きさの何倍か）。カードの幅に収まる大きさにする
+const athBand=(a,big)=>{const k=spKeyJa(a.sp);return`<span class="p-band" style="--sc:${spCol(k)}">${typeof pict==="function"?pict(k,"pg p-pg"):""}${big?`<span class="p-fn nokp"><b style="--fe:${fnFit(a.n)}">${a.n}</b></span>`:""}<span class="p-dv">${DIVJ[a.d]||""}</span></span>`};
+const jCard=(a,i)=>`<div class="pr" style="--sc:${spCol(spKeyJa(a.sp))}"><button type="button" class="pr-b" data-ath="${a.i}"><span class="pr-t"><b class="pr-n">${a.n}</b><span class="pr-s">${a.s}</span><span class="pr-g">${DIVJ[a.d]}・${a.sp}</span></span></button>${a.u?`<a class="pr-u" href="${a.u}" target="_blank" rel="noopener" aria-label="${a.n}の大学公式プロフィール（新しいタブ）">公式<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 5 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`:""}</div>`;
+/* 選手の詳しい画面。個人の情報（学年・出身・成績など）は載せず、所属チーム・大学の情報と、大学公式プロフィールへのリンクで構成する */
+function athOpen(id){if(typeof dlgGo==="function")dlgGo("a",id);else jOpen(id)}
+const ATHS=[...ATH].sort((a,b)=>(a.st!=="cur")-(b.st!=="cur"));
+function jFilter(){const q=JF.q.trim().toLowerCase();return ATHS.filter(a=>(!JF.d||a.d===JF.d)&&(!JF.x||a.x===JF.x)&&(!JF.sp||(JF.sp==="他"?!JTOP.includes(a.sp):a.sp===JF.sp))&&(!JF.cur||a.st==="cur")&&(!q||[a.n,a.s,a.c,a.sp].join(" ").toLowerCase().includes(q)))}
+const JTOP=JSUM.sport.slice(0,6).map(x=>x[0]);
+function jMore(){const box=$("#pgrid");if(!box)return;const n=Math.min(JLIST.length,JSHOWN+48),frag=JLIST.slice(JSHOWN,n).map((a,k)=>jCard(a,k)).join("");box.insertAdjacentHTML("beforeend",frag);
+ if(MOT())[...box.children].slice(JSHOWN).forEach((c,k)=>c.animate([{opacity:0,transform:"translateY(10px) scale(.98)"},{opacity:1,transform:"none"}],{duration:520,delay:(k%12)*30,easing:EASE,fill:"backwards"}));
+ JSHOWN=n;const pm=$("#pmore");pm.hidden=JSHOWN>=JLIST.length;if(JIO&&!pm.hidden){JIO.unobserve(pm);JIO.observe(pm)}}
+function jRender(anim){const box=$("#pgrid");if(!box)return;const h0=box.offsetHeight;JLIST=jFilter();JSHOWN=0;box.innerHTML="";jMore();
+ $("#pcount").innerHTML=`<span class="pc-l">該当</span><b>${JLIST.length}</b>人`;$("#pnone").hidden=JLIST.length>0;
+ if(anim&&MOT()){const h1=box.offsetHeight;if(Math.abs(h1-h0)>4)box.animate([{height:h0+"px"},{height:h1+"px"}],{duration:420,easing:EASE})}}
+VIEWS["j-people"]=()=>{const S=JSUM;return `<p class="chn">日本・アジア</p>
+ <h1 class="ch1">日本出身の学生アスリート${S.records}人</h1>
+ ${typeof senSw==="function"&&typeof PROS!=="undefined"?senSw("j-people"):""}
+ <p class="body">2026年12月5日に、各チームの最新ロスターで名前を確認できた日本出身の選手です。名前は、公式ロスターの英語表記で書いています。名前を押すと、所属チームと大学の情報がまとまった画面が開きます。<b>右の「公式」を押すと、大学の公式サイトにある本人のプロフィール（写真・学年・出身校・成績など）が開きます。</b></p>
+ <div class="pctl">
+  <label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input id="pq" type="search" placeholder="名前・大学・種目で探す" aria-label="名前・大学・種目で探す" autocomplete="off"></label>
+  <div class="prow">
+   <div class="seg" role="group" aria-label="ディビジョンで絞り込む">${[["","すべて"],["I","D1"],["II","D2"],["III","D3"]].map(([k,t])=>`<button aria-pressed="${k===JF.d}" data-pd="${k}">${t}</button>`).join("")}<span class="segi" data-h="1" aria-hidden="true"></span></div>
+   <div class="seg" role="group" aria-label="男女で絞り込む">${[["","男女"],["男子","男子"],["女子","女子"]].map(([k,t])=>`<button aria-pressed="${k===JF.x}" data-px="${k}">${t}</button>`).join("")}<span class="segi" data-h="1" aria-hidden="true"></span></div>
+  </div>
+  <div class="chips" role="group" aria-label="種目で絞り込む">${[["","すべての種目"],...JTOP.map(s=>[s,s]),["他","その他の種目"]].map(([k,t])=>`<button aria-pressed="${k===JF.sp}" data-psp="${k}">${t}</button>`).join("")}</div>
+  <div class="prow2"><span class="pcount" id="pcount" aria-live="polite"></span></div>
+ </div>
+ <div class="pgrid" id="pgrid"></div>
+ <p class="pnone" id="pnone" hidden>条件に合う選手がいません。</p>
+ <button class="pmore" id="pmore" hidden>もっと見る</button>
+ <p class="mut2" style="margin-top:18px">このサイトには、選手の名前・大学・区分・種目だけを載せています。写真・学年・出身地・出身校・成績などの個人の情報は載せず、大学の公式サイトのプロフィールで見ていただく形にしています（2026年12月5日に確認）。</p>
+ <nav class="pn"><button class="pv" data-go="sp"><small>前へ</small>種目一覧</button><button class="nx" data-go="j-map"><small>次へ</small>出身の都道府県</button></nav>`};
+function jTeamOf(a){if(typeof TMX==="undefined")return null;const k=Object.keys(TMX).find(k=>TMX[k].ids&&TMX[k].ids.includes(a.i));return k?[k,TMX[k]]:null}
+const JX=`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 5 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function jRec(rec){const m=/^(\d+)-(\d+)(?:-(\d+))?/.exec(rec||"");if(!m)return"";const w=+m[1],l=+m[2],t=+(m[3]||0),n=w+l+t;if(!n)return"";const pc=v=>(v/n*100).toFixed(1);
+ return`<div class="jd-rec"><div class="jd-recb" role="img" aria-label="前シーズン ${w}勝${l}敗${t?t+"分":""}"><i class="w" style="width:${pc(w)}%"></i><i class="l" style="width:${pc(l)}%"></i>${t?`<i class="t" style="width:${pc(t)}%"></i>`:""}</div><p class="jd-recl"><span><i class="w"></i>勝ち ${w}</span><span><i class="l"></i>負け ${l}</span>${t?`<span><i class="t"></i>引き分け ${t}</span>`:""}</p></div>`}
+function jProfile(a){const T=jTeamOf(a),tk=T&&T[0],t=T&&T[1],sk=ASCH[a.i],S=typeof SCHX!=="undefined"&&SCHX[sk],co=t&&t.co,k=spKeyJa(a.sp),mates=t?t.ids.filter(i=>i!==a.i).map(i=>ATH.find(x=>x.i===i)).filter(Boolean):[];
+ const st=a.st==="cur"?`最新ロスターに掲載<span class="nw">（${a.se}）</span>`:"ロスター未確認";
+ const loc=usLoc(S&&S.ci,S&&S.st)||usLocS(typeof SCH!=="undefined"&&SCH[sk]?SCH[sk][3]:"");
+ return `<div class="pdh jdh" style="--sc:${spCol(k)}"><div class="pdt"><p class="pds">${DIVJ[a.d]}${a.c?`・${a.c}`:""}</p><h2 id="pdn">${a.n}</h2><p class="jd-sp">${typeof pict==="function"?pict(k,"pg jd-pg"):""}${a.sp}</p>
+ <p class="jd-tags">${typeof schBtn==="function"?schBtn(a,a.s):a.s}</p>
+ <p class="jd-tags">${a.u?`<a class="jd-ro" href="${a.u}" target="_blank" rel="noopener">${st}${JX}</a>`:`<span class="jd-ro">${st}</span>`}${typeof favBtn==="function"?favBtn("athlete",a.i,a.n+"（"+a.s+"）"):""}</p></div><button class="pdx jd-x" aria-label="閉じる" data-close>×</button></div>
+ <div class="jdw">
+ ${a.u?`<a class="jd-main" href="${a.u}" target="_blank" rel="noopener"><span><b>写真・学年・成績は、大学公式のプロフィールで</b><small>${hostOf(a.u)}</small></span>${JX}</a>`:""}
+ ${typeof trProfile==="function"?trProfile(a):""}
+ <h3 class="jd-h">所属チーム</h3>
+ <div class="jd-kp">
+  <div><span class="jd-kl">区分</span><span class="jd-dv">${["I","II","III"].map(d=>`<i class="${d===a.d?"on":""}">${DIVJ[d]}</i>`).join("")}</span></div>
+  <div><span class="jd-kl">カンファレンス</span><b>${a.c||(S&&S.cf)||"—"}</b></div>
+  <div><span class="jd-kl">ロスターの人数</span><b>${t&&t.n?`${t.n}<small>人</small>`:"—"}</b>${t&&t.se?`<span class="jd-ks">${t.se}年度</span>`:""}</div>
+  <div><span class="jd-kl">チームの日本出身の選手</span><b>${t?t.ids.length:1}<small>人</small></b></div>
+ </div>
+ ${t&&t.rec?`<p class="jd-kl jd-kl2">前シーズンの成績（${t.rec}）</p>${jRec(t.rec)}`:""}
+ ${S?`<div class="jd-map">${typeof schPin==="function"?schPin(sk):""}<div><span class="jd-kl">大学の場所</span><b>${loc||"—"}</b>${S.au?`<a href="${S.au}" target="_blank" rel="noopener">Athleticsの公式サイト${JX}</a>`:""}</div></div>`:""}
+ <h3 class="jd-h">ヘッドコーチ</h3>
+ ${co?`<a class="jd-co" ${co.bu||co.sd?`href="${co.bu||co.sd}" target="_blank" rel="noopener"`:""}><span><small>${co.ti}</small><b>${co.nm}</b></span><em>公式プロフィール${JX}</em></a>`:`<p class="mut2">いまのヘッドコーチは、大学の公式サイトで確認中です。</p>`}
+ ${mates.length?`<h3 class="jd-h">同じチームの日本出身の選手（${mates.length}人）</h3><div class="pgrid">${mates.map(jCard).join("")}</div>`:""}
+ <p class="jd-links">${t&&t.ro?`<a href="${t.ro}" target="_blank" rel="noopener">チームの公式ロスター${JX}</a>`:""}${t&&t.url?`<a href="${t.url}" target="_blank" rel="noopener">チームの公式ページ${JX}</a>`:""}${S?`<button type="button" class="lnk0" data-sch="${sk}">大学の詳しい情報</button>`:""}</p>
+ <p class="jd-note">このサイトには、選手の名前・大学・区分・種目と、大学の公式ロスターに書かれている出身の都道府県・日本の出身校／クラブ・前の所属だけを載せています。写真・学年・ポジション・成績は、大学の公式サイトでご覧ください（2026年12月5日に確認）。載せてほしくない方は「削除・訂正のご依頼」からお知らせください。</p></div>`}
+function jOpen(id){const a=ATH.find(x=>x.i===id),d=$("#pdlg");if(!a||!d)return;d.innerHTML=jProfile(a);d.showModal();d.scrollTop=0;
+ if(MOT())d.animate([{opacity:0,transform:"translateY(16px) scale(.98)"},{opacity:1,transform:"none"}],{duration:380,easing:"cubic-bezier(.16,1,.3,1)"})}
+function jClose(){const d=$("#pdlg");if(!d||!d.open)return;if(!MOT()){d.close();return}const an=d.animate([{opacity:1,transform:"none"},{opacity:0,transform:"translateY(10px) scale(.98)"}],{duration:200,easing:"cubic-bezier(.4,0,1,1)"});an.onfinish=()=>d.close()}
+function jSetup(){if(!$("#pgrid"))return;const hh=()=>document.documentElement.style.setProperty("--hdrh",$("#hdr").offsetHeight+"px");hh();setTimeout(hh,600);jRender(false);
+ if(JIO)JIO.disconnect();JIO=new IntersectionObserver(es=>{if(es[0].isIntersecting&&JSHOWN<JLIST.length)jMore()},{rootMargin:"600px"});JIO.observe($("#pmore"));
+ let t=0;$("#pq").value=JF.q;$("#pq").addEventListener("input",e=>{clearTimeout(t);t=setTimeout(()=>{JF.q=e.target.value;jRender(true)},160)});
+ 
+}
+document.addEventListener("click",e=>{const c=e.target.closest("[data-ath]"),pd=e.target.closest("[data-pd]"),px=e.target.closest("[data-px]"),ps=e.target.closest("[data-psp]"),m=e.target.closest("#pmore");
+ if(c){athOpen(c.dataset.ath);return}
+ const set=(b,k,attr)=>{JF[k]=b.dataset[attr];b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));slideInd(b.parentNode);jRender(true)};
+ if(pd)set(pd,"d","pd");else if(px)set(px,"x","px");else if(ps)set(ps,"sp","psp");else if(m)jMore()});
+
+/* ===== 種目別：世界地図とアメリカ地図で、留学生の動きを見る（データは v4_data.js） ===== */
+const SPK=Object.fromEntries(SP4.map(s=>[s.k,s]));
+const sum2=a=>a?a[0]+a[1]:0;
+const spIntl=(s,i=5)=>s.iy?sum2(s.iy[i]):null;
+const spAll=(s,i=5)=>s.ay?sum2(s.ay[i]):null;
+const spShare=(s,i=5)=>s.iy?spIntl(s,i)/spAll(s,i)*100:null;
+const spD1Share=s=>s.iy?s.iy[5][0]/s.ay[5][0]*100:null;
+const spDir=s=>s.dir.map(i=>ATH.find(a=>a.i===i)).filter(Boolean);
+const SPGRP=[["男子","男子の種目"],["女子","女子の種目"],["男女","男女混合"]];
+/* 種目の並び：留学生の多い順（原本にない種目は最後） */
+const SPORD=[...SP4].sort((a,b)=>(spIntl(b)||-1)-(spIntl(a)||-1));
+const JPT=CT4.JAPAN;
+
+/* ---------- 一覧 ---------- */
+function spCard(s,i){const sh=spShare(s),jp=s.jp?s.jp[5]:null,dir=s.dir.length,spark=s.jp?sparkSvg(s.jp):"";
+ return `<button class="spc" data-go="sp-${s.k}" style="--i:${i%12}"><span class="spc-pg">${pict(s.k)}</span><span class="spc-x">${s.x}</span><span class="spc-n">${s.ja.replace(/^(男子|女子)/,"")}</span>
+ <span class="spc-k">${sh!=null?`<span><b>${f1(sh)}<small>%</small></b>留学生の割合</span><span><b>${n0(spIntl(s))}</b>留学生</span>`:`<span class="spc-na">2021-22年度の国別データなし</span>`}</span>
+ <span class="spc-j"><span class="spc-o"><i class="jd"></i>日本出身 ${jp!=null?`<b>${jp}</b>人`:"—"}${spark}<small>NCAA集計・21-22年度</small></span><em>名鑑・2026年12月 <b>${dir}</b>人</em></span></button>`}
+/* ホームの種目の一覧（表）。箱を並べず、罫線で区切った行にする（2026-12-09） */
+function spRow(s){const sh=spShare(s),jp=s.jp?s.jp[5]:null;
+ return `<tr><th scope="row"><button type="button" class="hs-n" data-go="sp-${s.k}"><span class="hs-pg" aria-hidden="true">${pict(s.k)}</span><span class="hs-nm"><small>${s.x}</small>${s.ja.replace(/^(男子|女子)/,"")}</span></button></th>
+ <td class="hs-v" data-l="留学生の割合">${sh!=null?`${f1(sh)}<small>%</small>`:"—"}</td><td class="hs-v" data-l="留学生">${sh!=null?n0(spIntl(s)):"—"}</td>
+ <td class="hs-v hs-jp" data-l="日本出身">${jp!=null?`${jp}<small>人</small>`:"—"}${s.jp?sparkSvg(s.jp):""}</td><td class="hs-v" data-l="名鑑">${s.dir.length}<small>人</small></td></tr>`}
+function spTable(list){return `<div class="hs-tw"><table class="hs-tb"><thead><tr><th scope="col">種目</th><th scope="col">留学生の割合</th><th scope="col">留学生</th><th scope="col">日本出身<small>NCAA集計・21-22年度</small></th><th scope="col">名鑑<small>2026年12月</small></th></tr></thead><tbody>${list.map(spRow).join("")}</tbody></table></div><p class="hs-nt">日本出身はNCAAの集計（2021-22年度）、名鑑は2026年12月の人数です。</p>`}
+function sparkSvg(d){const mx=Math.max(1,...d),W=64,H=18,xs=i=>i*W/(d.length-1),ys=v=>H-2-v/mx*(H-4);return `<svg class="spk" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${d.map((v,i)=>`${xs(i).toFixed(1)},${ys(v).toFixed(1)}`).join(" ")}"/><circle cx="${W}" cy="${ys(d[d.length-1]).toFixed(1)}" r="2"/></svg>`}
+VIEWS.sp=()=>{const tot=SP4.reduce((a,s)=>a+(spIntl(s)||0),0),jpt=SP4.reduce((a,s)=>a+(s.jp?s.jp[5]:0),0);
+ return `<p class="chn">種目別</p><h1 class="ch1">種目ごとに、世界から集まる選手を見る</h1>
+ <p class="lead">NCAAの${SP4.length}種目について、留学生がどの国から来て、日本出身の選手がアメリカのどこでプレーしているかを、地図で見られます。種目を選んでください。</p>
+ <div class="kpis4"><div><b class="v">${SP4.filter(s=>s.iy).length}</b><span>国別のデータがある種目（D1・D2）</span></div><div><b class="v">${n0(tot)}</b><span>種目別に数えた留学生（2021-22年度）</span></div><div><b class="v">${jpt}</b><span>そのうち日本出身（種目別の延べ人数）</span></div><div><b class="v">${ATH.length}</b><span>名鑑の日本出身選手（2026年）</span></div></div>
+ <p class="mut2">種目別の人数は、複数の種目に出ている選手をそれぞれの種目で数えるため、選手の人数（23,994人）より多くなります。</p>
+ ${dataKey("カードの「日本出身」はNCAA集計（2021-22年度）、右下の「名鑑」は2026年12月の人数です。")}
+ <div class="spsort seg" role="group" aria-label="並べ方"><button aria-pressed="true" data-spo="n">留学生の多い順</button><button aria-pressed="false" data-spo="s">留学生の割合順</button><button aria-pressed="false" data-spo="j">日本出身の多い順</button><span class="segi" data-h="1" aria-hidden="true"></span></div>
+ ${SPGRP.map(([g,t])=>`<h2 class="sph">${t}</h2><div class="spgrid" data-g="${g}">${SPORD.filter(s=>s.x===g).map(spCard).join("")}</div>`).join("")}
+ ${nextBtn()}`};
+function spSort(k){const f={n:s=>spIntl(s)||-1,s:s=>spShare(s)||-1,j:s=>(s.jp?s.jp[5]:-1)*1000+s.dir.length}[k];
+ document.querySelectorAll(".spgrid").forEach(g=>{const first=new Map([...g.children].map(c=>[c,c.getBoundingClientRect()]));
+  const L=SP4.filter(s=>s.x===g.dataset.g).sort((a,b)=>f(b)-f(a));L.forEach(s=>g.appendChild(g.querySelector(`[data-go="sp-${s.k}"]`)));
+  if(MOT())[...g.children].forEach(c=>{const a=first.get(c),b=c.getBoundingClientRect();if(!a)return;const dx=a.left-b.left,dy=a.top-b.top;if(dx||dy)c.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:560,easing:"cubic-bezier(.16,1,.3,1)"})})})}
+
+/* ---------- 種目ページ ---------- */
+let SPST={k:null,view:"w",yr:"2021",div:"all",udiv:""};
+function spView(k){const s=SPK[k],sh=spShare(s),i=SPORD.indexOf(s),dir=spDir(s),cur=dir.filter(a=>a.st==="cur").length;
+ const jp=s.jp?s.jp[5]:null,ch=s.iy?Math.round((spIntl(s)/spIntl(s,0)-1)*100):null;
+ const prev=SPORD[i-1],next=SPORD[i+1];
+ return `<p class="chn">種目別</p><h1 class="ch1 sp-t"><span class="sp-pg">${pict(s.k)}</span><span class="sp-x">${s.x}</span>${s.ja.replace(/^(男子|女子)/,"")}<small>${s.en||""}</small></h1>
+ <div class="kpis4 sp-k">${s.iy?`<div><b class="v">${n0(spIntl(s))}</b><span>留学生（D1・D2、2021-22年度）</span></div>
+  <div><b class="v">${f1(sh)}<small>%</small></b><span>選手全体に占める留学生<br><em>D1だけなら ${f1(spD1Share(s))}%</em></span></div>
+  <div><b class="v">${ch>0?"+":""}${ch}<small>%</small></b><span>5年での増減（<span class="nw">2016-17年度</span>から）</span></div>
+  <div class="jpk"><b class="v">${jp}<small>人</small></b><span>日本出身（D1・D2、<span class="nw">2021-22年度</span>${s.jr?`、<span class="nw">${s.nc}か国・地域中</span> <span class="nw">${s.jr}位</span>`:""}）</span></div>`
+  :`<div class="wide"><b class="v">—</b><span>${s.ja}は、NCAAの国別データ（2016-17〜2021-22年度）に含まれていません。${s.k==="w-wrestling"?"女子レスリングは2025-26年度からNCAAの選手権種目になりました。":"NCAAが「新しく育てる種目（Emerging Sports）」として扱っている種目です。"}</span></div>`}</div>
+ ${dataKey(`この種目の日本出身は、NCAA集計では${jp!=null?jp+"人（2021-22年度、D1・D2）":"数字なし"}、名鑑では${dir.length}人（2026年12月、D1〜D3）です。上の「留学生の割合」も「出身国」の集計なので、データの章（在籍するD1の全選手、2024-25年度）の割合とは数字が合いません。`)}
+ <div class="stage" id="stage">
+  <div class="stg-ctl">
+   <div class="seg" role="tablist" aria-label="地図の切り替え"><button role="tab" aria-selected="${SPST.view==="w"}" data-sv="w"${s.iy?"":" disabled"}>世界から</button><button role="tab" aria-selected="${SPST.view==="u"}" data-sv="u">アメリカの中で</button><span class="segi" data-h="1" aria-hidden="true"></span></div>
+   <div class="stg-opt" id="stgopt"></div>
+  </div>
+  <div class="stg-body"><div class="mapw" id="mapw"><div class="mapbox" id="mapbox"></div><canvas id="fx" aria-hidden="true"></canvas><div class="mlab" id="mlab"></div></div>
+   <aside class="stg-side"><p class="stg-h" id="stgh"></p><ol class="rk" id="rk"></ol><p class="stg-note" id="stgn"></p></aside></div>
+ </div>
+ ${s.iy?`<h2 class="dh">日本出身の選手は、どう変わってきたか${DBG.old}</h2>
+ <div class="grid g2"><div class="card"><h3>日本出身の人数（D1・D2）</h3><div class="cv" data-c="spjp" data-k="${k}" role="img" aria-label="日本出身の${s.ja}の選手の人数：${s.jp.map((n,i)=>`${YRS4[i]}年度 ${n}人`).join("、")}"></div></div>
+ <div class="card"><h3>選手全体に占める留学生の割合</h3><div class="cv" data-c="spsh" data-k="${k}" role="img" aria-label="${s.ja}の選手に占める留学生の割合：${s.iy.map((_,i)=>`${YRS4[i]}年度 ${f1(spShare(s,i))}%`).join("、")}"></div></div></div>
+ <p class="cite nokp">出典：NCAA「Country of Origin Spreadsheet」（2016-17〜2021-22年度、D1・D2。<a href="${STORY_SRC.coo[1]}" target="_blank" rel="noopener">Internet Archive 保存版</a>）。出身国（home country）で数えた人数で、D3は含みません。</p>`:""}
+ <div id="sprec"></div>
+ ${/tennis|golf/.test(k)?`<section class="amt7"><h2 class="dh">大会の賞金を受け取っても、大丈夫？</h2>
+ <p class="ans7"><b>答え</b><span>D1では、<b class="nw nokp">2026年8月以降に入学する人</b>は入学前の大会の賞金を<b>金額の上限なく</b>受け取れます（以前は実費まで、テニスは年1万ドルまで）。入学前にプロの代理人と契約しても、出場資格に影響しなくなりました。プロのチームから実費を超える報酬を受け取る場合は、いまは認められません（この制限もなくす案が、2027年1月に採決される予定です）。D2の入学前の規則は、2022-23年版の資料しか確認できていません。</span></p>
+ <p class="body">出場した大会と、受け取った賞金・旅費の記録（日付・金額・大会名）を残しておくと、Eligibility Centerのアマチュア資格の確認のときに役立ちます。<button type="button" class="lnk sm" data-go="g-elig">出場資格のページで詳しく</button><button type="button" class="lnk sm" data-go="u-rules">これから変わる規則</button></p></section>`:""}
+  ${typeof spTeams==="function"?spTeams(k):""}
+ <h2 class="dh">名鑑に載っている日本出身選手<span class="h2n">${dir.length}人</span>${DBG.now}</h2>
+ ${dir.length?`<p class="body">名鑑（公式ロスターに日本の学校・クラブでの競技歴の記載があり、12月5日に最新ロスターで確認できた人）のうち、${s.ja}の選手です。名前を押すと所属チームの情報が、右の「公式」を押すと大学公式のプロフィールが開きます。</p><div class="pgrid sm">${[...dir].sort((a,b)=>(a.st!=="cur")-(b.st!=="cur")||a.d.localeCompare(b.d)).map(jCard).join("")}</div>`:`<p class="body">名鑑には、${s.ja}の日本出身選手は載っていません。</p>`}
+ ${s.iy?`<div class="note">上の地図とグラフの人数（NCAA集計、2021-22年度、D1・D2）と、この名鑑の人数（2026年12月、D1〜D3）は、数え方も年度もちがいます。名鑑の人数を、NCAA集計からの「増減」として読まないでください。</div>`:""}
+ <nav class="pn" aria-label="種目の移動">${prev?`<button class="pv" data-go="sp-${prev.k}"><small>前の種目</small>${prev.ja}</button>`:`<button class="pv" data-go="sp"><small>もどる</small>種目一覧</button>`}${next?`<button class="nx" data-go="sp-${next.k}"><small>次の種目</small>${next.ja}</button>`:`<button class="nx" data-go="j-people"><small>次へ</small>先輩たち：選手名鑑</button>`}</nav>`}
+SP4.forEach(s=>VIEWS["sp-"+s.k]=()=>spView(s.k));
+
+/* 種目ページのグラフ（日本出身の推移・留学生の割合） */
+CH.spjp=el=>{const s=SPK[el.dataset.k],[W,H]=svgOf(el,210),P={l:30,r:8,t:24,b:26},d=s.jp,mx=Math.max(4,Math.ceil(Math.max(...d)*1.2)),bw=(W-P.l-P.r)/d.length,ys=v=>H-P.b-v/mx*(H-P.t-P.b);let g="";
+ const st=mx>40?20:mx>16?5:mx>8?2:1;for(let v=0;v<=mx;v+=st)if(v%st===0&&(mx/st)<=6||v===0)g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="${GRID}"/>`+ax(P.l-6,ys(v)+4,v,"end",MUT,11);
+ d.forEach((v,i)=>{const x=P.l+i*bw+bw*.2,w=bw*.6,last=i===d.length-1;g+=`<rect class="vb" x="${x}" y="${ys(v)}" width="${w}" height="${Math.max(0,ys(0)-ys(v))}" rx="1" fill="${last?R:B}" data-tip="${YRS4[i]}年度：${v}人（D1 ${s.jpd[0][i]}・D2 ${s.jpd[1][i]}）"/>`+ax(x+w/2,H-8,yl(YRS4[i]),"middle",MUT,W<380?9.5:11)+((i===0||last)&&v?ax(x+w/2,ys(v)-6,v+"人","middle",INK,12):"")});
+ el.innerHTML=`<svg width="${W}" height="${H}">${g}</svg>`};
+CH.spsh=el=>{const s=SPK[el.dataset.k],[W,H]=svgOf(el,210),P={l:36,r:14,t:24,b:26},d=s.iy.map((_,i)=>spShare(s,i)),mx=Math.max(10,Math.ceil(Math.max(...d)/10)*10),xs=i=>P.l+i*(W-P.l-P.r)/(d.length-1),ys=v=>H-P.b-v/mx*(H-P.t-P.b);let g="";
+ for(let v=0;v<=mx;v+=mx>40?20:10)g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="${GRID}"/>`+ax(P.l-6,ys(v)+4,v+"%","end",MUT,11);
+ if(mx>=20)g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${ys(20)}" y2="${ys(20)}" stroke="${R}" stroke-dasharray="4 4"/>`+ax(W-P.r,ys(20)-6,"法案の上限 20%（未成立）","end",R,11);
+ g+=`<polyline class="ln" points="${d.map((v,i)=>`${xs(i)},${ys(v)}`).join(" ")}" fill="none" stroke="${B}" stroke-width="2.5" stroke-linejoin="round"/>`;
+ const st=W>=420?tickStep(xs(1)-xs(0),tw("00-00",11)):d.length-1;d.forEach((v,i)=>{g+=`<circle cx="${xs(i)}" cy="${ys(v)}" r="${i===d.length-1?5:3}" fill="${i===d.length-1?B:"#fff"}" stroke="${B}" stroke-width="2"/><rect x="${xs(i)-14}" y="${P.t}" width="28" height="${H-P.t-P.b}" fill="transparent" data-tip="${YRS4[i]}年度：${f1(v)}%（留学生 ${n0(spIntl(s,i))}人／${n0(spAll(s,i))}人）"/>`;if(tickOn(i,d.length-1,st)||i===0)g+=axIn(W,xs(i),H-8,yl(YRS4[i]),"middle",MUT,11)});
+ {const yl0=ys(d[d.length-1]),near=mx>=20&&Math.abs(yl0-12-(ys(20)-6))<16;g+=ax(xs(d.length-1)-(near?8:0),near?Math.min(yl0+20,H-P.b-4):yl0-12,f1(d[d.length-1])+"%","end",INK,13)}el.innerHTML=`<svg width="${W}" height="${H}">${g}</svg>`};
+
+/* ---------- 光の粒（Canvas）：出身地から大学へ流れる。画面外・タブ非表示では止まる ---------- */
+const FX={raf:0,arcs:[],vis:true,io:null,cv:null,ctx:null,sx:1,ox:0,oy:0,t0:0,dpr:1,
+ start(cv,arcs,vb){this.stop();if(!MOTION()||!cv)return;this.cv=cv;this.ctx=cv.getContext("2d");this.arcs=arcs;this.vb=vb;this.t0=performance.now();this.size();
+  this.io=new IntersectionObserver(es=>{this.vis=es[0].isIntersecting;if(this.vis)this.loop()});this.io.observe(cv);this.loop()},
+ size(){const cv=this.cv;if(!cv)return;const r=cv.getBoundingClientRect();this.dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*this.dpr);cv.height=Math.round(r.height*this.dpr);this.sx=r.width/this.vb[2];this.ox=-this.vb[0]*this.sx;this.oy=-this.vb[1]*this.sx},
+ loop(){if(this.raf||!this.cv)return;const tick=now=>{this.raf=0;if(!this.vis||document.hidden||!this.cv||!this.cv.isConnected)return;this.draw(now);this.raf=requestAnimationFrame(tick)};this.raf=requestAnimationFrame(tick)},
+ draw(now){const c=this.ctx,T=(now-this.t0)/1000,d=this.dpr,s=this.sx*d,ox=this.ox*d,oy=this.oy*d;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,this.cv.width,this.cv.height);c.globalCompositeOperation="lighter";c.lineCap="round";
+  for(const a of this.arcs){const rise=Math.min(1,Math.max(0,(T-a.delay)/1.2));if(rise<=0)continue;
+   for(let k=0;k<a.n;k++){const t=((T-a.delay)/a.dur+k/a.n)%1;if(t<0)continue;const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,al=(t<.08?t/.08:t>.9?(1-t)/.1:1)*rise;
+    const p=qpt(a.A,a.C,a.B,e),q=qpt(a.A,a.C,a.B,Math.max(0,e-.06));
+    const x=p[0]*s+ox,y=p[1]*s+oy,x2=q[0]*s+ox,y2=q[1]*s+oy,g=c.createLinearGradient(x2,y2,x,y);g.addColorStop(0,a.col+"0)");g.addColorStop(1,a.col+(.85*al).toFixed(3)+")");
+    c.strokeStyle=g;c.lineWidth=a.w*d;c.beginPath();c.moveTo(x2,y2);c.lineTo(x,y);c.stroke();
+    c.fillStyle=a.col+(al).toFixed(3)+")";c.beginPath();c.arc(x,y,a.w*.9*d,0,6.2832);c.fill()}}},
+ stop(){cancelAnimationFrame(this.raf);this.raf=0;if(this.io)this.io.disconnect();this.io=null;if(this.ctx&&this.cv){this.ctx.setTransform(1,0,0,1,0,0);this.ctx.clearRect(0,0,this.cv.width,this.cv.height)}this.cv=null;this.arcs=[]}};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&FX.cv)FX.loop()});
+
+/* 地図の色：人数が多いほど明るい水色（一つの色相で、暗→明） */
+const SEQ=["#cfe3f1","#b0d3ea","#8dbfe0","#67a8d5","#438fc6","#2876b1","#185d96","#0e4577"];
+const seqC=(v,mx)=>v<=0?null:SEQ[Math.min(SEQ.length-1,Math.floor(Math.sqrt(v/mx)*(SEQ.length-.01)))];
+const WVB=[110,40,850,440];
+function spDivC(s){const L=SPST.yr==="2016"?Object.entries(s.c17).map(([k,n])=>[k,n,0,0]):s.c;return L.map(r=>[r[0],SPST.yr==="2016"||SPST.div==="all"?r[1]:SPST.div==="I"?r[2]:r[3]]).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1])}
+function spOpts(s){const o=$("#stgopt");if(!o)return;
+ o.innerHTML=SPST.view==="w"?`<div class="seg sm" role="group" aria-label="年度"><button aria-pressed="${SPST.yr==="2016"}" data-yr="2016">2016-17</button><button aria-pressed="${SPST.yr==="2021"}" data-yr="2021">2021-22</button><span class="segi" data-h="1" aria-hidden="true"></span></div>
+  <div class="seg sm" role="group" aria-label="ディビジョン"><button aria-pressed="${SPST.div==="all"}" data-dv="all">D1・D2</button><button aria-pressed="${SPST.div==="I"}" data-dv="I"${SPST.yr==="2016"?" disabled":""}>D1</button><button aria-pressed="${SPST.div==="II"}" data-dv="II"${SPST.yr==="2016"?" disabled":""}>D2</button><span class="segi" data-h="1" aria-hidden="true"></span></div>`
+  :`<div class="seg sm" role="group" aria-label="ディビジョン"><button aria-pressed="${SPST.udiv===""}" data-ud="">すべて</button><button aria-pressed="${SPST.udiv==="I"}" data-ud="I">D1</button><button aria-pressed="${SPST.udiv==="II"}" data-ud="II">D2</button><button aria-pressed="${SPST.udiv==="III"}" data-ud="III">D3</button><span class="segi" data-h="1" aria-hidden="true"></span></div>`;
+ o.querySelectorAll(".seg").forEach(x=>slideInd(x,true))}
+
+/* 世界地図：国を人数で塗り、上位の国と日本から、アメリカへ線を引く */
+function spWorld(s,anim){const box=$("#mapbox"),G=GW,hub=G.hub;if(!box)return;
+ if(box.dataset.m!=="w"){box.dataset.m="w";box.innerHTML=`<svg viewBox="${WVB.join(" ")}" role="img" aria-label="${s.ja}の留学生の出身国の地図"><defs><radialGradient id="hubg"><stop offset="0" stop-color="#7fe3ff" stop-opacity=".9"/><stop offset="1" stop-color="#7fe3ff" stop-opacity="0"/></radialGradient><filter id="glw" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter></defs><path class="w-sph" d="${G.sphere}"/><path class="w-grat" d="${G.grat}"/><g class="w-c">${Object.entries(G.c).map(([a,d])=>`<path d="${d}" data-a="${a}"/>`).join("")}</g><g class="arcs"></g><g class="dots"></g><circle class="hubg" cx="${hub[0]}" cy="${hub[1]}" r="34" fill="url(#hubg)"/><circle class="hub" cx="${hub[0]}" cy="${hub[1]}" r="4.5"/></svg>`;
+  FXresize()}
+ const svg=box.querySelector("svg"),L=spDivC(s),mx=L.length?L[0][1]:1,tot=L.reduce((a,r)=>a+r[1],0),by=Object.fromEntries(L);
+ // 国の塗り：同じ国にまとめる（スコットランド→イギリスなど）
+ const fill={};L.forEach(([k,n])=>{const a=CT4[k]&&CT4[k][3];if(a)fill[a]=(fill[a]||0)+n});const fmx=Math.max(1,...Object.values(fill));
+ svg.querySelectorAll(".w-c path").forEach(p=>{const a=p.dataset.a,v=fill[a]||0,c=a==="JPN"&&v?"#ff4b3e":seqC(v,fmx);p.style.fill=c||"";p.classList.toggle("on",!!v);const nm=Object.keys(by).filter(k=>CT4[k]&&CT4[k][3]===a);if(v)p.dataset.tip=`${nm.map(k=>CT4[k][0]).join("・")}：${n0(v)}人`;else delete p.dataset.tip;if(v)p.dataset.k=nm[0];else delete p.dataset.k});
+ const ga=svg.querySelector(".arcs"),gd=svg.querySelector(".dots");ga.innerHTML="";gd.innerHTML="";
+ const top=L.slice(0,innerWidth<700?14:22);if(by.JAPAN&&!top.find(r=>r[0]==="JAPAN"))top.push(["JAPAN",by.JAPAN]);
+ const arcs=[];
+ top.slice().reverse().forEach(([k,v],j)=>{const i=top.length-1-j,c=CT4[k];if(!c)return;const A=[c[1],c[2]],C=ctrl(A,hub,.24),sc=Math.sqrt(v/mx),jp=k==="JAPAN";
+  const p=mk("path",{d:`M${A[0]},${A[1]} Q${C[0]},${C[1]} ${hub[0]},${hub[1]}`},"warc"+(jp?" jp":""));p.style.strokeWidth=(.6+3.4*sc).toFixed(2);p.dataset.k=k;ga.appendChild(p);
+  if(anim&&MOTION()){p.setAttribute("pathLength","1");p.style.strokeDasharray=1;p.style.strokeDashoffset=1;p.style.transition=`stroke-dashoffset 1.3s cubic-bezier(.2,.7,.2,1) ${(i*.05).toFixed(2)}s`;{const q=p;requestAnimationFrame(()=>requestAnimationFrame(()=>q.style.strokeDashoffset=0))}}
+  const d=mk("circle",{cx:A[0],cy:A[1],r:(1.8+3.4*sc).toFixed(1)},"wdot"+(jp?" jp":""));d.dataset.k=k;d.dataset.tip=`${c[0]}：${n0(v)}人`;gd.appendChild(d);
+  arcs.push({A,B:hub,C,n:Math.max(1,Math.round(1+4*sc)),w:(.9+1.6*sc),dur:2.6+(1-sc)*1.6,delay:anim?.4+i*.05:0,col:jp?"rgba(229,72,61,":"rgba(21,151,214,"})});
+ svg.querySelector(".w-c").classList.toggle("fade",true);
+ // 一覧（上位15か国＋日本）
+ const show=L.slice(0,15);if(by.JAPAN&&!show.find(r=>r[0]==="JAPAN"))show.push(["JAPAN",by.JAPAN]);
+ $("#stgh").innerHTML=`${DBG.old}${SPST.yr==="2016"?"2016-17":"2021-22"}年度・${SPST.div==="all"?"D1・D2":"D"+(SPST.div==="I"?1:2)}<b>${n0(tot)}<small>人</small></b><span class="nwr">${L.length}か国・地域から</span>`;
+ $("#rk").innerHTML=show.map(([k,v])=>{const r=L.findIndex(x=>x[0]===k)+1,c=CT4[k];return `<li data-k="${k}" class="${k==="JAPAN"?"jp":""}"><span class="rn">${r}</span><span class="cn">${c?c[0]:k}</span><span class="rb"><i style="--w:${(v/mx*100).toFixed(1)}%"></i></span><b>${n0(v)}</b></li>`}).join("");
+ const j22=by.JAPAN||0;$("#stgn").innerHTML=j22?`日本は<b>${L.findIndex(x=>x[0]==="JAPAN")+1}位</b>（${j22}人）。赤い線が日本からの流れです。`:`この年度・区分では、日本出身の選手はいません。`;
+ FX.start($("#fx"),arcs,WVB);spLabels(L.slice(0,innerWidth<700?5:8))}
+/* 国名ラベル：大きい順に、重ならないものだけ */
+function spLabels(L){const lab=$("#mlab"),w=$("#mapw");if(!lab||!w)return;lab.innerHTML="";const W=w.clientWidth,H=W*WVB[3]/WVB[2],px=p=>[(p[0]-WVB[0])/WVB[2]*W,(p[1]-WVB[1])/WVB[3]*H],placed=[];
+ L.forEach(([k,v])=>{const c=CT4[k];if(!c)return;const p=px([c[1],c[2]]),fs=W<560?10.5:13,w2=Math.max(c[0].length*fs*1.05,String(v).length*fs*.7)+8,h=fs*3.1,rt=p[0]+w2+8>W,b=rt?[p[0]-w2-8,p[1]-h/2,p[0]-2,p[1]+h/2]:[p[0]+2,p[1]-h/2,p[0]+w2+8,p[1]+h/2];
+  if(b[1]<0||b[3]>H||placed.some(q=>!(b[2]<q[0]||b[0]>q[2]||b[3]<q[1]||b[1]>q[3])))return;placed.push(b);
+  const s=document.createElement("span");s.className="ml in"+(rt?" rt":"")+(k==="JAPAN"?" jp":"");s.style.left=(p[0]/W*100)+"%";s.style.top=(p[1]/H*100)+"%";s.innerHTML=`<b>${c[0]}</b>${n0(v)}人`;s.dataset.k=k;lab.appendChild(s)})}
+
+/* アメリカ地図：全NCAA校を淡い点で、名鑑の選手がいる大学を光る点で。日本（太平洋の向こう）から線を引く */
+const UVB=[-30,-10,1035,640];
+function spUS(s,anim){const box=$("#mapbox"),G=GU;if(!box)return;
+ if(box.dataset.m!=="u"){box.dataset.m="u";box.innerHTML=`<svg viewBox="${UVB.join(" ")}" role="img" aria-label="${s.ja}の日本出身選手がいる大学の地図"><defs><radialGradient id="sg"><stop offset="0" stop-color="#ff6a5a" stop-opacity=".85"/><stop offset="1" stop-color="#ff6a5a" stop-opacity="0"/></radialGradient></defs><path class="u-nat" d="${G.nation}"/><path class="u-mesh" d="${G.mesh}"/><g class="u-all">${Object.entries(SCH).map(([id,p])=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.6" class="d${p[2]}"/>`).join("")}</g><g class="arcs"></g><g class="dots"></g><text class="u-jp" x="-22" y="250">日本から</text></svg>`;FXresize()}
+ const svg=box.querySelector("svg"),dir=spDir(s).filter(a=>!SPST.udiv||a.d===SPST.udiv),by={};
+ dir.forEach(a=>{const k=ASCH[a.i];(by[k]=by[k]||[]).push(a)});
+ const L=Object.entries(by).sort((a,b)=>b[1].length-a[1].length),mx=L.length?L[0][1].length:1,src=[-24,262];
+ svg.querySelectorAll(".u-all circle").forEach(c=>c.classList.toggle("off",!!SPST.udiv&&!c.classList.contains("d"+SPST.udiv)));
+ const ga=svg.querySelector(".arcs"),gd=svg.querySelector(".dots");ga.innerHTML="";gd.innerHTML="";const arcs=[];
+ L.forEach(([k,as],i)=>{const p=SCH[k];if(!p)return;const B=[p[0],p[1]],C=ctrl(src,B,.18),sc=Math.sqrt(as.length/mx);
+  const pa=mk("path",{d:`M${src[0]},${src[1]} Q${C[0]},${C[1]} ${B[0]},${B[1]}`},"uarc");pa.dataset.k=k;ga.appendChild(pa);
+  if(anim&&MOTION()){pa.setAttribute("pathLength","1");pa.style.strokeDasharray=1;pa.style.strokeDashoffset=1;pa.style.transition=`stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1) ${Math.min(1.2,i*.02).toFixed(2)}s`;{const q=pa;requestAnimationFrame(()=>requestAnimationFrame(()=>q.style.strokeDashoffset=0))}}
+  const nm=SCHN[k]||"";gd.insertAdjacentHTML("beforeend",`<circle class="ug" cx="${B[0]}" cy="${B[1]}" r="${(9+10*sc).toFixed(1)}" fill="url(#sg)"/><circle class="ud" cx="${B[0]}" cy="${B[1]}" r="${(2.6+3.4*sc).toFixed(1)}" data-k="${k}" data-tip="${nm.replace(/"/g,"&quot;")}：${as.length}人（${as.map(a=>a.n).join("、")}）"/>`);
+  arcs.push({A:src,B,C,n:Math.max(1,Math.round(as.length/mx*3)),w:1.1+1.2*sc,dur:3.2,delay:anim?.3+Math.min(1.2,i*.02):0,col:"rgba(229,72,61,"})});
+ const nsch=L.length;$("#stgh").innerHTML=`${DBG.now}名鑑の日本出身選手（2026年）${SPST.udiv?"・D"+{I:1,II:2,III:3}[SPST.udiv]:""}<b>${dir.length}<small>人</small></b><span class="nwr">${nsch}校に在籍</span>`;
+ $("#rk").innerHTML=L.slice(0,15).map(([k,as],i)=>`<li data-k="${k}"><span class="rn">${i+1}</span><span class="cn">${SCHN[k]||""}</span><span class="rb"><i style="--w:${(as.length/mx*100).toFixed(1)}%"></i></span><b>${as.length}</b></li>`).join("")||`<li class="none">該当する選手はいません</li>`;
+ $("#stgn").innerHTML=`淡い点はNCAAの全加盟校（${Object.keys(SCH).length}校、位置は米教育省IPEDS）。${nsch>15?`上位15校を表示しています。`:""}`;
+ $("#mlab").innerHTML="";FX.start($("#fx"),arcs,UVB)}
+function FXresize(){const w=$("#mapw");if(!w)return;const vb=SPST.view==="w"?WVB:UVB;w.style.aspectRatio=`${vb[2]} / ${vb[3]}`;FX.vb=vb;FX.size()}
+let SPRO=null;
+function spSetup(){const k=(document.body.dataset.route||"").replace(/^sp-/,"");const s=SPK[k];if(!s)return;
+ if(SPST.k!==k){SPST.k=k;SPST.yr="2021";SPST.div="all";SPST.udiv="";SPST.view=s.iy?"w":"u"}
+ const st=$("#stage");st.querySelectorAll("[data-sv]").forEach(b=>b.setAttribute("aria-selected",b.dataset.sv===SPST.view));slideInd(st.querySelector(".seg"),true);
+ spOpts(s);spDraw(true);spRecruit(s);
+ if(SPRO)SPRO.disconnect();let w0=0;SPRO=new ResizeObserver(()=>{const w=$("#mapw");if(!w||w.clientWidth===w0)return;w0=w.clientWidth;FXresize();if(SPST.view==="w")spLabels(spDivC(s).slice(0,innerWidth<700?5:8))});SPRO.observe($("#mapw"));
+ linkHover($("#stage"))}
+function spDraw(anim){const s=SPK[SPST.k];if(!s)return;FXresize();const mb=$("#mapbox");
+ if(anim&&MOTION()&&mb.dataset.m&&mb.dataset.m!==SPST.view){mb.animate([{opacity:0,transform:"scale(.985)"},{opacity:1,transform:"none"}],{duration:520,easing:"cubic-bezier(.16,1,.3,1)"})}
+ SPST.view==="w"?spWorld(s,anim):spUS(s,anim);
+ $("#rk").querySelectorAll("li").forEach((li,i)=>{if(MOTION())li.animate([{opacity:0,transform:"translateX(10px)"},{opacity:1,transform:"none"}],{duration:420,delay:i*24,easing:EASE,fill:"backwards"})})}
+document.addEventListener("click",e=>{const sv=e.target.closest("[data-sv]"),yr=e.target.closest("[data-yr]"),dv=e.target.closest("[data-dv]"),ud=e.target.closest("[data-ud]"),so=e.target.closest("[data-spo]");
+ const press=b=>{b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute(x.getAttribute("role")==="tab"?"aria-selected":"aria-pressed",x===b));slideInd(b.parentNode)};
+ if(sv&&!sv.disabled){if(SPST.view===sv.dataset.sv)return;SPST.view=sv.dataset.sv;press(sv);spOpts(SPK[SPST.k]);spDraw(true)}
+ else if(yr){SPST.yr=yr.dataset.yr;if(SPST.yr==="2016")SPST.div="all";spOpts(SPK[SPST.k]);spDraw(true)}
+ else if(dv&&!dv.disabled){SPST.div=dv.dataset.dv;press(dv);spDraw(true)}
+ else if(ud){SPST.udiv=ud.dataset.ud;press(ud);spDraw(true)}
+ else if(so){press(so);spSort(so.dataset.spo)}});
+
+/* ===== 表紙（ホーム） ===== */
+const H_SCH=(()=>{const by={};ATH.forEach(a=>{const k=ASCH[a.i];(by[k]=by[k]||[]).push(a)});return Object.entries(by).sort((a,b)=>b[1].length-a[1].length)})();
+const H_FACES=(()=>{const L=ATH.filter(a=>a.st==="cur");const out=[];const step=Math.max(1,Math.floor(L.length/36));for(let i=0;i<L.length&&out.length<36;i+=step)out.push(L[i]);return out})();
+const PVB=[150,92,470,178];
+// キービジュアルの写真：［写真のキー, 見出し, 説明］
+const KV_PH=[["hero1","競う","全米の大学リーグで"],["campus2","学ぶ","アメリカの大学で"],["graduation","卒業する","学位を取る"]];
+VIEWS.home=()=>{const S=JSUM,jp22=JPC[1][AY],jp17=JPC[1][0],tenis=jpGet(ASIA.jp22,"Women's Tennis");
+ const tick=[[`${S.records}人`,"最新ロスターで確認できた日本出身の選手（2026年12月5日）"],[`${(jp22/jp17).toFixed(1)}倍`,`日本出身の選手は${jp17}人から${jp22}人に（NCAA集計、2016-17→2021-22年度、D1・D2）`],[`${H_SCH.length}校`,"日本出身の選手がいる大学"],[`${tenis}人`,"日本出身の女子テニス選手（NCAA集計、2021-22年度、種目別で最多）"],[`${n0(D1L[0])}人`,"D1の留学生（2024-25年度）"],[`${S.nat}人`,"名鑑のうち日本国籍が確認できた選手"]];
+ const kp=phOf("stadium1"),ratio=(jp22/jp17).toFixed(1);
+ return `<section class="kv7 bleed" id="hhero" aria-labelledby="kvh">
+ <picture class="kv7-ph"><source media="(max-width:760px)" srcset="img/kv/kv_m.webp"><img src="img/kv/kv_l.webp" alt="大学のフットボール場（写真をモノクロに加工）" width="2000" height="1250" fetchpriority="high" decoding="async"></picture>
+ <div class="kv7-in">
+  <p class="kv7-eb"><span>アメリカの大学へのスポーツ留学</span><span>日本の高校生と保護者様へ</span></p>
+  <h1 class="kv7-h" id="kvh"><span><span>海を越えて、</span></span><span><span>プレーする。</span></span></h1>
+  <p class="kv7-lead">アメリカの大学で、スポーツも、勉強も。<br class="pc">そのために必要なことを、日本語で、<span class="nw">裏付けを持って</span>まとめています。</p>
+  <div class="kv7-cta"><button type="button" class="btn7 pri" data-kvs>条件を入れて調べる</button><button type="button" class="btn7 ghost" data-go="j-people">先輩${S.records}人を見る</button>${typeof PROS!=="undefined"?`<button type="button" class="btn7 ghost" data-go="j-pros">プロ・日本代表の先輩</button>`:""}</div>
+ </div>
+ <dl class="kv7-st">
+  <div><dt>日本出身の<wbr>選手</dt><dd><b>${S.records}</b>人</dd><small>最新ロスターで確認、2026年12月5日</small></div>
+  <div><dt>その<wbr>選手がいる<wbr>大学</dt><dd><b>${H_SCH.length}</b>校</dd><small>D1・D2・D3</small></div>
+  <div><dt>日本出身の<wbr>選手の<wbr>増え方</dt><dd><b>${ratio}</b>倍</dd><small>NCAA集計、2016-17→2021-22年度</small></div>
+ </dl>
+ <p class="kv7-cred">${kp?phCred(kp).replace("（縮小・トリミング）","（縮小・トリミング・モノクロに加工）"):""}　※NCAA・各大学の公式サイトではありません。</p>
+</section>
+<section class="hq" aria-labelledby="hqh"><div class="hq-in"><h2 id="hqh">知りたいことから、探す</h2>
+ <button type="button" class="hq-s" data-srch=""><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><span>サイト内を検索<small class="hq-sx">（奨学金、OPT、大学名、選手名…）</small></span></button>
+ <div class="hq-g"><button type="button" data-go="g-start"><b>スポーツ留学って、なに？</b><span>はじめての方へ ›</span></button><button type="button" data-go="g-road"><b>いつ、何をする？</b><span>道のり ›</span></button><button type="button" data-go="g-elig"><b>成績（GPA）は足りる？</b><span>出場資格 ›</span></button><button type="button" data-go="m-calc"><b>いくらかかる？</b><span>費用の計算 ›</span></button><button type="button" data-go="m-aid"><b>奨学金はもらえる？</b><span>奨学金 ›</span></button><button type="button" data-go="g-work"><b>ビザで働ける？</b><span>学生ビザで働く ›</span></button><button type="button" data-go="me-years"><b>あと何年プレーできる？</b><span>残りの出場期間 ›</span></button><button type="button" data-go="g-cal"><b>コーチといつ話せる？</b><span>解禁日 ›</span></button></div><p class="hq-ix"><button type="button" class="lnk0" data-go="c-index">言葉の索引（五十音順）から探す ›</button></p></div></section>
+<section class="hs7" id="hsearch" aria-labelledby="hs7h"><div class="hs7-in">
+ <div class="hs7-t"><h2 id="hs7h">まず、あなたのことを教えてください。</h2><p>種目と卒業年から、コーチと連絡できるようになる日、いまやること、同じ種目の先輩が分かります。</p>
+  <p class="hs7-what"><b>NCAA</b>　全米大学体育協会。大学はD1・D2・D3に分かれ、D1・D2には競技の奨学金があります。</p></div>
+ <form class="hs7-f" data-hsearch aria-label="あなたの条件で探す">
+  <label><span>種目</span><span class="sel"><select data-hs="sp">${pfSpOpts()}</select></span></label>
+  <label><span>高校を卒業する年</span><span class="sel"><select data-hs="gy">${gyOpts()}</select></span></label>
+  <label><span>いまの段階</span><span class="sel"><select data-hs="st">${STAGES.map(([k,t])=>`<option value="${k}"${k===PROF.st?" selected":""}>${t}</option>`).join("")}</select></span></label>
+  <fieldset class="hs7-dv"><legend>目指す区分（いくつでも。最初はすべて）</legend>${DVS.map(([k,t])=>`<label><input type="checkbox" data-hsdv="${k}"${pfHas(k)?" checked":""}><span>${t}</span></label>`).join("")}</fieldset>
+  <button type="submit" class="btn7 pri lg">あなたのプランを見る</button>
+ </form>
+ <nav class="hs7-q" aria-label="よく使うページ"><button type="button" data-go="g-road">進学までの道のり</button><button type="button" data-go="g-elig">成績の基準と計算</button><button type="button" data-go="me-years">残りの出場期間</button><button type="button" data-go="m-calc">費用の計算</button><button type="button" data-go="u-news">最新ニュース</button></nav>
+</div></section>
+`+`
+<section class="h-news bleed-l" id="hnews"><div class="hn-in"><div class="hn-h"><h2 class="sec-h dk">いま、何が起きている？</h2><p>規則の改正や議会の動きを、定期的に確かめて載せています。</p><div class="hn-b"><button class="lnk" data-go="u-news">ニュースをすべて見る</button><button class="lnk" data-go="u-rules">来年度から変わる規則</button></div></div>
+ <ul class="nl hn-l">${[...NEWS.items].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(newsLi).join("")}</ul></div></section>
+<section class="h-pac bleed" id="hpac">
+ <div class="hp-in">
+  <div class="hp-txt"><p class="sec-over">先輩｜行き先</p><h2 class="sec-h">先輩は、どこの大学にいる？</h2>
+  <p class="ans"><b>答え</b><span>日本出身の${S.records}人が、全米${H_SCH.length}の大学に</span></p>
+  <p>赤い光は、日本から名鑑の選手がいるアメリカの大学へ向かっています。最も多いのは${SCHN[H_SCH[0][0]]}の${H_SCH[0][1].length}人。カリフォルニアからニューヨーク、ハワイまで、全米に広がっています。</p>
+  <div class="hp-k"><div><b class="v">${S.div.I}</b><span>D1</span></div><div><b class="v">${S.div.II}</b><span>D2</span></div><div><b class="v">${S.div.III}</b><span>D3</span></div></div>
+  <button class="lnk" data-go="j-people">選手名鑑を開く</button></div>
+  <div class="hp-map"><div class="mapw" id="pacw"><div class="mapbox" id="pacbox"></div><canvas id="fx" aria-hidden="true"></canvas><div class="mlab" id="paclab"></div></div><p class="hp-cap">位置＝各大学のキャンパス（米教育省 IPEDS）。人数＝2026年11月の名鑑（D1〜D3）。</p></div>
+ </div>
+</section>
+<section class="h-road bleed-l">
+ <p class="sec-over dk">進学ガイド</p><h2 class="sec-h dk">進学までに、何を知っておく？</h2>
+ <div class="rd-grid">${[
+  ["g-road","01","道のり","高1から渡米まで、いつ何をするか。日本の学年に合わせた年表。"],
+  ["g-elig","02","出場資格","NCAAで試合に出るための成績・科目・アマチュア資格。"],
+  ["g-cal","03","解禁日","コーチと話せるのはいつからか。種目ごとの解禁日。"],
+  ["g-div","04","D1・D2・D3","強さ、奨学金、学業の重み。NAIAや短大との比べ方。"],
+  ["g-transfer","05","編入・単位","日本の大学を経てから行く場合の、単位と出場年数。"],
+  ["g-visa","06","ビザ","留学生ビザでできること、できないこと。"],
+  ["m-aid","07","奨学金・NIL","奨学金はどこまで出るか。収益分配とNILの実際。"],
+  ["m-calc","08","費用","大学ごとの学費と、自分で払う額の計算。"]].map((r,i)=>`<button class="rd" data-go="${r[0]}" style="--i:${i}"><span class="rd-n">${r[1]}</span><b>${r[2]}</b><span>${r[3]}</span><i class="rd-a" aria-hidden="true">→</i></button>`).join("")}</div>
+</section>
+<section class="h-sports bleed">
+ <div class="hs-in"><p class="sec-over dk">種目</p><h2 class="sec-h dk">種目ごとに、留学生はどれくらい？</h2>
+ <p class="hs-l">${SP4.length}種目それぞれに、留学生の出身国と、日本出身の選手がいる大学の地図があります。</p>
+ ${spTable(SPORD.filter(s=>s.iy).slice(0,12))}
+ <button class="lnk lt" data-go="sp">${SP4.length}種目をすべて見る</button></div>
+</section>
+<section class="h-faces bleed">
+ <div class="hf-h"><h2 class="sec-h dk">どんな先輩がいる？</h2><p>公式ロスターに載っている日本出身の選手です。名前を押すと、大学公式のプロフィールが開きます。</p></div>
+ <div class="hf-strip"><div class="hf-t">${[0,1].map(r=>`<div class="hf-r"${r?' aria-hidden="true"':""}>${H_FACES.map(a=>`<a class="hf" href="${a.u}" target="_blank" rel="noopener"${r?' tabindex="-1"':""} aria-label="${a.n}（${a.s}）の大学公式プロフィール"><span><b>${a.n}</b>${a.s}</span></a>`).join("")}</div>`).join("")}</div></div>
+ <button class="lnk lt" data-go="j-people">${S.records}人の名鑑を見る</button>
+</section>
+${typeof PROS!=="undefined"?`<section class="h-pros bleed">
+ <div class="hpr-in"><h2 class="sec-h dk">NCAAから、<wbr>プロや<wbr><span class="nw">日本代表に</span><wbr><span class="nw">なれる？</span></h2>
+ <p class="ans"><b>答え</b><span>日本で育った${PROS.p.length}人が、NCAAを経てプロや日本代表に</span></p>
+ <p class="hpr-l">NBA、MLB、NFL、MLS、ヨーロッパのリーグ、日本のBリーグやWEリーグ、そしてオリンピックや世界選手権の日本代表へ。日本からアメリカの大学、そして世界への道のりを、地図で見られます。</p>
+ <ul class="prl">${["rui-hachimura","rintaro-sasaki","kansei-matsuzawa","airi-miyabe"].map(i=>PROS.p.find(p=>p.i===i)).filter(Boolean).map(proCard).join("")}</ul>
+ ${proHomeFind()}
+ <button class="lnk" data-go="j-pros">${PROS.p.length}人の道のりを見る</button>
+ <div class="hpr-more"><button type="button" data-go="j-careers"><small>コーチ・スポーツの仕事・会社・起業</small><b>アスリート以外の道に進んだ先輩${typeof CARS!=="undefined"?` ${CARS.p.length}人`:""}</b></button><button type="button" data-go="j-orgs"><small>出身の高校・クラブから</small><b>どの高校から、どの大学へ</b></button><button type="button" data-go="me-board"><small>目標・志望校・次にやること</small><b>わたしの進捗</b></button></div></div></section>`:""}
+<section class="h-learn bleed-l">
+<h2 class="sec-h dk">留学先で、何が壁になる？</h2>
+ <p class="hl-l">言葉、孤独、文化の違い、コーチとの関係。留学生アスリートの適応について、査読付きの学術誌に載った研究から学べます。</p>
+ <div class="hl-grid" id="hlgrid"></div>
+ <button class="lnk" data-go="l-top">留学生活</button>
+</section>
+<section class="h-bill bleed">
+ <div class="hb-in"><p class="sec-over dk">20%法案</p><h2 class="sec-h two dk"><span class="nw">20%法案は、</span><br><span class="nw">いまどうなっている？</span></h2><p class="ans"><b>答え</b><span>各チームの留学生を<em>20%</em>までにする案を加えた法案が、12月15日に米下院を、12月20日に米上院を通りました（<span class="nw">71対27</span>）。大統領が署名すると成立します。12月30日の時点ではまだ署名しておらず、1月4日（米国時間）に署名式の予定です</span></p>
+ <p>成立しても、適用は2029-30年度からです。ただし、すでに在籍している選手を外す定めは見当たらず、いまの高1・高2・高3も対象になる可能性があります。進学を考える人に関係する点を、一次資料で確かめました。</p>
+ <div class="h-cta"><button class="b1" data-go="b-now">20%法案の現状<small>12月30日時点</small></button><button class="b2" data-go="d-growth">データで読む（全7章）</button></div></div>
+</section>${typeof teamHome==="function"?teamHome():""}`};
+
+/* 表紙の動き：見出し、太平洋の地図、名鑑の顔写真の流れ */
+function homeSetup(){const h=$("#hhero");if(!h)return;
+ const img=h.querySelector(".kv7-ph img"),on=()=>h.classList.add("on");if(!MOT()||PRE0)h.classList.add("on","still");else if(!img||img.complete)requestAnimationFrame(on);else{img.addEventListener("load",on,{once:true});setTimeout(on,900)}
+ if(typeof hlCards==="function")hlCards();
+ /* 地図のデータは大きいので、地図が画面に近づいてから読んで描く。場所の高さだけ先にとる */
+ const w=$("#pacw");if(!w)return;w.style.aspectRatio=`${PVB[2]} / ${PVB[3]}`;const io=new IntersectionObserver(E=>{if(E.some(e=>e.isIntersecting)){io.disconnect();pacMap()}},{rootMargin:"800px 0px"});io.observe(w)}
+function pacMap(){const box=$("#pacbox"),w=$("#pacw");if(!box)return;const G=GW,J=G.jpn;w.style.aspectRatio=`${PVB[2]} / ${PVB[3]}`;
+ const mx=H_SCH[0][1].length;let dots="",arcs=[];
+ H_SCH.forEach(([k,as],i)=>{const p=G.sw[k];if(!p)return;const sc=Math.sqrt(as.length/mx),C=ctrl(J,p,.32);dots+=`<circle class="pd" cx="${p[0]}" cy="${p[1]}" r="${(.7+1.9*sc).toFixed(2)}" data-tip="${(SCHN[k]||"").replace(/"/g,"&quot;")}：${as.length}人"/>`;
+  arcs.push({A:J,B:p,C,n:as.length>3?2:1,w:.55+.9*sc,dur:3.6+((i*37)%17)/10,delay:.6+((i*53)%40)/20,col:"rgba(255,98,82,"})});
+ box.innerHTML=`<svg viewBox="${PVB.join(" ")}" role="img" aria-label="日本から、日本出身の選手がいるアメリカの${H_SCH.length}の大学へ向かう線の地図"><defs><radialGradient id="jg"><stop offset="0" stop-color="#ff5a48" stop-opacity=".9"/><stop offset="1" stop-color="#ff5a48" stop-opacity="0"/></radialGradient></defs><path class="w-grat" d="${G.grat}"/><g class="p-land">${Object.entries(G.c).map(([a,d])=>`<path d="${d}"${a==="JPN"?' class="jp"':a==="USA"?' class="us"':""}/>`).join("")}</g><g class="p-arc">${arcs.map(a=>`<path d="M${a.A[0]},${a.A[1]} Q${a.C[0].toFixed(1)},${a.C[1].toFixed(1)} ${a.B[0]},${a.B[1]}"/>`).join("")}</g><g>${dots}</g><circle cx="${J[0]}" cy="${J[1]}" r="14" fill="url(#jg)"/><circle class="pj" cx="${J[0]}" cy="${J[1]}" r="2.6"/></svg>`;
+ const lab=$("#paclab"),pos=(p,t,c)=>`<span class="pl ${c}" style="left:${((p[0]-PVB[0])/PVB[2]*100).toFixed(2)}%;top:${((p[1]-PVB[1])/PVB[3]*100).toFixed(2)}%">${t}</span>`;
+ lab.innerHTML=pos(J,"日本","jp")+pos(G.hub,"アメリカ","us")+pos([330,170],"太平洋","sea");
+ FX.start($("#fx"),arcs,PVB);let w0=0;const ro=new ResizeObserver(()=>{if(w.clientWidth===w0)return;w0=w.clientWidth;FX.vb=PVB;FX.size()});ro.observe(w);ROs.push(ro);
+ if(MOT()){box.querySelectorAll(".p-arc path").forEach((p,i)=>{p.setAttribute("pathLength","1");p.style.strokeDasharray=1;p.style.strokeDashoffset=1;p.style.transition=`stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1) ${(.2+(i%40)*.03).toFixed(2)}s`});
+  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();box.querySelectorAll(".p-arc path").forEach(p=>p.style.strokeDashoffset=0)}},{threshold:.25});io.observe(box)}}
+document.addEventListener("click",e=>{const s=e.target.closest("[data-scroll]");if(s){const t=$(s.dataset.scroll);t&&t.scrollIntoView({behavior:MOT()?"smooth":"auto"})}});
+/* キービジュアルの「あなたの条件で調べる」：下の入力へ */
+document.addEventListener("click",e=>{if(!e.target.closest("[data-kvs]"))return;const s=$("#hsearch");if(!s)return;const hd=$("#hdr"),y=s.getBoundingClientRect().top+scrollY-(hd?hd.offsetHeight:0);scrollTo({top:y,behavior:MOT()?"smooth":"auto"});setTimeout(()=>{const f=s.querySelector("select");if(f)f.focus({preventScroll:true})},MOT()?600:0)});
+
+/* ===== 進学ガイド（g-*）と、種目ページのリクルート規則（spRecruit） =====
+ 根拠：research/v4/ の4つの調査メモ（2026-12-05）。NCAA規則データベース（LSDBi）、2026-27年版ガイド、2026-27リクルートカレンダーPDF、ncaa.org の発表 */
+const GSRC={
+ np:["Nixon Peabody「Federal court vacates DHS rule replacing duration of status」（2026年11月17日・二次情報）","https://www.nixonpeabody.com/insights/alerts/2026/11/17/federal-court-vacates-dhs-rule-replacing-duration-of-status-for-f-j-and-i-nonimmigrants"],
+ cbsa:["NCAA「2026-27 Guide for the College-Bound Student-Athlete」","http://fs.ncaa.org/Docs/eligibility_center/Student_Resources/CBSA.pdf"],
+ intl:["NCAA「2026-27 Guide to International Academic Standards」","http://fs.ncaa.org/Docs/eligibility_center/International_Information/International_Guide.pdf"],
+ japan:["NCAA 国際基準ガイド「Japan」（2026年9月版）","https://s3.amazonaws.com/fs.ncaa.org/Docs/eligibility_center/International_Information/Guide/Countries/Japan.pdf"],
+ intlpage:["NCAA「International Student-Athletes」","https://www.ncaa.org/eligibility-center/initial-eligibility-requirements/international-student-athletes/"],
+ reg:["NCAA Eligibility Center「Register」","https://www.ncaa.org/eligibility-center/register/"],
+ pre:["NCAA「DI Preenrollment Athletics Eligibility FAQs」（2026年4月）","https://s3.amazonaws.com/fs.ncaa.org/Docs/eligibility_center/ECMIP/Amateurism_Certification/DI_Eligibility_FAQs.pdf"],
+ age:["NCAA「Division I and II Age-Based Eligibility Rules」","https://www.ncaa.org/eligibility-center/division-i-and-division-ii-age-based-eligibility-rules/"],
+ age1:["NCAA「Division I adopts age-based eligibility model」（2026年6月23日）","https://www.ncaa.org/division-i-adopts-age-based-eligibility-model/"],
+ age2:["NCAA「Division II adopts age-based eligibility model」（2026年8月5日）","https://www.ncaa.org/news/division-ii-adopts-age-based-eligibility-model/"],
+ age3:["NCAA「Division III Presidents Council takes no position…」（2026年10月28日）","https://www.ncaa.org/news/division-iii-presidents-council-takes-no-position-on-the-age-based-eligibility-proposal/"],
+ lsdbi:["NCAA 規則データベース LSDBi（D1 Bylaw 12・13・14・17。2026年12月5日閲覧）","https://web3.ncaa.org/lsdbi/"],
+ cal:["NCAA 2026-27 リクルートカレンダー（競技別PDF）","https://ncaaorg.s3.amazonaws.com/?prefix=compliance/recruiting/calendar/2026-27/"],
+ d2cal:["NCAA「DII Recruiting Guide 2026-27」","https://ncaaorg.s3.amazonaws.com/compliance/recruiting/calendar/2026-27/2026-27D2REC_RecGuide.pdf"],
+ visit:["NCAA「Official and Unofficial Visits 101」（2026年2月）","https://ncaaorg.s3.amazonaws.com/compliance/d1/D1Comp_Visits101.pdf"],
+ nli:["NCAA（2024年10月9日）：NLIを書面の奨学金オファーに置き換え","http://www.ncaa.org/media-center-di-council-approves-changes-to-notification-of-transfer-windows-in-basketball-football/"],
+ saf:["NCAA「Scholarships and Financial Aid」","https://www.ncaa.org/student-athletes/scholarships-and-financial-aid/"],
+ roster:["NCAA「DI Board formally adopts changes to roster limits」（2025年6月23日）","http://www.ncaa.org/media-center-di-board-of-directors-formally-adopts-changes-to-roster-limits/"],
+ baker:["NCAA「A Letter from NCAA President Charlie Baker」（2025年6月6日）","https://www.ncaa.org/news/2025/6/6/media-center-a-letter-from-ncaa-president-charlie-baker.aspx"],
+ four:["NCAA「Four-Year College Transfers」","https://www.ncaa.org/eligibility-center/transfer-rules-and-eligibility/four-year-college-transfers/"],
+ setchi:["大学設置基準（e-Gov法令検索）","https://laws.e-gov.go.jp/law/331M50000080028"],
+ cfr600:["34 CFR 600.2（米国の credit hour の定義）","https://www.law.cornell.edu/cfr/text/34/600.2"],
+ cfr214:["8 CFR 214.2(f)（F-1学生の就労）","https://www.law.cornell.edu/cfr/text/8/214.2"],
+ sits:["Study in the States（DHS、2026年7月）","https://studyinthestates.dhs.gov/2026/07/dhs-publishes-final-rule-establishing-a-fixed-time-period-of-admission-and-an-extension-of"],
+ jl:["Jackson Lewis（2026年9月16日、法律事務所の解説）","https://www.globalimmigrationblog.com/2026/09/federal-court-blocks-dhs-f-1-j-1-fixed-period-admission-rule-curricular-practical-training-restrictions-remain/"],
+ tcu:["TCU 留学生センター「Name, Image, and Likeness」","https://internationalservices.tcu.edu/name-image-and-likeness-nil/"],
+ naia:["NAIA「Guide for the International Student-Athlete」","https://www.naia.org/wp-content/uploads/2026/05/naia_ec_guide_international_students.pdf"],
+ tr24:["NCAA「Division I Board of Directors ratifies transfer, NIL rule changes」（2024年4月22日）","https://www.ncaa.org/news/media-center-division-i-board-of-directors-ratifies-transfer-nil-rule-changes/"],
+ pcsab:["NCAA「DI Board of Directors takes first steps toward implementing PCSA」（2026年12月28日）","https://www.ncaa.org/news/di-board-of-directors-takes-first-steps-toward-implementing-pcsa/"],
+ espn28:["ESPN「How the Protect College Sports Act affects the transfer portal」（2026年12月28日）","https://www.espn.com/college-football/story/_/id/50896663/transfer-portal-protect-college-sports-act-affects"],
+ pcsa:["Collegiate Water Polo Association「NCAA Releases Additional Clarification Information…」（NCAA提供の文章を掲載、2026年12月23日）","https://collegiatewaterpolo.org/national-collegiate-athletic-association-releases-additional-clarification-information-for-protect-college-sports-act/"],
+ nic:["NIC-Japan（大学改革支援・学位授与機構）「日本の高等教育機関」","https://www.nicjp.niad.ac.jp/en/japanese-system/hei.html"]};
+Object.assign(STORY_SRC,Object.fromEntries(Object.entries(GSRC).map(([k,v])=>["g_"+k,v])));
+const gcite=(...ks)=>cite(...ks.map(k=>"g_"+k));
+/* 根拠の札：出典のキー（STORY_SRC の "g_xxx" "m_xxx" など）があれば、その資料へのリンクにする。なければ、このページの出典の一覧へ移る */
+const CF_T={p:"NCAAなどの一次資料で確認",d:"一次資料をもとにした、このサイト独自の推定。Eligibility Centerなどに自身で確認が必要",s:"報道・法律事務所などの二次情報のみ",u:"一次資料に明記がない"},CF_L={p:"一次資料",d:"独自推定・自身で要確認",s:"二次情報",u:"明記なし"};
+const CF_IC=`<svg class="cf-ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5H2.5v7h7v-2M7 2.5h2.5V5M9.5 2.5 5.5 6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const conf=(t,c,k)=>{const lab=t||CF_L[c],src=[].concat(k||[]).map(x=>typeof STORY_SRC!=="undefined"&&STORY_SRC[x]).filter(Boolean)[0];
+ return src?`<a class="cf cf-${c} cf-a" href="${src[1]}" target="_blank" rel="noopener" title="${CF_T[c]}。出典：${src[0].replace(/"/g,"&quot;")}（新しいタブで開きます）">${lab}${CF_IC}</a>`:`<button type="button" class="cf cf-${c} cf-b" data-cfjump title="${CF_T[c]}。押すと、このページの出典の一覧へ移ります">${lab}</button>`};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cfjump]");if(!b)return;const root=b.closest("dialog")||document.getElementById("main")||document;const L=[...root.querySelectorAll(".cite")];if(!L.length)return;
+ const t=L.find(x=>b.compareDocumentPosition(x)&Node.DOCUMENT_POSITION_FOLLOWING)||L[L.length-1];t.scrollIntoView({block:"center",behavior:typeof MOT==="function"&&MOT()?"smooth":"auto"});t.classList.remove("cite-hi");void t.offsetWidth;t.classList.add("cite-hi");t.setAttribute("tabindex","-1");t.focus({preventScroll:true})});
+
+/* ---------- 卒業年（日本の3月卒業）。ページをまたいで同じ値を使う ---------- */
+/* 今日（見る人の端末の日付の0時）。以前は2026年12月5日に固定していて、カウントダウンや「今日」の印がずれていた（2026-12-19 ペルソナ検証で修正） */
+const TODAY=(d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()))(new Date());
+let GY=(()=>{try{const v=+localStorage.getItem("beyond_gy");if(v>=2016&&v<=2032)return v}catch(e){}return 2029})();
+const GRADE_OF=g=>({2027:"高3",2028:"高2",2029:"高1",2030:"中3",2031:"中2",2032:"中1"})[g]||(g<2027?"卒業ずみ":"");
+function setGY(v){GY=+v;try{localStorage.setItem("beyond_gy",GY)}catch(e){}document.querySelectorAll("[data-gyr]").forEach(el=>{const f=GYR[el.dataset.gyr];if(f){f(el);if(typeof phrases==="function")phrases(el)}});document.querySelectorAll(".gysel button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.gy===GY))}
+const GYR={};
+const gySel=past=>`<div class="gysel${past?" past":""}" role="group" aria-label="高校を卒業する年（した年）">${(past?[2021,2022,2023,2024,2025,2026,2027,2028]:[2027,2028,2029,2030,2031]).map(y=>`<button data-gy="${y}" aria-pressed="${y===GY}"><b>${y}年3月</b><small>${y<=2026?"卒業ずみ":"いま"+GRADE_OF(y)}</small></button>`).join("")}</div>`;
+
+/* ---------- D1のリクルート解禁日（Bylaw 13、2026年12月5日時点）。[月,日,卒業年からの差] か 関数 ---------- */
+const nthWd=(y,m,wd,n)=>{const d=new Date(y,m-1,1);const off=(wd-d.getDay()+7)%7;return new Date(y,m-1,1+off+7*(n-1))};
+const laborDay=y=>nthWd(y,9,1,1);
+const R_={
+ mail:"メール・電話・資料（コーチから）",contact:"対面での接触（学校の外で）",ov:"公式訪問（大学の費用で）",offer:"書面の奨学金オファー"};
+const GEN={mail:[6,15,-2],contact:[8,1,-2],ov:[8,1,-2],offer:[8,1,-1]};
+const REC={
+ baseball:{mail:[8,1,-2],contact:[9,1,-2],ov:[9,1,-2],offer:[8,1,-1],n:"2026年6月に改正。"},
+ "m-basketball":{mail:[6,15,-2],contact:["米国の高校の新学年の始業日",null,-2,"t"],ov:[8,1,-2],offer:[8,1,-1],n:"コーチは選手からの電話をいつでも受けられます。7月は、入学を約束した選手を除き非公式訪問ができません。"},
+ "w-basketball":{mail:[6,1,-2],contact:[9,1,-1],ov:[1,1,-1],offer:[8,1,-1],n:"対面での接触は高3の9月から、学校か自宅に限られます。7月の評価期間はすべての連絡が禁止です。"},
+ football:{mail:[6,15,-2,"u"],contact:[1,1,-1],ov:[4,1,-1],offer:[11,15,-1],n:"メール・電話は、規則に例外がないため一般の日付（6月15日）と読めますが、NCSAは9月1日としており食い違っています。公式訪問は高3の4月1日〜6月の最終水曜日前の日曜日、その後は高3の9月1日から。"},
+ "m-icehockey":{mail:[1,1,-2],contact:[8,1,-2],ov:[8,1,-2],offer:[8,1,-1],n:"口頭でのオファーも、高2の8月1日より前は禁止です。"},
+ "w-icehockey":{mail:[y=>{const d=laborDay(y);d.setDate(d.getDate()+1);return d},null,-2],contact:[y=>nthWd(y,9,1,3),null,-2],ov:[y=>nthWd(y,9,1,3),null,-2],offer:[8,1,-1],n:"2026年10月7日に採択された新しい日付です（レイバーデー翌日の火曜日、9月第3月曜日）。"},
+ "w-lacrosse":{mail:[9,1,-2],contact:[9,1,-2],ov:[9,1,-2],offer:[8,1,-1],n:"解禁は米東部時間の正午。高2の間の対面接触は学校か自宅に限られます。2026年8月から。"},
+ "m-lacrosse":{mail:[y=>{const d=laborDay(y);d.setDate(d.getDate()+2);return d},null,-2],contact:[y=>{const d=laborDay(y);d.setDate(d.getDate()+2);return d},null,-2],ov:[y=>{const d=laborDay(y);d.setDate(d.getDate()+2);return d},null,-2],offer:[8,1,-1],n:"レイバーデー翌々日の水曜日、午前7時に解禁。高2の間の対面接触は学校か自宅に限られます。2026年8月から。"},
+ softball:{mail:[9,1,-2],contact:[9,1,-2],ov:[9,1,-2],offer:[8,1,-1],n:"解禁は米中部時間の午後1時。キャンプの規則では中1から対象になります。2026年6月に改正。"},
+ track:{mail:[6,15,-2],contact:[6,15,-2],ov:[8,1,-2],offer:[8,1,-1],n:"対面での接触を6月15日に早める改正が2026年10月7日に採択されました。室内・屋外の陸上競技とクロスカントリーで共通です。"},
+ "w-bowling":{mail:[6,15,-2],contact:[7,5,-2],ov:[8,1,-2],offer:[8,1,-1],n:"2026年6月に改正。"},
+ "m-wrestling":g=>g>=2028?{mail:[4,1,-1],contact:[6,15,-1],ov:[8,15,-1],offer:[8,1,-1],n:"2028年8月以降に入学する選手から、解禁が大きく遅くなりました（2026年4月採択）。"}:{...GEN,n:"2028年8月より前に入学する選手には、一般の日付が当てはまります。"}};
+const RECK=k=>({"m-track":"track","w-track":"track","m-xc":"track","w-xc":"track"})[k]||k;
+const recOf=(k,g=GY)=>{const r=REC[RECK(k)];return typeof r==="function"?r(g):r||{...GEN}};
+const pad=n=>String(n).padStart(2,"0");
+function recDate(spec,g){if(!spec)return null;const[m,d,off]=spec;const y=g+off;if(typeof m==="function")return m(y);if(typeof m==="string")return null;return new Date(y,m-1,d)}
+const fmtD=d=>`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;
+const jpGrade=(d,g)=>{const ay=d.getMonth()>=3?d.getFullYear():d.getFullYear()-1,yrs=g-1-ay;return yrs===0?"高3":yrs===1?"高2":yrs===2?"高1":yrs===3?"中3":yrs===4?"中2":yrs===5?"中1":yrs<0?"卒業後":"小学生"};
+function recCell(spec,g){if(!spec)return"—";if(typeof spec[0]==="string")return`<b>${spec[0]}</b><small>${g+spec[2]}年の夏〜秋（高2）</small>`;const d=recDate(spec,g),past=d<=TODAY;return`<b>${fmtD(d)}</b><small>${jpGrade(d,g)}${past?"・解禁ずみ":""}${spec[3]==="u"?"・要確認":""}</small>`}
+/* D1の署名日（Bylaw 13.02.13 の式から計算） */
+const signDate=(k,g)=>k==="football"?{e:(()=>{const d=nthWd(g-1,12,6,1);d.setDate(d.getDate()-3);return d})(),r:nthWd(g,2,3,1)}:{e:nthWd(g-1,11,3,2)};
+/* D1のロスター上限（Bylaw 17.2。和解に参加した学校に適用） */
+const ROSTER={"m-soccer":28,"w-soccer":28,"w-tennis":10,"m-tennis":10,"m-golf":9,"w-golf":9,baseball:34,softball:25,"m-basketball":15,"w-basketball":15,"w-volleyball":18,"m-volleyball":18,"w-beach":19,"m-track":45,"w-track":45,"m-xc":17,"w-xc":17,"m-swim":30,"w-swim":30,football:105,"m-wrestling":30,"w-wrestling":30,"m-icehockey":26,"w-icehockey":26,"m-lacrosse":48,"w-lacrosse":38,"w-fieldhockey":27,"w-rowing":68,"m-fencing":24,"w-fencing":24,"m-gymnastics":20,"w-gymnastics":20,"m-waterpolo":24,"w-waterpolo":24,"m-skiing":16,"w-skiing":16,rifle:12,"w-bowling":11,"w-flag":25,equestrian:50};
+
+/* ---------- 2026-27年度のD1リクルートカレンダー（2026年8月1日〜2027年7月31日）
+ c=接触可 e=評価のみ q=静穏 d=禁止 s=全面停止 u=カレンダーに指定なし。後ろの指定が前を上書き ---------- */
+const CALD={
+ football:["アメフト（FBS）","d0801-0831 e0901-1129 d1130-1231 q0101-0113 c0114-0131 d0201-0228 q0301-0328 c0329-0523 d0524-0602 q0603-0627 d0628-0731"],
+ "m-basketball":["男子バスケットボール","d0801-0819 q0820-0908 c0909-0430 d1109-1112 d1224-1226 d0401-0408 q0501-0630 d0509-0509 e0514-0516 d0526-0606 e0611-0613 d0619-0620 e0625-0627 d0701-0731 e0708-0711 e0715-0718 q0719-0725"],
+ "w-basketball":["女子バスケットボール","q0801-0831 s0810-0816 c0901-0930 e1001-0228 d1224-1226 c0301-0331 d0401-0405 q0406-0731 d0422-0422 e0423-0425 d0426-0426 s0503-0509 d0513-0513 e0514-0516 d0517-0517 d0616-0616 e0617-0619 d0620-0620 d0708-0708 e0709-0712 d0713-0713 d0722-0722 e0723-0726 d0727-0727"],
+ baseball:["野球","c0801-0816 q0817-0910 c0911-1011 q1012-0228 d1109-1112 s1124-1129 s1222-1227 d0107-0110 c0301-0731 d0531-0607 d0619-0621 d0703-0705"],
+ softball:["ソフトボール","c0801-0809 e0810-1122 d0828-0903 d1109-1112 q1123-0102 s1125-1129 d1209-1212 s1222-1226 s1231-0102 e0103-0531 d0601-0611 c0612-0731"],
+ "w-volleyball":["女子バレーボール","q0801-0831 c0901-1130 d1109-1112 q1201-0131 d1217-0101 c0201-0531 q0601-0731 c0625-0628 c0702-0705"],
+ "w-beach":["女子ビーチバレー","c0801-1206 d1109-1112 e1207-1215 d1216-1231 e0101-0115 c0116-0430 e0501-0504 d0505-0509 e0510-0528 c0529-0731"],
+ "m-golf":["男子ゴルフ","c0801-1125 d1109-1112 d1126-1129 q1130-1222 d1208-1210 d1223-0101 c0102-0731"],
+ "m-lacrosse":["男子ラクロス","c0801-0803 q0804-0810 d0811-0831 c0901-1122 d1109-1112 d1123-1129 q1130-1223 d1209-1213 d1224-0103 c0104-0118 q0119-0228 c0301-0527 d0528-0531 c0601-0731 d0701-0710"],
+ "w-lacrosse":["女子ラクロス","s0801-0814 q0815-0827 d0828-0903 c0904-1130 d1109-1112 d1118-1120 s1124-1129 c1201-1230 s1222-1226 s1231-0102 c0103-0527 d0528-0530 c0531-0610 e0611-0731 d0702-0706"],
+ track:["陸上競技・クロスカントリー","c0801-1213 d1109-1112 d1121-1121 d1214-1226 c1227-0731 d0312-0313 d0609-0612"],
+ "w-fieldhockey":["フィールドホッケー","u0801-0731 q1220-1223 s1224-0101"],
+ "w-golf":["女子ゴルフ","u0801-0731 d1109-1112 d1126-1129 d1208-1210 d1224-1227"],
+ "w-gymnastics":["女子体操","u0801-0731 d1109-1112 s1126-1129 d1201-1230 d0414-0418 d0511-0513 q0517-0523 d0601-0615"],
+ "w-rowing":["女子ボート","u0801-0731 d1109-1112 s1222-0102"],
+ "m-icehockey":["男子アイスホッケー","u0801-0731 d1109-1112 d0407-0411"],
+ "w-icehockey":["女子アイスホッケー","u0801-0731 d1109-1112 d0318-0322 q0426-0531"],
+ "m-soccer":["男子サッカー","u0801-0731 d1109-1112 d1211-1214 q1223-1225"],
+ "w-soccer":["女子サッカー","u0801-0731 d0801-0811 d1109-1112 d1216-0106 d0728-0731"],
+ swim:["競泳・飛込","u0801-0731 s0817-0823 d1109-1112 s1218-0107 s0207-0220"],
+ "m-wrestling":["男子レスリング","u0801-0731 d1109-1112 s1224-1226 s0316-0321 d0726-0731"],
+ "w-wrestling":["女子レスリング","u0801-0731 d1109-1112 d0726-0731"],
+ other:["そのほかの種目（共通）","u0801-0731 d1109-1112"]};
+const CALK=k=>({"m-track":"track","w-track":"track","m-xc":"track","w-xc":"track","m-swim":"swim","w-swim":"swim"})[k]||(CALD[k]?k:"other");
+const CTY={c:["接触可","コーチが学校の外で会って話せる"],e:["評価のみ","試合や練習を見られるが、学校の外で話してはいけない"],q:["静穏","大学のキャンパス内でだけ会える"],d:["禁止","対面で会うことも、見に行くことも、訪問もできない（電話・メッセージは可）"],s:["全面停止","連絡・訪問・SNSの反応を含め、リクルート活動がすべて止まる"],u:["指定なし","カレンダーに期間の指定がない日"]};
+const C0=new Date(2026,7,1),C1=new Date(2027,7,1),CSPAN=(C1-C0)/864e5;
+function calSegs(str){const day=new Array(Math.round(CSPAN)).fill("u");str.split(" ").forEach(t=>{const ty=t[0],a=t.slice(1,5),b=t.slice(6,10);const toD=s=>{const m=+s.slice(0,2),d=+s.slice(2);return new Date(m>=8?2026:2027,m-1,d)};const i0=Math.round((toD(a)-C0)/864e5),i1=Math.round((toD(b)-C0)/864e5);for(let i=i0;i<=i1&&i<day.length;i++)day[i]=ty});
+ const segs=[];day.forEach((t,i)=>{const l=segs[segs.length-1];if(l&&l.t===t)l.n++;else segs.push({t,i,n:1})});return segs}
+const dOf=i=>{const d=new Date(C0);d.setDate(d.getDate()+i);return d};
+const md=d=>`${d.getMonth()+1}/${d.getDate()}`;
+function calStrip(k,lab){const[nm,str]=CALD[k],segs=calSegs(str);return`<div class="cal-r"><span class="cal-n">${lab||nm}</span><div class="cal-b" role="img" aria-label="${nm}の2026-27年度リクルートカレンダー">${segs.map(s=>`<i class="ct-${s.t}" style="left:${(s.i/CSPAN*100).toFixed(3)}%;width:${(s.n/CSPAN*100).toFixed(3)}%" data-tip="${md(dOf(s.i))}${s.n>1?"〜"+md(dOf(s.i+s.n-1)):""}：${CTY[s.t][0]}（${CTY[s.t][1]}）"></i>`).join("")}<b class="cal-now" style="left:${((TODAY-C0)/864e5/CSPAN*100).toFixed(2)}%" aria-hidden="true"></b></div></div>`}
+const calAxis=()=>`<div class="cal-r cal-ax" aria-hidden="true"><span class="cal-n"></span><div class="cal-b">${[8,9,10,11,12,1,2,3,4,5,6,7].map((m,i)=>`<span class="cal-m" style="left:${(((new Date(m>=8?2026:2027,m-1,15))-C0)/864e5/CSPAN*100).toFixed(2)}%">${m}<small>月</small></span>`).join("")}<span class="cal-nl" style="left:${((TODAY-C0)/864e5/CSPAN*100).toFixed(2)}%">今日</span></div></div>`;
+const calLegend=()=>`<div class="cal-lg">${Object.entries(CTY).map(([t,v])=>`<span><i class="ct-${t}"></i>${v[0]}</span>`).join("")}</div>`;
+
+/* ---------- 種目ページ：この種目のリクルート規則 ---------- */
+function spRecruit(s){const el=$("#sprec");if(!el)return;el.dataset.gyr="sp";el.dataset.k=s.k;GYR.sp(el);if(typeof phrases==="function")phrases(el)}
+GYR.sp=el=>{const k=el.dataset.k,s=SPK[k],r=recOf(k),sg=signDate(k,GY),ck=CALK(k);
+ el.innerHTML=`<h2>${s.ja}：コーチと話せるのはいつから</h2>
+ <p class="body">D1の規則（2026年12月5日時点）を、高校を卒業する年に当てはめました。日本の学年は、同じ年に卒業する米国の学年に合わせた目安です。</p>
+ ${gySel()}
+ <div class="rq4">${["mail","contact","ov","offer"].map((f,i)=>`<div class="rq" style="--i:${i}"><span class="rq-k">${R_[f]}</span>${recCell(r[f],GY)}</div>`).join("")}</div>
+ <div class="rqn">${r.n?`<p>${r.n}</p>`:""}<p>署名できる最初の日：<b>${fmtD(sg.e)}</b>${sg.r?`（早期）、<b>${fmtD(sg.r)}</b>（通常）`:""}。D1では2024年に「National Letter of Intent」が廃止され、書面の奨学金オファーと、和解にもとづく報酬の契約に署名する形になりました。D1のロスター（登録人数）の上限：<b>${ROSTER[k]||"—"}人</b>${k.endsWith("track")?"（室内・屋外それぞれ）":k==="w-flag"?"（2027-28年度から）":""}（和解に参加した学校）。</p>
+ <p>D2はメール・電話がいつでも可能で、対面での接触と公式訪問は高2の6月15日から。D3は高1の修了後から対面で接触でき、運動部の奨学金はありません。</p></div>
+ <div class="calw"><h3>2026-27年度のD1カレンダー</h3>${calAxis()}${calStrip(ck,ck==="other"?s.ja:null)}${calLegend()}${ck==="other"||CALD[ck][1].startsWith("u")?`<p class="cal-x">この種目は「そのほかのD1種目」の共通カレンダーに入っています。カレンダーに指定のない日は、色を付けていません。</p>`:""}</div>
+ <button class="lnk" data-go="g-cal">全種目のカレンダーと規則を見る</button>
+ ${gcite("lsdbi","cal")}`};
+
+/* ---------- 年齢ベースの5年ルール（D1・D2、2027年秋以降の入学者） ---------- */
+const CLK={bm:6,plan:"a",n:1};
+function clockCalc(){const G=GY,bm=CLK.bm;// 日本の3月卒業。誕生月 bm。5年は年度で5つ分（2026年9月9日のD1の明確化）。年度はアメリカの学校の年度（8月始まり）で数える
+ const AYo=d=>d.getMonth()>=7?d.getFullYear():d.getFullYear()-1;
+ const turn19=new Date(bm>=4?G:G+1,bm-1,15),ageAY=turn19<new Date(turn19.getFullYear(),8,1)?turn19.getFullYear():turn19.getFullYear()+1;
+ let enr,us;if(CLK.plan==="a"){enr=new Date(G,7,15);us=enr}else if(CLK.plan==="b"){enr=new Date(G+1,7,15);us=enr}else{enr=new Date(G,3,1);us=new Date(G+CLK.n,7,15)}
+ const startAY=Math.min(ageAY,AYo(enr)),usAY=AYo(us),left=Math.max(0,startAY+5-usAY);
+ return{turn19,ageStart:new Date(ageAY,7,1),enr,us,start:new Date(startAY,7,1),end:new Date(startAY+5,7,1),left,trig:AYo(enr)<=ageAY?"入学":"19歳"}}
+GYR.clock=el=>{const c=clockCalc(),Y0=GY-1,Y1=GY+7,X=d=>((d-new Date(Y0,0,1))/(new Date(Y1,0,1)-new Date(Y0,0,1))*100).toFixed(2);
+ const lost=5-c.left;
+ el.innerHTML=`<div class="clk-tl" role="img" aria-label="5年の出場期間の図">
+  ${[...Array(Y1-Y0)].map((_,i)=>`<span class="clk-y" style="left:${X(new Date(Y0+i,0,1))}%">${Y0+i}</span>`).join("")}
+  <i class="clk-hs" style="left:0;width:${X(new Date(GY,2,31))}%"><em>高校</em></i>
+  ${CLK.plan==="c"?`<i class="clk-jp" style="left:${X(c.enr)}%;width:${(X(c.us)-X(c.enr)).toFixed(2)}%"><em>日本の大学</em></i>`:""}
+  ${CLK.plan==="b"?`<i class="clk-gap" style="left:${X(new Date(GY,3,1))}%;width:${(X(c.us)-X(new Date(GY,3,1))).toFixed(2)}%"><em>1年空ける</em></i>`:""}
+  <i class="clk-win" style="left:${X(c.start)}%;width:${(X(c.end)-X(c.start)).toFixed(2)}%"></i>
+  <i class="clk-us${c.left>0?"":" zero"}" style="left:${X(c.us)}%;width:${Math.max(0,X(c.end)-X(c.us)).toFixed(2)}%"><em data-s="${c.left>0?"米国でプレー":"米国：なし"}">${c.left>0?"米国でプレーできる期間":"米国でプレーできる期間：なし"}</em></i>
+  <b class="clk-pin" style="left:${X(c.turn19)}%"><span>19歳</span></b>
+ </div>
+
+ <div class="clk-out"><div><span>5年の数え始め</span><b>${c.start.getFullYear()}-${String(c.start.getFullYear()+1).slice(2)}年度から</b><small>${c.trig==="入学"?(CLK.plan==="c"?`日本の大学への入学（${c.enr.getFullYear()}年4月）。4月の入学を、その年の7月に終わる年度の1年目と数えた場合`:"大学へのフルタイム入学"):"19歳の誕生日のあとの年度の始まり"}</small></div>
+ <div class="${lost>0?"warn":"ok"}"><span>米国で使える期間</span><b>${c.left}年</b><small>${lost>0?`5年のうち${lost}年を米国の外で使う`:"5年をすべて米国で使える"}</small></div></div>`;requestAnimationFrame(()=>clkFit(el))};
+/* 図の中の文字が棒に入りきらないときは、棒の外の空いている側（右、だめなら左）に出す。棒の幅は動きの途中ではなく、最終の幅（style の％）で測る */
+function clkFit(el){const tl=el.querySelector(".clk-tl");if(!tl)return;const W=tl.clientWidth;
+ tl.querySelectorAll(":scope>i").forEach(bar=>{const em=bar.querySelector("em");if(!em)return;bar.classList.remove("lo","lol","lor");
+  if(!em.dataset.f)em.dataset.f=em.textContent;const T=[em.dataset.f].concat(em.dataset.s?[em.dataset.s]:[]);
+  const L=parseFloat(bar.style.left)/100*W,B=parseFloat(bar.style.width)/100*W;
+  const fits=t=>{em.textContent=t;return em.scrollWidth};
+  // 1. 棒の中 2. 棒の右 3. 棒の左（それぞれ、長い文字→短い文字の順）
+  for(const t of T){if(fits(t)+12<=B)return}
+  for(const t of T){if(L+B+6+fits(t)<=W){bar.classList.add("lo","lor");return}}
+  for(const t of T){if(L-6-fits(t)>=0){bar.classList.add("lo","lol");return}}
+  em.textContent=T[T.length-1];bar.classList.add("lo",L>W-L-B?"lol":"lor")})}
+window.addEventListener("resize",()=>document.querySelectorAll('[data-gyr="clock"]').forEach(clkFit));
+
+/* ---------- 評定平均→コアGPA ---------- */
+const GPA={v:3.6};
+GYR.gpa=el=>{const v=GPA.v,g=v-1,ok1=g>=2.3-1e-9,ok2=g>=2.2-1e-9;
+ el.innerHTML=`<div class="gp-g"><div class="gp-bar"><i style="width:${(g/4*100).toFixed(1)}%"></i><b style="left:${2.3/4*100}%" class="t1">D1 2.3</b><b style="left:${2.2/4*100}%" class="t2">D2 2.2</b></div>
+ <div class="gp-o"><div><span>コア科目のGPA（目安）</span><b class="v">${g.toFixed(2)}</b></div><div class="${ok1?"ok":"ng"}"><span>D1（2.3以上）</span><b>${ok1?"クリア":`あと${(2.3-g).toFixed(1)}`}</b></div><div class="${ok2?"ok":"ng"}"><span>D2（2.2以上）</span><b>${ok2?"クリア":`あと${(2.2-g).toFixed(1)}`}</b></div></div></div>`};
+
+/* ---------- 共通：ページの冒頭（黒い帯にまとめられる） ---------- */
+const gHead=(n,t,lead)=>`<p class="chn">${n}</p><h1 class="ch1">${t}</h1><p class="body">${lead}</p>`;
+const gNext=()=>nextBtn();
+
+/* ========== 01 道のり ========== */
+const ROAD=[
+ ["中2まで","最初の準備","g-elig",[["NCAAの無料アカウントを作る","NCAAは「9年生（日本の中3）が始まる前」の登録をすすめています。まずは無料の Profile Page で十分です。","p"],["中3からの成績が審査される","NCAAは中3と高1〜3の4年分の成績を見ます。主要科目の評定は、中3から積み上がっていきます。","p"]]],
+ ["中3〜高1","成績と英語の土台","g-elig",[["主要5教科の評定を落とさない","D1はコア科目16単位でGPA 2.3以上。日本の評定に直すと、コア科目の評定平均（NCAAの単位で重みをつけたもの）で3.3以上です（NCAAの点数＝評定−1）。","d"],["英語の試験は大学ごとの入学要件","NCAAの出場資格に英語の試験はありません。TOEFLなどは、各大学の入学に必要です。","p"],["競技の記録と映像をためる","コーチが最初に見るのは映像と記録です。試合の全編と、短く編集したものの両方を用意します。",""]]],
+ ["高2","コーチと話せるようになる","g-cal",[["6月15日：D1の多くの種目でメール・電話が解禁","野球・ソフトボール・ラクロスなど、種目によって日付が違います。D2は対面での接触と公式訪問も、この日から。","p"],["8月1日：D1の対面接触・公式訪問が解禁（多くの種目）","公式訪問の前に、成績の提出、Eligibility Centerへの登録、大学の照会リストへの登載が必要です。","p"],["スカウトされたら、有料の認定アカウントに切り替える","登録料は留学生170ドル（2026年7月時点。2026-27年版ガイドには金額の記載なし）。","p"]]],
+ ["高3","オファーと出願","g-cal",[["8月1日：書面の奨学金オファーが出せるようになる","アメリカンフットボールは11月15日から。","p"],["11月第2水曜日：署名できる最初の日","2026-27年度は11月11日。D1は2024年にNational Letter of Intentを廃止し、書面のオファーへの署名に変わりました。","p"],["大学への出願、英語の試験のスコア","入学の許可は、NCAAの資格認定とは別に、大学が出します。","p"]]],
+ ["3月 卒業","書類を整える","g-elig",[["卒業証書と成績を、学校から直接NCAAへ","生徒本人がメールで送った成績や翻訳は受け付けられません。英訳は一語ずつの逐語訳が必要です。","p"],["4月1日から：最終のアマチュア資格の認定を申請","秋に入学する人は4月1日以降に申請できます。","p"],["I-20を受け取り、F-1ビザを申請","大学が発行するI-20をもとに、学生ビザを申請します。","g-visa"]]],
+ ["8月 入学","5年の時計が動き出す","g-elig",[["フルタイムで入学した学期から、5年の出場期間が始まる","2027年秋以降の入学者は、D1・D2で年齢ベースの新しいルールだけが使われます。","p"],["1年空けると、生まれ月によっては出場できる期間が短くなることがある","4〜8月生まれは、卒業した年の秋に19歳の時計が動き出します。","d"]]]];
+VIEWS["g-road"]=()=>`${gHead("01｜進学までの道のり","高1から渡米まで、<br>いつ何をするか","日本の3月卒業から、アメリカの8月入学まで。NCAAの規則が決めている日付を、日本の学年に置き換えました。いま何年生かを選ぶと、次にやることが光ります。")}
+ ${gySel()}
+ <ol class="road" id="road" data-gyr="road">${ROAD.map((r,i)=>`<li class="rd-st" data-i="${i}" style="--i:${i}"><div class="rd-dot" aria-hidden="true"><i></i></div><div class="rd-c"><p class="rd-g">${r[0]}<span>${r[1]}</span></p><ul>${r[3].map(x=>`<li><b>${x[0]}</b><span>${x[1]}${x[2]&&x[2].length===1?" "+conf("",x[2]):""}</span></li>`).join("")}</ul><button class="lnk sm" data-go="${r[2]}">${RT[r[2]].jp}をくわしく</button></div></li>`).join("")}<i class="road-ln" aria-hidden="true"><i></i></i></ol>
+ <div class="note">日本の学年は、同じ年に卒業する米国の学年（9〜12年生）と並べた目安です。NCAAの一部の規則には、南半球などの学年暦向けの例外がありますが、日本の4月始まりが当てはまるかは書かれていません。志望校のコンプライアンス担当に確認してください。</div>
+ ${APP_ON()?`<div class="app-in"><h3>自分の予定表は、無料の会員登録をすると見られます</h3><p>卒業する年・種目・目指す区分に合わせて、入学までの予定を日付の順に出します。</p>
+ <p><a class="ab-btn" href="${SITE_CFG.app}signup?from=timeline">登録して自分の予定表を見る</a></p><p class="mut2">登録できるのは高校1年生からです。もう登録した人は<a href="${SITE_CFG.app}login?next=/me/timeline">ログイン</a>へ。</p></div>`:""}
+ ${gcite("cbsa","japan","lsdbi","age")}${gNext()}`;
+GYR.road=el=>{const now=({2027:3,2028:2,2029:1,2030:1,2031:0,2032:0})[GY];el.querySelectorAll(".rd-st").forEach((li,i)=>{li.classList.toggle("past",i<now);li.classList.toggle("now",i===now)});const ln=el.querySelector(".road-ln i");if(ln){const st=el.querySelectorAll(".rd-st")[now];ln.style.height=st?`${st.offsetTop+28}px`:"0"}};
+
+/* ========== 02 出場資格 ========== */
+const CORE=[["英語・国語",4,3],["数学",3,2],["理科",2,2],["英語・国語・数学・理科の追加",1,3],["社会",2,2],["そのほか（外国語・宗教・哲学など）",4,4]];
+VIEWS["g-elig"]=()=>`${gHead("02｜出場資格","NCAAで試合に出るための、<br>3つの条件","成績（コア科目とGPA）、高校の卒業、アマチュア資格。日本の高校の成績がどう換算されるかは、NCAAの「日本」のページに書かれています。")}
+ <p class="ans7"><b>答え</b><span>D1は、<b>中3から高3まで</b>のコア科目16単位で、GPA 2.3以上（コア科目の評定だけの平均で<b class="nw nokp">3.3以上</b>。調査書の「評定平均値」とは別の数字です）。D2はGPA 2.2以上（同じく3.2以上）。ここでの「単位」は日本の単位数ではなく、<b>1年間の<span class="nw nokp">授業を1</span></b>（理科・社会は0.5）と数えます。<button type="button" class="lnk sm" data-gcjump>あなたの評定で計算する</button></span></p>
+ <div class="kpis4 g-k"><div><b class="v">16<small>単位</small></b><span>コア科目（D1・D2）</span></div><div><b class="v">2.3</b><span>D1のコアGPA（D2は2.2）</span></div><div><b class="v">4<small>年分</small></b><span>審査される成績（中3〜高3）</span></div><div><b class="v">0</b><span>SAT・ACTの要件（2023年に撤廃）</span></div></div>
+ <h2>コア科目16単位の内訳</h2>
+ <div class="core2">${[["D1",1],["D2",2]].map(([d,c])=>`<div class="core"><h3>${d}<small>GPA ${c===1?"2.3":"2.2"}以上</small></h3><div class="core-t" aria-hidden="true">${CORE.flatMap((x,j)=>Array(x[c]).fill(j)).map((j,i)=>`<i class="cc${j}" style="--i:${i}"></i>`).join("")}</div><ul>${CORE.map((x,j)=>`<li><i class="cc${j}"></i>${x[0]}<b>${x[c]}</b></li>`).join("")}</ul></div>`).join("")}</div>
+ <p class="body">D1には「7学期目までに10科目」という規則（10/7ルール）がありますが、<b>海外の成績だけの生徒には適用されません</b>${conf("","p","g_intl")}。その代わり、16科目は高校の卒業予定日までに終える必要があります。D3には共通の学業基準がなく、各大学が決めます。</p>
+ <h2>日本の評定は、どう換算されるか</h2>
+ <div class="grid"><div class="card"><h3>5段階の評定 → アメリカのGPA</h3><div class="cv5">${[[5,"A",4],[4,"B",3],[3,"C",2],[2,"D",1],[1,"F",0]].map(r=>`<div><b>${r[0]}</b><i>→</i><span>${r[1]}</span><small>${r[2]}点</small></div>`).join("")}</div><p class="mut2">NCAA「日本」のページ（2026年9月版）${conf("","p","g_japan")}。プラス・マイナスの評価は数えません。</p></div>
+</div>
+ <h2 id="gc-h">科目ごとの評定から、コアGPAを計算する</h2>
+ <p class="body">通知表や調査書の評定を、学年と科目ごとに入れてください。NCAAの数え方で、D1・D2の基準に届いているかと、区分ごとの単位が自動で出ます。入れた評定は、この端末の中にだけ保存されます。</p>
+ ${gcView("gc-elig")}
+ <h2>卒業の証明として認められるもの</h2>
+ <div class="dip">${[["高等学校の卒業証書","ok"],["専修学校高等課程の卒業証書","ok"],["高専の最初の3年の修了証明","ok"],["高卒認定試験（卒業の証明のみ。成績やGPAには使えない）","ok"],["中学校の卒業証明","ng"],["専修学校一般課程の修了証","ng"]].map(d=>`<span class="${d[1]}">${d[1]==="ok"?"✓":"<span aria-hidden=\"true\">×</span><span class=\"vh\">使えない：</span>"} ${d[1]==="ng"?`<span class="dip-x">${d[0]}</span>`:d[0]}</span>`).join("")}</div>
+ <div class="grid g3">${[["「古典」は国語の科目","古典A・Bは、英語・母語のコア科目として認められます。"],["「基礎」は無視される","科目名の「基礎（Basic）」は、コア科目かどうかの判断で無視されます。"],["英訳は一語ずつ","学校の言語の原本と、同じ形式の逐語訳。翻訳者は本人や運動部と無関係の人。WESなどの評価機関の報告書は受け付けられません。"]].map(c=>`<div class="card"><h3>${c[0]}</h3><p class="mut2">${c[1]}</p></div>`).join("")}</div>
+ <div class="note">成績と卒業証明は、学校・翻訳会社などから <b>ec-processing@ncaa.org</b> にPDFで送られたものだけが受け付けられます。<b>生徒本人がメールで送ったものは受け付けられません</b>。調査書・成績証明書のどちらを出すか、通信制・定時制の扱いは、NCAAの資料に書かれていません${conf("","u")}。</div>
+ <h2>アマチュア資格：2026年に何が変わったか</h2>
+ ${uxCmp(["D1の入学前の活動","以前","2026年8月以降の入学者"],[
+  [`賞金${conf("","p","g_pre")}`,"実費まで（テニスは1万ドルまで）","<b>金額の上限なく</b>受け取れる"],
+  [`代理人（エージェント）${conf("","p","g_pre")}`,"契約すると出場資格に影響","<b>影響しない</b>"],
+  [`プロのチームからの報酬${conf("","p","g_pre")}`,"実費を超えると「認定されない」","<b>変わらず</b>、実費を超えると「認定されない」"]],
+  {cap:"アマチュア資格の変化（D1）",col:["#8a96a8","#257de0"],note:"Jリーグの2種登録などの扱いは、資料に書かれていません。入学前の経費・賞金・プロチームとの関わりの制限をなくす案が、2027年1月に採決される予定です<span class='nw'>（<button type='button' class='lnk0' data-go='u-rules'>規則の改正</button>）。</span>"})}
+ <h3>法案が成立すると、変わること（D1・D2）</h3>
+ <p class="body">大統領の署名を待っている大学スポーツ法案（S.4668）にも、アマチュア資格の定めがあります（第113条。まだ成立していません）。</p>
+ <ul class="mut2" style="padding-left:1.3em;margin:8px 0 18px"><li><b>バスケットボール</b>：19歳の誕生日か大学へのフルタイム入学の、早いほうより前に出た試合を理由に、プロとは扱われなくなります。ほかの種目には、この定めはありません。</li><li><b>バスケットボールとアメリカンフットボール以外の種目</b>：大会の主催者から順位や成績に応じて受け取った賞金は、入学の前でもあとでも、その額だけを理由に、プロとは扱われなくなります（大学や、大学とつながりのある団体が主催する大会は除きます）。上の表のとおり、D1の入学前の賞金には、いまも金額の上限がありません。法案では、入学したあとの賞金も対象になります。</li></ul>
+ <p class="body">D3でも、留学生は2023年8月以降の入学者から、Eligibility Centerのアマチュア資格の認定が必要です。D2の入学前の規則は、2022-23年版の資料しか確認できていません${conf("","u")}。</p>
+ <h2 id="clock">5年の時計：生まれ月で変わる</h2>
+ <p class="body">D1は2026年6月、D2は8月に、出場できる期間を「5年」とする年齢ベースのルールを採りました。時計が動き出すのは、<b>大学（日本を含む）への<span class="nwr">フルタイム入学</span></b>か、<b>19歳の誕生日のあとの年度の始まり</b>の、早いほうです。9月1日から12月31日に19歳になる人は、翌年の秋から数えます（2026年9月9日にD1が明確化）。「4シーズン」の上限、レッドシャツ、入学を遅らせたときの規則はなくなりました。2027年秋以降の入学者にはこのルールだけが使われ、2026-27年度の入学者は旧ルールと有利なほうを選べます。D3は2027年1月の総会で審議される予定です。</p>
+ <p class="body">2027年秋以降に入学する人は、上の5年のルールだけです。いま米国のD1の大学に在籍していて、これまでの規則（5年のうち4シーズン）で出場してきた選手は、大学スポーツ法案（S.4668。まだ成立していません）が成立しても、その資格を使い切るまで出られます（2026年12月28日、NCAAのD1理事会）${conf("","p","g_pcsab")}。</p>
+ <figure class="ux-fig clkf" aria-label="5年の時計が動き出す条件"><div class="clkf-in"><div class="clkf-a"><span class="clkf-k">条件 A</span><b>大学（日本を含む）への<span class="nwr">フルタイム入学</span></b></div><div class="clkf-or">または</div><div class="clkf-a"><span class="clkf-k">条件 B</span><b>19歳の誕生日のあとの<span class="nwr">年度の始まり</span></b><small>9月1日〜12月31日に19歳になる人は、翌年の秋から</small></div></div>
+ <div class="clkf-to" aria-hidden="true">↓ <span>A・Bの、早いほうから</span></div><div class="clkf-r"><b>5年</b>のあいだ、出場できる</div></figure>
+ ${uxCmp(["","これまで","年齢ベースのルール（D1・D2）"],[["「4シーズン」の上限","あり","<b>なくなった</b>"],["レッドシャツ","あり","<b>なくなった</b>"],["入学を<wbr>遅らせた<wbr>ときの規則","あり","<b>なくなった</b>"]],{cap:"変わったこと"})}
+ <ol class="mtl" aria-label="採用と移行の時期"><li><b>2026年6月</b><span>D1が採用</span></li><li><b>2026年8月</b><span>D2が採用</span></li><li><b>2026年9月9日</b><span>D1が誕生月の扱いを明確化</span></li><li><b>2026-27年度の入学者</b><span>旧ルールと、有利なほうを選べる</span></li><li><b>2027年1月</b><span>D3が総会で審議の予定</span></li><li><b>2027年秋以降の入学者</b><span>このルールだけ</span></li></ol>
+ <div class="clk calc"><div class="clk-in">${gySel()}
+  <div class="clk-ctl"><label class="rg"><span>誕生月 <b id="bmv">${CLK.bm}月</b></span><input type="range" id="bmr" min="1" max="12" step="1" value="${CLK.bm}" aria-label="誕生月"></label>
+  <div class="seg sm" role="radiogroup" aria-label="卒業後の進み方">${[["a","すぐに渡米"],["b","1年空けて渡米"],["c","日本の大学を経て"]].map(p=>`<button role="radio" aria-checked="${CLK.plan===p[0]}" data-pl="${p[0]}">${p[1]}</button>`).join("")}</div>
+  <label class="rg" id="clkn"${CLK.plan==="c"?"":" hidden"}><span>日本の大学で過ごす年数 <b id="cnv">${CLK.n}年</b></span><input type="range" id="cnr" min="1" max="4" step="1" value="${CLK.n}" aria-label="日本の大学で過ごす年数"></label></div>
+  <div data-gyr="clock"></div></div>
+  <p class="mut2">NCAAの説明をもとにした計算です${conf("","d")}。誕生月で近似し、4月1日生まれは早生まれとして扱っていません。年度はアメリカの学校の年度（8月始まり）で数えています。生年月日から細かく計算するには、<button class="lnk0" data-go="me-years">残りの出場期間のページ</button>を使ってください。NCAA自身、「5 for 5（5年で5シーズン）」は正確ではないと説明しています。必ずEligibility Centerに確認してください。</p></div>
+ <h2>登録と費用</h2>
+ <div class="tbl"><table class="stack"><thead><tr><th>アカウント</th><th>使う人</th><th>費用</th></tr></thead><tbody>
+ <tr><td>Profile Page</td><td>まだスカウトされていない、情報を集めたい人</td><td>無料</td></tr>
+ <tr><td>Academic and Athletics Certification</td><td>D1・D2で公式訪問・奨学金の署名・出場をする人</td><td>留学生170ドル<span class="nw">（2026年7月時点）</span></td></tr>
+ <tr><td>Athletics Certification</td><td>D3に入学する留学生など</td><td>75ドル（2025-26年版）</td></tr></tbody></table></div>
+ <p class="mut2">2026-27年版のガイドから金額の記載が消え、120ドル・180ドルとするサイトもあります。最新の額は登録画面で確認してください${conf("","u")}。</p>
+ ${cite("enr")}${gcite("cbsa","intl","japan","intlpage","reg","pre","age","age1","age2","age3","pcsab")}${gNext()}`;
+
+/* ========== 03 リクルートの時期 ========== */
+const RTB=[["サッカー（男女）","m-soccer"],["テニス（男女）","m-tennis"],["ゴルフ（男女）","m-golf"],["バレーボール（男女）","w-volleyball"],["競泳・飛込（男女）","m-swim"],["野球","baseball"],["ソフトボール","softball"],["バスケットボール（男子）","m-basketball"],["バスケットボール（女子）","w-basketball"],["陸上・クロスカントリー","m-track"],["アメリカンフットボール","football"],["アイスホッケー（男子）","m-icehockey"],["アイスホッケー（女子）","w-icehockey"],["ラクロス（男子）","m-lacrosse"],["ラクロス（女子）","w-lacrosse"],["レスリング（男子）","m-wrestling"],["ボウリング（女子）","w-bowling"]];
+VIEWS["g-cal"]=()=>`${gHead("03｜リクルートの時期","コーチと話せるのは、<br>いつから","NCAAは、大学のコーチが高校生に連絡してよい日を、種目ごとに決めています。卒業する年を選ぶと、解禁日が実際の日付で出ます。")}
+ ${gySel()}
+ <div class="tbl"><table class="stack rtab" data-gyr="rtab">${rtabHTML()}</table></div>
+ <p class="mut2">日付は2026年12月5日時点のD1規則（Bylaw 13）。種目の下の日本の学年は、同じ年に卒業する米国の学年と並べた目安です。表にない種目（体操・水球・フェンシング・ボート・スキー・ライフル・フィールドホッケー・女子レスリングなど）は、サッカーと同じ一般の日付です。</p>
+ <h2>D2・D3はどう違うか</h2>
+ <p class="body">D1・D2・D3では、コーチと話せるようになる時期も、奨学金の有無も違います。同じ項目を横にならべました。</p>
+ ${uxCmp(["","D1","D2","D3"],[
+  ["メール・電話","種目ごとに日付が決まっている。<b>多くは高2の6月15日</b>から","<b>いつでも</b>（SNSも）","資料の送付に<b>時期の制限なし</b>"],
+  ["対面での接触","多くは<b>高2の8月1日</b>から","<b>高2の6月15日</b>から","<b>高1の修了後</b>から"],
+  ["公式訪問","多くは<b>高2の8月1日</b>から","<b>高2の6月15日</b>から・1校1回","<b>高2の1月1日</b>から・1校1回・48時間まで"],
+  ["書面のオファー・入学意向書","多くは<b>高3の8月1日</b>から","—","入学意向書（LOI）は<b>禁止</b>"],
+  ["運動部の奨学金","あり","あり（チームで分け合う部分的な奨学金が多い）","<b>なし</b>（学業成績や家計による大学の奨学金はある）"]],
+  {cap:"D1・D2・D3のちがい",col:["#257de0","#00b894","#f47230"],note:"「—」は、このページでは扱っていない項目です。種目ごとの正確な日付は、各種目のページで確かめてください。"})}
+ <h2>2026-27年度のカレンダー</h2>
+ <p class="body">リクルートには、会ってよい期間（接触可）、見に行くだけの期間（評価のみ）、キャンパス内だけの期間（静穏）、会えない期間（禁止）があります。11月9〜12日は、署名日の週としてほとんどの種目で禁止です。帯にカーソルを合わせると日付が出ます。</p>
+ <div class="calw big">${calAxis()}${Object.keys(CALD).filter(k=>k!=="other").map(k=>calStrip(k)).join("")}${calStrip("other")}${calLegend()}<p class="cal-x">野球からラクロスまでの上の11種目は種目別のカレンダー、下の種目は「そのほかのD1種目」の共通カレンダーです。共通カレンダーで指定のない日は、色を付けていません。</p></div>
+ <h2>訪問とオファーと署名</h2>
+ ${uxCmp(["","公式訪問","非公式訪問"],[
+  ["費用","<b>大学が出す</b>（食事・宿泊・娯楽）","<b>自分で出す</b>。日本からの旅費もすべて自分"],
+  ["回数","1校につき原則1回。ヘッドコーチが代わると、もう1回","<b>制限なし</b>"],
+  ["泊まり・同行","宿泊は2泊まで。本人と家族4人まで","ホームの試合のチケットは、同行者3人分まで"],
+  ["前もって必要なこと","成績の提出、Eligibility Centerへの登録、大学の照会リストへの登載","—"]],
+  {cap:"公式訪問と非公式訪問",col:["#257de0","#8a96a8"]})}
+ <div class="grid g2"><div class="card"><h3>オファー</h3><p class="mut2">書面の奨学金オファーは高3の8月1日から（アメリカンフットボールは11月15日）。前もって、Eligibility Centerへの登録、照会リストへの登載、アマチュア資格の質問票の提出が必要です。</p></div>
+ <div class="card"><h3>署名（2026-27年度）</h3><p class="mut2">D1は2024年10月にNational Letter of Intentを廃止し、書面のオファーへの署名に置き換えました。最初の署名日は11月11日（アメリカンフットボールは早期12月2日、通常2027年2月3日）${conf("規則の式から計算","d")}。署名すると、ほかのD1校は連絡できなくなります。</p></div></div>
+ <div class="note">リクルートの規則は国籍に関係なく同じです。一部の種目には、南半球など学年暦が違う国の例外がありますが、日本が当てはまるかは書かれていません${conf("","u")}。日本の大学から移る選手（NCAAの転校手続きの対象外）は、接触が許される時期ならいつでも署名できます。</div>
+ <h2>D1のロスター（登録人数）の上限</h2>
+ <p class="body">2025年7月から、和解に参加したD1校では、奨学金の人数の上限がなくなり、代わりにロスターの上限が決まりました。</p>
+ <div class="rost">${SP4.filter(s=>ROSTER[s.k]).sort((a,b)=>ROSTER[b.k]-ROSTER[a.k]).map(s=>`<button class="ro" data-go="sp-${s.k}"><span>${s.ja}</span><b>${ROSTER[s.k]}</b></button>`).join("")}</div>
+ <p class="mut2">陸上競技は室内・屋外それぞれ45人。女子フラッグフットボールは2027-28年度から。D1 Bylaw 17.2（2026年8月改正まで）。</p>
+ ${gcite("lsdbi","cal","d2cal","visit","nli","saf","roster")}${gNext()}`;
+const rtabHTML=()=>`<thead><tr><th>種目</th>${["mail","contact","ov","offer"].map(f=>`<th>${R_[f]}</th>`).join("")}</tr></thead><tbody>${RTB.map(([nm,k])=>{const r=recOf(k);return`<tr><td><button class="lnk0" data-go="sp-${k}">${nm}</button></td>${["mail","contact","ov","offer"].map(f=>`<td>${recCell(r[f],GY)}</td>`).join("")}</tr>`}).join("")}</tbody>`;
+GYR.rtab=el=>{el.innerHTML=rtabHTML();const t=el;[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=t.rows[0].cells[i].textContent))};
+
+/* ========== 04 D1・D2・D3の違い ========== */
+VIEWS["g-div"]=()=>{const S=JSUM,t=k=>TOT[k][TOT[k].length-1];
+ const C=[["","D1","D2","D3","NAIA"],["学業の基準","コア16単位・GPA 2.3","コア16単位・GPA 2.2","各大学が決める","GPA 2.3など"],["運動部の奨学金","あり（和解参加校は人数の上限なし）","あり","なし","あり"],["出場できる期間","5年<span class=\"nw\">（年齢ベース）</span>","5年<span class=\"nw\">（年齢ベース）</span>","4シーズン","10学期で5シーズン<span class=\"nw\">（2027年秋から）</span>"],["資格の認定","NCAA Eligibility Center","NCAA Eligibility Center","留学生はアマチュア資格のみ","PlayNAIA＋InCred（留学生）"],["コーチの連絡","種目ごとに日付が決まる","いつでも可。対面は高2の6月15日から","資料はいつで⁠も⁠。対面は高1の修了後","NAIAの規則による"],["留学生（2024-25年度）",`${n0(t("d1")[0])}人`,`${n0(t("d2")[0])}人`,`${n0(t("d3")[0])}人`,"—"],["名鑑の日本出身選手",`${S.div.I}人`,`${S.div.II}人`,`${S.div.III}人`,"（対象外）"]];
+ return`${gHead("04｜D1・D2・D3の違い","強さだけで、<br>選ばない","NCAAは3つのディビジョンに分かれています。違いは競技のレベルだけではありません。奨学金、学業の基準、出場できる期間、コーチと話せる時期まで変わります。")}
+ <div class="dv3">${[["I",t("d1"),"留学生の数も割合も、3つのうちで最も大きい。運動部の奨学金がある"],["II",t("d2"),"運動部の奨学金がある。学業の基準はD1より少し低いGPA 2.2"],["III",t("d3"),"運動部の奨学金がない。学業と競技の両立を重んじる"]].map(([d,x,txt],i)=>`<div class="dvc" style="--i:${i}"><p class="dvn">DIVISION <b>${d}</b></p><b class="v">${f1(x[0]/x[1]*100)}<small>%</small></b><span>選手全体に占める留学生（2024-25年度）</span><p>${txt}</p><small>留学生 ${n0(x[0])}人／選手 ${n0(x[1])}人</small></div>`).join("")}</div>
+ <div class="tbl"><table class="stack dvt"><thead><tr>${C[0].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${C.slice(1).map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join("")}</tr>`).join("")}</tbody></table></div>
+ <p class="mut2">留学生の数はNCAA Demographics Database（2024-25年度）。名鑑は2026年11月の調べで、D3を含みます。NAIAは「International Student-Athleteガイド」。D3の出場期間は、2027年1月のNCAA総会で年齢ベースのルールが審議される予定です。</p>
+ <h2>アメリカの短大（JUCO）を経る道</h2>
+ <p class="body">名鑑の日本出身選手${S.records}人のうち、<b>${S.route[1][1]}人</b>がアメリカの短大を経てNCAAの大学に来ていました。高校から直接は${S.route[0][1]}人、ほかのNCAA校から移った人が${S.route[2][1]}人、日本の大学から移った人は${S.route[3][1]}人でした。D1では2026年6月に、米国の短大から移るときの基準が緩和され、GPA 2.0以上になりました（2026-27年度から）。ただし、<b>日本の短大はこの道に乗りません</b>。日本の短大・大学は、4年制大学からの転校として扱われます。</p>
+ <div class="route" style="--cols:${S.route.map(r=>Math.max(r[1],80)+"fr").join(" ")}">${S.route.map((r,i)=>`<div style="--w:${(r[1]/S.records*100).toFixed(1)}%;--i:${i}" class="rt${i}"><b>${r[1]}人</b><span>${r[0]}</span></div>`).join("")}</div>
+ <button class="lnk" data-go="g-transfer">日本の大学・短大から行く場合</button>
+ <h2>大学を選ぶときに</h2>
+ <p class="body">D1の留学生は、大学を選ぶ理由として「奨学金の額」と「ヘッドコーチの人柄」を最も重く見ていました。米国の選手は「就職につながる学位」と「大学の評判」を上位に挙げていました（Popp ほか、2011年、D1の15校・355人の調査）。学業や卒業後の進路も、同じくらい比べてください。</p>
+ <button class="lnk" data-go="l-top">留学生活</button>
+ ${cite("demo")}${gcite("cbsa","age","age3","naia","saf","lsdbi")}${gNext()}`};
+
+/* ========== 05 日本の大学から・単位 ========== */
+VIEWS["g-transfer"]=()=>`${gHead("05｜日本の大学から・単位","日本の大学に入った日から、<br>時計は進んでいる","日本の大学や短大で学んでからNCAAに移る道もあります。ただし2026年の新しいルールでは、日本の大学へのフルタイム入学で、5年の出場期間が始まります。")}
+ <div class="kpis4 g-k"><div><b class="v">4-4</b><span>日本の大学・短大の扱い（4年制からの転校）</span></div><div><b class="v">45<small>時間</small></b><span>日本の1単位＝米国の1単位の学修時間</span></div><div><b class="v">5<small>年</small></b><span>日本の大学に入学した月から</span></div><div><b class="v">${JSUM.route[3][1]}<small>人</small></b><span>名鑑で日本の大学から移った選手</span></div></div>
+ <h2>日本の学校は、NCAAでどう扱われるか</h2>
+ <div class="tbl"><table class="stack"><thead><tr><th>日本の学校</th><th>NCAAでの扱い</th><th>確かさ</th></tr></thead><tbody>
+ ${[["大学（4年制）","海外の大学からの転校（4-4）。入学で5年の時計が始まる","p"],["短期大学","海外の2年制も4年制として扱われる（4-4）。米国の短大（JUCO）向けの規定は使えない","p"],["専門学校","明記なし。海外の高等教育機関に当たれば4-4扱い・時計が始まる可能性","u"],["高専（1〜3年）","高校の卒業と同じ扱い（3年修了の証明が卒業証明になる）","p"],["高専（4年目以降・専攻科）","明記なし","u"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${conf("",r[2])}</td></tr>`).join("")}</tbody></table></div>
+ <h2>日本の大学から移ると、何年残るか</h2>
+ <div class="clk calc"><div class="clk-in" data-pl="c">${gySel(1)}<div class="clk-ctl"><label class="rg"><span>誕生月 <b id="bmv">${CLK.bm}月</b></span><input type="range" id="bmr" min="1" max="12" step="1" value="${CLK.bm}" aria-label="誕生月"></label><label class="rg" id="clkn"><span>日本の大学で過ごす年数 <b id="cnv">${CLK.n}年</b></span><input type="range" id="cnr" min="1" max="4" step="1" value="${CLK.n}" aria-label="日本の大学で過ごす年数"></label></div><div data-gyr="clock"></div></div>
+ <p class="mut2">4月に日本の大学へ入学し、選んだ年数のあとの8月に米国の大学へ移る場合の計算です${conf("","d")}。5年は、アメリカの学校の年度（8月〜翌7月）で5つ分と明確化されました。ここではアメリカの学校の年度（8月〜翌7月）で数え、4月の入学をその年の7月に終わる年度の1年目としています。日本の年度（4月始まり）で数えられれば、1年多く残ります。この扱いはNCAAに確かめる必要があります${conf("","u")}。日本の大学に入学した人は、2026-27年度に限り旧ルールと有利なほうを選べます。</p></div>
+ <h2>移ってすぐ試合に出るための条件（D1）</h2>
+ <ol class="steps">${[["前の学校で「残っていれば出られた」状態","日本の大学の成績で、学業上出場できる状態だったことを示します。前の学校で学位の何％を終えたかは問われません。"],["移籍先で進級の基準（PTD）を満たす","2年目の前に24単位、直近2学期で18単位。3年目の開始時に学位の40％、4年目に60％、5年目に80％。GPAは卒業に必要な値の90・95・100％。"],["海外からの転校は「直前学期に6単位」が不要","日本の大学の学期を途中で辞めても、この要件では資格を失いません。"],["1月入学に注意","野球・バスケットボール・ソフトボールは、年度の途中（1月）に入学すると、その年度は出られません。"]].map((s,i)=>`<li style="--i:${i}"><b>${s[0]}</b><span>${s[1]}</span></li>`).join("")}</ol>
+ <p class="body">D2では、直前のフルタイム学期に学位の単位を9単位以上取っていることなどが条件です。D2の条文の最新の数値は確認できていません${conf("","u")}。</p>
+ <h2>法案が成立すると、転校の回数に決まりができる</h2>
+ <p class="body">大学に入ったあとで、別の大学に移るときの話です。D1では2024年4月から、学業などの条件を満たせば、前に転校したことがあっても、移った大学ですぐ試合に出られます。大統領の署名を待っている大学スポーツ法案（S.4668）が成立すると、いまのD1より厳しくなります。</p>
+ <p class="body">法案は、4年制大学から4年制大学への転校を、1回目は出場資格を失わずに認め、2回目は、転校した次の1年、試合に出られないと定めています（第112条。まだ成立していません）。ヘッドコーチの退任、競技の廃止、大学院への進学などは例外です。NCAAは、署名のあとの最初の転校を「1回目」に数え、D1・D2・D3とも、規則をこの定めに合わせる見込みだと説明しています。ESPNの報道では、これまでに転校した回数は数えません。ただし、この冬など2026-27年度の途中に転校する人は、ヘッドコーチの交代がきっかけでも、1回使ったと数えられます（2026年12月28日）${conf("","s","g_espn28")}。</p>
+ <p class="body">短大（JUCO）から4年制大学への編入は、この定めに書かれていません。日本の大学からの編入が1回に数えられるかも、書かれていません${conf("","u")}。</p>
+ <h2>単位は、どう移るか</h2>
+ <div class="xch" aria-hidden="true"><div><b>日本の1単位</b><span>45時間の学修（大学設置基準 第21条）</span></div><i>≒</i><div><b>米国の1 semester hour</b><span>週3時間（授業1＋授業外2）× 約15週＝45時間</span></div></div>
+ <ol class="stp" aria-label="単位が移るまでの流れ"><li><i>1</i><b>日本の成績</b><span>成績証明書と英訳。必要に応じてシラバス</span></li><li><i>2</i><b>評価機関が評価</b><span>NACES加盟の機関（WES、ECEなど）による科目ごとの評価</span></li><li><i>3</i><b>大学が単位を認める</b><span>どの単位を認めるかは、受け入れる大学が決める</span></li><li><i>4</i><b>扱いが決まる</b><span>何年目として扱われ、学位の何％が必要か</span></li></ol>
+ <div class="grid g2"><div class="card"><h3>どの単位を認めるかは、受け入れる大学が決める</h3><p class="mut2">NCAAの用語集にも「各大学が決める」とあります。多くの大学は、NACES加盟の評価機関（WES、ECEなど）による科目ごとの評価（course-by-course）、英訳、必要に応じてシラバスを求めます。</p></div>
+ <div class="card"><h3>1対1で換算されることが多いが、統一ルールはない</h3><p class="mut2">時間数の上では同じでも、国ごとに換算率を決めている大学もあります${conf("","u")}。<b>認められた単位の数が、そのまま「何年目として扱われ、学位の何％が必要か」に直結します</b>。出願前に、単位の見込みを大学に聞いてください。</p></div></div>
+ <div class="note">卒業してから大学院生として出場する道もあります（D1、出場期間が残っている場合）。ただし新しいルールでは、日本の大学に4年通うと、5年のうち4〜5年が過ぎ、米国で使えるのは多くて1年になる計算です${conf("","d")}。</div>
+ ${cite("enr")}${gcite("lsdbi","four","tr24","pcsa","espn28","age","age1","age2","setchi","cfr600","nic","japan")}${gNext()}`;
+
+/* ========== 06 ビザ・NIL・お金 ========== */
+VIEWS["g-visa"]=()=>`${gHead("06｜ビザ・NIL・お金","学生ビザで、<br>できること・できないこと","アメリカの大学スポーツは、2025年の和解で「大学が選手にお金を払える」時代に入りました。ただ、留学生はF-1という学生ビザで滞在します。できることには、ビザの制約があります。")}
+ <div class="vz">${[["一般的にできるとされていること（条件があります）","ok",["奨学金（授業料・寮・食事など）を受け取る","学内で働く（授業期間は週20時間まで）","学位の一部として認められた実習（CPT、大学の許可）","卒業後の実習（OPT、移民局の許可）"]],["要注意","wa",["米国内でのNIL（名前・肖像の商用利用）の活動","大学からの収益分配の受け取り（ビザ上の扱いは未解決）","SNSでの企業案件","米国外にいる間のNIL活動（可能な場合がある）"]]].map(([t,c,L])=>`<div class="vzc ${c}"><h3>${t}</h3><ul>${L.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}</div>
+ <h2>NILとF-1ビザ</h2>
+ <p class="body">NCAAは3つのディビジョンとも、選手が第三者からNILの報酬を受け取ることを認めています。しかし、<b>F-1ビザの学生がNILで収入を得てよいかについて、国土安全保障省（DHS）と学生交流プログラム（SEVP）は、2026年12月時点でも具体的な指針を出していません</b>${conf("","u","g_bcm")}。「米国内での活動は控える」よう案内している大学があります（例：TCUの留学生センター）。始める前に、必ず大学の留学生担当（DSO）に相談してください。</p>
+ <p class="body">くわしくは、<button class="lnk0" data-go="g-work">学生ビザで働ける形（学内就労・CPT・OPTなど）</button>と、<button class="lnk0" data-go="g-nil">留学生アスリートのNIL：事例と確認リスト</button>のページにまとめています。</p>
+ <h2>2026年に動いた、ビザの規則</h2>
+ <ol class="pipe vzp">${[["DHSが在留期間の固定化を決定","2026年7月17日（最長4年＋前後30日）","done"],["連邦地裁が全国で差し止め","9月14日（二次情報）","done"],["マサチューセッツ州の連邦地裁が規則を無効に","11月16日（二次情報）。いまも従来の「在学期間中」の扱い","done"],["SEVPがCPTの基準を厳しく","8月の通知","done"],["連邦地裁が通知を一時停止","11月17日（AAU v. DHS）","now"],["NILの指針","まだ出ていない",""]].map(s=>`<li class="${s[2]}"><b>${s[0]}</b><span>${s[1]}</span></li>`).join("")}</ol>
+ <h2>お金：2025年の和解で変わったこと</h2>
+ <div class="grid g3">${[["大学が選手に直接払える","House和解（2025年6月に裁判所が承認）。1年目の上限は1校あたり約2,050万ドル。","p","g_baker"],["奨学金の人数の上限がなくなった","和解に参加したD1校では、ロスターの上限の範囲で全員に奨学金を出せます（2025年7月から）。","p","g_roster"],["D3には運動部の奨学金がない","D3は、学業や経済状況にもとづく奨学金だけです。","p","g_saf"]].map(c=>`<div class="card"><h3>${c[0]} ${conf("",c[2],c[3])}</h3><p class="mut2">${c[1]}</p></div>`).join("")}</div>
+ <div class="note">このサイトは、個々の選手の奨学金の有無や金額を扱いません。費用は大学・奨学金・為替で大きく変わるため、志望校の「Cost of Attendance（年間の費用の目安）」と、オファーの書面で確認してください。</div>
+ <p class="body">奨学金・収益分配・NIL・費用の計算は、<button class="lnk0" data-go="m-aid">お金のページ</button>にくわしくまとめています。</p>
+ ${gcite("cfr214","sits","jl","tcu","cbsa","baker","roster","saf","np")}${gNext()}`;
+
+/* ---------- 操作 ---------- */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-gy]");if(b){setGY(b.dataset.gy);return}
+ const p=e.target.closest("[data-pl]");if(p&&p.tagName==="BUTTON"){CLK.plan=p.dataset.pl;p.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-checked",x===p));const n=$("#clkn");if(n)n.hidden=CLK.plan!=="c";document.querySelectorAll("[data-gyr=clock]").forEach(GYR.clock)}});
+document.addEventListener("input",e=>{const t=e.target;if(t.id==="gpr"){GPA.v=+t.value;$("#gpv").textContent=GPA.v.toFixed(1);document.querySelectorAll("[data-gyr=gpa]").forEach(GYR.gpa)}
+ if(t.id==="bmr"){CLK.bm=+t.value;$("#bmv").textContent=CLK.bm+"月";document.querySelectorAll("[data-gyr=clock]").forEach(GYR.clock)}
+ if(t.id==="cnr"){CLK.n=+t.value;$("#cnv").textContent=CLK.n+"年";document.querySelectorAll("[data-gyr=clock]").forEach(GYR.clock)}});
+function pageSetup(id){if(id==="g-transfer")CLK.plan="c";
+ document.querySelectorAll("[data-gyr]").forEach(el=>{const f=GYR[el.dataset.gyr];if(f){f(el);if(typeof phrases==="function")phrases(el)}});
+ if(id==="g-road"&&MOT()){const sts=document.querySelectorAll(".rd-st");const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.2});sts.forEach(s=>io.observe(s))}else document.querySelectorAll(".rd-st").forEach(s=>s.classList.add("in"));
+ if(typeof learnSetup==="function")learnSetup(id);if(typeof meSetup==="function")meSetup(id);if(typeof newsSetup==="function")newsSetup(id);if(typeof acRoute==="function")acRoute(id);if(typeof srSetup==="function")srSetup(id);if(typeof uxSetup==="function")uxSetup(id)}
+
+/* ===== 学生ビザ（F-1）で働ける形（g-work）と、留学生アスリートのNIL（g-nil） =====
+ 根拠：research/nil_visa/report.md（2026-12-06）。条文は eCFR・Cornell LII、政府は USCIS・Study in the States・ICE、裁判所の命令PDF、大学の国際学生オフィスの公開ページ。
+ 方針：個人の収入額は書かない。政府の指針がないことは「未確定」と書く。断定はしない */
+Object.assign(GSRC,{
+ cfr2142:["8 CFR 214.2(f)(9)〜(12)（F-1の就労。eCFR）","https://www.ecfr.gov/current/title-8/section-214.2"],
+ cfr2142o:["8 CFR 214.2（2026年9月1日版。無効になった規則より前の文言）","https://www.ecfr.gov/on/2026-09-01/title-8/section-214.2"],
+ cfr2141:["8 CFR 214.1(e)（許可のない就労は在留資格の違反）","https://www.ecfr.gov/current/title-8/section-214.1"],
+ cfr274:["8 CFR 274a.1（「就労」の定義）","https://www.ecfr.gov/current/title-8/section-274a.1"],
+ sitswork:["Study in the States（DHS）「Working in the United States」","https://studyinthestates.dhs.gov/students/work/working-in-the-united-states"],
+ sitstrain:["Study in the States（DHS）「Training Opportunities in the United States」","https://studyinthestates.dhs.gov/students/training-opportunities-in-the-united-states"],
+ uscisopt:["USCIS「Optional Practical Training (OPT) for F-1 Students」","https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students"],
+ uscisstem:["USCIS「Optional Practical Training Extension for STEM Students」","https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-extension-for-stem-students-stem-opt"],
+ ds:["連邦地裁 Presidents' Alliance v. DHS（2026年11月16日の判決。NAFSA掲載）","https://www.nafsa.org/sites/default/files/media/document/2026-11-16-District-Judge-Summary-Judgement.pdf"],
+ aau:["連邦地裁 AAU v. DHS（2026年11月17日の命令。AAU掲載）","https://www.aau.edu/uploads/files/general/District-Judge-Julia-E-Kobick-Memorandum-and-Order-on-Plaintiffs-Motion-for-a-Preliminary-Injuntion-11-17.pdf"],
+ fred:["Fredrikson（2026年12月1日、法律事務所の解説）","https://www.fredlaw.com/alert-federal-court-blocks-sevp-limits-on-curricular-practical-training"],
+ bcm:["SEVP Broadcast Message 2107-02（2021年7月19日）","https://www.ice.gov/doclib/sevis/pdf/bcm2107-02.pdf"],
+ ncaanil:["NCAA 暫定NIL方針 Q&A（2021年）","https://ncaaorg.s3.amazonaws.com/ncaa/NIL/NIL_QandA.pdf"],
+ ufl:["University of Florida 国際センター「NCAA - Frequently Asked Questions」","https://internationalcenter.ufl.edu/iss/maintaining-f-1-status/employment-or-training/ncaa---frequently-asked-questions/"],
+ ohio:["Ohio University ISSS「F-1 Employment：Athletes」","https://www.ohio.edu/international-student-scholar-services/current-students/f1-employment/athletes"],
+ oregon:["University of Oregon ISSS（NIL）","https://isss.uoregon.edu/node/371"],
+ ksu:["Kennesaw State「NIL for F-1 Student-Athletes」","https://campus.kennesaw.edu/current-students/academics/global-education/international-student-scholar-services/f-1/nil-for-f1-student-athletes.php"],
+ parker:["Parker Poe（2026年9月2日、法律事務所の解説）","https://www.parkerpoe.com/news/2026/09/how-colleges-and-universities-can-navigate-the-compliance"],
+ munck:["Munck Wilson（2026年1月29日、法律事務所の解説）","https://www.munckwilson.com/news-insights/international-student-athletes-in-the-post-house-nil-era/"],
+ fisher:["Fisher Phillips（2026年4月20日、法律事務所の解説）","https://www.fisherphillips.com/en/insights/insights/international-student-athletes-nil-deals"],
+ score:["Congress.gov「H.R.4312 SCORE Act」","https://www.congress.gov/bill/119th-congress/house-bill/4312"],
+ trahan:["下院規則委員会：Trahan議員の修正案（2026年5月13日）","https://amendments-rules.house.gov/amendments/TRAHAN_052_xml260513122953407.pdf"],
+ s3054:["Congress.gov「S.3054（第118議会）」","https://www.congress.gov/bill/118th-congress/senate-bill/3054"],
+ tshi:["Yahoo Finance／AfroTech（2022年8月13日、報道）","https://finance.yahoo.com/news/kentuckys-oscar-tshiebwe-couldnt-nil-193839904.html"],
+ csc:["College Sports Commission「FAQ」（NIL Go への報告）","https://www.collegesportscommission.org/resources/faq/"],
+ w8:["IRS「About Form W-8 BEN」","https://www.irs.gov/forms-pubs/about-form-w-8-ben"],
+ f8233:["IRS「About Form 8233」","https://www.irs.gov/forms-pubs/about-form-8233"],
+ f1042:["IRS「About Form 1042-S」","https://www.irs.gov/forms-pubs/about-form-1042-s"],
+ treaty:["日米租税条約（財務省・英文の統合版）","https://www.mof.go.jp/tax_policy/summary/international/tax_convention/USA_ST_en.pdf"]});
+Object.assign(STORY_SRC,Object.fromEntries(Object.entries(GSRC).map(([k,v])=>["g_"+k,v])));
+
+const wkCheck="2026年12月6日";
+const wkWarn=`<div class="note wk-warn"><b>先に知っておくこと</b>：アメリカの移民の規則は、裁判や改正で変わります。この内容は${wkCheck}に条文・政府・裁判所の資料で確かめたものです。実際に働く・契約する前に、<b>必ず大学の国際学生オフィス（DSO：留学生の在留資格を担当する職員）</b>に、いまの扱いを確認してください。このページは法律の助言ではありません。</div>`;
+
+/* ---------- 学生ビザで働ける形 ---------- */
+VIEWS["g-work"]=()=>{const W=[
+ ["学内で働く","on-campus employment","いつでも（入学の30日前から）","大学の許可は不要（大学の規則に従う）",
+  ["大学の中の仕事：大学そのもの、または大学の中で学生向けのサービスをする会社（書店・食堂など）。","大学と教育的なつながりがある学外の場所（大学の授業や、大学院の受託研究に関係する場所）。そのときも、仕事が学業の一部であることが条件です。","授業期間は<b>週20時間まで</b>。長期休暇中は、フルタイムで働けます。"],
+  ["大学の中で働いても、学生に直接サービスしない会社（例：校舎を建てる建設会社）の仕事は、学内就労になりません。","米国の住民の仕事を奪うものでないこと。","卒業（修了）したあとは、OPTなどがないと働けません。"],"p"],
+ ["CPT（カリキュラムの一部としての実習）","Curricular Practical Training","1学年（フルタイム）を終えてから。すぐに実習が必要な大学院課程は例外","大学のDSOが承認し、I-20に書き込む",
+  ["学位のカリキュラムの一部として決まっている実習（インターンシップ・コープ教育など）。","DSOがSEVIS（留学生の記録のシステム）に、勤め先・場所・期間・フルタイムかパートタイムかを登録します。移民局（USCIS）への申請はいりません。"],
+  ["<b>DSOの承認が書かれたI-20を受け取る前に、働き始めてはいけません。</b>","フルタイムのCPTを<b>通算1年以上</b><span class='nw'>使うと、</span>卒業後のOPTが使えなくなります（パートタイムは数えません）。"],"p"],
+ ["OPT（専攻に関係する実習）","Optional Practical Training","在学中にも、卒業後にも使える","DSOの推薦のあと、移民局（USCIS）にForm I-765を出し、就労許可証（EAD）を受け取る",
+  ["専攻に直接関係する仕事。合計<b>12か月</b>（学位が上がるごとに、新たに12か月）。","在学中のOPTは、授業期間は週20時間まで、休暇中はフルタイム。使った分は卒業後のOPTから差し引かれます。","卒業後のOPTの申請は、<b>修了の90日前から、修了後60日以内</b>。"],
+  ["<b>就労許可証（EAD）に書かれた開始日より前に、働いてはいけません。</b>","卒業後のOPTで、仕事をしていない期間は<b>通算90日まで</b>。"],"p"],
+ ["STEM OPT（理系の延長）","STEM OPT extension","卒業後のOPT中に申請","DSOの推薦のあと、USCISにForm I-765",
+  ["STEMに指定された分野の学位なら、OPTを<b>24か月</b>延長できます。","勤め先が E-Verify（雇用資格の確認システム）に登録していること。勤め先と研修計画書（Form I-983）を作ります。週20時間以上。"],
+  ["仕事をしていない期間は、OPT全体で<b>通算150日まで</b>。"],"p"],
+ ["経済的な困窮による学外の仕事","economic hardship","1学年を終えてから。成績が良好なこと","DSOの推薦のあと、USCISにForm I-765",
+  ["本人のせいではない、予期しない事情があるとき。条文の例：奨学金や学内の仕事を失った、<b>為替の大きな変動</b>、授業料や生活費の大きな値上がり、仕送りの事情の急変、医療費など。","授業期間は週20時間まで、休暇中はフルタイム。"],
+  ["<b>申請中は働けません。</b>許可が出てからです。"],"p"],
+ ["国際機関でのインターン","international organization","国際機関から仕事を得たとき","国際機関の証明書と、DSOが記入したI-20をそえて、USCISにForm I-765",
+  ["国際機関免除特権法で認められた国際機関（国連など）での仕事。"],[],"p"]];
+ return`${gHead("06｜ビザ・NIL・お金","学生ビザで、<br>働ける形は6つだけ","留学生はF-1という学生ビザで滞在します。F-1で働けるのは、条文で決まった形だけです。どれも、働く前に大学（DSO）や移民局の手続きが必要です。")}
+ ${wkWarn}
+ <h2>まず、大前提</h2>
+ <p class="body">F-1の学生が、許可なく働くと、<b class="nw">在留資格の違反</b>になります${conf("","p","g_cfr2141")}。大学のDSOは、許可のない就労を知るとSEVISの記録を終了させます。そうなると、在留資格を失い、出国が必要になることがあります。将来のビザにも影響することがあります${conf("","p","g_sitswork")}。ここでいう「働く（就労）」は、条文では「<b>米国内で</b>、雇い主のために行う役務や労働」と決められています${conf("","p","g_cfr274")}。</p>
+ <h2>6つの形を、ならべて比べる</h2>
+ ${uxCmp(["","いつから","手続き","時間の上限","期間・注意"],[
+  ["1 学内で働く","いつでも。入学の30日前から","大学の許可は不要","授業期間は<b>週20時間まで</b>。休暇中はフルタイム","卒業（修了）後は、OPTなどがないと働けない"],
+  ["2 CPT","1学年（フルタイム）を終えてから","DSOが承認し、I-20に書き込む。USCISへの申請はいらない","—","フルタイムを<b>通算1年以上</b><span class='nw'>使うと、</span>卒業後のOPTが使えない"],
+  ["3 OPT","在学中にも、卒業後にも","DSOの推薦のあと、USCISにForm I-765。就労許可証（EAD）","在学中は授業期間は週20時間まで、休暇中はフルタイム","合計<b>12か月</b>。仕事のない期間は通算90日まで。卒業後の申請は修了の90日前〜修了後60日以内"],
+  ["4 STEM OPT","卒業後のOPT中に申請","DSOの推薦のあと、USCISにForm I-765。研修計画書（I-983）。勤め先がE-Verifyに登録","週20時間以上","<b>24か月</b>の延長。仕事のない期間はOPT全体で通算150日まで"],
+  ["5 経済的な困窮","1学年を終えてから。成績が良好なこと","DSOの推薦のあと、USCISにForm I-765","授業期間は週20時間まで、休暇中はフルタイム","<b>申請中は働けない</b>。許可が出てから"],
+  ["6 国際機関","国際機関から仕事を得たとき","国際機関の証明書と、DSOが記入したI-20をそえてForm I-765","—","国連など、国際機関免除特権法で<span class='nw'>認められた機関</span>"]],
+  {cap:"F-1で働ける6つの形",cls:"cmp-wide",note:"「—」は、条文で決まった上限がない、またはこの表では扱っていない項目です。くわしい条件は、下のカードで確かめてください。"})}
+ <h2>1つずつの、くわしい条件</h2>
+ <div class="wk-list">${W.map(([t,en,when,how,ok,ng,c],i)=>`<section class="wk-c"><h3><i aria-hidden="true">${i+1}</i>${t}<small class="nokp">${en}</small></h3>
+  <dl class="wk-dl"><div><dt>いつから</dt><dd>${when}</dd></div><div><dt>手続き</dt><dd>${how}</dd></div></dl>
+  <ul class="wk-ok">${ok.map(x=>`<li>${x}</li>`).join("")}</ul>${ng.length?`<ul class="wk-ng">${ng.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</section>`).join("")}</div>
+ <h2>NCAAの選手にとっての意味</h2>
+ <p class="body">学内の仕事は、時間の上限さえ守れば選手でもできます（練習との両立は、チームの規則の問題です）。一方、<b>SNSの企業案件、サイン会、キャンプ、<span class="nw">広告への出演</span></b>は、大学が雇い主の学内就労にも、専攻に関係するCPT・OPTにも、ふつうは当てはまりません。フロリダ大学の国際センターも「NILの活動が、CPT・OPTの許可の対象になることはまれ」と書いています${conf("","p","g_ufl")}。くわしくは<button class="lnk0" data-go="g-nil">留学生アスリートのNIL</button>のページへ。</p>
+ <h2>2026年に動いたこと（裁判所が止めています）</h2>
+ <ol class="pipe vzp">${[["在留期間を「最長4年」に固定する規則","2026年7月17日に公布。修了後の猶予やOPTの申請期限（修了後60日→30日）も短くする内容","done"],["連邦地裁が、規則を無効に","11月16日（Presidents' Alliance v. DHS）。いまは従来の「在学期間中」の扱いと、従来の期限（修了後60日以内）が続いています","done"],["CPTを狭めるSEVPの通知（8月12日・24日）","単位にならない研修などを、CPTから外す内容","done"],["連邦地裁が、通知を一時停止","11月17日（AAU v. DHS）。裁判が続くあいだは適用されません","now"]].map(s=>`<li class="${s[2]}"><b>${s[0]}</b><span>${s[1]}</span></li>`).join("")}</ol>
+ <div class="note">政府が控訴する可能性があり、扱いがまた変わることがあります。なお、連邦規則の電子版（eCFR）の「現在の条文」には、${wkCheck}時点でも、無効になった規則の文言（申請期限「30日」）が残っています。数字は、大学のDSOに確認してください${conf("","p","g_cfr2142")}。</div>
+ ${gcite("cfr2142","cfr2142o","cfr2141","cfr274","sitswork","sitstrain","uscisopt","uscisstem","ufl","ds","aau","fred")}${gNext()}`};
+
+/* ---------- 留学生アスリートのNIL ---------- */
+VIEWS["g-nil"]=()=>`${gHead("06｜ビザ・NIL・お金","留学生アスリートのNIL：<br>事例と、確認すること","NIL（名前・肖像・プロフィールを使った収入）は、NCAAの規則では留学生も認められています。でも、移民法で「してよい」かは別の問題です。2026年12月時点で、政府の指針はありません。")}
+ ${wkWarn}
+ <h2>いまの状況：3つの「ない」</h2>
+ <div class="grid g3">${[["政府の指針がない","SEVP（留学生の制度の担当）は2021年7月に「検討を続ける」と通知しました。それ以降、NILについての指針は出ていません。","p","g_bcm"],["認める法律がない","留学生のNILを認める修正案（2026年5月、Trahan議員など）や過去の法案（S.3054）はありますが、成立していません。SCORE Act（H.R.4312）の本文にも、留学生の条項はありません。","p","g_trahan"],["大学からの支払いの扱いが決まっていない","2025年の和解で始まった、大学から選手への直接の支払い（収益分配）を、F-1の学生が受け取ってよいかは未確定です。","u"]].map(c=>`<div class="card"><h3>${c[0]} ${conf("",c[2],c[3])}</h3><p class="mut2">${c[1]}</p></div>`).join("")}</div>
+ <h2>どこまでなら、という考え方</h2>
+ <p class="body">政府の公式な線引きはありません。大学や法律事務所の解説では、次のように整理されることが多いです${conf("","s","g_parker")}。<b>同じ活動でも、大学によって判断がちがいます。</b></p>
+ <p class="body">米国外での活動や、名前・肖像の使用料のような収入をどう扱うかは、大学や法律事務所の解説によって考え方が分かれています。このサイトでは、どの活動なら安全かという線引きは示しません。</p>
+ <p class="body">大学による考え方は、はっきり分かれています（いずれも各大学の公開ページ）。</p>
+ ${uxCmp(["大学","米国の外（母国など）での有償のNIL","米国内での有償のNIL"],[
+  [`フロリダ大学${conf("","p","g_ufl")}`,`<span class="tg tg-y">場合により可</span>母国にいる間は、米国の会社から役務の報酬を受け取れる場合がある`,`—`],
+  [`オハイオ大学${conf("","p","g_ohio")}`,`<span class="tg tg-y">場合により可</span>母国でなら可能な場合がある`,`—`],
+  [`TCU${conf("","p","g_tcu")}`,`<span class="tg tg-y">場合により可</span>国外なら可能な場合がある`,`—`],
+  [`オレゴン大学${conf("","p","g_oregon")}`,`<span class="tg tg-n">助言・許可しない</span>政府の明確化がない限り、助言も許可もしない`,`<span class="tg tg-n">助言・許可しない</span>同じく、助言も許可もしない`],
+  [`ケネソー州立大学${conf("","p","g_ksu")}`,`<span class="tg tg-q">助言できない</span>政府の指針がないので助言できない。移民弁護士に相談を`,`<span class="tg tg-q">助言できない</span>同じ`]],
+  {cap:"大学による考え方のちがい",note:"「—」は、その大学のページに書かれていない項目です。自分の大学の国際学生オフィス（DSO）の考えを、必ず確かめてください。"})}
+ <p class="body">また、使用料（ロイヤリティ）の形でも、<b>成績や出場に連動したボーナス</b>があると、役務の対価とみなされる危険が高まる、という指摘があります${conf("","s","g_munck")}。「受け身の収入と呼んでも、何の対価かは変わらない」という移民弁護士の反対意見もあります${conf("","s")}。</p>
+ <h2>NILの活動の前に、大学に確認すること</h2>
+ <p class="body">「これを守れば大丈夫」という保証ではありません。契約や活動の前に、<b>最低限、確認しておくこと</b>です。</p>
+ <ol class="wk-ck" data-chk="nil">${[
+  ["大学の国際学生オフィス（DSO）に、事前に相談する","答えは、メールなどの書面で残します。「助言できない」とする大学もあります。"],
+  ["体育局のコンプライアンス担当に報告・確認する","米国外の活動もふくめて、すべて報告を求める大学があります。D1では、合計600ドル以上の学外のNILは「NIL Go」への報告が必要です。"],
+  ["契約の前に、移民法の専門家（弁護士）に見てもらう","何が許されるかを最終的に判断できるのは弁護士だけ、と書いている大学もあります。"],
+  ["税のことは、税の専門家に確認する","米国と日本の両方で、申告が必要になることがあります。大学の留学生担当と、税理士などの専門家に確認してください。"],
+  ["CPT・OPTを使うなら、許可の日より前に働かない","CPTはDSOの承認が書かれたI-20、OPTは就労許可証（EAD）の開始日から。"],
+ ].map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join("")}</ol>
+ <div class="note">許可のない就労は、SEVISの記録の終了や出国につながり、将来のビザ（就労ビザなど）にも影響することがあります${conf("","p","g_sitswork")}。NCAAの規則で「できる」ことと、移民法で「してよい」ことは別です。NCAAのNIL方針のQ&Aも、留学生は在留資格と税について大学のDSOに相談するよう書いています${conf("","p","g_ncaanil")}。</div>
+ <p class="body">F-1で働ける形（学内就労・CPT・OPTなど）は<button class="lnk0" data-go="g-work">学生ビザで働ける形</button>に、お金の全体は<button class="lnk0" data-go="m-aid">お金のページ</button>にまとめています。</p>
+ ${gcite("bcm","ncaanil","cfr274","cfr2141","ufl","ohio","oregon","ksu","parker","munck","fisher","csc","score","trahan","s3054")}${gNext()}`;
+
+/* ===== 科目ごとの評定 → NCAAのコアGPA（D1・D2）
+ 根拠（2026-12-05に原文で確認）：
+  - NCAA「Japan」国別ページ（2026年9月版）：評定 5=A(4)・4=B(3)・3=C(2)・2=D(1)・1=F(0)。「古典」は英語・母語の科目。科目名の「基礎（Basic）」は無視して判断。
+  - Guide to International Academic Standards 2026-27：成績は「9年目（日本の中3）以降」。
+  - Policy for Awarding Credit for International Academic Certification：国別の単位の決まりがない国（日本）は標準の数え方＝1年間の1科目につき、英語・母語・数学は1.0単位、理科・社会・追加の科目は0.5単位。
+  - Policy for Academic Certification Course Title Usage（2026年3月版）：英語が母語でない国では、英語の授業は「英語・母語」の欄で使える。体育・保健・芸術・家庭（Food）・情報（Computer/Informatics）は使えない。
+ 必要単位：D1 英語・母語4／数学3／理科2／英数理の追加1／社会2／そのほか4、GPA2.3。D2 3／2／2／3／2／4、GPA2.2。
+ どの科目を使うかは Eligibility Center が決める（よい成績と単位の組み合わせ）。ここでは同じ考え方で、各区分によい評定から当てはめた目安を出す。 ===== */
+const GC_KEY="beyond_grades";
+const GC_AREA={E:["英語・国語",1,"English"],M:["数学",1,"Mathematics"],S:["理科",.5,"Natural/Physical Science"],SS:["社会（地理歴史・公民）",.5,"Social Science"],A:["英語以外の外国語",.5,"Additional（Foreign Language）"]};
+const GC_YEARS=[["c3","中3"],["h1","高1"],["h2","高2"],["h3","高3"]];
+/* 学年ごとの、よくある科目。科目名は学習指導要領の表記（中学校：平成29年告示、高等学校：平成30年告示・2022年度から実施）。学校によって違うので、追加・削除できる
+ 根拠：文部科学省「高等学校学習指導要領（平成30年告示）」第1章総則（各教科・科目）、「各学科に共通する教科・科目等及び標準単位数」、「中学校学習指導要領（平成29年告示）」（2026-12-05に原文で確認） */
+const GC_PRESET={
+ c3:[["国語","E"],["社会","SS"],["数学","M"],["理科","S"],["外国語（英語）","E"]],
+ h1:[["現代の国語","E"],["言語文化","E"],["数学Ⅰ","M"],["数学Ａ","M"],["英語コミュニケーションⅠ","E"],["論理・表現Ⅰ","E"],["物理基礎","S"],["化学基礎","S"],["生物基礎","S"],["地理総合","SS"],["歴史総合","SS"],["公共","SS"]],
+ h2:[["論理国語","E"],["文学国語","E"],["古典探究","E"],["数学Ⅱ","M"],["数学Ｂ","M"],["英語コミュニケーションⅡ","E"],["論理・表現Ⅱ","E"],["物理","S"],["化学","S"],["生物","S"],["日本史探究","SS"],["世界史探究","SS"],["地理探究","SS"],["倫理","SS"],["政治・経済","SS"]],
+ h3:[["論理国語","E"],["文学国語","E"],["古典探究","E"],["数学Ⅲ","M"],["数学Ｃ","M"],["英語コミュニケーションⅢ","E"],["論理・表現Ⅲ","E"],["物理","S"],["化学","S"],["生物","S"],["日本史探究","SS"],["世界史探究","SS"],["地理探究","SS"],["倫理","SS"],["政治・経済","SS"]]};
+const GC_MORE=[["国語表現","E"],["国語（学校設定科目）","E"],["英語（学校設定科目）","E"],["数学（学校設定科目）","M"],["科学と人間生活","S"],["地学基礎","S"],["地学","S"],["理科（学校設定科目）","S"],["地理歴史・公民（学校設定科目）","SS"],["中国語（その他の外国語）","A"],["韓国語（その他の外国語）","A"],["フランス語（その他の外国語）","A"],["ドイツ語（その他の外国語）","A"],["スペイン語（その他の外国語）","A"]];
+/* 以前の表記で保存された科目名を、学習指導要領の表記に直す */
+const GC_REN={"英語":"外国語（英語）","数学A":"数学Ａ","数学B":"数学Ｂ","数学C":"数学Ｃ","古典（学校独自の科目名）":"国語（学校設定科目）","英語（学校独自の科目名）":"英語（学校設定科目）","数学（学校独自の科目名）":"数学（学校設定科目）","理科（学校独自の科目名）":"理科（学校設定科目）","地理・歴史・公民（学校独自の科目名）":"地理歴史・公民（学校設定科目）","中国語":"中国語（その他の外国語）","韓国語":"韓国語（その他の外国語）","フランス語":"フランス語（その他の外国語）","ドイツ語":"ドイツ語（その他の外国語）","スペイン語":"スペイン語（その他の外国語）"};
+const GC_REQ={I:{gpa:2.3,E:4,M:3,S:2,X:1,SS:2,A:4},II:{gpa:2.2,E:3,M:2,S:2,X:3,SS:2,A:4}};
+const GC=(()=>{let d=null;try{d=JSON.parse(localStorage.getItem(GC_KEY)||"null")}catch(e){}
+ if(!d||!d.y){d={y:{}};GC_YEARS.forEach(([k])=>{d.y[k]=GC_PRESET[k].map(([t,a])=>({t,a,g:0}))})}
+ Object.values(d.y).forEach(L=>(L||[]).forEach(r=>{if(GC_REN[r.t])r.t=GC_REN[r.t]}));d.tab=d.tab||"c3";return d})();
+const gcSave=()=>{try{localStorage.setItem(GC_KEY,JSON.stringify(GC))}catch(e){}};
+const gcRows=()=>GC_YEARS.flatMap(([y])=>(GC.y[y]||[]).filter(r=>r.g>=1).map(r=>({...r,y,cr:GC_AREA[r.a][1],qp:r.g-1})));
+const gcN=()=>gcRows().length;
+/* NCAAの考え方の目安：各区分を、よい評定から必要単位まで埋め、残りから追加・そのほかを埋める */
+function gcPick(dv){const R=GC_REQ[dv],pool=gcRows().sort((a,b)=>b.g-a.g||b.cr-a.cr),used=new Set(),got={E:0,M:0,S:0,SS:0,X:0,A:0},pick=[];
+ const take=(slot,ok,need)=>{for(const r of pool){if(got[slot]>=need-1e-9)break;if(used.has(r)||!ok(r))continue;used.add(r);got[slot]+=r.cr;pick.push(r)}};
+ ["E","M","S","SS"].forEach(a=>take(a,r=>r.a===a,R[a]));take("X",r=>["E","M","S"].includes(r.a),R.X);take("A",()=>true,R.A);
+ const cr=pick.reduce((s,r)=>s+r.cr,0),gpa=cr?pick.reduce((s,r)=>s+r.qp*r.cr,0)/cr:null;
+ const lack=["E","M","S","X","SS","A"].map(k=>[k,Math.max(0,R[k]-got[k])]).filter(x=>x[1]>1e-9);
+ return{gpa,cr,got,lack,ok:gpa!=null&&gpa>=R.gpa-1e-9}}
+function gcAll(){const r=gcRows(),cr=r.reduce((s,x)=>s+x.cr,0);return cr?{gpa:r.reduce((s,x)=>s+x.qp*x.cr,0)/cr,cr,avg:r.reduce((s,x)=>s+x.g*x.cr,0)/cr}:null}
+const GC_SL={E:"英語・国語",M:"数学",S:"理科",X:"英数理の追加",SS:"社会",A:"そのほか"};
+const gf1=x=>(Math.round(x*10)/10).toString(),gf2=x=>x.toFixed(2);
+
+/* 1行（科目と、評定のボタン） */
+const gcRow=(y,i,r)=>`<li class="gc-r${r.g?" on":""}"><span class="gc-t">${r.t}<small>NCAAの区分：${GC_AREA[r.a][2]}・${GC_AREA[r.a][1]}単位</small></span><span class="gc-gs" role="radiogroup" aria-label="${r.t}の評定">${[1,2,3,4,5].map(g=>`<button type="button" role="radio" aria-checked="${r.g===g}" data-gcg="${y}|${i}|${g}">${g}</button>`).join("")}</span><button type="button" class="gc-x" data-gcx="${y}|${i}" aria-label="${r.t}を消す">×</button></li>`;
+function gcYear(y){const L=GC.y[y]||[];return `<ul class="gc-l">${L.map((r,i)=>gcRow(y,i,r)).join("")}</ul>
+ <div class="gc-add"><label class="sel"><select data-gcadd="${y}" aria-label="科目を追加"><option value="">＋ 科目を追加</option>${[...GC_PRESET[y==="c3"?"c3":"h2"],...(y==="c3"?[]:GC_PRESET.h1),...GC_MORE].filter((x,i,a)=>a.findIndex(z=>z[0]===x[0])===i&&!L.some(r=>r.t===x[0])).map(([t,a])=>`<option value="${t}|${a}">${t}（${GC_AREA[a][0]}）</option>`).join("")}</select></label>
+ <button type="button" class="gc-clr" data-gcclr="${y}">この学年の評定を消す</button></div>`}
+/* 会員の仕組みとつないだとき：GPA と届いているかだけをここで見せ、詳しい結果は会員の画面へ（出場期間 yrRender と同じ。2026-12-30 菊地さんの決定） */
+const gcApp=()=>APP_ON()?`<div class="app-in"><h3>詳しい結果は、無料の会員登録をすると見られます</h3><ul><li>区分ごとの、足りない単位</li><li>教科ごとの内訳</li><li>基準に届くための、残りの評定の目安</li></ul>
+ <p><a class="ab-btn" href="${SITE_CFG.app}signup?from=gpa">登録して詳しい結果を見る</a></p><p class="mut2">登録できるのは高校1年生からです。ここで入れた評定は送られないので、登録したあとの画面でもう一度入れてください。もう登録した人は<a href="${SITE_CFG.app}login?next=/me/gpa">ログイン</a>へ。</p></div>`:"";
+function gcResult(){const a=gcAll();if(!a)return `<div class="gc-res empty"><p>評定を1つ入れると、ここにNCAAのコアGPAが出ます。</p></div>`;
+ const P=[["I","D1"],["II","D2"]].map(([k,l])=>{const p=gcPick(k),R=GC_REQ[k];const tot=["E","M","S","X","SS","A"].reduce((s,k)=>s+R[k],0);return `<div class="gc-dv ${p.ok&&!p.lack.length?"ok":"ng"}"><div class="gc-dh"><b>${l}</b><span>GPA ${R.gpa}以上<br>（評定平均 ${gf1(R.gpa+1)}以上）</span><em>${p.gpa==null?"—":gf2(p.gpa)}</em><i>${p.ok?(p.lack.length?`GPAは基準以上。ただし単位は ${gf1(p.cr)}/${tot}`:"基準をこえています"):`あと${gf2(Math.max(0,R.gpa-p.gpa))}`}</i></div>
+  ${APP_ON()?p.ok&&p.lack.length?"":`<p class="gc-lk${p.lack.length?"":" ok"}">${p.lack.length?`単位は、${tot}のうち${gf1(tot-p.lack.reduce((s,x)=>s+x[1],0))}まで入っています。`:"16単位がそろいました。"}</p>`:`<ol class="gc-bars">${["E","M","S","X","SS","A"].map(s=>{const need=R[s],have=Math.min(need,p.got[s]);return `<li><span>${GC_SL[s]}</span><i style="--w:${(have/need*100).toFixed(0)}%"></i><b>${gf1(have)}<small>/${need}</small></b></li>`}).join("")}</ol>
+  ${p.lack.length?`<p class="gc-lk">まだ足りない単位：${p.lack.map(([s,n])=>`${GC_SL[s]} ${gf1(n)}`).join("、")}。高3の卒業までにそろえる必要があります。</p>`:`<p class="gc-lk ok">16単位がそろいました。</p>`}`}</div>`}).join("");
+ const pk=gcPick("I"),g=pk.gpa==null?a.gpa:pk.gpa;
+ return `<div class="gc-res"><div class="gc-big"><span>D1・D2の判定に使うコアGPA（目安）</span><b class="v">${gf2(g)}</b><small>コア科目の評定の平均にすると ${gf2(g+1)}（調査書の評定平均値とは別）。よい評定の科目から、必要な16単位を選んで計算しています（NCAAの数え方）。</small><small class="gc-ref">参考：入力したすべてのコア科目の平均は ${gf2(a.gpa)}（評定平均 ${gf2(a.avg)}、${gf1(a.cr)}単位ぶん）。判定には使いません。</small></div>${P}</div>${gcApp()}`}
+function gcView(id){return `<div class="gc" id="${id}">
+ <details class="gc-how"${gcN()?"":" open"}><summary>どの数字を入れればいい？</summary>
+  <ol><li><b>通知表（または調査書）の「評定」</b>を入れます。5段階の数字です。観点別の「A・B・C」ではありません。</li>
+  <li>各学年の<b>学年末の評定</b>を入れます。3学期制なら3学期（学年末）、2学期制なら後期の欄です。<b class="nw nokp">いまの学年は、いちばん新しい学期の評定</b>を仮に入れてください。</li>
+  <li><b>中3は5教科</b>（国語・社会・数学・理科・外国語（英語））だけ。<b>高校は科目ごと</b>（国語なら「現代の国語」「言語文化」など）に入れます。時間割にない科目は × で消し、ない科目は「＋ 科目を追加」から足します。</li>
+  <li>保健体育・芸術・家庭・情報・総合的な探究の時間は、<b>NCAAのコア科目に数えない</b>ので入れません。</li><li>科目名は、学習指導要領の表記にそろえています。学校が独自に置いている科目（学校設定科目）は「＋ 科目を追加」の「学校設定科目」から足します。</li></ol>
+  <p class="gc-src">NCAAは日本の単位数を使わず、1年間の1科目を、国語・英語・数学は1単位、理科・社会・英語以外の外国語は0.5単位として数えます。日本では英語も「英語・国語」の区分に入ります。どの科目を使うかはNCAA（Eligibility Center）が決めるので、ここの数字は目安です。<a href="https://s3.amazonaws.com/fs.ncaa.org/Docs/eligibility_center/International_Information/Guide/Countries/Japan.pdf" target="_blank" rel="noopener">NCAA「Japan」</a>・<a href="https://s3.amazonaws.com/fs.ncaa.org/Docs/eligibility_center/ECMIP/Academic_Certification_International/Intl_AwardCreditPolicy.pdf" target="_blank" rel="noopener"><span class="nw">単位の数え方</span></a>・<a href="https://s3.amazonaws.com/fs.ncaa.org/Docs/eligibility_center/ECMIP/Academic_Certification_International/Intl_CourseTitleUsage.pdf" target="_blank" rel="noopener">使える科目名</a></p></details>
+ <details class="gc-how gc-map"><summary><span>学習指導要領の教科と、NCAAのコア科目の対応</span></summary>
+  <div class="tw"><table class="gc-mt gc-mt4"><thead><tr><th>学習指導要領の教科（中学／高校）</th><th>おもな科目</th><th>NCAAのコア科目の区分</th><th>1年間の1科目の単位</th></tr></thead><tbody>
+  <tr><td data-l="学習指導要領の教科（中学／高校）">国語／国語</td><td data-l="おもな科目">現代の国語・言語文化・論理国語・文学国語・国語表現・古典探究</td><td data-l="NCAAのコア科目の区分">English（英語・母語）</td><td data-l="1年間の1科目の単位">1</td></tr>
+  <tr><td data-l="学習指導要領の教科（中学／高校）">外国語（英語）／外国語</td><td data-l="おもな科目">英語コミュニケーションⅠ〜Ⅲ・論理・表現Ⅰ〜Ⅲ</td><td data-l="NCAAのコア科目の区分">English（英語・母語）</td><td data-l="1年間の1科目の単位">1</td></tr>
+  <tr><td data-l="学習指導要領の教科（中学／高校）">数学／数学</td><td data-l="おもな科目">数学Ⅰ〜Ⅲ・数学Ａ〜Ｃ</td><td data-l="NCAAのコア科目の区分">Mathematics（数学）</td><td data-l="1年間の1科目の単位">1</td></tr>
+  <tr><td data-l="学習指導要領の教科（中学／高校）">理科／理科</td><td data-l="おもな科目">科学と人間生活・物理基礎・物理・化学基礎・化学・生物基礎・生物・地学基礎・地学</td><td data-l="NCAAのコア科目の区分">Natural/Physical Science（理科）</td><td data-l="1年間の1科目の単位">0.5</td></tr>
+  <tr><td data-l="学習指導要領の教科（中学／高校）">社会／地理歴史・公民</td><td data-l="おもな科目">地理総合・地理探究・歴史総合・日本史探究・世界史探究・公共・倫理・政治・経済</td><td data-l="NCAAのコア科目の区分">Social Science（社会）</td><td data-l="1年間の1科目の単位">0.5</td></tr>
+  <tr><td data-l="学習指導要領の教科（中学／高校）">—／外国語</td><td data-l="おもな科目">英語以外の外国語（その他の外国語に関する科目）</td><td data-l="NCAAのコア科目の区分">Additional Core<span class="nw">（そのほかのコア科目）</span></td><td data-l="1年間の1科目の単位">0.5</td></tr>
+  <tr><td data-l="学習指導要領の教科（中学／高校）">保健体育・芸術・家庭・情報など</td><td data-l="おもな科目">体育・保健・音楽Ⅰ・家庭基礎・情報Ⅰ・総合的な探究の時間など</td><td data-l="NCAAのコア科目の区分">コア科目に数えない</td><td data-l="1年間の1科目の単位">—</td></tr>
+  </tbody></table></div>
+  <p class="gc-src">NCAAの区分は、D1・D2とも「English」「Mathematics」「Natural/Physical Science」「Social Science」と、英数理の追加（Additional English, Math or Natural/Physical Science）、そのほか（Additional Core：外国語・哲学など）です。英語が母語でない国では、英語の授業も「English（英語・母語）」に入ります。科目名は<a href="https://www.mext.go.jp/a_menu/shotou/new-cs/1384661.htm" target="_blank" rel="noopener">文部科学省「学習指導要領」</a>（中学校：平成29年告示、高等学校：平成30年告示）の表記です。</p></details>
+ <details class="gc-how gc-cv"><summary><span>日本の評定を、NCAAの基準に直すしくみ</span></summary>
+  <p>入力するのは、通知表の<b>評定（1〜5）そのまま</b>です。直す計算は、このページが自動で行います。</p>
+  <div class="tw"><table class="gc-mt"><thead><tr><th>日本の評定</th><th>NCAAの成績</th><th>NCAAの点数</th></tr></thead><tbody><tr><td>5</td><td>A</td><td>4</td></tr><tr><td>4</td><td>B</td><td>3</td></tr><tr><td>3</td><td>C</td><td>2</td></tr><tr><td>2</td><td>D</td><td>1</td></tr><tr><td>1</td><td>F</td><td>0</td></tr></tbody></table></div>
+  <ol><li>各科目の点数は「評定 − 1」です（NCAA「Japan」の国別ページの表）。</li>
+  <li>コアGPA ＝（点数 × 単位）の合計 ÷ 単位の合計。単位は、国語・英語・数学が1、理科・社会・英語以外の外国語が0.5です。</li>
+  <li>点数はどれも「評定 − 1」なので、<b>コアGPA ＝ NCAAの単位で重みをつけた<span class="nw nokp">評定平均 − 1</span></b> になります。</li></ol>
+  <div class="tw"><table class="gc-mt"><thead><tr><th>区分</th><th>NCAAの基準（コアGPA）</th><th>日本の評定平均に直すと</th><th>必要なコア科目</th></tr></thead><tbody><tr><td>D1</td><td>2.3以上</td><td>3.3以上</td><td>16単位</td></tr><tr><td>D2</td><td>2.2以上</td><td>3.2以上</td><td>16単位</td></tr></tbody></table></div>
+  <p class="gc-src">ここでの「評定平均」は、NCAAのコア科目だけを、NCAAの単位で重みをつけて平均したものです。調査書の「評定平均値」（全教科を日本の単位数で平均することが多い）とは一致しないことがあります。D3・NAIA・NJCAAは、この基準を使いません（NAIAには独自の学業の基準があり、D3とNJCAAは各大学の入学基準によります）。</p></details>
+ <div class="gc-body"><div class="gc-in"><div class="gc-tabs" role="tablist">${GC_YEARS.map(([k,l])=>{const n=(GC.y[k]||[]).filter(r=>r.g).length;return `<button type="button" role="tab" data-gctab="${k}" aria-selected="${GC.tab===k}">${l}${n?`<small>${n}</small>`:""}</button>`}).join("")}</div>
+ <div class="gc-yr" role="tabpanel">${gcYear(GC.tab)}</div></div>
+ <div class="gc-out" aria-live="polite">${gcResult()}</div></div></div>`}
+/* 描き直す（説明を開いていたら、開いたまま） */
+function gcRe(){document.querySelectorAll(".gc").forEach(el=>{const o=[...el.querySelectorAll("details")].map(d=>d.open);el.outerHTML=gcView(el.id);const n=document.getElementById(el.id);if(n){n.querySelectorAll("details").forEach((d,i)=>{if(i<o.length)d.open=o[i]});if(typeof phrases==="function")phrases(n)}})}
+/* 結果をマイプランの評定平均にも反映する */
+function gcSync(){const a=gcAll();if(a&&typeof PROF!=="undefined"){PROF.hy=Math.round(a.avg*100)/100;PROF.gcpa=a.gpa;try{pfSave()}catch(e){}}if(a&&typeof GPA!=="undefined")GPA.v=a.avg;
+ gcRe();if(typeof meAfterGc==="function")meAfterGc()}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-gcg]"),t=e.target.closest("[data-gctab]"),x=e.target.closest("[data-gcx]"),c=e.target.closest("[data-gcclr]");
+ if(g){const[y,i,v]=g.dataset.gcg.split("|");const r=GC.y[y][+i];r.g=r.g===+v?0:+v;gcSave();const sx=scrollY;gcSync();scrollTo(0,sx);return}
+ if(t){GC.tab=t.dataset.gctab;gcSave();gcRe();return}
+ if(x){const[y,i]=x.dataset.gcx.split("|");GC.y[y].splice(+i,1);gcSave();gcSync();return}
+ if(c){GC.y[c.dataset.gcclr].forEach(r=>r.g=0);gcSave();gcSync()}});
+document.addEventListener("change",e=>{const s=e.target.closest("[data-gcadd]");if(!s||!s.value)return;const[t,a]=s.value.split("|");GC.y[s.dataset.gcadd].push({t,a,g:0});gcSave();gcSync()});
+/* マイプランから開く（ダイアログ） */
+document.addEventListener("click",e=>{if(!e.target.closest("[data-gcopen]"))return;const d=$("#pdlg");if(!d)return;
+ d.innerHTML=`<button class="pdx" aria-label="閉じる" data-close>×</button><div class="gc-dlg"><p class="pds">マイプラン</p><h2 id="pdn">科目ごとの評定から、コアGPAを計算する</h2>${gcView("gc-me")}<button type="button" class="pf-gcb done" data-close>入力をおわる</button></div>`;
+ d.setAttribute("aria-labelledby","pdn");if(!d.open)d.showModal();d.scrollTop=0;if(typeof phrases==="function")phrases(d)});
+/* ダイアログを閉じたら、マイプランを描き直す */
+document.addEventListener("close",e=>{if(e.target&&e.target.id==="pdlg"&&e.target.querySelector(".gc-dlg")&&typeof meRender==="function"&&cur==="me"){meRender(true);const f=$("#mef");if(f){const fm=f.querySelector("form.pf");if(fm)fm.outerHTML=pfForm(false)}}},true);
+
+/* ===== 研究から学ぶ（l-*） =====
+ 採録の条件：Web of Science の SCIE・SSCI に収録された学術誌（Clarivate Master Journal List で確認）、被引用3件以上（OpenAlex。多いものを優先）。
+ 2026-12-05：被引用10件以上の20本に、3件以上の37本を追加（research/v6/papers_add.json、要旨はすべて確認）。
+ 書誌はDOIでOpenAlexと照合（2026-12-05）。IFは出版社の公式ページの値。research/v4/literature.md */
+const $$=s=>[...document.querySelectorAll(s)];
+const PAP=[
+ {id:"popp11",a:"Popp, Pierce & Hums",y:2011,t:"A comparison of the college selection process for international and domestic student-athletes at NCAA Division I universities",j:"Sport Management Review",x:"SSCI",f:"3.9",fy:"2025",oa:77,d:"10.1016/j.smr.2010.08.003",k:"調査",n:"D1の15校、355人（留学生192人）",tp:1,
+  r:"留学生は大学選びで「奨学金の額」と「ヘッドコーチの人柄」を最も重く見ていた。米国の選手は「就職につながる学位」と「大学の評判」が上位。留学生は、大学そのものの特徴を米国の選手より低く評価した。"},
+ {id:"lee11",a:"Lee & Opio",y:2011,t:"Coming to America: Challenges and difficulties faced by African student athletes",j:"Sport, Education and Society",x:"SCIE・SSCI",f:"2.7",fy:"2025",oa:128,d:"10.1080/13573322.2011.601144",k:"面接",n:"アフリカ7か国の留学生選手16人",tp:1,
+  r:"深刻な問題の多くは受け入れ側から生じていた。学ぶ意欲を低く見られ、文化や宗教を誤解され、多くが人種や出身地域への偏見と差別を経験していた。"},
+ {id:"swim23",a:"Swim, Lee & Hums",y:2023,t:"“Sorry, I'm not from here!”: Female international student-athletes' transitions into college athletics in the United States",j:"Frontiers in Psychology",x:"SSCI",f:"3.8",fy:"",oa:15,d:"10.3389/fpsyg.2023.1103194",k:"面接",n:"D1の女子テニスの留学生選手10人（現役4人・元6人、7か国・6校）",tp:1,
+  r:"適応を左右する4つの要因（個人・対人・認知・文化の距離）は今も有効。教員やほかの学生との関係と、食事・栄養が、あらためて重要な要因として現れた。"},
+ {id:"ryba16",a:"Ryba, Stambulova & Ronkainen",y:2016,t:"The work of cultural transition: An emerging model",j:"Frontiers in Psychology",x:"SSCI",f:"3.8",fy:"",oa:177,d:"10.3389/fpsyg.2016.00427",k:"ライフストーリー面接",n:"国境を越えて競技する選手15人",tp:2,
+  r:"適応を進めた3つの仕組みは、社会的な立ち位置の作り直し、文化的なやり方のすり合わせ、意味の作り直し。文化の移行を、時間とともに進む「作業」として示すモデルを提案した。"},
+ {id:"ryba12",a:"Ryba, Haapanen, Mosek & Ng",y:2012,t:"Towards a conceptual understanding of acute cultural adaptation: A preliminary examination of ACA in female swimming",j:"Qualitative Research in Sport, Exercise and Health",x:"SCIE・SSCI",f:"3.4",fy:"2025",oa:121,d:"10.1080/2159676X.2011.653498",k:"概念＋事例",n:"豪州で3週間合宿したフィンランドの女子競泳選手6人",tp:2,
+  r:"短い滞在での新しい文化への適応は、身の回りの文化的な資源を使って、基本的な心理的欲求を満たすことで進む。合宿の事例では、チームの「つながり（relatedness）」が適応を支えていた。"},
+ {id:"ryba18",a:"Ryba, Schinke, Stambulova & Elbe",y:2018,t:"ISSP position stand: Transnationalism, mobility, and acculturation in and through sport",j:"International Journal of Sport and Exercise Psychology",x:"SSCI",f:"2.7",fy:"2025",oa:109,d:"10.1080/1612197X.2017.1280836",k:"学会の公式見解",n:"国際スポーツ心理学会（ISSP）",tp:2,
+  r:"スポーツの専門職や現場の組織は、文化に対応する力を育てることに、時間や資源をあまり割いていないように見える。国境を越える選手を支えるための、研究と実践への提言をまとめた。"},
+ {id:"ronk19",a:"Ronkainen, Khomutova & Ryba",y:2019,t:"“If my family is okay, I'm okay”: Exploring relational processes of cultural transition",j:"International Journal of Sport and Exercise Psychology",x:"SSCI",f:"2.7",fy:"2025",oa:44,d:"10.1080/1612197X.2017.1390485",k:"ライフストーリー面接",n:"国境を越えた選手2人（各3回）",tp:2,
+  r:"家族やパートナーを含む人間関係が、移行を乗り切るうえで決定的だった。適応に終わりはなく、複数の場所に属しながら進んでいった。"},
+ {id:"ryba15",a:"Ryba, Stambulova, Ronkainen, Bundgaard & Selänne",y:2015,t:"Dual career pathways of transnational athletes",j:"Psychology of Sport and Exercise",x:"SCIE・SSCI",f:"3.9",fy:"",oa:237,d:"10.1016/j.psychsport.2014.06.002",k:"ナラティブ面接",n:"選手6人（男女3人ずつ）",tp:4,
+  r:"国境を越える選手の「競技と学業の両立」の道筋を、中等教育から高等教育へ移る時期に注目して分けた。道筋は3つで、移動の向きと、移動のいちばんの動機によって分かれていた。"},
+ {id:"berry97",a:"Berry",y:1997,t:"Immigration, acculturation, and adaptation",j:"Applied Psychology: An International Review",x:"SSCI",f:null,fy:"",oa:13661,d:"10.1111/j.1464-0597.1997.tb01087.x",k:"理論・レビュー",n:"—",tp:3,
+  r:"文化変容と適応を調べるための枠組みを示した。長い目で見た心理的な結果は、出身社会・移住先の社会・個人の要因によって大きく変わる。多様な文化を認め、統合を目指す方針の利点と代償を、政策の面から論じた。"},
+ {id:"ward98",a:"Ward, Okura, Kennedy & Kojima",y:1998,t:"The U-curve on trial: A longitudinal study of psychological and sociocultural adjustment during cross-cultural transition",j:"International Journal of Intercultural Relations",x:"SSCI",f:"2.7",fy:"",oa:693,d:"10.1016/S0147-1767(98)00008-X",k:"縦断調査",n:"ニュージーランドに来た日本からの留学生35人",tp:3,
+  r:"「最初は楽しく、その後に落ち込む」というU字カーブは支持されなかった。適応の問題は到着した直後が最も大きく、時間とともに小さくなった。"},
+ {id:"zhang11",a:"Zhang & Goodson",y:2011,t:"Predictors of international students' psychosocial adjustment to life in the United States: A systematic review",j:"International Journal of Intercultural Relations",x:"SSCI",f:"2.7",fy:"",oa:798,d:"10.1016/j.ijintrel.2010.11.011",k:"系統的レビュー",n:"米国の留学生研究",tp:3,
+  r:"米国の留学生の心理的・社会文化的な適応を予測する要因を、結果の種類ごとに整理した系統的レビュー。留学生の健康を支えるための示唆で結ばれている。"},
+ {id:"smith11",a:"Smith & Khawaja",y:2011,t:"A review of the acculturation experiences of international students",j:"International Journal of Intercultural Relations",x:"SSCI",f:"2.7",fy:"",oa:1741,d:"10.1016/j.ijintrel.2011.08.004",k:"レビュー",n:"—",tp:3,
+  r:"留学生のストレス源として、言語、学業、社会文化的な適応、差別、生活上の問題を整理した。対処の仕方もストレスに影響し、ソーシャルサポートはストレスを和らげる大切なものとされた。"},
+ {id:"sawir08",a:"Sawir, Marginson, Deumert, Nyland & Ramia",y:2008,t:"Loneliness and international students: An Australian study",j:"Journal of Studies in International Education",x:"SSCI",f:"2.9",fy:"",oa:1206,d:"10.1177/1028315307299699",k:"面接",n:"豪州の留学生200人",tp:3,
+  r:"3分の2が、とくに最初の数か月に孤独や孤立を経験していた。家族との距離による孤独、人間関係を失う孤独に加えて、慣れた文化や言語がないことによる「文化的な孤独」があり、周りの支えが十分な学生にも起こる。"},
+ {id:"park13",a:"Park, Lavallee & Tod",y:2013,t:"Athletes' career transition out of sport: A systematic review",j:"International Review of Sport and Exercise Psychology",x:"SSCI",f:"7.4",fy:"2025",oa:846,d:"10.1080/1750984X.2012.687053",k:"系統的レビュー",n:"126本の研究（1968〜2010年）",tp:4,
+  r:"競技を離れたあとの適応は、自己像（アイデンティティ）などの移行の要因や、ソーシャルサポートなどの資源と関係していた。移行の前から始める支援をすすめている。"},
+ {id:"stam21",a:"Stambulova, Ryba & Henriksen",y:2021,t:"Career development and transitions of athletes: The International Society of Sport Psychology position stand revisited",j:"International Journal of Sport and Exercise Psychology",x:"SSCI",f:"2.7",fy:"2025",oa:682,d:"10.1080/1612197X.2020.1737836",k:"学会の公式見解",n:"ISSP（2009年版の改訂）",tp:4,
+  r:"選手のキャリアと移行の研究を整理し直した。文化の移行や、競技と学業の両立など新しい流れと、キャリア支援の新しい動きをまとめている。"},
+ {id:"gull12",a:"Gulliver, Griffiths & Christensen",y:2012,t:"Barriers and facilitators to mental health help-seeking for young elite athletes: A qualitative study",j:"BMC Psychiatry",x:"SCIE",f:"4.6",fy:"2025",oa:884,d:"10.1186/1471-244X-12-157",k:"フォーカスグループ",n:"16〜23歳のトップ選手15人（豪州）",tp:5,
+  r:"相談をためらう最大の理由は偏見（スティグマ）。ほかに、心の健康についての知識の不足と、過去の嫌な経験。後押しになるのは、周りの励まし、相談先との顔なじみの関係、とくにコーチの前向きな態度。"},
+ {id:"more18",a:"Moreland, Coxe & Yang",y:2018,t:"Collegiate athletes' mental health services utilization: A systematic review of conceptualizations, operationalizations, facilitators, and barriers",j:"Journal of Sport and Health Science",x:"SCIE・SSCI",f:null,fy:"",oa:297,d:"10.1016/j.jshs.2017.04.009",k:"系統的レビュー",n:"米国の研究21本（2005〜2016年）",tp:5,
+  r:"米国の大学の選手は、心の健康のサービスを使う意思を持っている。実際に使うかどうかは、性別、偏見の感じ方、仲間やコーチの雰囲気、サービスの利用しやすさで変わる。"},
+ {id:"naoi11",a:"Naoi, Watson, Deaner & Sato",y:2011,t:"Multicultural issues in sport psychology and consultation",j:"International Journal of Sport and Exercise Psychology",x:"SSCI",f:"2.7",fy:"2025",oa:39,d:"10.1080/1612197X.2011.567101",k:"質問紙調査",n:"大学の選手573人（日本302人・米国271人）",tp:5,
+  r:"日本の選手は米国の選手より、同じ性別・同じ競技経験・自分の文化を知っている・年の近い相談相手を重視した。日本の選手は、心の技術ならチームメイト、心の健康なら友人に、まず頼る傾向が強かった。米国の選手は、どちらもまず家族に頼る傾向が強かった。"},
+ {id:"schi12",a:"Schinke, McGannon, Parham & Lane",y:2012,t:"Toward cultural praxis and cultural sensitivity: Strategies for self-reflexive sport psychology practice",j:"Quest",x:"SCIE・SSCI",f:"2.2",fy:"2025",oa:156,d:"10.1080/00336297.2012.653264",k:"概念＋実践の振り返り",n:"—",tp:6,
+  r:"スポーツ心理の支援者が自分を振り返ることは、文化の違いを理解する助けになる。先住民の選手を支援した経験を例に、振り返りのない支援は文化への感受性を狭め、振り返る支援は広げることを示した。"},
+ {id:"jow03",a:"Jowett & Cockerill",y:2003,t:"Olympic medallists' perspective of the athlete–coach relationship",j:"Psychology of Sport and Exercise",x:"SCIE・SSCI",f:"3.9",fy:"",oa:1007,d:"10.1016/S1469-0292(02)00011-0",k:"面接",n:"オリンピックのメダリスト12人",tp:6,
+  r:"選手とコーチの関係は、親密さ（信頼・尊敬）、共通の理解（目標の共有）、補い合い（協力し応え合うやり取り）の3つで表された。"},
+ /* ---- 2026-12-05 追加（被引用3件以上に広げた分。research/v6/papers_add.json） ---- */
+ {"id":"newell23","a":"Newell & Sethi","y":2023,"t":"Exploring the Perception of Division I Coaches and Administrators About International Collegiate Athlete Exclusion From Name, Image, and Likeness Opportunities","j":"Journal of Sport Management","x":"SCIE・SSCI","f":"4.6","fy":"2025","oa":20,"d":"10.1123/jsm.2022-0141","k":"探索的研究","n":"D1の競技部門の職員とコーチ（人数は要旨に記載なし）","tp":1,"r":"留学生選手は学生ビザ（F-1）の制約で、NIL（名前・肖像などの権利）による収入の機会から事実上締め出されている。その影響は、教育、財政、公平性などの領域に及ぶと受け止められていた。"},
+ {"id":"peri24","a":"Pericak, Felli & Sethi","y":2024,"t":"Our dorm, our home, our friends, family: experiences of belonging among international college athletes","j":"Sport, Education and Society","x":"SCIE・SSCI","f":"2.7","fy":"2025","oa":11,"d":"10.1080/13573322.2023.2264853","k":"フォーカスグループ","n":"米国南部のD3の小規模私立大学の留学生選手18人","tp":1,"r":"留学生選手はさまざまな困難を、帰属感を見つけることで乗り越えていた（題名は「寮が家、友だちが家族」という意味）。一方で、なじむために同化を強いられていると感じてもいた。"},
+ {"id":"frank23","a":"Franklin, Brown, Vickers & Harrison","y":2023,"t":"Across the Pond: An Exploration of the American Collegiate System as a Pathway for Elite British Female Gymnasts","j":"The Sport Psychologist","x":"SCIE・SSCI","f":"1.3","fy":"2025","oa":3,"d":"10.1123/tsp.2022-0127","k":"面接","n":"米国の大学に渡りNCAAで競技した英国の元トップ女子体操選手7人","tp":1,"r":"米国の大学は、英国の体操界を支配していた厳しく上意下達の文化から離れ、良い環境で競技を続けられる道になっていた。競技と人としての成長が続き、引退もうまく迎えられていた。"},
+ {"id":"cart24","a":"Cartigny, Harrison, Vickers & Potrac","y":2024,"t":"“What am I doing here?” Experiences of unsuccessful and delayed successful crisis transitions during athlete migration","j":"International Journal of Sport and Exercise Psychology","x":"SSCI","f":"2.7","fy":"2025","oa":15,"d":"10.1080/1612197x.2023.2190335","k":"面接（振り返り）","n":"スポーツ奨学金で英国から米国の大学に渡った女子バスケットボール選手8人","tp":1,"r":"移行が「危機」となった経験を分析した。渡る前の計画、行き先の環境を前もって知ること、受け入れ側の配慮が対処を支え、競技団体による渡航前の準備と、大学側が危機に気づくことが重要だとした。"},
+ {"id":"jara23","a":"Jara-Pazmino & Pack","y":2023,"t":"A Post-Pandemic Exploration of International Student-Athlete Personal Branding and Fan Interaction via Social Media","j":"American Behavioral Scientist","x":"SSCI","f":"1.7","fy":"","oa":22,"d":"10.1177/00027642221118289","k":"面接","n":"NCAAのD1・D2の留学生選手10人","tp":1,"r":"4つのテーマ（SNSを見る側と発信する側、NIL規則の影響、SNSでの自分のブランドづくり、ファンとの交流）が見つかった。留学生選手の発信がファンとの交流に持つ価値と、NILの制限によるその影響を、大学スポーツの関係者に伝えることを目的とした。"},
+ {"id":"parr20","a":"Parrish, Otto & Dodson","y":2020,"t":"Talent migration in NCAA division I tennis: an exploratory study","j":"Sport in Society","x":"SSCI","f":"2.1","fy":"2025","oa":10,"d":"10.1080/17430437.2020.1804107","k":"選手・コーチのデータの記述分析","n":"NCAA D1テニスの選手とコーチ","tp":1,"r":"テニスはNCAAで留学生の割合が最も高い競技で、D1では男女とも選手の過半数が留学生だった。最大の送り出し国はスペインで、D1のテニスのコーチも約30%が外国出身だった。"},
+ {"id":"schi13","a":"Schinke, McGannon, Battochio & Wells","y":2013,"t":"Acculturation in elite sport: a thematic analysis of immigrant athletes and coaches","j":"Journal of Sports Sciences","x":"SCIE","f":"3.1","fy":"2025","oa":163,"d":"10.1080/02640414.2013.794949","k":"フォーカスグループ","n":"カナダに移った移民のトップ選手13人と、そのコーチ10人","tp":2,"r":"文化変容は、出身地と受け入れ先の文化の決まりごとのあいだを行き来する流動的な過程だった。もう1つのテーマは適応の負担（acculturation load）で、受け入れ側と分け合うか、支えのある・なしで一方的に背負うかを指していた。"},
+ {"id":"schi14","a":"Schinke & McGannon","y":2014,"t":"The acculturation experiences of (and with) immigrant athletes","j":"International Journal of Sport and Exercise Psychology","x":"SSCI","f":"2.7","fy":"2025","oa":58,"d":"10.1080/1612197x.2013.785093","k":"概念論文","n":"—","tp":2,"r":"文化変容を選手一人の課題とせず、チームメイト、コーチ、専門家と分かち合う流動的な過程として捉え直した。「選手の責任」「限られた相互性」「深い相互性」の3つの形を示した。"},
+ {"id":"schi17","a":"Schinke, Blodgett, McGannon, Ge, Oghene & Seanor","y":2017,"t":"Adjusting to the Receiving Country Outside the Sport Environment: A Composite Vignette of Canadian Immigrant Amateur Elite Athlete Acculturation","j":"Journal of Applied Sport Psychology","x":"SCIE・SSCI","f":"3.6","fy":"2025","oa":33,"d":"10.1080/10413200.2016.1243593","k":"会話的面接（合成ビネット）","n":"カナダの移民のアマチュアのトップ選手24人","tp":2,"r":"競技の外の日常生活で受け入れ先の文化と出会った最初の時期には、希望（機会があふれている）、不確かさと恐れ、そして怒り・屈辱・心がかたくなること（人前での非難）の3つのテーマがあった。"},
+ {"id":"schi16","a":"Schinke, Blodgett, McGannon, Ge, Oghene & Seanor","y":2016,"t":"A Composite Vignette on Striving to Become “Someone” in My New Sport System: The Critical Acculturation of Immigrant Athletes","j":"The Sport Psychologist","x":"SCIE・SSCI","f":"1.3","fy":"2025","oa":33,"d":"10.1123/tsp.2015-0126","k":"合成ビネット（創作的ノンフィクション）","n":"受け入れ国の競技システムに入った移民のトップ選手（人数は要旨に記載なし）","tp":2,"r":"選手の語りは、国への愛着へのあこがれ、その幻滅、「結果と引き換えのお金」という、互いに矛盾する物語のあいだを行き来していた。"},
+ {"id":"ely21","a":"Ely & Ronkainen","y":2021,"t":"“It’s not just about football all the time either”: transnational athletes’ stories about the choice to migrate","j":"International Journal of Sport and Exercise Psychology","x":"SSCI","f":"2.7","fy":"2025","oa":24,"d":"10.1080/1612197x.2019.1637364","k":"ナラティブ面接（2回ずつ）","n":"国境を越えて欧州に移り、アメリカンフットボールを1シーズン以上した男子選手9人","tp":2,"r":"国外に移ることを選んだ物語は「米国から逃れる」「自分を証明する」「旅の手段」の3つの型に分かれた。どの物語を持つかで、適応と心の健康、現地との関わり方が違っていた。"},
+ {"id":"prato21","a":"Prato, Torregrossa, Ramis, Alcaraz & Smith","y":2021,"t":"Assembling the sense of home in emigrant elite athletes: Cultural transitions, narrative and materiality","j":"Psychology of Sport and Exercise","x":"SCIE・SSCI","f":"3.9","fy":"","oa":23,"d":"10.1016/j.psychsport.2021.101959","k":"ライフストーリー面接","n":"五輪を目指して国外に移ったコロンビアの選手7人（女4・男3）","tp":2,"r":"選手は住まいと練習施設の2か所に新しい「家」をつくっていた。建物の空間、物、食べ物、電子機器、競技用具との関わりが、その手助けにも妨げにもなった。"},
+ {"id":"sam20","a":"Samuel, Stambulova & Ashkenazi","y":2020,"t":"Cultural transition of the Israeli men’s U18 national handball team migrated to Germany: a case study","j":"Sport in Society","x":"SSCI","f":"2.1","fy":"2025","oa":53,"d":"10.1080/17430437.2019.1565706","k":"縦断的な事例研究（質的・量的）","n":"ドイツで1シーズン活動したイスラエルのU18男子ハンドボール代表","tp":2,"r":"移行の要求と壁は、コートの上（練習量の増加、けが）とコートの外（ホテル暮らし、文化の違い）の両方にあった。選手は移行を大きく前向きなものと受け止めたが、対処の仕方とたどる経過は人によって違った。"},
+ {"id":"hiro22","a":"Hirose & Meijen","y":2022,"t":"An exploration of elite Japanese female footballers’ acute cultural transition experiences in Europe","j":"Science and Medicine in Football","x":"SCIE","f":"3.5","fy":"2025","oa":6,"d":"10.1080/24733938.2022.2133161","k":"面接","n":"スペイン・ポルトガルのプロリーグに移った日本のトップ女子サッカー選手9人","tp":2,"r":"移った直後の前向きな適応として「人の優しさに心を開く」「家族の捉え直し」「新しい考え方を学ぶ」の3つのテーマが見つかった。集団主義と個人主義の違いが、生活の満足と競技力の関係に影響すると論じた。"},
+ {"id":"ungr20","a":"Ungruhe & Agergaard","y":2020,"t":"Cultural transitions? Transcultural and border-crossing activities among sport labor migrants","j":"Sport in Society","x":"SSCI","f":"2.1","fy":"2025","oa":24,"d":"10.1080/17430437.2020.1702780","k":"複数地点のフィールドワーク・面接","n":"北欧のクラブに移った西アフリカ出身の男子サッカー選手20人（現役・元）","tp":2,"r":"選手はキャリアを通じて、出身地と移籍先をまたぐ活動を続けて課題を乗り越えていた。「出身の文化」と「新しい文化」を分けて考える文化の移行モデルの前提に疑問を投げかけた。"},
+ {"id":"gent24","a":"Gentile & Arth","y":2024,"t":"“A Beautiful Experience”: The Cultural Transitions of Latin American Minor League Baseball (MiLB) Players","j":"Communication & Sport","x":"SSCI","f":"2.5","fy":"","oa":7,"d":"10.1177/21674795221125444","k":"面接","n":"中南米出身のマイナーリーグ（MiLB）選手24人とコーチ1人","tp":2,"r":"米国での生活への移行には困難もあったが、多くは前向きな経験だった。選手は自分を、主に性格の特徴と国籍で捉えていた。"},
+ {"id":"weed12","a":"Weedon","y":2012,"t":"‘Glocal boys’: Exploring experiences of acculturation amongst migrant youth footballers in Premier League academies","j":"International Review for the Sociology of Sport","x":"SSCI","f":"3.0","fy":"","oa":98,"d":"10.1177/1012690211399221","k":"面接","n":"プレミアリーグのアカデミーに移った移民の若手選手と、アカデミーのスタッフ","tp":2,"r":"移民であり、思春期であり、トップ選手でもある若手は、厳しい練習と慣れない社会・文化への適応を同時に求められる。個人の文化変容と、若手が移る背景にある政治経済の関係を論じた。"},
+ {"id":"chiba01","a":"Chiba, Ebihara & Morino","y":2001,"t":"GLOBALIZATION, NATURALIZATION AND IDENTITY: The Case of Borderless Elite Athletes in Japan","j":"International Review for the Sociology of Sport","x":"SSCI","f":"3.0","fy":"","oa":93,"d":"10.1177/101269001036002005","k":"事例分析","n":"日本のアイスホッケーのカナダ出身選手、サッカーの呂比須ワグナー選手など、日本に帰化した選手","tp":2,"r":"国籍や民族を越える「ボーダーレス」な選手が、日本でどう受け入れられ、どう位置づけられるかを分析した。外国出身の選手が日本の文化に同化し変わっていく過程と、競技団体やメディアの役割を論じた。"},
+ {"id":"yim23","a":"Yim, Kim, Du & James","y":2023,"t":"Sport participation, acculturative stress, and depressive symptoms among international college students in the United States","j":"Frontiers in Psychiatry","x":"SCIE・SSCI","f":"3.8","fy":"","oa":18,"d":"10.3389/fpsyt.2023.1104325","k":"調査","n":"米国の留学生203人","tp":3,"r":"スポーツへの参加が多いほどうつ症状は少なく、文化適応のストレスが強いほど多かった。ストレスを介した効果は見られず、欧州出身者はアジアなど欧州以外の出身者よりストレスもうつ症状も低かった。"},
+ {"id":"jack26","a":"Jackman, Hawkins, Bird, Williamson, Vella & Lazuras","y":2026,"t":"Loneliness in sport: A systematic mixed studies review","j":"International Review of Sport and Exercise Psychology","x":"SSCI","f":"7.4","fy":"2025","oa":18,"d":"10.1080/1750984x.2024.2405507","k":"系統的レビュー","n":"194本の研究（88,516人）","tp":3,"r":"スポーツでの孤独には、社会文化、組織、対人、個人の4つの水準の危険因子があった。孤独は、心の健康や人間関係、意欲、行動の悪化と結びついていた。"},
+ {"id":"smith15","a":"Smith, Hanrahan, Anderson & Abbott","y":2015,"t":"Predicting Homesickness in Residential Athletes","j":"Journal of Clinical Sport Psychology","x":"SSCI","f":"1.5","fy":"2025","oa":14,"d":"10.1123/jcsp.2014-0025","k":"調査","n":"豪州国立スポーツ研究所（AIS）で寮生活をする選手（人数は要旨に記載なし）","tp":3,"r":"ホームシックは、AISでの不調と競技離脱の大きな原因とされている。ホームシックを予測したのは神経症傾向、自尊感情、気をそらして逃げる対処で、奨学金での生活を始める前にリスクの高い選手を見つけ、支えられるとした。"},
+ {"id":"ager14","a":"Agergaard & Ryba","y":2014,"t":"Migration and Career Transitions in Professional Sports: Transnational Athletic Careers in a Psychological and Sociological Perspective","j":"Sociology of Sport Journal","x":"SCIE・SSCI","f":"2.4","fy":"2025","oa":146,"d":"10.1123/ssj.2013-0031","k":"面接","n":"国境を越えて競技する女子プロ選手（人数は要旨に記載なし）","tp":4,"r":"国境を越える選手のキャリアには3つの移行がある。人のつながりと本人の動きによる国外からの採用、文化的・心理的な適応と帰属感を伴う定着、つながりと帰属感の作り直しを伴う引退。"},
+ {"id":"luo25","a":"Luo, Tang, Li, Sun, Guo & Xu","y":2025,"t":"East Asian expatriate football players and national team success: Chinese, Japanese, and South Korean players in Europe (2000–2024)","j":"Scientific Reports","x":"SCIE","f":"4.9","fy":"2025","oa":7,"d":"10.1038/s41598-024-80953-7","k":"試合データの分析","n":"欧州でプレーした中国・日本・韓国の選手392人（2000〜2024年、22,972試合）","tp":4,"r":"欧州でプレーする選手、とくに上位リーグの選手が多いほど、代表のFIFAランキングが高かった。日本と韓国の選手は中国の選手より欧州での在籍が長く、上位リーグに上がる割合も高かった。"},
+ {"id":"stam19","a":"Stambulova & Wylleman","y":2019,"t":"Psychology of athletes' dual careers: A state-of-the-art critical review of the European discourse","j":"Psychology of Sport and Exercise","x":"SCIE・SSCI","f":"3.9","fy":"","oa":492,"d":"10.1016/j.psychsport.2018.11.013","k":"批判的レビュー","n":"欧州の研究42本（2015〜2018年）","tp":4,"r":"欧州の「競技と学業・仕事の両立（デュアルキャリア）」の研究を整理した。競技と仕事の両立、両立の負担、環境、心の健康、支援と支援者の育成が、残された課題だった。"},
+ {"id":"stam14","a":"Stambulova & Ryba","y":2014,"t":"A critical review of career research and assistance through the cultural lens: towards cultural praxis of athletes' careers","j":"International Review of Sport and Exercise Psychology","x":"SSCI","f":"7.4","fy":"2025","oa":211,"d":"10.1080/1750984x.2013.851727","k":"レビュー","n":"—","tp":4,"r":"選手のキャリアの研究と支援には、北米・豪州・欧州の3つの主流と、アジア・南米の2つの新しい流れがあった。それぞれの文化の文脈に合った研究と支援が必要だとした。"},
+ {"id":"hong24","a":"Hong & Hong","y":2024,"t":"Dual career (DC) experiences of Korean elite judokas before and at university","j":"Psychology of Sport and Exercise","x":"SCIE・SSCI","f":"3.9","fy":"","oa":14,"d":"10.1016/j.psychsport.2023.102564","k":"面接（事例研究）","n":"韓国の同じ大学の4年生で、国際レベルの柔道選手12人（男7・女5）","tp":4,"r":"はじめから競技を優先し、学業は出席の最低条件を満たす程度にとどめる道を歩んでいた。高校では練習の負担から、授業を休んだり、授業中に眠ったり、勉強に集中できなかったりした。著者らは、選手たちは両立に悩んではいなかったと述べている。韓国の柔道選手に特有のキャリアの壁と、対処の資源、必要な支援が示された。"},
+ {"id":"lue25","a":"Lue, Petrie & Moore","y":2025,"t":"NCAA international student-athletes’ psychological wellbeing during COVID-19: Gender and academic year","j":"Journal of American College Health","x":"SSCI","f":"1.5","fy":"2025","oa":3,"d":"10.1080/07448481.2025.2459739","k":"調査","n":"NCAAの80校以上の留学生選手509人（2020年4〜5月）","tp":5,"r":"コロナ禍の始まり（2020年4〜5月）に、27.9%がうつ症状の質問紙で注意が必要な水準を、9.2%が強いストレスを示した（診断ではない）。飲酒の問題を除き、女子の留学生選手のほうが高く、文化に配慮した心のケアが必要だとした。"},
+ {"id":"haya26","a":"Hayashi, Hoffmann, Brice & Wilson","y":2026,"t":"Mental Health and Help-Seeking: Experiences of International Student-Athletes Competing in National Collegiate Athletic Association Division I","j":"Journal of Clinical Sport Psychology","x":"SSCI","f":"1.5","fy":"2025","oa":3,"d":"10.1123/jcsp.2024-0053","k":"面接","n":"D1の留学生選手15人（13か国、男7・女8）","tp":5,"r":"渡る前に心の不調はなかったが、適応の初期に心の状態と支えが揺らいだ。相談をためらう壁と、相談を後押しするものの両方があった。その後は心の状態も相談への考え方も全体に良くなり、コーチとの関係の変化が転校の判断に影響していた。"},
+ {"id":"cast19","a":"Castaldelli-Maia, Gallinaro, Falcão, Gouttebarge, Hitchcock et al.","y":2019,"t":"Mental health symptoms and disorders in elite athletes: a systematic review on cultural influencers and barriers to athletes seeking treatment","j":"British Journal of Sports Medicine","x":"SCIE","f":"","fy":"","oa":348,"d":"10.1136/bjsports-2019-100710","k":"系統的レビュー","n":"トップ選手（プロ・五輪・大学）の研究","tp":5,"r":"治療を受けることの壁は、偏見、心の健康の知識不足、治療を求めたときの過去の嫌な経験、忙しさ、男らしさの規範。白人以外の選手では心の不調が受け入れられにくいなど、文化の影響も報告されている。コーチが受診を後押しする役割が大きい。"},
+ {"id":"lee26","a":"Lee, Kim, Robinson & Huh","y":2026,"t":"Mental Health and Cultural Barriers in Collegiate Sport: A Cross-National Mixed Methods Study of U.S. and South Korean Collegiate Athletes","j":"Journal of Sport and Social Issues","x":"SSCI","f":"3.3","fy":"","oa":3,"d":"10.1177/01937235251408815","k":"混合研究法（調査＋面接）","n":"米国と韓国の大学の選手400人（うち面接33人）","tp":5,"r":"米国の選手のほうが心理的な苦痛を多く報告した。著者らは、不調を口にしやすい文化の違いが表れた可能性を指摘している。両国とも周りと組織の支えが心の健康と強く結びついており、相談したくても行動に移せない壁があった。"},
+ {"id":"gorc21","a":"Gorczynski, Currie, Gibson, Gouttebarge, Hainline et al.","y":2021,"t":"Developing mental health literacy and cultural competence in elite sport","j":"Journal of Applied Sport Psychology","x":"SCIE・SSCI","f":"3.6","fy":"2025","oa":171,"d":"10.1080/10413200.2020.1720045","k":"論考","n":"—","tp":5,"r":"トップスポーツの心の健康に関する専門家の声明7つは、いずれも心の健康リテラシーを高める教育を勧めている。その教育は、選手個人だけでなく、文化と環境を考えて設計すべきだとした。"},
+ {"id":"nogu22","a":"Noguchi, Kuribayashi & Kinugasa","y":2022,"t":"Current state and the support system of athlete wellbeing in Japan: The perspectives of the university student-athletes","j":"Frontiers in Psychology","x":"SSCI","f":"3.8","fy":"","oa":17,"d":"10.3389/fpsyg.2022.821893","k":"調査","n":"五輪・パラリンピック競技の日本の大学生選手100人（男43・女57）","tp":5,"r":"ウェルビーイングの状態は良いと自己評価されていたが、「アスリート・ウェルビーイング」という言葉はあまり知られておらず、支援についての知識も乏しかった。専門家に相談することはまれで、45%が相談相手は「いない」と答えた。"},
+ {"id":"batt13","a":"Battochio, Schinke, McGannon, Tenenbaum, Yukelson & Crowder","y":2013,"t":"Understanding immigrated professional athletes' support networks during post-relocation adaptation through media data","j":"International Journal of Sport and Exercise Psychology","x":"SSCI","f":"2.7","fy":"2025","oa":47,"d":"10.1080/1612197x.2013.748996","k":"報道資料の内容分析","n":"北米に移ったMLB選手56人とNHL選手56人","tp":6,"r":"移籍後の適応を助けたのは、言葉の助言やお手本、なじむための助言とその後押し、同じ文化背景を持つこと、チームによる文化の尊重、チームと先に移ったベテラン選手が受け入れに前向きだという評判だった。"},
+ {"id":"jow17","a":"Jowett, Adie, Bartholomew, Yang, Gustafsson & López-Jiménez","y":2017,"t":"Motivational processes in the coach-athlete relationship: A multi-cultural self-determination approach","j":"Psychology of Sport and Exercise","x":"SCIE・SSCI","f":"3.9","fy":"","oa":196,"d":"10.1016/j.psychsport.2017.06.004","k":"調査","n":"5か国（英国・中国・ギリシャ・スペイン・スウェーデン）の選手756人","tp":6,"r":"コーチとの関係の質が高いと感じる選手ほど基本的な心理的欲求が満たされ、自ら進んで取り組む意欲を通じて心の健康が高かった。このつながりは文化を越えてほぼ同じだった。"},
+ {"id":"ryba13","a":"Ryba, Stambulova, Si & Schinke","y":2013,"t":"ISSP Position Stand: Culturally competent research and practice in sport and exercise psychology","j":"International Journal of Sport and Exercise Psychology","x":"SSCI","f":"2.7","fy":"2025","oa":232,"d":"10.1080/1612197x.2013.779812","k":"学会の公式見解","n":"国際スポーツ心理学会（ISSP）","tp":6,"r":"スポーツ心理学に潜む自文化中心の前提を見直し、文化の違いを固定したものでなく関係の中で変わるものと捉えるよう求めた。文化に対応する力を高めるための9つの原則と提言をまとめた。"},
+ {"id":"elue23","a":"Éluère, Martin & Heuzé","y":2023,"t":"Cultural diversity and group dynamics in a professional women’s volleyball team","j":"Journal of Applied Sport Psychology","x":"SCIE・SSCI","f":"3.6","fy":"2025","oa":14,"d":"10.1080/10413200.2022.2134504","k":"質的事例研究（面接）","n":"6つの国籍の選手がいる女子プロバレーボールチームの11人","tp":6,"r":"選手は文化の違いを、主に国籍による小グループと、自分とチームの違いとして感じていた。言葉や、練習・生活でのふるまいの違いが、チーム内の交流に影響していた。"},
+ {"id":"chel03","a":"Chelladurai & Ogasawara","y":2003,"t":"Satisfaction and Commitment of American and Japanese Collegiate Coaches","j":"Journal of Sport Management","x":"SCIE・SSCI","f":"4.6","fy":"2025","oa":95,"d":"10.1123/jsm.17.1.62","k":"調査","n":"米国のD1（297人）・D3（294人）と日本の大学（254人）の男性コーチ","tp":6,"r":"日本のコーチは米国のコーチより、上司、仕事内容、自律性、チーム成績など7つの面で満足度が低かった。米国のコーチは職業に、日本のコーチは所属組織に、より強い思い入れ（コミットメント）を持っていた。"}];
+const PK=Object.fromEntries(PAP.map(p=>[p.id,p]));
+const TOPIC={1:"米国の留学生選手",2:"文化の移行",3:"文化適応・孤独",4:"キャリアと両立",5:"心の健康と相談",6:"コーチ・支援"};
+const pa=p=>{const s=p.a.split(/, | & /);return s.length>2?`${s[0]}ほか`:s.length===2?`${s[0]}・${s[1]}`:s[0]};
+const pc=(...ids)=>ids.map(id=>{const p=PK[id];return`<button class="pcite" data-pp="${id}" data-tip="${pa(p)}（${p.y}）${p.j}。${p.n}。">${pa(p)}<small>${p.y}</small></button>`}).join("");
+const lHead=(n,t,lead)=>`<p class="chn">${n}</p><h1 class="ch1">${t}</h1><p class="body">${lead}</p>`;
+const lRule=()=>`<div class="lrule"><b>このページの研究の選び方</b><span>Web of Science（SCIE・SSCI）に収録された学術誌</span><span>被引用3件以上（OpenAlex、2026年12月5日）</span><span>書誌はDOIで照合し、要旨を確認</span><button class="lnk0" data-go="l-papers">${PAP.length}本の一覧</button></div>`;
+
+/* ========== 適応の壁 ========== */
+VIEWS["l-top"]=()=>`${lHead("SCIENCE｜適応の壁","海の向こうで、<br>何が壁になるのか","言葉、孤独、文化の違い、コーチとの関係。留学生の適応について、査読付きの学術誌に載り、ほかの研究に引用されている論文から、わかっていることを図にしました。")}
+ ${lRule()}
+ <section class="lx">
+  <div class="lx-t"><p class="lx-n">01</p><h2>最初の数か月に、支えを厚く</h2>
+  <p class="body">「最初は楽しく、しばらくして落ち込み、また回復する」というU字カーブの説は有名です。しかし、ニュージーランドに来た日本からの留学生35人を1年追った研究では、<b>適応の問題は到着した直後が最も大きく、そこから小さくなっていきました</b>。</p>
+  <p class="take">→ このサイトの提案：支えは「慣れたころ」ではなく、<b class="nw nokp">渡った直後の数週間〜数か月</b>に厚くする。</p>${pc("ward98")}</div>
+  <figure class="lx-f"><div class="ucv" data-lv="ucurve"></div><figcaption>模式図（数値ではありません）。上ほど適応の問題が大きい。</figcaption></figure>
+ </section>
+ <section class="lx rev">
+  <div class="lx-t"><p class="lx-n">02</p><h2>オーストラリアの研究では、留学生の3人に2人が孤独を経験</h2>
+  <p class="body">オーストラリアの留学生200人への聞き取りでは、<b>3分の2</b>が、とくに最初の数か月に孤独や孤立を経験していました。研究は孤独を3つに分けています。</p>
+  <div class="lone">${[["個人的な孤独","家族と離れたことによる"],["社会的な孤独","これまでの人間関係を失ったことによる"],["文化的な孤独","慣れた文化や言語がない<span class=\"nw\">ことによる。</span>周りの支えが十分でも起こる"]].map((x,i)=>`<div style="--i:${i}"${i===2?' class="hot"':""}><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>
+  <p class="take">→ このサイトの提案：日本語で話せる相手と、現地の友人。<b>両方</b>を持つ。</p>${pc("sawir08")}</div>
+  <figure class="lx-f"><div class="three" aria-label="3人のうち2人">${[1,1,0].map((v,i)=>`<i class="${v?"on":""}" style="--i:${i}"><svg viewBox="0 0 40 60" aria-hidden="true"><circle cx="20" cy="13" r="10"/><path d="M3 58c0-14 7-26 17-26s17 12 17 26z"/></svg></i>`).join("")}</div><p class="big3"><b>2</b>/3</p><figcaption>Sawir ほか（2008）、豪州の留学生200人</figcaption></figure>
+ </section>
+ <section class="lx">
+  <div class="lx-t"><p class="lx-n">03</p><h2>ストレスの地図</h2>
+  <p class="body">留学生の文化適応の研究をまとめたレビューは、ストレスの源を5つに整理しています。そして、<b>周りからの支え（ソーシャルサポート）</b>がストレスを和らげ、<b class="nwr">対処の仕方</b>もストレスに影響するとしています。</p>
+  <p class="take">→ このサイトの提案：5つを家族で共有し、渡る前に一つずつ備える。</p>${pc("smith11","zhang11")}</div>
+  <figure class="lx-f"><div class="smap">${[["言語","授業、ミーティング、冗談"],["学業","課題の量、授業のやり方の違い"],["人間関係・文化","習慣、距離の取り方、上下関係"],["差別","偏見、ステレオタイプ"],["生活","住まい、お金、手続き、食事"]].map((x,i)=>`<div class="sm-i" style="--i:${i}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}<div class="sm-c"><b>ストレスに関わるもの</b><span>人からの支え<br>対処の仕方</span></div></div><figcaption>Smith・Khawaja（2011）の整理をもとに作図。各項目の例は、このサイトが補ったもの</figcaption></figure>
+ </section>
+ <section class="lx rev">
+  <div class="lx-t"><p class="lx-n">04</p><h2>壁は、本人の中だけにあるのではない</h2>
+  <p class="body">アフリカ出身の留学生選手16人の研究では、深刻な問題の多くが<b>受け入れる側</b>から生じていました。学ぶ意欲を低く見られる、文化や宗教を誤解される、人種や出身地域への偏見と差別。女子テニスの留学生選手10人の研究では、チームの外にいる<b>教員や同級生との関係</b>と、<b>食事</b>が適応を左右していました。</p>
+  <p class="take">→ このサイトの提案：うまくいかないのは、努力が足りないからとは限らない。困ったことは記録し、大学の窓口を使う。食生活は渡る前から準備する。</p>${pc("lee11","swim23")}</div>
+  <figure class="lx-f"><div class="ante">${[["個人","自信（自己効力感）、競技の技術"],["対人","チームメイト、コーチ、教員、ほかの学生","new"],["認知","現実的な期待、周りの支え"],["文化の距離","人付き合いの違い、食事・栄養","new"]].map((x,i)=>`<div style="--i:${i}" class="${x[2]||""}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div><figcaption>留学生選手の適応を左右する4つの要因（Swim ほか、2023）。赤は新しく重要とされた点</figcaption></figure>
+ </section>
+ <section class="lx">
+  <div class="lx-t"><p class="lx-n">05</p><h2>何で、大学を選んでいるか</h2>
+  <p class="body">D1の15校・355人の調査で、留学生が大学選びで最も重く見ていたのは「奨学金の額」と「ヘッドコーチの人柄」でした。米国の選手は「就職につながる学位」と「大学の評判」を上位に挙げました。留学生は、大学そのものの特徴を、米国の選手より低く評価していました。</p>
+  <p class="take">→ このサイトの提案：競技の条件と同じだけ、<b>学業・卒業後の進路・大学の支援体制</b>を比べる。</p>${pc("popp11")}</div>
+  <figure class="lx-f"><div class="sel2">${[["留学生","奨学金の額","ヘッドコーチの人柄","r"],["米国の選手","就職につながる学位","大学の評判","b"]].map(x=>`<div class="${x[3]}"><p>${x[0]}</p><ol><li>${x[1]}</li><li>${x[2]}</li></ol></div>`).join("")}</div><figcaption>大学選びで重く見た項目の上位2つ（Popp ほか、2011）</figcaption></figure>
+ </section>
+ <nav class="pn" aria-label="ページの移動"><button class="pv" data-go="j-asia"><small>前へ</small>アジアから</button><button class="nx" data-go="l-model"><small>次へ</small>移行のモデル</button></nav>`;
+
+/* ========== 移行のモデル ========== */
+const BERRY={hi:{hi:["統合","日本の自分も保ち、現地ともつながる","最も望ましい向き合い方とされることが多い"],lo:["分離","日本の自分は保つが、現地とはつながらない",""]},lo:{hi:["同化","日本の自分を手放し、現地に合わせる",""],lo:["周辺化","どちらともつながれない",""]}};
+const BS={keep:"hi",join:"hi"};
+VIEWS["l-model"]=()=>`${lHead("SCIENCE｜移行のモデル","慣れるのを待つのではなく、<br>「作業」として進める","国境を越えて競技する選手の研究は、文化の移行を、本人が人間関係とやり方と意味を作り直していく「作業」として描いています。")}
+ ${lRule()}
+ <h2>文化の移行は、3つの作業でできている</h2>
+ <p class="body">プロ・セミプロの選手15人の人生の語りから、適応を進めた3つの仕組みが見つかりました。研究者たちはこれをもとに、時間とともに進む「文化の移行モデル」を提案しています。下の説明の例は、このサイトが補ったものです。</p>
+ <div class="mech">${[["01","社会的な立ち位置を作り直す","チームや大学の中で、自分の居場所と役割をもう一度つくる"],["02","文化的なやり方をすり合わせる","練習の進め方、話し方、時間の感覚。日本のやり方と現地のやり方を調整する"],["03","意味を作り直す","なぜここにいるのか、何のために競技をするのかを、新しい環境の中で言葉にし直す"]].map((m,i)=>`<div class="mc" style="--i:${i}"><span class="mc-n">${m[0]}</span><b>${m[1]}</b><p>${m[2]}</p></div>`).join("")}</div>
+ ${pc("ryba16")}
+ <h2>渡った直後の適応と「つながり」</h2>
+ <div class="grid g2"><div class="card"><p class="body" style="margin-top:0">豪州で3週間合宿したフィンランドの女子競泳選手6人の研究は、人が持つ基本的な心理的欲求に注目しました。新しい場所での適応は、身の回りの文化的な資源を使ってこの欲求を満たすことで進み、チームの<b>「つながり（relatedness）」</b>がそれを支えていました。</p>${pc("ryba12")}</div>
+ <div class="card need"><div class="nd on"><b>つながり</b><span>毎日話せる相手、居場所</span></div><div class="nd"><b>有能さ</b><span>できる、と感じられること</span></div><div class="nd"><b>自律</b><span>自分で選んでいる感覚</span></div></div></div>
+ <h2>日本の自分と、現地の自分</h2>
+ <p class="body">文化適応の研究でよく使われる枠組みは、2つの問いの組み合わせで、新しい文化への向き合い方を4つに分けます。2つのスイッチを切り替えてみてください。</p>
+ <div class="bry"><div class="bry-c"><div class="bq"><span>日本の文化や自分らしさを保つ？</span><div class="seg sm" role="radiogroup"><button role="radio" data-bk="keep" data-bv="hi" aria-checked="true">保つ</button><button role="radio" data-bk="keep" data-bv="lo" aria-checked="false">手放す</button></div></div><div class="bq"><span>現地の人や文化とつながる？</span><div class="seg sm" role="radiogroup"><button role="radio" data-bk="join" data-bv="hi" aria-checked="true">つながる</button><button role="radio" data-bk="join" data-bv="lo" aria-checked="false">つながらない</button></div></div></div>
+  <div class="bry-g" id="bryg">${["hi","lo"].map(k=>["hi","lo"].map(j=>`<div class="bg" data-k="${k}" data-j="${j}"><b>${BERRY[k][j][0]}</b><span>${BERRY[k][j][1]}</span></div>`).join("")).join("")}</div>
+  <div class="bry-o" id="bryo" aria-live="polite"></div></div>
+ ${pc("berry97","ryba18")}
+ <h2>家族も、移行の一部</h2>
+ <div class="grid g2"><div class="card"><h3>「家族が大丈夫なら、自分も大丈夫」</h3><p class="mut2">国境を越えた選手2人の語りを深く分析した研究では、家族やパートナーを含む人間関係が、移行を乗り切る支えになったと語られていました。</p>${pc("ronk19")}</div>
+ <div class="card"><h3>なぜ渡るのか、を言葉にしておく</h3><p class="mut2">国境を越える選手の「競技と学業の両立」には3つの道筋があり、移動の向きと、移動のいちばんの動機で分かれていました。研究は、高校から大学へ移る時期に注目して分類しています。</p>${pc("ryba15")}</div></div>
+ <h2>渡米は、いくつもの移行が同時に起こる</h2>
+ <div class="lay4">${[["競技","高校の部活から、大学スポーツへ"],["学業","日本語の授業から、英語の授業へ"],["文化・言語","日本から、アメリカへ"],["生活","家族と暮らす生活から、寮での一人の生活へ"]].map((x,i)=>`<div style="--i:${i}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>
+ <p class="body">国際スポーツ心理学会の公式見解は、選手のキャリアを、競技だけでなく学業や文化の移行も含めて捉えるよう整理しています。126本の研究をまとめたレビューは、競技者としての自己像の強さと、引退後の適応の難しさとの関連を報告しています。支援は、<b class="nw">移行の前から始めるもの</b>と、移行のあとのものの両方が必要だとしています。</p>
+ ${pc("stam21","park13","ryba18")}
+ <nav class="pn" aria-label="ページの移動"><button class="pv" data-go="l-top"><small>前へ</small>適応の壁</button><button class="nx" data-go="l-cope"><small>次へ</small>備えと対処</button></nav>`;
+
+/* ========== 備えと対処 ========== */
+const COPE=[
+ ["渡る前","準備",[["渡る目的を家族で言葉にする","移動のいちばんの動機によって、両立の道筋が分かれていた。","ryba15"],["大学の支援体制を確かめる","適応は本人の準備だけでなく、受け入れ側の関わり方にも左右されるとされる。","ryba18"],["学業と進路も比べる","留学生は、奨学金の額とヘッドコーチの人柄を最も重く見ていた。","popp11"],["食生活の準備をする","食事は適応を左右する要因の一つ。","swim23"]]],
+ ["到着〜3か月","いちばん大事な時期",[["支えをこの時期に集中させる","日本からの留学生35人を1年追った研究では、適応の問題は到着直後が最も大きかった。","ward98"],["毎日話せる相手と居場所をつくる","3週間の合宿の研究では、チームの「つながり」が適応を支えていた。","ryba12"],["日本語の相手と、現地の友人の両方","文化的な孤独は、周りの支えが十分でも起こる。","sawir08"],["カウンセラーや医療スタッフに一度会っておく","顔なじみの関係が、相談の後押しになる。","gull12"]]],
+ ["シーズン中","続けるために",[["コーチと目標や期待を言葉ですり合わせる","目標を共有する「共通の理解」は、選手とコーチの関係の柱の一つ。","jow03"],["自分の文化的な背景を説明してよい","敬語、上下関係、遠慮。支援者が自分を振り返ると、文化への感受性が高まるとされる。","schi12"],["相談は弱さではない","相談をためらう最大の理由は偏見。","gull12","more18"],["困ったことは記録して、窓口へ","アフリカ出身の選手の研究では、深刻な問題の多くが受け入れ側から生じていた。","lee11"]]],
+ ["卒業・引退に向けて","競技のあと",[["競技以外の自分も育てる","自己像が競技だけに偏ると、離れるときに苦しみやすい。","park13"],["移行の前から準備する","キャリアの支援は、移行の前に始めるものと、移行のあとのものの両方が必要とされる。","park13","stam21"]]]];
+VIEWS["l-cope"]=()=>`${lHead("SCIENCE｜備えと対処","研究からわかった、<br>今日からできること","4つの時期ごとに、研究の知見をもとに、このサイトが考えた行動をまとめました。もとにした論文を添えていますが、行動そのものの効果を確かめた研究ではありません。")}
+ ${lRule()}
+ <div class="cope" role="tablist" aria-label="時期">${COPE.map((c,i)=>`<button role="tab" aria-selected="${i===0}" data-cp="${i}"><small>${String(i+1).padStart(2,"0")}</small><b>${c[0]}</b><span>${c[1]}</span></button>`).join("")}</div>
+ <div class="cope-p" id="copep"></div>
+ <h2>相談するということ</h2>
+ <div class="grid g2"><div class="card"><h3>最初に頼るのは誰か</h3><p class="mut2">日本と米国の大学の選手573人の調査。日本の選手は、文化を知っていて、年が近く、同じ性別・同じ競技経験のある相談相手を、米国の選手より重視していました。</p>
+ <div class="who">${[["日本の選手","心の技術","チームメイト"],["日本の選手","心の健康","友人"],["米国の選手","心の技術","家族"],["米国の選手","心の健康","家族"]].map((x,i)=>`<div class="${i<2?"jp":"us"}"><span>${x[0]}・${x[1]}</span><b>${x[2]}</b></div>`).join("")}</div>${pc("naoi11")}</div>
+ <div class="card"><h3>相談の壁と、後押し</h3><div class="bf"><div><p>壁</p><ul><li><b>偏見（最大の壁）</b></li><li>心の健康についての知識の不足</li><li>過去の嫌な経験</li></ul></div><div class="pos"><p>後押し</p><ul><li>周りの励まし</li><li>相談先との顔なじみの関係</li><li><b>コーチの前向きな態度</b></li></ul></div></div>${pc("gull12","more18")}</div></div>
+ <h2>保護者にできること</h2>
+ <div class="grid g3">${[["家族の安定を保つ","「家族が大丈夫なら、自分も大丈夫」。選手2人の研究では、家族やパートナーとの関係が、移行を乗り切るうえで大切だった。","ronk19"],["日本語で話せる場所であり続ける","日本の大学の選手は米国の選手より、自分の文化を知っている相談相手を重視した。心の健康の悩みでは、まず友人に頼る傾向が強かった（留学中にも当てはまるかは、まだ分かっていない）。","naoi11"],["最初の数か月に連絡を厚く","日本からの留学生35人を1年追った研究では、適応の問題は到着直後が最も大きかった。","ward98"]].map(c=>`<div class="card"><h3>${c[0]}</h3><p class="mut2">${c[1]}</p>${pc(c[2])}</div>`).join("")}</div>
+ <div class="note">このページは、研究の知見をわかりやすく紹介するものです。心や体の不調は、大学のカウンセリングセンターや医療スタッフ、日本の医療機関に相談してください。</div>
+ <nav class="pn" aria-label="ページの移動"><button class="pv" data-go="l-model"><small>前へ</small>移行のモデル</button><button class="nx" data-go="l-papers"><small>次へ</small>論文の一覧</button></nav>`;
+const copeHTML=i=>`<ol class="cp-l">${COPE[i][2].map((x,j)=>`<li style="--i:${j}"><b>${x[0]}</b><span>${x[1]}</span>${pc(...x.slice(2))}</li>`).join("")}</ol>`;
+
+/* ========== 論文の一覧 ========== */
+let LTP=0,LQ="",LSO="tp",LAS=0;
+// 日本・アジア出身の人や、日本の選手を扱った研究
+const PAS=new Set(["ward98","naoi11","hiro22","chiba01","luo25","hong24","lee26","nogu22","chel03","yim23"]);
+const pIF=p=>p.f?`<b>${p.f}</b>${p.fy?`（${p.fy}）`:""}`:"値は未確認（収録は確認ずみ）";
+const pRow=p=>`<li id="pp-${p.id}" data-tp="${p.tp}" data-as="${PAS.has(p.id)?1:0}" data-s="${(p.a+" "+p.t+" "+p.j+" "+p.r+" "+p.n+" "+p.y).toLowerCase().replace(/"/g,"")}"><div class="pl-h"><span class="pl-tp">${TOPIC[p.tp]}</span>${PAS.has(p.id)?`<span class="pl-as">日本・アジア</span>`:""}<span class="pl-k">${p.k}・${p.n}</span></div>
+ <p class="pl-c"><b>${p.a}（${p.y}）</b> ${p.t}. <i>${p.j}</i>.</p><p class="pl-r">${p.r}</p>
+ <div class="pl-m"><span>${p.x}</span><span>IF ${pIF(p)}</span><span>被引用 <b>${n0(p.oa)}</b></span><a href="https://doi.org/${p.d}" target="_blank" rel="noopener">doi:${p.d}</a></div></li>`;
+const pSort=()=>PAP.slice().sort(LSO==="oa"?(a,b)=>b.oa-a.oa:LSO==="y"?(a,b)=>b.y-a.y||b.oa-a.oa:(a,b)=>a.tp-b.tp||b.oa-a.oa);
+VIEWS["l-papers"]=()=>{const nIF=PAP.filter(p=>!p.f).map(p=>p.j),nAs=PAP.filter(p=>PAS.has(p.id)).length;
+ return`${lHead("SCIENCE｜論文の一覧",`留学生アスリートの研究、${PAP.length}本`,`国境を越えて競技する選手（留学生アスリート）について、査読つきの学術誌に載った研究を集めました。「留学生活」のページで引用した論文もここにあります。すべて、DOIで書誌を照合し、学術誌の収録と被引用数を確かめ、要旨を読んで内容をまとめました（2026年12月5日）。`)}
+ <div class="crit">${[["SCIE・SSCI","Web of Science の自然科学・社会科学の索引に収録された学術誌だけ（Clarivate Master Journal Listで確認）"],["IF","インパクトファクターは出版社の公式ページの値。「2025」は2026年6月公表の値"],["被引用3件以上","OpenAlexの被引用数（2026年12月5日）。引用の多い研究を優先して選びました"]].map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join("")}</div>
+ <div class="pctl lpc"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input id="lq" type="search" placeholder="言葉で探す（例：孤独、コーチ、Japan）" aria-label="論文を言葉で探す" autocomplete="off" value="${LQ}"></label>
+ <div class="chips tp" role="group" aria-label="テーマで絞り込む"><button data-tp="0" aria-pressed="${LTP===0}">すべて</button>${Object.entries(TOPIC).map(([k,v])=>`<button data-tp="${k}" aria-pressed="${LTP===+k}">${v}</button>`).join("")}<button data-las="1" aria-pressed="${!!LAS}">日本・アジアを扱う研究（${nAs}）</button></div>
+ <div class="prow"><div class="seg" role="group" aria-label="並べ方">${[["tp","テーマ順"],["oa","被引用の多い順"],["y","新しい順"]].map(([k,t])=>`<button data-lso="${k}" aria-pressed="${k===LSO}">${t}</button>`).join("")}<span class="segi" data-h="1" aria-hidden="true"></span></div><span class="pcount" id="lcount" aria-live="polite"></span></div></div>
+ <ol class="plist" id="plist">${pSort().map(pRow).join("")}</ol>
+ <p class="mut2" id="lnone" hidden>見つかりませんでした。別の言葉で探してください。</p>
+ <div class="note">日本出身の選手が米国の大学で過ごした経験を直接扱い、この条件（SCIE・SSCIの学術誌、被引用3件以上）を満たす研究は、まだ見つかりませんでした。日本からの留学生（Ward ほか、1998）、日本の大学の選手（Naoi ほか、2011）、欧州でプレーする日本・中国・韓国の選手（Luo ほか、2025）、日本の女子サッカー選手（Hirose・Meijen、2022）など、近い研究を「日本・アジアを扱う研究」にまとめています。${nIF.length?`IFの値が未確認の${nIF.length}誌（${[...new Set(nIF)].join("、")}）は、出版社のページでIFを確認できなかったためで、どれもWeb of Scienceへの収録は確認しています。`:""}</div>
+ ${nextBtn()}`};
+function lFilter(){let n=0;document.querySelectorAll("#plist>li").forEach(li=>{const ok=(!LTP||+li.dataset.tp===LTP)&&(!LAS||li.dataset.as==="1")&&(!LQ||li.dataset.s.includes(LQ));li.hidden=!ok;n+=ok});const c=$("#lcount");if(c)c.innerHTML=`<span class="pc-l">該当</span><b>${n}</b>本`;const z=$("#lnone");if(z)z.hidden=!!n}
+function lSetup(){if(!$("#plist"))return;lFilter();let t=0;$("#lq").addEventListener("input",e=>{clearTimeout(t);t=setTimeout(()=>{LQ=e.target.value.trim().toLowerCase();lFilter()},140)})}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-las]"),o=e.target.closest("[data-lso]");
+ if(a){LAS=LAS?0:1;a.setAttribute("aria-pressed",!!LAS);lFilter()}
+ if(o){LSO=o.dataset.lso;o.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===o));slideInd(o.parentNode);const L=$("#plist");if(L){L.innerHTML=pSort().map(pRow).join("");lFilter()}}});
+
+/* ---------- 表紙の「研究から学ぶ」カード ---------- */
+function hlCards(){const g=$("#hlgrid");if(!g)return;
+ g.innerHTML=[["l-top","2/3","豪州の留学生200人のうち、孤独や孤立を経験した割合（とくに最初の数か月）","Sawir ほか（2008）"],["l-top","到着直後","日本からの留学生35人の調査で、適応の問題が最も大きかった時期","Ward ほか（1998）"],["l-cope","偏見","若いトップ選手15人の研究で、相談をためらう最大の理由とされた","Gulliver ほか（2012）"],["l-model","統合","日本の自分を保ちながら、現地ともつながる","Berry（1997）"]].map((c,i)=>`<button class="hl" data-go="${c[0]}" style="--i:${i}"><b class="v">${c[1]}</b><span>${c[2]}</span><small>${c[3]}</small></button>`).join("")}
+
+/* ---------- 図と操作 ---------- */
+function ucurve(el){const W=Math.max(280,el.clientWidth),H=Math.round(Math.min(300,W*.62)),P={l:34,r:12,t:16,b:30},x=t=>P.l+t*(W-P.l-P.r),y=v=>P.t+(1-v)*(H-P.t-P.b);
+ const U=[[0,.25],[.15,.18],[.4,.78],[.7,.4],[1,.22]],O=[[0,.9],[.12,.78],[.35,.52],[.65,.33],[1,.22]];
+ const path=pts=>{let d=`M${x(pts[0][0])},${y(pts[0][1])}`;for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]],cx=(x(a[0])+x(b[0]))/2;d+=` C${cx},${y(a[1])} ${cx},${y(b[1])} ${x(b[0])},${y(b[1])}`}return d};
+ el.innerHTML=`<p class="uc-lg"><span class="o"><i></i>日本からの留学生の調査</span><span class="u"><i></i>U字カーブの説</span></p><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="U字カーブの説と、日本からの留学生の調査結果を比べた模式図"><line x1="${P.l}" x2="${W-P.r}" y1="${H-P.b}" y2="${H-P.b}" stroke="rgba(255,255,255,.2)"/><line x1="${P.l}" x2="${P.l}" y1="${P.t}" y2="${H-P.b}" stroke="rgba(255,255,255,.2)"/>
+ <text x="${P.l-8}" y="${P.t+10}" text-anchor="end" class="ax">大</text><text x="${P.l-8}" y="${H-P.b}" text-anchor="end" class="ax">小</text>
+ <text x="${x(0)}" y="${H-10}" class="ax">到着した直後</text><text x="${x(1)}" y="${H-10}" text-anchor="end" class="ax">1年後</text><text x="${(x(0)+x(1))/2}" y="${H-10}" text-anchor="middle" class="ax">時間 →</text>
+ <path class="u-u" d="${path(U)}"/><path class="u-o" d="${path(O)}"/></svg>`;
+ if(MOT())el.querySelectorAll("path").forEach((p,i)=>{p.setAttribute("pathLength","1");p.style.strokeDasharray=1;p.style.strokeDashoffset=1;p.style.transition=`stroke-dashoffset 1.8s cubic-bezier(.2,.7,.2,1) ${.2+i*.5}s`;const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){p.style.strokeDashoffset=0;io.disconnect()}},{threshold:.4});io.observe(el)})}
+function berry(){const r=BERRY[BS.keep][BS.join],g=$("#bryg"),o=$("#bryo");if(!g)return;g.querySelectorAll(".bg").forEach(b=>b.classList.toggle("on",b.dataset.k===BS.keep&&b.dataset.j===BS.join));o.innerHTML=`<b>${r[0]}</b><span>${r[1]}。${r[2]?r[2]+"。":""}</span>`;document.querySelectorAll("[data-bk]").forEach(b=>b.setAttribute("aria-checked",BS[b.dataset.bk]===b.dataset.bv))}
+function learnSetup(id){if(id==="l-top"){$$("[data-lv=ucurve]").forEach(ucurve);let w0=0;const el=$("[data-lv=ucurve]"),ro=new ResizeObserver(()=>{if(Math.abs(el.clientWidth-w0)<8)return;w0=el.clientWidth;ucurve(el)});ro.observe(el);ROs.push(ro)}
+ if(id==="l-model")berry();
+ if(id==="l-cope")$("#copep").innerHTML=copeHTML(0);
+ if(id==="l-papers"){lSetup();if(PPEND){const t=$("#pp-"+PPEND);PPEND=null;if(t){t.classList.add("hit");setTimeout(()=>t.scrollIntoView({behavior:MOT()?"smooth":"auto",block:"center"}),300)}}}}
+function filterP(){lFilter()}
+let PPEND=null;
+document.addEventListener("click",e=>{const t=e.target.closest("[data-cp]");if(t){const i=+t.dataset.cp;t.parentElement.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b===t));const p=$("#copep");p.innerHTML=copeHTML(i);return}
+ const b=e.target.closest("[data-bk]");if(b){BS[b.dataset.bk]=b.dataset.bv;berry();return}
+ const tp=e.target.closest("[data-tp]");if(tp&&tp.tagName==="BUTTON"){LTP=+tp.dataset.tp;tp.parentElement.querySelectorAll("button[data-tp]").forEach(x=>x.setAttribute("aria-pressed",x===tp));filterP();return}
+ const pp=e.target.closest("[data-pp]");if(pp){if(cur==="l-papers"){LTP=0;LAS=0;LQ="";const q=$("#lq");if(q)q.value="";$$("[data-las]").forEach(x=>x.setAttribute("aria-pressed",false));$$(".chips.tp button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.tp==="0"));filterP();const t=$("#pp-"+pp.dataset.pp);t&&(t.classList.add("hit"),t.scrollIntoView({behavior:MOT()?"smooth":"auto",block:"center"}))}else{PPEND=pp.dataset.pp;LTP=0;go("l-papers")}}});
+
+
+/* ===== あなた向け：条件を選ぶと、必要な情報だけを並べる（me）／残りの出場期間の計算（me-years）
+ 根拠：research/v4/eligibility.md・recruiting.md・transfer.md（2026-12-05）。規則の当てはめは guide.js の関数を使う ===== */
+const PF_KEY="beyond_prof";
+const STAGES=[["ms","中学生"],["hs","高校生"],["gap","高校を卒業して準備中"],["jpu","日本の大学・短大・専門学校"],["juco","アメリカの短大（JUCO）"],["ncaa","NCAAの大学に在籍"]];
+const DVS=[["I","D1"],["II","D2"],["III","D3"],["N","NAIA"]];
+const PROF=(()=>{let p={};try{p=JSON.parse(localStorage.getItem(PF_KEY)||"{}")||{}}catch(e){}
+ const d={sp:"",st:GY>=2030?"ms":GY>=2027?"hs":"gap",gy:GY,dv:["I","II","III","N"],hy:3.6,bd:"",jpu:"",ent:"",ex:0,d3:0,mode:"12"};return Object.assign(d,p)})();
+GY=PROF.gy;GPA.v=PROF.hy;
+function pfSave(){try{localStorage.setItem(PF_KEY,JSON.stringify(PROF))}catch(e){}}
+const pfHas=d=>PROF.dv.includes(d);
+const pfSport=()=>PROF.sp&&SPK[PROF.sp]?SPK[PROF.sp]:null;
+const ym=s=>{if(!s)return null;const[y,m]=s.split("-").map(Number);return y&&m?new Date(y,m-1,15):null};
+const ymd=s=>{if(!s)return null;const[y,m,d]=s.split("-").map(Number);return y&&m&&d?new Date(y,m-1,d):null};
+const fmtYM=d=>`${d.getFullYear()}年${d.getMonth()+1}月`;
+const ago=d=>Math.round((d-TODAY)/864e5);
+/* 高校卒業（日本は3月）・米国の入学（既定は卒業した年の8月） */
+const hsGrad=()=>new Date(PROF.gy,2,1);
+const usEnt=()=>ym(PROF.ent)||new Date(PROF.gy+(PROF.st==="juco"?0:0),7,15);
+
+/* ---------- 年齢ベースの5年（D1・D2）／シーズン（D3・NAIA）の計算 ----------
+ D1・D2：数え始めは、(a)どこかの大学（日本・短大を含む）へのフルタイム入学の年度、(b)19歳の誕生日のあとの年度（9月1日より前に19歳ならその年の秋、9月1日〜12月31日なら翌年の秋）の早いほう。
+ そこから5年（2026年9月9日のD1の明確化）。妊娠・兵役・宗教活動は学期単位で除く。年度はアメリカの学校の年度（8月〜翌7月）で数える。
+ 日本の4月入学は、その年の7月に終わる年度に入るとして数える（厳しいほうの読み方。日本の年度で数える読み方も併記）。 */
+const AYof=d=>d.getMonth()>=7?d.getFullYear():d.getFullYear()-1;
+/* 在籍した学期の数：入学した学期を1回目とし、編入する月より前に始まった学期を足す（途中でやめた学期も1回。D3 Bylaw 14.2.2.1、NAIA Article V-B-22）。
+ 日本は4月・10月、アメリカの短大は1月・8月の始まりで数える。入学から2か月以内の始まりは、同じ学期とみなす。夏学期は数えない。 */
+function semCount(from,to,st){let n=1;const d=new Date(from.getFullYear(),from.getMonth()+2,1),e=new Date(to.getFullYear(),to.getMonth(),1);for(;d<e;d.setMonth(d.getMonth()+1))if(st.includes(d.getMonth()))n++;return n}
+function eligCalc(){const bd=ymd(PROF.bd);if(!bd)return null;
+ const t19=new Date(bd.getFullYear()+19,bd.getMonth(),bd.getDate());
+ const ageAY=t19<new Date(t19.getFullYear(),8,1)?t19.getFullYear():t19.getFullYear()+1;
+ const jpu=ym(PROF.jpu),us=usEnt(),firstCol=jpu&&jpu<us?jpu:us,firstAY=AYof(firstCol);
+ const startAY=Math.min(ageAY,firstAY),trig=firstAY<ageAY?(jpu&&jpu<us?"jpu":"us"):"age";
+ const terms=Math.round(Math.max(0,Math.min(36,+PROF.ex||0))/6),endAY=startAY+5+Math.floor(terms/2),half=terms%2===1;
+ const usAY=AYof(us),usYrs=Math.max(0,endAY-usAY)+(half&&usAY<=endAY?.5:0);
+ const ays=[];for(let y=usAY;y<endAY+(half?1:0);y++)ays.push({y,cut:half&&y===endAY});
+ /* 日本の年度（4月始まり）で数えた場合：日本の4月入学の年をそのまま1年目にする */
+ const altStart=trig==="jpu"&&jpu.getMonth()>=3&&jpu.getMonth()<7?Math.min(ageAY,jpu.getFullYear()):null,altYrs=altStart!=null?Math.max(0,altStart+5+Math.floor(terms/2)-usAY):null;
+ const trans=firstAY<=2026;
+ /* D3・NAIA：フルタイムの学期10回のうちに、D3は4シーズン、NAIAは5シーズン（2027年秋から） */
+ const semUsed=jpu&&jpu<us?semCount(jpu,us,PROF.st==="juco"?[0,7]:[3,9]):0,sem=Math.max(0,10-semUsed),used=+PROF.d3||0;
+ const d3left=Math.min(Math.max(0,4-used),Math.floor(sem/2)),naCap=5,naleft=Math.min(Math.max(0,naCap-used),Math.floor(sem/2));
+ return{bd,t19,ageAY,jpu,us,usAY,firstCol,startAY,endAY,trig,terms,half,usYrs,ays,altYrs,trans,semUsed,sem,d3left,naleft,naCap,
+  start:new Date(startAY,7,1),end:new Date(endAY+(half?0:0),half?12:7,1)}}
+const ayL=y=>`${y}-${String(y+1).slice(2)}`;
+const yMo=mo=>`${Math.floor(mo/12)}年${mo%12?mo%12+"か月":""}`;
+
+/* ---------- 条件の入力（あなた向け・残りの出場期間で共通） ---------- */
+const pfSpOpts=()=>`<option value="">まだ決めていない</option>${SPGRP.map(([g,t])=>`<optgroup label="${t}">${SP4.filter(s=>s.x===g).map(s=>`<option value="${s.k}"${s.k===PROF.sp?" selected":""}>${s.ja}</option>`).join("")}</optgroup>`).join("")}`;
+const gyOpts=()=>{const o=[];for(let y=2032;y>=2016;y--)o.push(`<option value="${y}"${y===PROF.gy?" selected":""}>${y}年3月${y>=2027?`（いま${GRADE_OF(y)}）`:"（卒業ずみ）"}</option>`);return o.join("")};
+/* 段階が「アメリカの短大」のときは、最初の入学の欄を短大として聞く（2026-12-17） */
+const pfJpuLab=()=>PROF.st==="juco"?`アメリカの短大に<b class="pf-em">フルタイムで初めて入学</b>した年月<small>（その前に日本などの大学に入っていれば、その年月）</small>`:`日本などの大学・短大・専門学校に<b class="pf-em">フルタイムで初めて入学</b>した年月<small>（していなければ空のまま）</small>`,pfEntLab=()=>`${PROF.st==="juco"?"NCAAの大学":"アメリカの大学"}に入る（入った）年月`;
+function pfForm(full){return `<form class="pf" onsubmit="return false" aria-label="あなたの条件">
+ <div class="pf-g"><label class="pf-l" for="pf-sp">種目</label><div class="sel"><select id="pf-sp" data-pf="sp">${pfSpOpts()}</select></div></div>
+ <div class="pf-g"><span class="pf-l" id="pf-stl">いまの段階</span><div class="pf-ch" role="radiogroup" aria-labelledby="pf-stl">${STAGES.map(([k,t])=>`<button type="button" role="radio" data-pfst="${k}" aria-checked="${PROF.st===k}">${t}</button>`).join("")}</div></div>
+ <div class="pf-g"><label class="pf-l" for="pf-gy">高校を卒業する年（した年）</label><div class="sel"><select id="pf-gy" data-pf="gy">${gyOpts()}</select></div></div>
+ <div class="pf-g"><span class="pf-l" id="pf-dvl">目指すところ（いくつでも。最初はすべて）</span><div class="pf-ch dv" role="group" aria-labelledby="pf-dvl">${DVS.map(([k,t])=>`<button type="button" data-pfdv="${k}" aria-pressed="${pfHas(k)}">${t}</button>`).join("")}</div></div>
+ <div class="pf-g">${gcN()?`<span class="pf-l">コア科目の成績</span><div class="pf-gc"><b>GPA ${gf2(gcAll().gpa)}</b><span>評定${gcN()}科目から計算</span><button type="button" class="lnk sm" data-gcopen>評定を直す</button></div>`:`<label class="pf-l" for="pf-hy">コア科目の評定平均（だいたい）<b id="pf-hyv">${(+PROF.hy).toFixed(1)}</b></label><input type="range" class="rg" id="pf-hy" data-pf="hy" min="2" max="5" step="0.1" value="${PROF.hy}"><button type="button" class="pf-gcb" data-gcopen>科目ごとの評定を入れて、正確に計算する&nbsp;›</button>`}</div>
+ <div class="pf-g"><label class="pf-l" for="pf-bd">生年月日<small>（出場期間の計算に使います。端末の中にだけ保存）</small></label><input type="date" id="pf-bd" data-pf="bd" value="${PROF.bd}" min="1996-01-01" max="2016-12-31"></div>
+ ${full?`<div class="pf-g"><label class="pf-l" for="pf-jpu">${pfJpuLab()}</label><input type="month" id="pf-jpu" data-pf="jpu" value="${PROF.jpu}" min="2014-01" max="2032-12"></div>
+ <div class="pf-g"><label class="pf-l" for="pf-ent">${pfEntLab()}<small>（空なら、高校を卒業した年の8月）</small></label><input type="month" id="pf-ent" data-pf="ent" value="${PROF.ent}" min="2014-01" max="2034-12"></div>
+ <div class="pf-g"><label class="pf-l" for="pf-ex">除かれる期間（妊娠・兵役・宗教活動）<b id="pf-exv">${PROF.ex}か月</b></label><input type="range" class="rg" id="pf-ex" data-pf="ex" min="0" max="36" step="1" value="${PROF.ex}"></div>
+ <div class="pf-g"><label class="pf-l" for="pf-d3">D3・NAIAで、もう使ったシーズン<b id="pf-d3v">${PROF.d3}</b></label><input type="range" class="rg" id="pf-d3" data-pf="d3" min="0" max="4" step="1" value="${PROF.d3}"></div>`:""}
+ <button type="button" class="pf-rs" data-pfreset>条件をリセット</button></form>`}
+/* 選んだ条件の要約（チップ） */
+const pfChips=()=>{const s=pfSport();return [s?s.ja:"種目：未選択",STAGES.find(x=>x[0]===PROF.st)[1],`${PROF.gy}年3月卒業${PROF.gy>=2027?`（${GRADE_OF(PROF.gy)}）`:""}`,PROF.dv.map(d=>DVS.find(x=>x[0]===d)[1]).join("・")||"区分：未選択"].map(t=>`<span>${t}</span>`).join("")};
+
+/* ---------- 結果のカード（条件に合うものだけを出す） ---------- */
+const stHS=()=>["ms","hs"].includes(PROF.st);
+function cNext(){const s=pfSport(),g=PROF.gy;if(!stHS()&&PROF.st!=="gap")return null;
+ const out=[];
+ if(pfHas("I")&&s){const r=recOf(s.k,g);[["メール・電話・資料（コーチから）",r.mail],["学校の外で会う",r.contact],["公式訪問",r.ov],["書面の奨学金オファー",r.offer]].forEach(([t,sp])=>{if(!sp)return;if(typeof sp[0]==="string"){out.push({t,d:null,txt:sp[0],dv:"D1"});return}out.push({t,d:recDate(sp,g),dv:"D1"})})}
+ if(pfHas("II"))out.push({t:"学校の外で会う",d:new Date(g-2,5,15),dv:"D2",n:"連絡はいつでも可"});
+ if(pfHas("III"))out.push({t:"学校の外で会う",d:new Date(g-2,2,31),dv:"D3",n:"資料はいつでも可。高1の修了後",approx:1});
+ if(!out.length)return null;
+ const fut=out.filter(o=>o.d&&o.d>TODAY).sort((a,b)=>a.d-b.d),nx=fut[0];
+ return{k:"next",t:"コーチと話せるのはいつから",w:2,h:`${nx?`<div class="cd"><span class="cd-l">次の解禁まで</span><b class="cd-n"><span class="v">${ago(nx.d)}</span>日</b><span class="cd-w">${nx.dv}・${nx.t}<br>${fmtD(nx.d)}（${jpGrade(nx.d,g)}）</span></div>`:`<div class="cd done"><b>選んだ区分の解禁日は、すべて過ぎています</b><span>コーチと連絡を取り合える時期です。</span></div>`}
+ <ul class="rl">${out.map(o=>`<li class="${o.d&&o.d<=TODAY?"past":""}"><span class="rl-d">${o.dv}</span><span class="rl-t">${o.t}${o.n?`<small>${o.n}</small>`:""}</span><b>${o.d?fmtD(o.d):o.txt}</b><em>${o.d?(o.d<=TODAY?"解禁ずみ":jpGrade(o.d,g)):""}</em></li>`).join("")}</ul>
+ ${!s&&pfHas("I")?`<p class="me-hint">種目を選ぶと、D1の日付がその種目のものになります。</p>`:""}
+ <p class="me-src">D1は種目ごとの規則（2026年12月5日時点）、D2は全種目共通の規則です。D3の日付は米国の高1の修了を3月末とした目安です。${conf("","d")}</p>`,go:[s?"sp-"+s.k:"g-cal",s?`${s.ja}の日程`:"全種目の日程"]}}
+/* いまやること：段階と卒業年から、時期つきのやることを並べる */
+function cTodoList(){const g=PROF.gy,s=pfSport(),L=[];const add=(d,t,n,go)=>L.push({d,t,n,go});
+ if(stHS()||PROF.st==="gap"){
+  add(new Date(g-4,2,1),"NCAA Eligibility Center に無料のプロフィールを作る","NCAAは、中3（Year 9）になる前の作成を勧めています。あとで有料の登録に切り替えます。","g-elig");
+  add(new Date(g-4,3,1),"コア科目の評定を保つ（中3から）","NCAAは中3から高3までの成績を見ます。D1はコア16単位でGPA 2.3（コア科目の評定の平均で約3.3）、D2は2.2（約3.2）。","g-elig");
+  add(new Date(g-2,3,1),"英語の試験の準備を始める","NCAAの資格には英語の点数はいりませんが、大学の入学で求められます。","g-elig");
+  add(new Date(g-2,3,1),"プレー動画と英語のプロフィールを作り、コーチにメールを送る","選手からの連絡はいつでもできます。コーチが返事をできるのは解禁日からです。",s?"sp-"+s.k:"g-cal");
+  if(pfHas("I")&&s){const r=recOf(s.k,g);const d=r.mail&&typeof r.mail[0]!=="string"?recDate(r.mail,g):null;if(d)add(d,`${s.ja}：D1のコーチから連絡が来はじめる`,"メール・電話・資料の解禁日です。","sp-"+s.k)}
+  add(new Date(g-1,7,1),"書面の奨学金オファーを受け取れる（D1・アメフト以外）","米国の高校最終学年の8月1日から。署名は決められた期間だけです。","g-cal");
+  add(new Date(g-1,3,1),"Eligibility Center の有料登録（留学生は170ドル）と書類の提出","成績証明・卒業証明（日本語の原本と、一語ずつの英訳）を学校などから送ります。","g-elig");
+  add(new Date(g,1,1),"入学先を決め、I-20を受け取ってF-1ビザを申請する","ビザの面接は国務省の予約状況しだいです。早めに。","g-visa");
+  add(new Date(g,7,15),"アメリカの大学に入学（このとき5年の時計が動き出す）","入学を遅らせると、19歳の誕生日のあとの年度から時計が動きます。","me-years")}
+ if(PROF.st==="jpu"){add(TODAY,"日本の大学の入学で、5年の時計はもう動いています","米国でプレーできる期間を、残りの出場期間のページで確かめてください。","me-years");
+  add(TODAY,"4年制大学からの転校（4-4）として扱われます","日本の短大も同じ扱いです。米国の短大の特例は使えません。","g-transfer");
+  add(TODAY,"単位の扱いを志望校に確かめる","日本の1単位は45時間の学修。認めるかどうか、何単位にするかは各大学が決めます。","g-transfer");
+  add(TODAY,"Eligibility Center への登録と、高校・大学の成績の英訳","高校の成績で初めの資格を、大学の成績で転校後の資格を見ます。","g-elig")}
+ if(PROF.st==="juco"){add(TODAY,"短大から4年制へ移る基準を確かめる","D1では2026年6月の改正で、短大からの移籍の学業基準が緩くなりました（2026-27年度から）。","g-div");
+  add(TODAY,"時計は短大の入学で動いています","短大もどこかの大学への入学として数えられます。","me-years")}
+ if(PROF.st==="ncaa"){add(TODAY,"残りの出場期間を確かめる","2026-27年度に初めて入学した人までは、旧ルールと有利なほうが使えます。","me-years");
+  add(TODAY,"F-1ビザでのNILの注意点を確かめる","米国内での活動による収入は、原則として認められていません。","g-visa")}
+ L.sort((a,b)=>a.d-b.d);return L}
+function cTodo(){const g=PROF.gy,L=cTodoList();if(!L.length)return null;
+ const nowI=L.findIndex(x=>x.d>TODAY),fx=stHS()||PROF.st==="gap";
+ const stOf=i=>{const k=nowI<0?L.length:nowI;return i<k-1?"done":i===k-1?"now":"next"};
+ return{k:"todo",t:"いまやること・これからやること",w:2,h:`<ol class="td">${L.map((x,i)=>{const st=fx?stOf(i):"now";return `<li class="td-${st}"><span class="td-w">${fx?`${fmtYM(x.d)}<small>${x.d.getFullYear()<=g?jpGrade(x.d,g):""}</small>`:"いま"}</span><div><b>${x.t}</b><span>${x.n}</span><button class="lnk sm" data-go="${x.go}">詳しく</button></div></li>`}).join("")}</ol>`}}
+function cYears(){const c=eligCalc();if(!c)return{k:"years",t:"出場できる残りの年数",w:1,h:`<p class="me-p">生年月日を入れると、D1・D2の「5年の時計」がいつ動き出し、アメリカで何年プレーできるかを計算します。</p><label class="pf-l" for="pf-bd2">生年月日</label><input type="date" id="pf-bd2" data-pf="bd" value="" min="1996-01-01" max="2016-12-31">`,go:["me-years","くわしく計算する"]};
+ const D12=pfHas("I")||pfHas("II"),yv=c.usYrs;
+ return{k:"years",t:"出場できる残りの年数",w:1,h:`${D12?`<div class="yr-big"><span>D1・D2：アメリカでプレーできる年度</span><b><span class="v">${Math.floor(yv)}</span>${yv%1?".5":""}${(c.altYrs!=null&&c.altYrs>Math.floor(yv)&&!(yv%1))?`〜${c.altYrs}`:""}年</b><small>${(c.altYrs!=null&&c.altYrs>Math.floor(yv)&&!(yv%1))?`厳しい読み方で${Math.floor(yv)}、日本の年度（4月始まり）で数えると${c.altYrs}。<br>`:""}${c.ays.length?`${ayL(c.ays[0].y)}〜${ayL(c.ays[c.ays.length-1].y)}年度`:"残っていません"}</small></div>
+ <p class="me-p">5年の数え始めは<b>${ayL(c.startAY)}年度</b>（${{age:"19歳の誕生日のあとの年度",jpu:PROF.st==="juco"?"短大などへの最初の入学":"日本などの大学への入学",us:"アメリカの大学への入学"}[c.trig]}）です。</p>`:""}
+ ${APP_ON()?"":`${pfHas("III")?`<p class="me-p">D3：残り<b>${c.d3left}シーズン</b>（フルタイムの学期は残り${c.sem}回）。</p>`:""}${pfHas("N")?`<p class="me-p">NAIA：残り<b>${c.naleft}シーズン</b>${c.naCap===5?"（2027年秋から5シーズン制）":""}。</p>`:""}`}`,go:["me-years","くわしく計算する"]}}
+function cGpa(){if(!pfHas("I")&&!pfHas("II"))return{k:"gpa",t:"学業の基準",w:1,h:`<p class="me-p">D3は各大学が、NAIAはGPA 2.3など（試験の点も選べる）の基準で見ます。</p>`,go:["g-div","区分の違い"]};
+ const gA=gcN()?gcAll():null,r=[["I","D1",2.3],["II","D2",2.2]].filter(x=>pfHas(x[0]));
+ if(!gA&&!PROF.hyset)return{k:"gpa",t:"学業の基準（コア科目のGPA）",w:1,h:`<p class="me-p">D1はコア科目のGPA 2.3以上（コア科目の評定の平均でおよそ3.3以上。調査書の評定平均値とは別。このサイトの換算による目安）、D2は2.2以上です。あなたの評定を入れると、基準に届いているかを計算します。</p><button type="button" class="pf-gcb" data-gcopen>科目ごとの評定を入れる&nbsp;›</button>`,go:["g-elig","出場資格を見る"]};
+ const gv=d=>gA?(gcPick(d).gpa??gA.gpa):PROF.hy-1,g=gA?gA.gpa:PROF.hy-1;
+ return{k:"gpa",t:"学業の基準（コア科目のGPA）",w:1,h:`<div class="gpm"><b class="v">${g.toFixed(2)}</b><span>${gA?`入力した評定（${gcN()}科目）の全体のGPA`:`評定平均${(+PROF.hy).toFixed(1)}から計算した目安`}</span></div><ul class="gpl">${r.map(x=>{const v=gv(x[0]),ok=v>=x[2]-1e-9;return `<li class="${ok?"ok":"ng"}"><span>${x[1]}（${x[2]}以上）${gA?`<small>よい科目から16単位：${v.toFixed(2)}</small>`:""}</span><b>${ok?"届いている":`あと${(x[2]-v).toFixed(2)}`}</b></li>`}).join("")}</ul><p class="me-src">${gA?"NCAAの数え方（評定5＝A＝4.0、国語・英語・数学は1年1単位、理科・社会は0.5単位）で計算した目安です。":"評定から1を引いた値が目安です。科目ごとに入れると、NCAAの数え方で計算します。"}${conf("","d")}</p>${gA?`<button type="button" class="lnk sm" data-gcopen>評定を直す</button>`:`<button type="button" class="pf-gcb" data-gcopen>科目ごとの評定を入れる&nbsp;›</button>`}`,go:["g-elig","出場資格を見る"]}}
+function cSport(){const s=pfSport();if(!s)return{k:"sport",t:"種目を選ぶと、ここに種目のデータが出ます",w:1,h:`<div class="me-sp0">${SPORD.slice(0,8).map(x=>`<button data-pfsp="${x.k}">${x.ja}</button>`).join("")}</div>`,go:["sp","すべての種目"]};
+ const sh=spShare(s),lim=ROSTER[s.k],dir=spDir(s);
+ return{k:"sport",t:`${s.ja}のデータ`,w:1,ph:s.k,h:`<div class="me-k">${sh!=null?`<div><b class="v">${f1(sh)}<small>%</small></b><span>選手のうち留学生（D1・D2、2021-22年度）</span></div>`:""}<div><b class="v">${dir.length}<small>人</small></b><span>日本出身の選手（名鑑、2026年12月）</span></div>${lim?`<div><b class="v">${lim}<small>人</small></b><span>D1のロスター上限（和解参加校）</span></div>`:""}${s.jp?`<div><b class="v">${s.jp[5]}<small>人</small></b><span>日本出身（NCAA集計、2021-22年度）</span></div>`:""}</div>`,go:["sp-"+s.k,"地図と日程を見る"]}}
+function cSenpai(){const s=pfSport();let L=s?spDir(s):ATH;const dv=PROF.dv.filter(d=>d!=="N");if(dv.length)L=L.filter(a=>dv.includes(a.d));
+ if(!L.length)return s?{k:"senpai",t:"同じ種目の先輩",w:2,h:`<p class="me-p">選んだ区分では、${s.ja}の日本出身選手は見つかりませんでした。</p>`,go:["j-people","選手名鑑"]}:null;
+ const pick=[...L].sort((a,b)=>b.ph-a.ph||a.d.localeCompare(b.d)).slice(0,8);
+ return{k:"senpai",t:s?`${s.ja}の先輩たち（${L.length}人）`:`日本出身の先輩たち（${L.length}人）`,w:2,h:`<div class="pgrid sm me-pg">${pick.map(jCard).join("")}</div>`,go:["j-people","選手名鑑で探す"]}}
+function cRoute(){const m={ms:["中学生のうちに","NCAAの資格は、中3から高3までの成績で判断されます。高校の科目選びが、そのまま資格につながります。","g-road","道のり"],
+ hs:["高校から直接アメリカへ","日本出身の先輩の多くは、高校から直接NCAAの大学に進んでいます。","g-road","道のり"],
+ gap:["卒業後に準備する場合","19歳の誕生日のあとの年度から、入学していなくても5年の時計が動き出します。誕生日によっては、1年空けても失わない場合があります。","me-years","時計を計算する"],
+ jpu:["日本の大学から移る場合","日本の大学に入った時点で時計は動いています。米国で使える年数は、そのぶん減ります。","g-transfer","編入・単位"],
+ juco:["アメリカの短大から移る場合","名鑑の日本出身選手のうち"+JSUM.route[1][1]+"人が、短大を経てNCAAに来ています。","g-div","短大（JUCO）を経る道"],
+ ncaa:["NCAAの大学で","転校や出場期間、NILのルールが毎年のように変わっています。ニュースのページで最新の変更を確かめてください。","u-news","ニュース"]}[PROF.st];
+ return{k:"route",t:m[0],w:1,h:`<p class="me-p">${m[1]}</p>`,go:[m[2],m[3]]}}
+function cNews(){if(typeof NEWS==="undefined")return null;const s=pfSport();
+ const sc=n=>(n.div&&PROF.dv.some(d=>n.div.includes(d==="N"?"NAIA":"D"+({I:1,II:2,III:3}[d])))?2:0)+(s&&n.sp&&n.sp.includes(s.k)?3:0)+((stHS()||PROF.st==="gap")&&/recruit|elig/.test(n.cat)?1:0)+(PROF.st==="ncaa"&&/nil|visa|roster/.test(n.cat)?1:0)+((stHS()||PROF.st==="gap"||PROF.st==="ms")&&n.cat==="legislation"?3:0)-(s&&n.sp&&n.sp.length&&!n.sp.includes(s.k)?3:0);
+ const L=[...NEWS.items].map(n=>({n,s:sc(n)})).sort((a,b)=>b.s-a.s||b.n.date.localeCompare(a.n.date)).slice(0,4).map(x=>x.n);if(!L.length)return null;
+ return{k:"news",t:"あなたに関係する新しい情報",w:2,h:`<ul class="nl sm">${L.map(newsLi).join("")}</ul>`,go:["u-news","ニュースをすべて見る"]}}
+function cLearn(){const t={ms:["l-cope","備え・対処","渡る前にできる準備を、研究から整理しました。"],hs:["l-cope","備え・対処","渡る前の準備で、着いてからの苦労は小さくできます。"],gap:["l-cope","備え・対処","渡る前の準備で、着いてからの苦労は小さくできます。"],jpu:["l-model","慣れる過程","大学から大学への移行は、競技・学業・文化・生活の4つが同時に変わります。"],juco:["l-top","適応の壁","孤独や言葉の壁は、多くの留学生アスリートが通る道です。"],ncaa:["l-top","適応の壁","孤独や言葉の壁は、多くの留学生アスリートが通る道です。"]}[PROF.st];
+ return{k:"learn",t:"留学生活",w:1,h:`<p class="me-p">${t[2]}</p>`,go:[t[0],t[1]]}}
+function cMoney(){return{k:"money",t:"お金とビザ",w:1,h:`<p class="me-p">${pfHas("III")&&PROF.dv.length===1?"D3には運動部の奨学金がありません。学業や経済状況にもとづく奨学金を調べてください。":"運動部の奨学金があるか、いくらかは、大学・種目・選手によって大きく違います。全額は一部の選手です。費用の目安は計算ツールで確かめられます。F-1ビザでは、米国内でのNIL活動に制限があります。"}</p>`,go:["m-calc","費用を計算する"]}}
+const ME_CARDS=[cNext,cTodo,cYears,cGpa,cSport,cSenpai,cRoute,cNews,cLearn,cMoney];
+
+VIEWS.me=()=>`${gHead("あなた向け","あなたに必要な情報だけを","種目・学年・いまの段階・目指す区分を選ぶと、関係する日付・やること・規則・先輩・ニュースだけを並べます。条件はこの端末にだけ保存されます。")}
+ <div class="me" id="me"><aside class="me-f" id="mef"><div class="me-fh"><b>条件</b><button class="me-x" data-mesheet="0" aria-label="条件を閉じる" title="閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>${pfForm(false)}<button class="me-ok" data-mesheet="0">この条件で見る</button></aside>
+ <div class="me-r"><div class="me-bar"><div class="me-chips" id="mechips">${pfChips()}</div><span class="me-n" id="men" aria-live="polite"></span><button class="me-open" data-mesheet="1">条件を変える</button></div><div class="me-grid" id="megrid"></div></div></div>
+ <div class="me-scrim" data-mesheet="0"></div>
+ ${nextBtn()}`;
+function meRender(anim){const g=$("#megrid");if(!g)return;const first=new Map([...g.children].map(c=>[c.dataset.k,c.getBoundingClientRect()]));
+ const L=ME_CARDS.map(f=>f()).filter(Boolean);
+ g.innerHTML=L.map((c,i)=>`<article class="mc w${c.w}" data-k="${c.k}" style="--i:${i}"><h2 class="mc-t">${c.ph&&typeof pict==="function"?`<span class="mc-pg">${pict(c.ph)}</span>`:""}${c.t}</h2>${c.h}${c.go?`<button class="lnk" data-go="${c.go[0]}">${c.go[1]}</button>`:""}</article>`).join("");
+ $("#men").textContent=`あなたに合う情報 ${L.length}件`;$("#mechips").innerHTML=pfChips();
+ if(typeof phrases==="function")phrases(g);
+ if(MOT()&&anim)[...g.children].forEach(c=>{const a=first.get(c.dataset.k),b=c.getBoundingClientRect();if(a){const dx=a.left-b.left,dy=a.top-b.top;if(dx||dy)c.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:520,easing:"cubic-bezier(.16,1,.3,1)"})}else c.animate([{opacity:0,transform:"translateY(12px) scale(.98)"},{opacity:1,transform:"none"}],{duration:480,delay:40*(+c.style.getPropertyValue("--i")%6),easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"})});
+ g.querySelectorAll(".cd-n .v,.yr-big .v").forEach(v=>MOT()&&countUp(v))}
+
+/* ---------- 残りの出場期間（くわしい計算） ---------- */
+VIEWS["me-years"]=()=>`${gHead("あなた向け","あと何年、プレーできるか","生年月日と、これまでの進学の流れを入れると、D1・D2の「5年」と、D3・NAIAのシーズンの残りを計算します。2026年12月5日時点の規則です。")}
+ <div class="me yrs"><aside class="me-f static">${pfForm(true)}</aside><div class="me-r"><div id="yrout" class="yrout" aria-live="polite"></div>
+ <h2>計算のしかた</h2>
+ <ol class="steps">
+  <li><b>D1・D2（年齢ベースの5年）</b><span>次のうち早いほうの年度から、5年です。①大学（日本の大学・短大・専門学校、米国の短大を含む）へのフルタイム入学　②19歳の誕生日のあとの年度（9月1日より前に19歳になればその年の秋、9月1日〜12月31日なら翌年の秋）。休学やケガでも止まりません。${conf("","p")}</span></li>
+  <li><b>除かれる期間</b><span>妊娠、兵役、宗教上の公式の活動の期間は、学期単位で5年に数えません（その間に組織的な試合に出ていないことが条件）。ここでは6か月を1学期として計算します。${conf("","p")}</span></li>
+  <li><b>2026-27年度までに入学した人</b><span>旧ルール（4シーズン、D1は5年のうちに。D2は10学期のうちに）と比べて、有利なほうが使えます。2027年秋以降に初めて入学する人は、年齢ベースだけです。${conf("","p")}</span></li>
+  <li><b>D3・NAIA</b><span>フルタイムで在籍した学期10回（クォーター制は15回）のうちに、D3は4シーズン、NAIAは5シーズン（2026年11月に採択、2027年秋の試合から）。日本の大学の学期も数え、アメリカの大学（NCAA・NAIA）に入る直前まで在籍したものとして計算しています。途中でやめた学期も1回に数えます。D3では年齢ベースの案が2027年1月15日のNCAA総会で審議されます。${conf("","d")}</span></li>
+  <li><b>日本の4月入学の数え方</b><span>年度はアメリカの学校の年度（8月〜翌7月）で数え、日本の4月入学は、その年の7月に終わる年度に入るとしています（厳しいほうの読み方）。日本の年度で数えられる場合の結果も併記します。${conf("","u")}</span></li>
+ </ol>
+ <div class="note">この計算は目安です。実際の判定は NCAA Eligibility Center と各大学のコンプライアンス担当が行います。入学の前に、必ず志望校に確かめてください。</div>
+ ${gcite("age","age1","age2","age3","naia","cbsa")}${cite("n_m2026","n_naia5")}</div></div>
+ ${nextBtn()}`;
+function yrRender(){const el=$("#yrout");if(!el)return;const c=eligCalc();
+ if(!c){el.innerHTML=`<div class="yr-empty"><b>生年月日を入れてください</b><span>左の条件（スマホでは上）に入れると、ここに結果が出ます。</span></div>`;return}
+ const Y0=Math.min(c.start.getFullYear(),c.firstCol.getFullYear(),PROF.gy)-1,Y1=Math.max(c.end.getFullYear()+1,c.us.getFullYear()+2),X=d=>((d-new Date(Y0,0,1))/(new Date(Y1,0,1)-new Date(Y0,0,1))*100).toFixed(2);
+ /* 会員の仕組みとつないだとき：ここでは簡単な結果だけを見せ、詳しい結果は会員の画面へ（2026-12-30 菊地さんの決定） */
+ if(APP_ON()){const n=c.usYrs;el.innerHTML=`<h2 class="yr-h">入力した条件にNCAAの規則を当てはめた目安</h2><div class="yr-k"><div class="yk main"><span>D1・D2：アメリカでプレーできる期間</span><b><span class="v">${Math.floor(n)}</span>${n%1?".5":""}年</b><small>厳しいほうの読み方で数えた年数です。</small></div></div>
+ <div class="app-in"><h3>詳しい結果は、無料の会員登録をすると見られます</h3><ul><li>この年数になる理由と、数え始めの年度</li><li>D3とNAIAで出られるシーズンの数</li><li>入学の年を変えたときの、年数の比べ方</li></ul>
+ <p><a class="ab-btn" href="${SITE_CFG.app}signup?from=years">登録して詳しい結果を見る</a></p><p class="mut2">登録できるのは高校1年生からです。ここで入れた内容は送られないので、登録したあとの画面でもう一度入れてください。もう登録した人は<a href="${SITE_CFG.app}login?next=/me/years">ログイン</a>へ。</p></div>`;if(typeof phrases==="function")phrases(el);return}
+ const gapS=c.jpu&&c.jpu<c.us?c.jpu:hsGrad(),D3=pfHas("III")||pfHas("N"),D12=pfHas("I")||pfHas("II")||!D3;
+ const yv=c.usYrs,lost=5-yv+c.terms/2;
+ el.innerHTML=`<h2 class="yr-h">入力した条件にNCAAの規則を当てはめた目安</h2><div class="yr-k">${D12?`<div class="yk main"><span>D1・D2：アメリカでプレーできる期間</span><b><span class="v">${Math.floor(yv)}</span>${yv%1?".5":""}${(c.altYrs!=null&&c.altYrs>Math.floor(yv)&&!(yv%1))?`〜${c.altYrs}`:""}年</b><small>${(c.altYrs!=null&&c.altYrs>Math.floor(yv)&&!(yv%1))?`厳しい読み方で${Math.floor(yv)}、日本の年度（4月始まり）で数えると${c.altYrs}。<br>`:""}${c.ays.length?`${ayL(c.ays[0].y)}〜${ayL(c.ays[c.ays.length-1].y)}年度${c.half?"（最後は秋学期まで）":""}`:"アメリカでプレーできる年度は残っていません"}</small></div>
+ <div class="yk"><span>5年の数え始め</span><b><span class="nw">${ayL(c.startAY)}年度</span></b><small>${{age:"19歳の誕生日のあとの年度",jpu:PROF.st==="juco"?"短大などへの最初の入学":"日本などの大学への入学",us:"アメリカの大学への入学"}[c.trig]}</small></div>
+ <div class="yk"><span>19歳の誕生日</span><b><span class="nw">${c.t19.getFullYear()}年</span><span class="nw">${c.t19.getMonth()+1}月${c.t19.getDate()}日</span></b><small>${c.t19.getMonth()>=8?"9〜12月なので、翌年の秋から":"9月1日より前なので、その年の秋から"}</small></div>`:""}
+ ${pfHas("III")?`<div class="yk"><span>D3：残りのシーズン</span><b><span class="v">${c.d3left}</span>シーズン</b><small>フルタイムの学期は残り${c.sem}回${c.semUsed?`（${PROF.st==="juco"?"NCAAの前の学校":"日本などの大学"}で${c.semUsed}学期）`:""}</small></div>`:""}
+ ${pfHas("N")?`<div class="yk"><span>NAIA：残りのシーズン</span><b><span class="v">${c.naleft}</span>シーズン</b><small>${c.naCap===5?"2027年秋から5シーズン制。":""}10学期のうち残り${c.sem}回</small></div>`:""}</div>
+ ${D12?`<div class="clk-tl yr-tl" role="img" aria-label="5年の時計の図">
+  ${[...Array(Y1-Y0)].map((_,i)=>`<span class="clk-y" style="left:${X(new Date(Y0+i,0,1))}%">${Y0+i}</span>`).join("")}
+  <i class="clk-hs" style="left:0;width:${X(hsGrad())}%"><em>高校</em></i>
+  ${c.jpu&&c.jpu<c.us?`<i class="clk-jp" style="left:${X(c.jpu)}%;width:${(X(c.us)-X(c.jpu)).toFixed(2)}%"><em>${PROF.st==="juco"?"短大など":"日本などの大学"}</em></i>`:c.us-hsGrad()>300*864e5?`<i class="clk-gap" style="left:${X(hsGrad())}%;width:${(X(c.us)-X(hsGrad())).toFixed(2)}%"><em>入学まで</em></i>`:""}
+  <i class="clk-win" style="left:${X(c.start)}%;width:${(X(c.end)-X(c.start)).toFixed(2)}%"></i>
+  <i class="clk-us" style="left:${X(new Date(c.usAY,7,1))}%;width:${Math.max(0,X(c.end)-X(new Date(c.usAY,7,1))).toFixed(2)}%"><em>アメリカでプレー</em></i>
+  <b class="clk-pin" style="left:${X(c.t19)}%"><span>19歳</span></b>${c.start<=TODAY&&TODAY<=c.end?`<b class="clk-pin now" style="left:${X(TODAY)}%"><span>今日</span></b>`:""}
+ </div>`:""}
+ <ul class="yr-n">${[c.trans?`<li class="yr-now">初めての入学が2026-27年度までなので、旧ルール（4シーズン）と比べて有利なほうを使えます。</li>`:"",
+  D12&&lost>0?`<li>5年のうち${lost%1?lost.toFixed(1):lost}年を、${PROF.st==="juco"?"NCAAの大学に入る前の短大などで":"アメリカの外で"}使います。</li>`:"",
+  D12&&c.trig==="age"&&c.usAY>c.ageAY?`<li>入学より前に、19歳の誕生日のあとの年度で数え始めます。入学を早めると、使える年度が増えます。</li>`:"",
+  D12&&c.altYrs!=null&&c.altYrs!==Math.floor(yv)?`<li>日本の年度（4月始まり）で数えられた場合は、${c.altYrs}年になります。どちらで数えるかはNCAAに確かめてください。</li>`:"",
+  c.terms?`<li>除かれる期間として${c.terms}学期分（${PROF.ex}か月）を足しています。</li>`:""].join("")}</ul>`;
+ if(typeof phrases==="function")phrases(el);el.querySelectorAll(".v").forEach(v=>MOT()&&countUp(v))}
+
+/* ---------- 操作 ---------- */
+function pfSet(k,v,re){PROF[k]=v;pfSave();if(k==="gy")setGY(v);if(k==="hy"){GPA.v=+v;PROF.hyset=1;pfSave()}
+ if(cur==="me")meRender(true);if(cur==="me-years")yrRender();if(re)meSyncForm()}
+function meSyncForm(){const lj=document.querySelector("label[for=pf-jpu]"),le=document.querySelector("label[for=pf-ent]");if(lj)lj.innerHTML=pfJpuLab();if(le){const sm=le.querySelector("small");le.innerHTML=pfEntLab()+(sm?sm.outerHTML:"")}document.querySelectorAll("[data-pf]").forEach(el=>{const v=PROF[el.dataset.pf];if(el.value!=String(v))el.value=v});document.querySelectorAll("[data-pfst]").forEach(b=>b.setAttribute("aria-checked",b.dataset.pfst===PROF.st));document.querySelectorAll("[data-pfdv]").forEach(b=>b.setAttribute("aria-pressed",pfHas(b.dataset.pfdv)))}
+document.addEventListener("change",e=>{const t=e.target.closest("[data-pf]");if(!t)return;const k=t.dataset.pf;if(["hy","ex","d3"].includes(k))return;pfSet(k,k==="gy"?+t.value:t.value,true)});
+document.addEventListener("input",e=>{const t=e.target.closest("[data-pf]");if(!t)return;const k=t.dataset.pf;if(!["hy","ex","d3"].includes(k))return;const v=+t.value;const o=$("#pf-"+k+"v");if(o)o.textContent=k==="hy"?v.toFixed(1):k==="ex"?v+"か月":v;pfSet(k,v)});
+document.addEventListener("click",e=>{const st=e.target.closest("[data-pfst]"),dv=e.target.closest("[data-pfdv]"),sp=e.target.closest("[data-pfsp]"),rs=e.target.closest("[data-pfreset]"),sh=e.target.closest("[data-mesheet]");
+ if(st){PROF.st=st.dataset.pfst;pfSet("st",PROF.st,true)}
+ else if(dv){const k=dv.dataset.pfdv,all=PROF.dv.length>=DVS.length;let L=all?[k]:PROF.dv.includes(k)?PROF.dv.filter(x=>x!==k):[...PROF.dv,k];if(!L.length)L=DVS.map(x=>x[0]);pfSet("dv",DVS.map(x=>x[0]).filter(x=>L.includes(x)),true)}
+ else if(sp){pfSet("sp",sp.dataset.pfsp,true)}
+ else if(rs){Object.assign(PROF,{sp:"",st:"hs",gy:2029,dv:["I","II","III","N"],hy:3.6,bd:"",jpu:"",ent:"",ex:0,d3:0});pfSave();setGY(2029);GPA.v=3.6;if(cur==="me")meRender(true);if(cur==="me-years")yrRender();meSyncForm();["hy","ex","d3"].forEach(k=>{const o=$("#pf-"+k+"v");if(o)o.textContent=k==="hy"?"3.6":k==="ex"?"0か月":"0"})}
+ else if(sh){const on=sh.dataset.mesheet==="1";document.body.classList.toggle("me-sheet",on);if(on){const f=$("#mef");f&&f.querySelector("select,button[role=radio]")?.focus({preventScroll:true})}}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("me-sheet"))document.body.classList.remove("me-sheet")});
+function meSetup(id){document.body.classList.remove("me-sheet");if(id==="me")meRender(false);if(id==="me-years")yrRender();
+ /* ほかのページ：あなたの種目に印をつける */
+ const s=pfSport();if(!s)return;
+ document.querySelectorAll(`.spc[data-go="sp-${s.k}"]`).forEach(c=>c.classList.add("mine"));
+ const base=k=>k.replace(/^[mw]-/,"").replace(/^xc$/,"track");
+ if(id==="g-cal")document.querySelectorAll(".rtab tbody tr").forEach(r=>{const b=r.querySelector("[data-go]");if(b&&base(b.dataset.go.slice(3))===base(s.k))r.classList.add("mine")});
+ if(id==="sp-"+s.k){const h=document.querySelector(".phero");if(h&&!h.querySelector(".mine-b"))h.insertAdjacentHTML("beforeend",`<span class="mine-b">あなたの種目</span>`)}}
+/* 表紙の検索：条件を保存して「あなた向け」へ */
+document.addEventListener("submit",e=>{const f=e.target.closest("[data-hsearch]");if(!f)return;e.preventDefault();
+ f.querySelectorAll("[data-hs]").forEach(x=>{const k=x.dataset.hs;PROF[k]=k==="gy"?+x.value:x.value});const dv=[...f.querySelectorAll("[data-hsdv]")].filter(x=>x.checked).map(x=>x.dataset.hsdv);if(f.querySelector("[data-hsdv]"))PROF.dv=dv.length?dv:["I","II","III","N"];pfSave();setGY(PROF.gy);go("me",true)});
+
+/* 法務レビュー M7：結果のすぐ下に、正式な判断をする人を書く */
+{const _yr=yrRender;yrRender=function(){_yr();const el=$("#yrout");if(el&&el.querySelector(".yr-k")&&!el.querySelector(".yr-off"))el.insertAdjacentHTML("beforeend",`<p class="yr-off">正式な判断は、NCAA Eligibility Center と、大学のコンプライアンス担当が行います。</p>`)}}
+/* ホームの「目指す区分」：4つとも選ばれた状態で1つを押したら、それだけを選ぶ（ペルソナ検証 2026-12-22） */
+document.addEventListener("change",e=>{const x=e.target.closest&&e.target.closest("[data-hsdv]");if(!x||x.checked)return;const B=[...x.closest("fieldset").querySelectorAll("[data-hsdv]")];if(B.filter(b=>b!==x).every(b=>b.checked)){B.forEach(b=>b.checked=b===x)}});
+
+/* ===== わたしの進捗（me-board）：目標・準備のステップ・志望校ボード・お気に入りの整理・次にやること =====
+ 保存：この端末の localStorage（beyond_board）。ログインしていれば account.js の AC_SYNC でアカウントにも保存する。
+ 目標の「種目・区分・卒業年」は、マイプラン（me.js の PROF）と同じ値を使う（二重に入れさせない）。 */
+const MB_KEY="beyond_board";
+const MB=(()=>{let b={};try{b=JSON.parse(localStorage.getItem(MB_KEY)||"{}")||{}}catch(e){}return Object.assign({pr:[],rg:[],memo:"",tk:{},sc:{}},b)})();
+const mbSave=()=>{try{localStorage.setItem(MB_KEY,JSON.stringify(MB))}catch(e){}};
+const mbEsc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const mbNow=()=>new Date();
+const mbDays=iso=>iso?Math.floor((mbNow()-new Date(iso))/864e5):null;
+// 志望校の段階と、その段階での「次にやること」
+const MB_ST=[
+ ["気になる","大学・チームの情報と、日本出身の先輩がいるかを見る"],
+ ["調べた","コーチに、英語のプロフィールとプレー動画をメールで送る"],
+ ["連絡した","返事を待つ。2週間たって返事がなければ、成績や試合の予定を添えてもう一度送る"],
+ ["返事あり","オンライン面談の日程を決め、聞きたいこと（出場の見込み・奨学金・学業）をまとめる"],
+ ["面談・訪問","面談のお礼を送り、出願の条件（英語の点数・締め切り）を確かめる"],
+ ["オファー","条件（奨学金・費用・出場の見込み）を、ほかの大学と比べる"],
+ ["出願","合否と、I-20 の書類が届くのを待つ"],
+ ["決定","I-20 を受け取り、F-1 ビザの面接を予約する"]];
+const MB_PR=["競技のレベル","出場の機会","学業・専攻","奨学金・費用","気候・地域","日本出身の先輩がいる","大学の規模"];
+const MB_RG=["東海岸","南部","中西部","山岳部","西海岸","どこでも"];
+// お気に入りの分類（account.js の favBtn の kind）
+const MB_FK=[["athlete","現役の先輩","data-ath","j-people"],["pro","プロ・日本代表になった先輩","data-pro","j-pros"],["car","アスリート以外の道に進んだ先輩","data-car","j-careers"],["stf","NCAAの大学で働くスタッフ","data-stf","j-staff"],["org","高校・クラブ","data-org","j-orgs"]];
+const mbFav=()=>typeof favLocal==="function"?favLocal():[];
+const mbSchools=()=>mbFav().filter(f=>f.kind==="school");
+// 準備のステップ：自動で分かるもの＋マイプランの時期つきのやること（me.js の cTodoList）
+function mbTasks(){const T=[],sc=mbSchools().length,grades=(()=>{try{return!!localStorage.getItem("beyond_grades")}catch(e){return false}})();
+ T.push({k:"a-goal",t:"種目と、目指す区分を決める",n:"下の「目標」で選ぶと、あなたに合うやることと時期が出ます。",go:"",auto:!!(PROF.sp&&PROF.dv.length)});
+ T.push({k:"a-gpa",t:"コアGPAを計算して、基準に届くか確かめる",n:"通知表の評定から、NCAAのコアGPAを計算できます。",go:"g-elig",auto:grades});
+ T.push({k:"a-list",t:"気になる大学を3校以上えらぶ",n:`大学の画面の「☆お気に入りに入れる」で、下の志望校ボードに入ります（いま${sc}校）。`,go:"j-schools",auto:sc>=3});
+ (typeof cTodoList==="function"?cTodoList():[]).forEach(x=>T.push({k:"t-"+x.t.slice(0,24),t:x.t,n:x.n,go:x.go,d:x.d}));
+ return T.map(x=>Object.assign(x,{s:x.auto?"done":MB.tk[x.k]||"todo"}))}
+// 次にやること（多くて5つ）：決まっていない目標 → 時期が来ているステップ → 志望校ごとの次の一歩
+function mbNext(T){const N=[],now=typeof TODAY!=="undefined"?TODAY:mbNow(),soon=new Date(now.getTime()+90*864e5);
+ T.filter(x=>x.s!=="done"&&!x.d).forEach(x=>N.push({w:"準備",t:x.t,n:x.n,go:x.go,tk:x.auto==null?x.k:x.auto?"":x.k,u:0}));
+ T.filter(x=>x.s!=="done"&&x.d&&x.d<=soon).forEach(x=>N.push({w:x.d<now?"時期が来ています":`${x.d.getFullYear()}年${x.d.getMonth()+1}月まで`,t:x.t,n:x.n,go:x.go,tk:x.k,u:x.d<now?1:2}));
+ mbSchools().forEach(f=>{const s=MB.sc[f.ref]||{s:0},st=MB_ST[s.s]||MB_ST[0],dd=mbDays(s.at);if(s.s>=7)return;
+  const late=s.s===2&&dd!=null&&dd>=14;N.push({w:late?`連絡から${dd}日`:`志望校・${st[0]}`,t:`${f.label||f.ref}：${late?"もう一度連絡する":st[1].split("。")[0]}`,n:late?"返事がないときは、成績や試合の予定を添えて、もう一度送りましょう。":st[1],uni:f.ref,u:late?1:3})});
+ // 準備（目標など）→ 返事待ちが長い志望校 → 時期が来ているステップ（多くて3つ）→ 志望校の次の一歩、の順で5つまで
+ const P=N.filter(x=>x.u===0),LS=N.filter(x=>x.uni&&x.u===1),TK=N.filter(x=>!x.uni&&x.u>0).sort((a,b)=>a.u-b.u).slice(0,3),SC=N.filter(x=>x.uni&&x.u!==1);
+ return[...P.slice(0,2),...LS.slice(0,2),...TK,...SC].slice(0,5)}
+function mbHead(T){const done=T.filter(x=>x.s==="done").length,p=T.length?Math.round(done/T.length*100):0,sp=PROF.sp&&typeof SPK!=="undefined"&&SPK[PROF.sp]?SPK[PROF.sp].ja:"未設定",S=mbSchools(),F=mbFav().filter(f=>f.kind!=="school");
+ const cnt={};S.forEach(f=>{const s=(MB.sc[f.ref]||{s:0}).s;cnt[s]=(cnt[s]||0)+1});
+ return`<dl class="mb-sum"><div><dt>目標</dt><dd><b>${sp}</b><small>${PROF.dv.map(d=>(DVS.find(x=>x[0]===d)||[])[1]).filter(Boolean).join("・")||"区分は未設定"}・${PROF.gy}年3月卒業</small></dd></div>
+ <div><dt>準備の進み具合</dt><dd><b>${p}<small>%</small></b><span class="mb-bar" role="img" aria-label="${T.length}のうち${done}が完了"><i style="width:${p}%"></i></span><small>${T.length}のうち${done}が完了</small></dd></div>
+ <div><dt>志望校</dt><dd><b>${S.length}<small>校</small></b><small>${S.length?MB_ST.map((s,i)=>cnt[i]?`${s[0]} ${cnt[i]}`:"").filter(Boolean).join("・"):"まだありません"}</small></dd></div>
+ <div><dt>お気に入り</dt><dd><b>${F.length}<small>件</small></b><small>先輩・学校・クラブ</small></dd></div></dl>`}
+function mbNextHTML(N){if(!N.length)return`<p class="body">いまやることは、すべて済んでいます。新しい大学をお気に入りに入れると、次の一歩がここに出ます。</p>`;
+ return`<ol class="mb-next">${N.map((x,i)=>`<li class="${x.u===1?"hot":""}"><span class="mb-n" aria-hidden="true" data-n="${i+1}"></span><div><small>${x.w}</small><b>${mbEsc(x.t)}</b><span>${mbEsc(x.n)}</span><p class="mb-act">${x.go?`<button type="button" class="lnk sm" data-go="${x.go}">詳しく見る</button>`:""}${x.uni?`<button type="button" class="lnk sm" data-uni="${mbEsc(x.uni)}">大学の画面</button><button type="button" class="mb-btn" data-mbup="${mbEsc(x.uni)}">次の段階へ進める</button>`:""}${x.tk?`<button type="button" class="mb-btn" data-mbtk="${mbEsc(x.tk)}" data-mbs="done">済んだ</button>`:""}</p></div></li>`).join("")}</ol>`}
+function mbGoal(){const opt=typeof SP4!=="undefined"?SP4.map(s=>`<option value="${s.k}"${PROF.sp===s.k?" selected":""}>${s.ja}</option>`).join(""):"";
+ const chip=(name,L,on)=>L.map(v=>`<button type="button" data-mbc="${name}" data-v="${mbEsc(v)}" aria-pressed="${on.includes(v)}">${v}</button>`).join("");
+ return`<div class="mb-g"><label class="mb-f"><span>種目</span><select data-mbp="sp"><option value="">えらぶ</option>${opt}</select></label>
+ <label class="mb-f"><span>高校を卒業する（した）年</span><select data-mbp="gy">${Array.from({length:12},(_,i)=>2024+i).map(y=>`<option${PROF.gy===y?" selected":""}>${y}</option>`).join("")}</select></label></div>
+ <p class="mb-l">目指す区分（いくつでも）</p><div class="chips mb-ch">${DVS.map(([k,t])=>`<button type="button" data-mbdv="${k}" aria-pressed="${PROF.dv.includes(k)}">${t}</button>`).join("")}</div>
+ <p class="mb-l">大学えらびで大事にしたいこと（いくつでも）</p><div class="chips mb-ch">${chip("pr",MB_PR,MB.pr)}</div>
+ <p class="mb-l">行きたい地域（いくつでも）</p><div class="chips mb-ch">${chip("rg",MB_RG,MB.rg)}</div>
+ <label class="mb-f"><span>メモ（目標のタイム・記録、家族と決めたことなど）</span><textarea data-mbm="memo" rows="3" maxlength="1000">${mbEsc(MB.memo)}</textarea></label>`}
+function mbTasksHTML(T){const S=[["todo","まだ"],["doing","進めている"],["done","済んだ"]];
+ return`<ol class="mb-tl">${T.map(x=>`<li class="s-${x.s}"><div><b>${mbEsc(x.t)}</b>${x.d?`<small>${x.d.getFullYear()}年${x.d.getMonth()+1}月ごろ</small>`:""}<span>${mbEsc(x.n)}</span>${x.go?`<button type="button" class="lnk sm" data-go="${x.go}">詳しく見る</button>`:""}</div>
+ ${x.auto!=null&&x.auto?`<p class="mb-auto">入力から、済んだと判定しました</p>`:`<div class="mb-seg" role="group" aria-label="${mbEsc(x.t)}の状況">${S.map(([k,t])=>`<button type="button" data-mbtk="${mbEsc(x.k)}" data-mbs="${k}" aria-pressed="${x.s===k}">${t}</button>`).join("")}</div>`}</li>`).join("")}</ol>`}
+function mbSchoolsHTML(){const S=mbSchools();if(!S.length)return`<p class="body">まだありません。<button type="button" class="lnk0" data-go="j-schools">受け入れ大学</button>や、先輩の画面から大学を開き、「☆お気に入りに入れる」を押すと、ここに入ります。</p>`;
+ const G=MB_ST.map(()=>[]);S.forEach(f=>{const s=MB.sc[f.ref]||{s:0};G[Math.min(7,s.s|0)].push(f)});
+ return`<div class="mb-kb">${MB_ST.map((st,i)=>G[i].length?`<section><h3>${st[0]}<span>${G[i].length}校</span></h3><p class="mb-kn">次に：${st[1]}</p><ul>${G[i].map(f=>{const s=MB.sc[f.ref]||{s:0},dd=mbDays(s.at);return`<li><button type="button" class="mb-u" data-uni="${mbEsc(f.ref)}">${mbEsc(f.label||f.ref)}</button>
+ <label class="mb-sel"><span class="vh">段階</span><select data-mbst="${mbEsc(f.ref)}">${MB_ST.map((x,k)=>`<option value="${k}"${k===(s.s|0)?" selected":""}>${k+1}. ${x[0]}</option>`).join("")}</select></label>
+ <input class="mb-memo" data-mbsm="${mbEsc(f.ref)}" value="${mbEsc(s.m||"")}" maxlength="200" placeholder="メモ（コーチの名前、聞いたことなど）" aria-label="${mbEsc(f.label||f.ref)}のメモ">${dd!=null?`<small>${dd===0?"今日":dd+"日前"}に更新</small>`:""}</li>`}).join("")}</ul></section>`:"").join("")}</div>`}
+function mbFavHTML(){const F=mbFav();
+ return`<div class="mb-fv">${MB_FK.map(([k,t,attr,go])=>{const L=F.filter(f=>f.kind===k);return`<section><h3>${t}<span>${L.length}</span></h3>${L.length?`<ul>${L.map(f=>`<li><button type="button" class="lnk0" ${attr}="${mbEsc(f.ref)}">${mbEsc(f.label||f.ref)}</button>${typeof favBtn==="function"?favBtn(f.kind,f.ref,f.label):""}</li>`).join("")}</ul>`:`<p class="mb-e">まだありません。<button type="button" class="lnk0" data-go="${go}">さがす</button></p>`}</section>`}).join("")}</div>`}
+function mbBody(){const T=mbTasks(),N=mbNext(T);
+ return`${mbHead(T)}
+ <section class="mb-c mb-c1"><h2>次にやること</h2>${mbNextHTML(N)}</section>
+ <section class="mb-c"><h2>目標</h2>${mbGoal()}</section>
+ <section class="mb-c"><h2>志望校ボード</h2><p class="body">大学ごとに、いまの段階を選んでください。段階に合わせて「次にやること」が変わります。</p>${mbSchoolsHTML()}</section>
+ <section class="mb-c"><h2>準備のステップ</h2><p class="body">種目・区分・卒業年から、やることと時期を並べています。済んだものは「済んだ」にしてください。</p>${mbTasksHTML(T)}</section>
+ <section class="mb-c"><h2>お気に入り</h2>${mbFavHTML()}</section>`}
+VIEWS["me-board"]=()=>`${gHead("マイプラン｜わたしの進捗","進学の準備を、ひとつずつ",`目標・志望校・お気に入りを1か所にまとめ、次にやることを出します。入力はこの端末の中だけに保存され、${typeof ACC_ON==="function"&&ACC_ON()?"ログインしていれば、アカウントにも保存されます":"このサイトの運営者には送られません"}。`)}
+ <div id="mb">${mbBody()}</div>${typeof gNext==="function"?gNext():""}`;
+function mbRe(){const b=document.getElementById("mb");if(!b)return;const y=scrollY;b.innerHTML=mbBody();if(typeof phrases==="function")phrases(b);scrollTo(0,y)}
+function mbSetup(){const b=document.getElementById("mb");if(!b||b.dataset.on)return;b.dataset.on=1;
+ b.addEventListener("click",e=>{const t=e.target.closest("[data-mbtk]"),d=e.target.closest("[data-mbdv]"),c=e.target.closest("[data-mbc]"),u=e.target.closest("[data-mbup]");
+  if(t){MB.tk[t.dataset.mbtk]=t.dataset.mbs;mbSave();mbRe();return}
+  if(u){const r=u.dataset.mbup,s=MB.sc[r]||{s:0};MB.sc[r]=Object.assign(s,{s:Math.min(7,(s.s|0)+1),at:new Date().toISOString()});mbSave();mbRe();return}
+  if(d){const k=d.dataset.mbdv,i=PROF.dv.indexOf(k);if(i<0)PROF.dv.push(k);else if(PROF.dv.length>1)PROF.dv.splice(i,1);pfSave();mbRe();return}
+  if(c){const L=MB[c.dataset.mbc],v=c.dataset.v,i=L.indexOf(v);if(i<0)L.push(v);else L.splice(i,1);mbSave();mbRe()}});
+ b.addEventListener("change",e=>{const p=e.target.closest("[data-mbp]"),s=e.target.closest("[data-mbst]");
+  if(p){const k=p.dataset.mbp;if(k==="gy"){PROF.gy=+p.value;pfSave();if(typeof setGY==="function")setGY(PROF.gy)}else{PROF[k]=p.value;pfSave()}mbRe();return}
+  if(s){const r=s.dataset.mbst;MB.sc[r]=Object.assign(MB.sc[r]||{},{s:+s.value,at:new Date().toISOString()});mbSave();mbRe()}});
+ let t=0;b.addEventListener("input",e=>{const m=e.target.closest("[data-mbm]"),sm=e.target.closest("[data-mbsm]");clearTimeout(t);
+  t=setTimeout(()=>{if(m)MB.memo=m.value;if(sm){const r=sm.dataset.mbsm;MB.sc[r]=Object.assign(MB.sc[r]||{s:0},{m:sm.value})}mbSave()},300)})}
+
+Object.assign(STORY_SRC,{n_m2026:["NCAA D1 Cabinet 報告（2026年9月9日）","https://ncaaorg.s3.amazonaws.com/committees/d1/cabinet/Sep2026D1Cabinet_Report.pdf"],n_naia5:["NAIA「5 Seasons of Competition FAQs」（2026年11月）","https://www.naia.org/wp-content/uploads/2026/11/5-Seasons-of-Competition-FAQs.pdf"]});
+/* ===== ニュース・これから変わる規則・更新履歴（u-*）
+ データは news_data.js（定期チェックのタスクが書き足す）。log の find に見出しの一部を書くと、その見出しに「更新」の印がつく ===== */
+/* 適用の時期の括弧（「（2029-30年度から）」など）を途中で折り返さない（ペルソナ検証 2026-12-21） */
+const EFFH=t=>String(t).replace(/（([^（）]{1,16})）/g,"<span class='nw'>（$1）</span>");
+const NCAT={"rule-adopted":"決まった規則","rule-proposed":"審議中の案",eligibility:"出場資格",recruiting:"リクルート","visa-nil":"ビザ・NIL",legislation:"法案・議会","roster-money":"ロスター・お金",other:"そのほか"};
+const NST={"verified-primary":["一次資料で確認","p"],"verified-news":["報道で確認","s"],unverified:["未確認","u"]};
+const jd=s=>{const[y,m,d]=s.split("-").map(Number);return d?`${y}年${m}月${d}日`:m?`${y}年${m}月`:`${y}年`};
+const NASOF=new Date(...NEWS.asof.split("-").map((x,i)=>i===1?x-1:+x));
+const isNew=s=>{const[y,m,d]=s.split("-").map(Number);return (NASOF-new Date(y,(m||1)-1,d||1))/864e5<=14};
+function newsLi(n){return `<li class="nli${isNew(n.date)?" new":""}"><div class="nl-m"><time datetime="${n.date}">${jd(n.date)}</time>${isNew(n.date)?`<span class="nnew">NEW</span>`:""}<span class="ncat c-${n.cat}">${NCAT[n.cat]||n.cat}</span>${(n.div||[]).map(d=>`<span class="ndiv">${d}</span>`).join("")}</div>
+ <a class="nl-t" href="${n.url}" target="_blank" rel="noopener">${n.title}</a><p>${n.sum}</p>
+ <div class="nl-f"><span class="nsrc">${n.src}</span>${conf(NST[n.status]?.[0],NST[n.status]?.[1]||"u")}${n.eff?`<span class="neff">適用：${EFFH(n.eff)}</span>`:""}${(n.pages||[]).filter(p=>RT[p]).map(p=>`<button class="lnk0 sm" data-go="${p}"${n.at&&n.at[p]?` data-sec="${n.at[p]}"`:""}>${RT[p].jp}</button>`).join("")}</div></li>`}
+let NF={c:"",d:""};
+VIEWS["u-news"]=()=>`${gHead("ニュース","留学生アスリートに関わる、新しい情報","NCAA・議会・ビザなどの動きのうち、日本からNCAAを目指す人に関わるものを集めています。一次資料（NCAAの発表や規則データベース）を優先し、報道は出典を明記しています。")}
+ <div class="nwhead"><span class="nw-as">最終確認：${jd(NEWS.asof)}</span><span class="nw-n" id="nwn"></span></div>
+ <div class="chips nf" role="group" aria-label="分野で絞る"><button data-nfc="" aria-pressed="${!NF.c}">すべて</button>${Object.entries(NCAT).filter(([k])=>NEWS.items.some(n=>n.cat===k)).map(([k,v])=>`<button data-nfc="${k}" aria-pressed="${NF.c===k}">${v}</button>`).join("")}</div>
+ <div class="chips nf" role="group" aria-label="区分で絞る"><button data-nfd="" aria-pressed="${!NF.d}">全区分</button>${["D1","D2","D3","NAIA"].map(d=>`<button data-nfd="${d}" aria-pressed="${NF.d===d}">${d}</button>`).join("")}</div>
+ <ul class="nl" id="nlist"></ul>
+ <div class="note">このページは定期的に見直しています。新しく分かったことには「NEW」をつけています。直近に本文を書き換えたページは「更新履歴」にまとめ、上のメニューの「ニュース」にも「NEW」の印を出します。</div>
+ ${nextBtn()}`;
+function nRender(){const L=NEWS.items.filter(n=>(!NF.c||n.cat===NF.c)&&(!NF.d||(n.div||[]).includes(NF.d))).sort((a,b)=>b.date.localeCompare(a.date));
+ const el=$("#nlist");if(!el)return;el.innerHTML=L.map(newsLi).join("")||`<li class="nli0">条件に合うニュースはありません。</li>`;$("#nwn").textContent=`${L.length}件`;
+ if(typeof phrases==="function")phrases(el);if(MOT())[...el.children].slice(0,10).forEach((c,i)=>c.animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:420,delay:i*35,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"}))}
+/* これから変わる規則：年度ごとのタイムライン */
+const RSEC=[["now","2026-27年度（いま適用中）"],["y27","2027-28年度から"],["y28","2028-29年度から"],["tbd","審議中・これからの会議"]];
+const RSRC_S={0:"NCAA 解説ページ",1:"NCAA FAQ（PDF）",2:"NCAA D2 公式通知（PDF）",3:"NAIA FAQ（PDF）",4:"NCAA 発表（2026年6月）",5:"NCAA D1 Cabinet 報告 2026年10月（PDF）",6:"NCAA D1 Cabinet 報告 2026年9月（PDF）",7:"NCAA D1 Cabinet 報告 2026年10月（PDF）",8:"NCAA D1 Cabinet 報告 2026年10月（PDF）",9:"NCAA D3 公式通知（PDF）",10:"NCAA D2 公式通知（PDF）",11:"法案の確定版の本文",12:"法案の確定版の本文"};
+const rSrc=ix=>ix.filter(i=>NEWS.rules[i]).filter((i,k,A)=>A.findIndex(j=>NEWS.rules[j].url===NEWS.rules[i].url)===k).map(i=>{const r=NEWS.rules[i];return`<a class="rsrc" href="${r.url}" target="_blank" rel="noopener" title="${r.src}">${RSRC_S[i]||r.src}</a>`}).join("");
+VIEWS["u-rules"]=()=>`${gHead("ニュース","来年度・再来年度に、何が変わるか","すでに決まった規則の改正と、これから会議で審議される案を、適用される年度ごとに並べました。高校の学年によって、当てはまる規則が変わります。")}
+ <p class="nw-as">最終確認：${jd(NEWS.asof)}</p>
+ <h2>ひと目でわかる一覧</h2>
+ ${uxCmp(["規則","区分","状態","いつから・だれに","出典（一次資料）"],[["年齢ベースの5年の出場期間", "D1・D2", "<span class='tg tg-g'>決定</span>", "2027年秋以降の入学者は、新ルールだけ（2026-27年度の入学者は、旧ルールと有利なほう）", rSrc([0,4])], ["入学前のエージェント契約・賞金", "D1", "<span class='tg tg-g'>決定</span>", "2026年8月1日以降の入学者", rSrc([1])], ["コア科目から「実験の授業」の条件を削除", "D2", "<span class='tg tg-g'>決定</span>", "2026年8月1日から", rSrc([2])], ["出場が5シーズンに", "NAIA", "<span class='tg tg-g'>決定</span>", "2027年秋の試合から", rSrc([3])], ["アメフトの専任リクルーターを17人に", "D1", "<span class='tg tg-g'>決定</span>", "2027年1月1日から", rSrc([5])], ["年度の途中で入学した人は、翌年度まで出場できない（案2026-68）", "D1", "<span class='tg tg-y'>審議中</span>", "採択されれば2027年8月1日から", rSrc([6])], ["入学前の経費・賞金・プロチームとの関わりの制限をなくす", "D1", "<span class='tg tg-y'>審議中</span>", "2027年8月1日以降の入学者（2027年1月12〜13日に採決予定）", rSrc([7])], ["公式訪問の費用を本人と4人まで・コーチの人数の見直し", "D1", "<span class='tg tg-y'>審議中</span>", "採択されれば2027年7月1日から", rSrc([8])], ["年齢ベースの出場期間（案2027-3）・入学前のエージェント（案2027-4）", "D3", "<span class='tg tg-y'>審議中</span>", "採択されれば2027-28年度の新入生から（2027年1月15日に採決）", rSrc([9])], ["大学によるNILの仲介（案2027-4）・男子の奨学金総数の上限撤廃（案2027-2）", "D2", "<span class='tg tg-y'>審議中</span>", "採択されれば2027年8月1日から（2027年1月15日に採決）", rSrc([10])], ["留学生を各チーム20%までとする法案", "<span class='nw'>D1・D2・</span><span class='nw'>D3・NAIA・</span><span class='nw'>短大</span>", "<span class='tg tg-n'>法案</span>", "成立すれば2029-30年度から（12月20日に議会を通過。大統領の署名待ち）", rSrc([11])], ["転校は、4年制大学どうしで1回目だけ出場資格を失わない", "<span class='nw'>D1・D2・</span><span class='nw'>D3</span>", "<span class='tg tg-n'>法案</span>", "法案が成立したとき（大統領の署名待ち）", rSrc([12])]],{cap:"規則の改正の一覧",cls:"cmp-rules cmp-wide",note:"出典は、NCAA・NAIA・米議会の公式文書（一次資料）です。押すと新しいタブで開きます。「審議中」「法案」は、採決で変わったり見送られたりします。くわしくは、下の年度ごとのカードを見てください。"})}
+ <div class="rtl">${RSEC.map(([k,t])=>{const L=NEWS.rules.filter(r=>r.sec===k);return L.length?`<section class="rt-s rt-${k}"><h2><span class="rt-dot"></span>${t}</h2><ul>${L.map(r=>`<li${isNew(r.date||"2000-01-01")?' class="new"':""}><div class="rt-h"><b>${r.what.replace(/（([^（）]{1,10})）$/,'<span class="nw">（$1）</span>')}</b>${(r.div||[]).map(d=>`<span class="ndiv">${d}</span>`).join("")}${conf(NST[r.status]?.[0],NST[r.status]?.[1]||"u")}</div><p>${r.note}</p><div class="nl-f">${r.eff?`<span class="neff">${EFFH(r.eff)}</span>`:""}<a href="${r.url}" target="_blank" rel="noopener">${r.src}</a>${(r.pages||[]).filter(p=>RT[p]).map(p=>`<button class="lnk0 sm" data-go="${p}">${RT[p].jp}</button>`).join("")}</div></li>`).join("")}</ul></section>`:""}).join("")}</div>
+ <div class="note">「審議中」の案は、採決で変わったり見送られたりします。決まり次第、このページと関係するページを書き換えます。</div>
+ ${nextBtn()}`;
+VIEWS["u-log"]=()=>`${gHead("ニュース","このサイトの更新履歴","いつ、どのページの、何を書き換えたかの記録です。")}
+ <table class="ulog stack"><thead><tr><th>日付</th><th>ページ</th><th>変わったこと</th></tr></thead><tbody>${[...NEWS.log].sort((a,b)=>b.date.localeCompare(a.date)).map(l=>`<tr><td>${jd(l.date)}</td><td>${RT[l.route]?`<button class="lnk0" data-go="${l.route}">${RT[l.route].jp}</button>`:"サイト全体"}</td><td>${l.what}</td></tr>`).join("")}</tbody></table>
+ ${nextBtn()}`;
+/* 更新の印：見出しへの印と、上の段のタブの点 */
+const recentLog=()=>NEWS.log.filter(l=>{const[y,m,d]=l.date.split("-").map(Number);return (NASOF-new Date(y,m-1,d))/864e5<=30});
+function newsSetup(id){if(id==="u-news")nRender();
+ const R=recentLog();
+ const nN=NEWS.items.some(n=>isNew(n.date)),nR=NEWS.rules.some(r=>isNew(r.date||"2000-01-01")),nL=R.length>0,tag='<span class="tnew" aria-label="新着あり">NEW</span>';
+ /* 一度ひらいたページの NEW は、次に内容が変わるまで出さない（この端末だけに保存） */
+ const ST=NEWS.asof+"|"+NEWS.items.length+"|"+NEWS.rules.length+"|"+NEWS.log.length;let SEEN={};try{SEEN=JSON.parse(localStorage.getItem("beyond_nseen")||"{}")||{}}catch(e){}
+ if(id in {"u-news":1,"u-rules":1,"u-log":1}&&SEEN[id]!==ST){SEEN[id]=ST;try{localStorage.setItem("beyond_nseen",JSON.stringify(SEEN))}catch(e){}}
+ const S={"u-news":nN&&SEEN["u-news"]!==ST,"u-rules":nR&&SEEN["u-rules"]!==ST,"u-log":nL&&SEEN["u-log"]!==ST},any=S["u-news"]||S["u-rules"]||S["u-log"];
+ document.querySelectorAll('#tabs [data-t="news"],#bnav [data-bn="news"]').forEach(b=>{const t=b.querySelector(".tnew");if(any&&!t)b.insertAdjacentHTML("beforeend",tag);else if(!any&&t)t.remove()});
+ document.querySelectorAll("#sub [data-go],#mega [data-go]").forEach(b=>{if(!(b.dataset.go in S))return;const t=b.querySelector(".tnew");if(S[b.dataset.go]&&!t)b.insertAdjacentHTML("beforeend",tag);else if(!S[b.dataset.go]&&t)t.remove()})}
+document.addEventListener("click",e=>{const c=e.target.closest("[data-nfc]"),d=e.target.closest("[data-nfd]");if(!c&&!d)return;const b=c||d;b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));if(c)NF.c=c.dataset.nfc;else NF.d=d.dataset.nfd;nRender()});
+{const a=document.getElementById("asof");if(a)a.textContent=jd(NEWS.asof)+"更新"}
+
+/* ===== 種目のピクトグラム（v6） =====
+ 全種目で同じ見た目にそろえるため、種目の紹介には写真を使わず、この線画を使う。
+ 24×24、線の太さ1.7、角は丸め。色は currentColor */
+const PG={
+ soccer:'<circle cx="12" cy="12" r="9"/><path d="m12 8 3.3 2.4-1.3 3.9h-4l-1.3-3.9Z"/><path d="M12 3v5M15.3 10.4l4.9-1.7M14 14.3l2.9 4.2M10 14.3l-2.9 4.2M8.7 10.4 3.8 8.7"/>',
+ tennis:'<ellipse cx="9.5" cy="8.5" rx="5.5" ry="6" transform="rotate(-40 9.5 8.5)"/><path d="m13 13 7.5 7.5"/><path d="M6.5 5.5l6 6M5 9l5.5 5.5M8.6 3.6l5.3 5.3"/><circle cx="19" cy="5" r="2"/>',
+ golf:'<path d="M8 21V3l9 3.5L8 10"/><ellipse cx="11" cy="21" rx="7" ry="1.2"/><circle cx="16" cy="18" r="1.6"/>',
+ baseball:'<path d="M3.2 20.8 2.4 20 12.6 7.6c1.3-1.6 3.6-3.9 5.4-4.1 1.1-.1 1.9.7 1.8 1.8-.2 1.8-2.5 4.1-4.1 5.4Z"/><path d="M5.2 16.4l2.4 2.4"/><circle cx="18" cy="18" r="3.2"/><path d="M16 15.7c.9 1.2.9 3.4 0 4.6M20 15.7c-.9 1.2-.9 3.4 0 4.6"/>',
+ softball:'<circle cx="12" cy="12" r="9"/><path d="M6 5.5c3 3 3 10 0 13M18 5.5c-3 3-3 10 0 13"/><path d="M7.2 8.5h1.6M7.6 12h1.6M7.2 15.5h1.6M15.2 8.5h1.6M14.8 12h1.6M15.2 15.5h1.6"/>',
+ basketball:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18"/><path d="M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/>',
+ volleyball:'<circle cx="12" cy="12" r="9"/><path d="M12 12c1.8-3 1.8-6 0-9M12 12c-3.4.2-6 1.6-7.7 4.4M12 12c1.7 3 4.2 4.6 7.6 4.6"/><path d="M15.4 3.7c1 3.2.2 6.3-1.8 8.9M3.3 14.2c2.2-2.6 5.5-3.7 8.9-3.2M17.2 19.4c-3.3-.5-5.8-2.6-6.9-5.8"/>',
+ beach:'<circle cx="12" cy="9.5" r="7"/><path d="M12 9.5c1.4-2.3 1.4-4.7 0-7M12 9.5c-2.6.2-4.7 1.3-6 3.4M12 9.5c1.3 2.3 3.3 3.6 5.9 3.6"/><path d="M2 21c2.5-1.6 4.5-1.6 7 0s4.5 1.6 7 0 4.5-1.6 6 0"/>',
+ run:'<circle cx="14.5" cy="4" r="2"/><path d="M13.5 7.5 10 13l4 3-1.5 5.5"/><path d="M10 13l-4.5 1.5"/><path d="M12.5 8.5l4 3.5 3.5-1"/><path d="M11.5 8 7.5 9.5 6 13"/>',
+ xc:'<circle cx="14.5" cy="3.6" r="1.9"/><path d="M13.6 6.8 10.6 11.6l3.4 2.5-1.3 3.6"/><path d="M10.6 11.6l-3.8 1.3"/><path d="M12.5 7.6l3.4 3 3-.9"/><path d="M11.7 7.2 8.3 8.5 7 11.8"/><path d="M2 21.5c3-3 6.5-4.5 10-4s6.5 2 10 4"/>',
+ swim:'<circle cx="17" cy="7" r="2"/><path d="M4 12.5 9.5 9l3 3.5L15 11"/><path d="M2 16.5c2.2-1.4 3.8-1.4 6 0s3.8 1.4 6 0 3.8-1.4 6 0 1.2.8 2 .8"/><path d="M2 20.5c2.2-1.4 3.8-1.4 6 0s3.8 1.4 6 0 3.8-1.4 6 0 1.2.8 2 .8"/>',
+ football:'<path d="M4.2 19.8C2.5 13.6 4.6 7.4 10 4.6c3.3-1.7 6.6-1.9 9.8-.4 1.5 3.2 1.3 6.5-.4 9.8-2.8 5.4-9 7.5-15.2 5.8Z"/><path d="M4.6 15.4l4 4M15.4 4.6l4 4"/><path d="m9 15 6-6M10.6 11.4l2 2M12.2 9.8l2 2M9.4 12.9l1.7 1.7"/>',
+ flag:'<path d="M3.5 18.5c-1-4 .4-8 3.9-9.8 2.1-1.1 4.3-1.2 6.4-.3 1 2.1.8 4.3-.3 6.4-1.8 3.5-5.8 4.9-9.9 3.7Z"/><path d="m7.5 14.5 3.6-3.6"/><path d="M15.5 2.5v9"/><path d="M15.5 3h5.5l-1.6 2.3L21 7.5h-5.5"/>',
+ wrestling:'<circle cx="5.5" cy="5.5" r="2"/><circle cx="18.5" cy="5.5" r="2"/><path d="M6.5 8.5 10.5 12 8 21M17.5 8.5 13.5 12 16 21"/><path d="M8.5 10.3h7"/><path d="M10.5 12h3"/><path d="M2 21h20"/>',
+ icehockey:'<path d="M14 2.5 8.5 17.5c-.4 1.1-1.4 1.8-2.6 1.8H3"/><path d="M3 19.3v2h3.5"/><ellipse cx="17" cy="19" rx="4" ry="1.6"/><path d="M13 19v1.2c0 .9 1.8 1.6 4 1.6s4-.7 4-1.6V19"/>',
+ lacrosse:'<path d="M5 21 14 9"/><path d="M14 9c-1.6-2.2-1.3-5 .8-6.3 2.3-1.4 5.6-.6 6.6 1.8.9 2.2-.6 4.6-3.2 5.3-1.6.4-3 .2-4.2-.8Z"/><path d="M15.3 4.7l4 3M16.6 3.4l2.3 6"/><circle cx="6" cy="9" r="2"/>',
+ fieldhockey:'<path d="M15 2.5 9.2 17c-.6 1.6.1 3.4 1.7 4 1.4.5 2.9 0 3.5-1.3"/><circle cx="18" cy="18.5" r="2"/>',
+ rowing:'<path d="M2 15h20l-2.5 3.5h-15Z"/><path d="M5 21.5 19 4.5"/><path d="M17.2 6.7 19.6 8.6"/><circle cx="9" cy="8" r="1.8"/><path d="M9 10v5M9 11.5l3.2 1.2"/>',
+ fencing:'<path d="M3 21 18.5 5.5M21 21 5.5 5.5"/><path d="M15.5 3.5l5 5M3.5 8.5l5-5"/><path d="M3 21l1.5-3M3 21l3-1.5M21 21l-1.5-3M21 21l-3-1.5"/>',
+ gymnastics:'<path d="M3 2.5h18"/><path d="M7.5 2.5V12M16.5 2.5V12"/><circle cx="7.5" cy="14" r="2"/><circle cx="16.5" cy="14" r="2"/><circle cx="12" cy="11.5" r="1.8"/><path d="M9.3 14.3 12 15l2.7-.7M12 15v4l-2 2.5M12 19l2 2.5"/>',
+ waterpolo:'<circle cx="12" cy="8.5" r="5.5"/><path d="M7.3 6c3 1.6 6.4 1.6 9.4 0M7.3 11c3-1.6 6.4-1.6 9.4 0"/><path d="M2 17.5c2.2-1.4 3.8-1.4 6 0s3.8 1.4 6 0 3.8-1.4 6 0 1.2.8 2 .8"/><path d="M2 21.3c2.2-1.4 3.8-1.4 6 0s3.8 1.4 6 0 3.8-1.4 6 0 1.2.8 2 .8"/>',
+ skiing:'<circle cx="15.5" cy="3.5" r="1.9"/><path d="M14.5 6.5 10 10.5l3.5 2.5-2.5 4"/><path d="M10 10.5 6.5 9.5"/><path d="M14.5 6.5l3 3.5"/><path d="M2.5 15.5l18.5 6"/><path d="M17.5 10 20 17.5"/>',
+ rifle:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/>',
+ bowling:'<path d="M7 2.5c-1.3 0-2 1.3-1.6 3 .3 1.3.3 2-.6 3.4-1.3 2.1-1.8 4.7-1.2 7.4.5 2.4 1.3 4.2 1.9 5.2h3c.6-1 1.4-2.8 1.9-5.2.6-2.7.1-5.3-1.2-7.4-.9-1.4-.9-2.1-.6-3.4.4-1.7-.3-3-1.6-3Z"/><path d="M5.3 7.5h3.4"/><circle cx="16.5" cy="16" r="5"/><circle cx="15.3" cy="14.3" r=".7"/><circle cx="17.6" cy="14" r=".7"/><circle cx="16.8" cy="16.2" r=".7"/>',
+ equestrian:'<path d="M6.5 21c-2-3.3-3-6.8-2.6-10.3C4.4 6 7.8 3 12 3s7.6 3 8.1 7.7c.4 3.5-.6 7-2.6 10.3"/><path d="M9.5 21c-1.5-2.8-2.1-5.6-1.8-8.6.3-2.9 2-4.8 4.3-4.8s4 1.9 4.3 4.8c.3 3-.3 5.8-1.8 8.6"/><path d="M5 9h1.6M17.4 9H19M4.4 13h1.7M17.9 13h1.7M5 17h1.6M17.4 17H19"/>'};
+// 種目のキー → ピクトグラム
+const PGK={"m-soccer":"soccer","w-soccer":"soccer","w-tennis":"tennis","m-tennis":"tennis","m-golf":"golf","w-golf":"golf",baseball:"baseball",softball:"softball","m-basketball":"basketball","w-basketball":"basketball","w-volleyball":"volleyball","m-volleyball":"volleyball","w-beach":"beach","m-track":"run","w-track":"run","m-xc":"xc","w-xc":"xc","m-swim":"swim","w-swim":"swim",football:"football","m-wrestling":"wrestling","w-wrestling":"wrestling","m-icehockey":"icehockey","w-icehockey":"icehockey","m-lacrosse":"lacrosse","w-lacrosse":"lacrosse","w-fieldhockey":"fieldhockey","w-rowing":"rowing","m-fencing":"fencing","w-fencing":"fencing","m-gymnastics":"gymnastics","w-gymnastics":"gymnastics","m-waterpolo":"waterpolo","w-waterpolo":"waterpolo","m-skiing":"skiing","w-skiing":"skiing",rifle:"rifle","w-bowling":"bowling","w-flag":"flag",equestrian:"equestrian"};
+const pict=(k,cls="pg")=>{const p=PG[PGK[k]];return p?`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`:""};
+
+/* ===== 2種類のデータの見分け方（v6） =====
+ NCAA集計（2016-17〜2021-22年度、D1・D2、出身国で数えた人数）と、名鑑（2026年12月、D1〜D3、このサイトが最新ロスターで確認した人）は、
+ 数え方も年度もちがう。並べるところでは、かならず印（DBG）をつけ、説明（dataKey）を置く */
+const DBG={old:'<span class="dbg o">NCAA集計・2021-22年度まで</span>',now:'<span class="dbg n">名鑑・2026年12月現在</span>'};
+const dataKey=(more="")=>`<div class="dkey" role="note"><p class="dkey-h">このページの人数は、2種類のデータから来ています</p><div class="dkey-g"><div>${DBG.old}<p>NCAAが公表した「出身国」の人数。<b>2016-17〜2021-22年度</b>の推移で、D1・D2だけを数えています。世界地図・推移のグラフ・留学生の割合はこちらです。<b>いまの人数ではありません。</b></p></div><div>${DBG.now}<p>このサイトが<b>2026年12月</b>に各大学の最新ロスターで確かめた、日本出身の選手（D1〜D3）。アメリカ地図・出身の都道府県・名鑑はこちらです。</p></div></div><p class="dkey-f">年度も数え方もちがうので、2つの人数を足したり、差を「増えた・減った」と読んだりはできません。${more}</p></div>`;
+
+/* ===== 写真：Wikimedia Commons の自由ライセンス画像（データは build.py が ../img/ph/credits.json から PH を作る） ===== */
+const PHK=Object.fromEntries(PH.map(p=>[p.key,p]));
+// ページの群ごとの見出し写真（候補を順に試す）
+const PH_GRP={me:["library"],guide:["stadium1"],sports:["hero1"],people:["hero1","campus2"],learn:["graduation","library"],news:["stadium2"],data:["stadium2"],bill:["stadium1"],check:["campus2"]};
+// 同じ群の中で写真を変えたいページ
+const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
+// 種目のキーに写真がないときの代わり
+const PH_ALIAS={"m-xc":["m-track","m-xc2"],"w-xc":["w-track"],"m-track":["m-xc"],"w-track":["w-xc"]};
+// 男女の写真は入れ替えない（男子の種目に女子の写真を出さない）
+function phSport(k){for(const c of [k,...(PH_ALIAS[k]||[])]){const p=PH.find(x=>x.sport===c);if(p)return p}return null}
+function phPack(p){return p?{s:`img/ph/${p.key}_s.jpg`,l:`img/ph/${p.key}.jpg`,f:p.focus||"50% 50%",a:p.author,lic:p.license,lu:p.licenseUrl,src:p.source,d:p.ja,t:String(p.title||"").replace(/^File:/,"").replace(/\.(jpe?g|png|tiff?|webp)$/i,"").replace(/_/g," ")}:null}
+// キーは写真のキーでも種目のキーでもよい
+function phOf(k){return phPack(PHK[k]||phSport(k))}
+const phNarrow=()=>matchMedia("(max-width:700px)").matches;
+const phEsc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+function phCred(p){return `写真：${p.t?`「${phEsc(p.t)}」`:""}${phEsc(p.a)}／${p.lu?`<a href="${p.lu}" target="_blank" rel="noopener">${p.lic}</a>`:p.lic}／<a href="${p.src}" target="_blank" rel="noopener">Wikimedia Commons</a>（縮小・トリミング）`}
+// 種目ページは、すべての種目で同じ見た目にするため、種目ごとの写真は使わない（種目はピクトグラムで表す）
+function phForRoute(id){if(id.startsWith("sp-"))return null;
+ const g=RT[id]?.g;for(const k of [...(PH_RT[id]||[]),...(PH_GRP[g]||[])]){if(PHK[k])return phOf(k)}return null}
+function phApply(h){const p=phForRoute(cur);if(!p)return;h.classList.add("has-ph");
+ /* 変数の url() は CSS ファイルの場所で解かれるので、絶対 URL にする（公開版は CSS が assets/ にある） */h.style.setProperty("--phimg",`url("${new URL(phNarrow()?p.s:p.l,document.baseURI).href}")`);h.style.setProperty("--phpos",p.f);
+ h.insertAdjacentHTML("beforeend",`<small class="phc">${phCred(p)}</small>`)}
+// このサイトで実際に使っている写真（キービジュアル・各群・各ページの見出し）
+const PH_USED=new Set([...KV_PH.map(k=>k[0]),...Object.values(PH_GRP).flat(),...Object.values(PH_RT).flat()].filter(k=>PHK[k]));
+// 出典の一覧に、写真のクレジットを足す
+{const _sl=VIEWS["s-list"];VIEWS["s-list"]=()=>_sl()+`<section class="phlist"><h2 class="sh">写真のクレジット</h2><p class="body">写真はすべて Wikimedia Commons の自由ライセンス（CC BY・CC BY-SA・CC0・パブリックドメイン）の画像です。大学やNCAAのロゴ・公式写真は使っていません。写っているのは、このサイトで紹介している選手ではありません。写真は、縮小とトリミングをしています。CC BY-SA の写真を加工したものは、元の写真と同じ CC BY-SA の条件で提供します。</p><ul class="phl">${PH.filter(x=>PH_USED.has(x.key)).map(x=>{const p=phPack(x);return `<li><img src="${p.s}" alt="" loading="lazy" style="object-position:${p.f}"><span>${phEsc(p.d||"")}<br>${phCred(p)}</span></li>`}).join("")}</ul></section>`}
+
+/* ===== 出身校マップ・移籍の記録（v6） =====
+ データ：track_data.js（JGEO＝日本地図、JO＝日本の学校・クラブ、PSI＝前の所属、TRK＝選手ごとの経路と記録）
+ 地図：左に日本（メルカトル）、右にアメリカ（Albers USA、GU）。日本の学校・クラブ → いまの大学 を弧で結ぶ */
+const TJ={s:.96,x:2,y:10},TU={s:.55,x:560,y:100};
+const tjp=(x,y)=>[x*TJ.s+TJ.x,y*TJ.s+TJ.y],tus=(x,y)=>[x*TU.s+TU.x,y*TU.s+TU.y];
+const TRTYPE={高校:"高校",中学:"中学校",クラブ:"クラブ",大学:"大学",インター:"インター校",出身地:"出身地"};
+// 出発点（日本の学校・クラブ。記載がない人は出身地の市町村）
+const TOI={};
+function trOrig(i){const t=TRK[i];if(!t)return[];if(t.o.length)return t.o.map(k=>{const K="o"+k;if(!TOI[K]){const o=JO[k];TOI[K]={k:K,nm:o[0],full:o[1],type:o[2],pref:o[3],city:o[4],x:o[5],y:o[6],conf:o[7],src:o[8]}}return K});
+ if(t.h){const K="h"+t.h[0]+t.h[4];if(!TOI[K])TOI[K]={k:K,nm:(t.h[4]||t.h[0]),full:`${t.h[0]}${t.h[4]}（出身地）`,type:"出身地",pref:t.h[0],city:t.h[4],x:t.h[1],y:t.h[2],conf:t.h[3],home:1};return[K]}return[]}
+// 行き先（いまの大学）
+function trDest(i){const k=ASCH[ATH[i].i],s=k!=null&&SCH[k];return s?{k:"u"+k,nm:SCHN[k]||ATH[i].s,x:s[0],y:s[1],st:s[3],dv:ATH[i].d}:null}
+const TUI={};
+function trAgg(idx){const O=new Map(),U=new Map(),P=new Map();
+ idx.forEach(i=>{const os=trOrig(i),d=trDest(i);os.forEach(k=>{O.has(k)||O.set(k,[]);O.get(k).push(i)});if(d){TUI[d.k]=d;U.has(d.k)||U.set(d.k,[]);U.get(d.k).push(i);os.forEach(k=>{const pk=k+">"+d.k;P.set(pk,(P.get(pk)||0)+1)})}});
+ return{O,U,P}}
+// 弧：日本→アメリカは太平洋の上を大きく、同じ国の中は小さく曲げる
+function trArc(a,b,big){const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);let cx,cy;
+ if(big){cx=(a[0]+b[0])/2;cy=(a[1]+b[1])/2+d*.2}else{cx=(a[0]+b[0])/2+dy*.25;cy=(a[1]+b[1])/2-dx*.25-6}
+ return`M${a[0].toFixed(1)},${a[1].toFixed(1)}Q${cx.toFixed(1)},${cy.toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)}`}
+// 選手1人の道すじ（日本 → 前の所属 → いまの大学）の点の並び
+function trPath(i){const pts=[];const os=trOrig(i);if(os[0]){const o=TOI[os[0]];pts.push({p:tjp(o.x,o.y),jp:1,nm:o.full})}
+ (TRK[i]?TRK[i].p:[]).forEach(k=>{const s=PSI[k];if(s[4]==null)return;pts.push({p:s[7]?tjp(s[4],s[5]):tus(s[4],s[5]),jp:s[7],nm:s[1]||s[0]})});
+ const d=trDest(i);if(d)pts.push({p:tus(d.x,d.y),jp:0,nm:d.nm});return pts}
+function trLegs(i){const p=trPath(i);let s="";for(let k=1;k<p.length;k++)s+=trArc(p[k-1].p,p[k].p,p[k-1].jp!==p[k].jp);return s}
+const trR=n=>(2.3+2.1*Math.sqrt(n)).toFixed(1),trRu=n=>(2+1.5*Math.sqrt(n)).toFixed(1);
+function trBase(){return`<g class="tj">${Object.values(JGEO.p).map(d=>`<path d="${d}" transform="translate(${TJ.x},${TJ.y}) scale(${TJ.s})"/>`).join("")}<rect class="tbox" x="${JGEO.box[0][0]*TJ.s+TJ.x}" y="${JGEO.box[0][1]*TJ.s+TJ.y}" width="${(JGEO.box[1][0]-JGEO.box[0][0])*TJ.s}" height="${(JGEO.box[1][1]-JGEO.box[0][1])*TJ.s}" rx="1"/><text class="tnm" x="${JGEO.box[0][0]*TJ.s+TJ.x+6}" y="${JGEO.box[0][1]*TJ.s+TJ.y+13}">沖縄・奄美</text></g>
+ <g class="tu" transform="translate(${TU.x},${TU.y}) scale(${TU.s})"><path class="tun" d="${GU.nation}"/><path class="tum" d="${GU.mesh}"/></g>
+ <text class="tcn" x="230" y="34">日本</text><text class="tcn" x="820" y="84">アメリカ</text><text class="tpo" x="470" y="505">太平洋</text>`}
+// 地図全体（日本からアメリカへ）
+function trFlowSvg(idx,sel){const A=trAgg(idx);let arcs="",od="",ud="";
+ [...A.P.entries()].sort((a,b)=>a[1]-b[1]).forEach(([k,n])=>{const[o,u]=k.split(">"),a=TOI[o],b=TUI[u];arcs+=`<path class="ta" data-o="${o}" data-u="${u}" d="${trArc(tjp(a.x,a.y),tus(b.x,b.y),1)}" style="stroke-width:${(.7+Math.log2(1+n)*.9).toFixed(2)}"/>`});
+ [...A.U.entries()].sort((a,b)=>b[1].length-a[1].length).forEach(([k,l])=>{const u=TUI[k],p=tus(u.x,u.y);ud+=`<g class="tdu" data-u="${k}" tabindex="-1"><circle class="hit" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${(+trRu(l.length)+5).toFixed(1)}"/><circle class="d" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${trRu(l.length)}"/><title>${u.nm}（${l.length}人）</title></g>`});
+ [...A.O.entries()].sort((a,b)=>b[1].length-a[1].length).forEach(([k,l])=>{const o=TOI[k],p=tjp(o.x,o.y);od+=`<g class="tdo${o.home?" hm":o.type==="クラブ"?" cl":""}" data-o="${k}"><circle class="hit" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${(+trR(l.length)+5).toFixed(1)}"/><circle class="d" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${trR(l.length)}"/><title>${o.full}（${l.length}人）</title></g>`});
+ return{A,svg:`<svg class="tsvg" viewBox="0 0 1100 520" role="img" aria-label="日本の学校・クラブから、アメリカの大学への移動を示す地図">${trBase()}<g class="tas">${arcs}</g><g class="tsel"></g><g class="tus">${ud}</g><g class="tos">${od}</g></svg>`}}
+// 日本の中で（都道府県ごとの人数＋学校・クラブの点）
+const TSEQ=["#eef2f6","#dbe9f5","#b3d2ec","#7fb0db","#4a88c2","#1f5f99"],TBIN=[1,3,6,11,21];
+const tBin=n=>n?TBIN.filter(b=>n>=b).length:0;
+function trPrefOf(i){const os=trOrig(i);return os.length?TOI[os[0]].pref:null}
+function trJpSvg(idx){const A=trAgg(idx),PC={};idx.forEach(i=>{const p=trPrefOf(i);if(p)PC[p]=(PC[p]||0)+1});
+ const top=[...A.O.entries()].filter(([k])=>!TOI[k].home).sort((a,b)=>b[1].length-a[1].length).slice(0,9).map(x=>x[0]);let lab="";
+ const box=[];top.forEach(k=>{const o=TOI[k],w=o.nm.length*9.6+2,r=[o.x+5,o.y-7,o.x+5+w,o.y+5];if(box.some(b=>r[0]<b[2]&&r[2]>b[0]&&r[1]<b[3]&&r[3]>b[1])||r[2]>JGEO.w)return;box.push(r);lab+=`<text class="tlb" x="${(o.x+6).toFixed(1)}" y="${(o.y+3).toFixed(1)}">${o.nm}</text>`});
+ return{A,PC,svg:`<svg class="tsvg tjv" viewBox="0 0 460 520" role="img" aria-label="日本出身の選手の、都道府県ごとの人数と学校・クラブの位置"><g class="tpf">${Object.entries(JGEO.p).map(([n,d])=>`<path d="${d}" data-pf="${n}" style="fill:${TSEQ[tBin(PC[n]||0)]}"><title>${n}：${PC[n]||0}人</title></path>`).join("")}</g><rect class="tbox" x="${JGEO.box[0][0]}" y="${JGEO.box[0][1]}" width="${JGEO.box[1][0]-JGEO.box[0][0]}" height="${JGEO.box[1][1]-JGEO.box[0][1]}" rx="1"/><text class="tnm" x="${JGEO.box[0][0]+6}" y="${JGEO.box[0][1]+13}">沖縄・奄美</text>
+ <g class="tos">${[...A.O.entries()].sort((a,b)=>b[1].length-a[1].length).map(([k,l])=>{const o=TOI[k];return`<g class="tdo${o.home?" hm":o.type==="クラブ"?" cl":""}" data-o="${k}"><circle class="hit" cx="${o.x}" cy="${o.y}" r="${(+trR(l.length)*.8+4).toFixed(1)}"/><circle class="d" cx="${o.x}" cy="${o.y}" r="${(+trR(l.length)*.8).toFixed(1)}"/><title>${o.full}（${l.length}人）</title></g>`}).join("")}</g><g class="tlbs">${lab}</g></svg>`}}
+// 選手の行（一覧用）
+const trRow=i=>{const a=ATH[i];return`<li><button data-ath="${a.i}"><b>${a.n}</b><span>${a.sp}・${DIVJ[a.d]}　${a.s}</span></button></li>`};
+// 地図の部品（j-map と各種目ページで使う）
+const TRS={};
+function trMount(box){const id=box.dataset.tr,st=TRS[id]||(TRS[id]={view:"f",sp:"",sel:null});const all=JSON.parse(box.dataset.idx||"null")||ATH.map((_,i)=>i);
+ const idx=st.sp?all.filter(i=>st.sp==="他"?!JTOP.includes(ATH[i].sp):ATH[i].sp===st.sp):all;
+ const R=st.view==="j"?trJpSvg(idx):trFlowSvg(idx);
+ box.querySelector(".tmap").innerHTML=R.svg;box.querySelector(".tleg").innerHTML=st.view==="j"?`<span class="tlk"><i class="s"></i>学校</span><span class="tlk"><i class="c"></i>クラブ</span><span class="tlk"><i class="h"></i>出身地（学校の記載なし）</span><span class="tsq">${TBIN.map((b,k)=>`<i style="background:${TSEQ[k+1]}"></i>`).join("")}<em>都道府県の人数 1・3・6・11・21人〜</em></span>`:`<span class="tlk"><i class="s"></i>日本の学校</span><span class="tlk"><i class="c"></i>日本のクラブ</span><span class="tlk"><i class="h"></i>出身地（学校の記載なし）</span><span class="tlk"><i class="u"></i>いまの大学</span><span class="tlk"><i class="l"></i>線の太さ＝人数</span>`;
+ box.querySelectorAll("[data-tv]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tv===st.view));slideInd(box.querySelector(".tvw"),true);
+ box.querySelectorAll("[data-tsp]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tsp===st.sp));
+ trSide(box,st,R,idx)}
+function trSide(box,st,R,idx){const side=box.querySelector(".tside"),svg=box.querySelector(".tsvg"),A=R.A;
+ svg.classList.toggle("has-sel",!!st.sel);svg.querySelectorAll(".on").forEach(e=>e.classList.remove("on"));const sg=svg.querySelector(".tsel");if(sg)sg.innerHTML="";
+ const sel=st.sel,nO=[...A.O.keys()].filter(k=>!TOI[k].home).length,nH=[...A.O.keys()].filter(k=>TOI[k].home).length;
+ if(sel&&sel[0]==="o"&&A.O.has(sel)||sel&&sel[0]==="h"&&A.O.has(sel)){const o=TOI[sel],l=A.O.get(sel);svg.querySelectorAll(`[data-o="${sel}"]`).forEach(e=>e.classList.add("on"));
+  if(sg)sg.innerHTML=l.map(i=>`<path d="${trLegs(i)}"/>`).join("");
+  l.forEach(i=>{const d=trDest(i);if(d)svg.querySelectorAll(`.tdu[data-u="${d.k}"]`).forEach(e=>e.classList.add("on"))});
+  const dest={};l.forEach(i=>{const d=trDest(i);if(d)dest[d.nm]=(dest[d.nm]||0)+1});
+  side.innerHTML=`<button class="tbk" data-tsel="">← 一覧にもどる</button><p class="tkd">${TRTYPE[o.type]||o.type}${o.pref?`・${o.pref}${o.city&&!o.home?o.city:""}`:""}</p><h3 class="tnm2">${o.full}</h3>${!o.home&&typeof orgBtn==="function"?orgBtn("o",sel.slice(1),"この学校・クラブの詳しい情報","lnk sm tsch"):""}${o.conf===2?`<p class="tcf">所在地は、学校名と出身地などからの推定です。</p>`:""}${o.home?`<p class="tcf">公式ロスターに日本の学校の記載がない選手を、出身地に置いています。</p>`:""}
+  <p class="th">この${o.home?"出身地":"学校・クラブ"}から${l.length}人</p><ul class="trl">${l.map(trRow).join("")}</ul>
+  <p class="th">進学先</p><ul class="tdl">${Object.entries(dest).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<li>${n}<b>${c}</b></li>`).join("")}</ul>${o.src?`<p class="tsrc"><a href="${o.src}" target="_blank" rel="noopener">所在地の確認に使ったページ</a></p>`:""}`;return}
+ if(sel&&sel[0]==="u"&&A.U.has(sel)){const u=TUI[sel],l=A.U.get(sel);svg.querySelectorAll(`[data-u="${sel}"]`).forEach(e=>e.classList.add("on"));
+  if(sg)sg.innerHTML=l.map(i=>`<path d="${trLegs(i)}"/>`).join("");l.forEach(i=>trOrig(i).forEach(k=>svg.querySelectorAll(`.tdo[data-o="${k}"]`).forEach(e=>e.classList.add("on"))));
+  side.innerHTML=`<button class="tbk" data-tsel="">← 一覧にもどる</button><p class="tkd">アメリカの大学・${DIVJ[u.dv]?DIVJ[u.dv]+"・":""}${u.st}</p><h3 class="tnm2">${u.nm}</h3>${typeof SCHX!=="undefined"&&SCHX[u.k.slice(1)]?`<button class="lnk sm tsch" data-sch="${u.k.slice(1)}">大学・チーム・ヘッドコーチの情報 ›</button>`:""}<p class="th">日本出身の${l.length}人と、日本での所属</p><ul class="trl">${l.map(i=>{const a=ATH[i],os=trOrig(i);return`<li><button data-ath="${a.i}"><b>${a.n}</b><span>${a.sp}</span><span class="tor">${os.length?os.map(k=>TOI[k].full).join("／"):"日本での所属の記載なし"}</span></button></li>`}).join("")}</ul>`;return}
+ if(sel&&sel[0]==="p"&&R.PC){const pf=sel.slice(1),l=idx.filter(i=>trPrefOf(i)===pf);svg.querySelectorAll(`[data-pf="${pf}"]`).forEach(e=>e.classList.add("on"));
+  side.innerHTML=`<button class="tbk" data-tsel="">← 一覧にもどる</button><p class="tkd">都道府県</p><h3 class="tnm2">${pf}</h3><p class="th">${l.length}人</p><ul class="trl">${l.map(trRow).join("")}</ul>`;return}
+ st.sel=null;
+ const top=[...A.O.entries()].filter(([k])=>!TOI[k].home).sort((a,b)=>b[1].length-a[1].length||TOI[a[0]].full.localeCompare(TOI[b[0]].full,"ja"));
+ const pc={};idx.forEach(i=>{const p=trPrefOf(i);if(p)pc[p]=(pc[p]||0)+1});const pref=Object.entries(pc).sort((a,b)=>b[1]-a[1]);
+ const us=[...A.U.entries()].sort((a,b)=>b[1].length-a[1].length);
+ side.innerHTML=`<p class="tsum"><b>${idx.length}<small>人</small></b><span>日本の学校・クラブ ${nO}　出身地のみ ${nH}　大学 ${A.U.size}</span></p>
+ <p class="th">出身校・クラブ（人数順）</p><ol class="tol">${top.slice(0,st.more?999:12).map(([k,l])=>`<li><button data-tsel="${k}"><b>${TOI[k].nm}</b><span>${TOI[k].pref}${TOI[k].conf===2?"・推定":""}</span><em>${l.length}</em></button></li>`).join("")}</ol>${top.length>12&&!st.more?`<button class="tmore" data-tmore="1">すべて表示（${top.length}）</button>`:""}
+ ${st.view==="j"?`<p class="th">都道府県（人数順）</p><ol class="tol">${pref.slice(0,10).map(([p,n])=>`<li><button data-tsel="p${p}"><b>${p}</b><em>${n}</em></button></li>`).join("")}</ol>`:`<p class="th">進学先の大学（人数順）</p><ol class="tol">${us.slice(0,8).map(([k,l])=>`<li><button data-tsel="${k}"><b>${TUI[k].nm}</b><span>${DIVJ[TUI[k].dv]?DIVJ[TUI[k].dv]+"・":""}${TUI[k].st}</span><em>${l.length}</em></button></li>`).join("")}</ol>`}
+ <p class="tnote">点や線、一覧を押すと、その学校・大学の選手が分かります。</p>`}
+// 地図の部品のHTML
+function trBox(id,idx,chips){const all=idx||ATH.map((_,i)=>i),cnt={};all.forEach(i=>cnt[ATH[i].sp]=(cnt[ATH[i].sp]||0)+1);
+ return`<div class="tbx" data-tr="${id}"${idx?` data-idx="${JSON.stringify(idx)}"`:""}>
+ <div class="tctl"><div class="seg tvw" role="tablist" aria-label="地図の切り替え"><button role="tab" data-tv="f">日本からアメリカへ</button><button role="tab" data-tv="j">日本の中で</button><span class="segi" data-h="1" aria-hidden="true"></span></div>
+ ${chips?`<div class="chips tchips" role="group" aria-label="種目で絞り込む">${[["","すべての種目"],...JTOP.map(s=>[s,s]),["他","その他の種目"]].map(([k,t])=>`<button aria-pressed="false" data-tsp="${k}">${t}</button>`).join("")}</div>`:""}</div>
+ <div class="tbody"><div class="tmw"><div class="tmap"></div><p class="tleg"></p></div><aside class="tside" aria-live="polite"></aside></div></div>`}
+function trSetup(){document.querySelectorAll(".tbx").forEach(trMount)}
+document.addEventListener("click",e=>{const box=e.target.closest(".tbx");if(!box)return;const st=TRS[box.dataset.tr];if(!st)return;
+ const v=e.target.closest("[data-tv]"),c=e.target.closest("[data-tsp]"),s=e.target.closest("[data-tsel]"),m=e.target.closest("[data-tmore]"),o=e.target.closest(".tdo,.tdu,[data-pf]");
+ if(v){st.view=v.dataset.tv;st.sel=null;trMount(box)}else if(c){st.sp=c.dataset.tsp;st.sel=null;trMount(box)}else if(m){st.more=1;trMount(box)}
+ else if(s){st.sel=s.dataset.tsel||null;trMount(box);if(st.sel&&innerWidth<900)box.querySelector(".tside").scrollIntoView({behavior:MOT()?"smooth":"auto",block:"start"})}
+ else if(o){const k=o.dataset.o||o.dataset.u||(o.dataset.pf?"p"+o.dataset.pf:null);st.sel=st.sel===k?null:k;trMount(box)}});
+
+/* ---------- ページ：出身校マップ ---------- */
+function trBySport(){const m={};ATH.forEach((a,i)=>{(m[a.sp]=m[a.sp]||[]).push(i)});return Object.entries(m).sort((a,b)=>b[1].length-a[1].length)}
+VIEWS["j-map"]=()=>{const L=typeof JPREF!=="undefined"?JPREF:[],T=L.reduce((t,x)=>t+x[1],0),mx=L.length?L[0][1]:1;
+ return`<p class="chn">先輩</p><h1 class="ch1">日本出身の選手は、${L.length}の都道府県から</h1>
+ <p class="body">日本の高校・クラブから、アメリカのどの大学へ進んだかの地図です。点や線、右の一覧を押すと、その学校・大学の先輩が分かります。「日本の中で」に切りかえると、都道府県ごとの人数と、学校・クラブの場所が出ます。</p>
+ ${trBox("map",null,true)}
+ <p class="mut2">学校・クラブは、大学の公式ロスターに書かれている出身校・所属だけです。高校・クラブごとの一覧は<button class="lnk0" data-go="j-orgs">「高校・クラブ」</button>のページにあります。</p>
+ <h2>都道府県ごとの人数</h2><p class="body">公式ロスターから出身の都道府県が分かった${T}人です。</p>
+ <ol class="jpf">${L.map(([p,n])=>`<li><span class="jpf-p">${p}</span><span class="jpf-b"><i style="width:${(n/mx*100).toFixed(1)}%"></i></span><b>${n}<small>人</small></b></li>`).join("")}</ol>
+ <p class="mut2">出典：各大学の公式ロスター（2026年12月5日に確認）。出身地の書き方は大学によって違い、高校の所在地を書いている場合もあります。</p>
+ <nav class="pn"><button class="pv" data-go="j-pros"><small>前へ</small>プロ・日本代表</button><button class="nx" data-go="j-orgs"><small>次へ</small>高校・クラブ</button></nav>`};
+document.addEventListener("click",e=>{const j=e.target.closest("[data-tjump]");if(!j)return;const st=TRS.map||(TRS.map={view:"f",sp:"",sel:null});st.sp=j.dataset.tjsp;st.sel=j.dataset.tjump;const box=document.querySelector('.tbx[data-tr="map"]');if(box){trMount(box);box.scrollIntoView({behavior:MOT()?"smooth":"auto",block:"start"})}});
+
+/* ---------- ページ：移籍の記録 ---------- */
+const TF={all:0,q:""};
+const TEVJ={roster:"ロスターで確認",gone:"最新ロスターに名前なし",unk:"未確認",move:"移籍",new:"新しく確認",back:"ふたたび確認"};
+function trChain(i){const a=ATH[i],t=TRK[i]||{o:[],p:[]},os=trOrig(i),ch=[];
+ ch.push(os.length?os.map(k=>TOI[k].home?`<span class="tcj hm">${TOI[k].full}</span>`:`<button class="tcj" data-org="${k}" title="${TOI[k].full}の詳しい情報">${TOI[k].full}</button>`).join(""):`<span class="tcj na">${a.js||"日本での所属の記載なし"}</span>`);
+ t.p.forEach(k=>{const s=PSI[k];ch.push(`<button class="tcp${s[7]?" jp":""}" data-org="p${k}" title="${s[1]||s[0]}の詳しい情報"><em>${s[2]==="短大"?"短大":s[7]?"日本":s[2]==="NCAA"?"大学":s[2]||"大学"}</em>${s[1]||s[0]}</button>`)});
+ if(!t.p.length&&a.ps)ch.push(`<span class="tcp"><em>前の所属</em>${a.ps}</span>`);
+ const sk=ASCH[a.i],tg=typeof SCHX!=="undefined"&&SCHX[sk]?"button":"span";ch.push(`<${tg} class="tcn2${a.st!=="cur"?" gone":""}"${tg==="button"?` data-sch="${sk}" title="${a.s}の大学・チーム・コーチの情報"`:""}><em>${a.st==="cur"?a.se+"年度":a.st==="gone"?"名前なし":"未確認"}</em>${a.s}</${tg}>`);
+ return ch.join(`<i class="tarr" aria-hidden="true">→</i>`)}
+function trList(){const q=TF.q.trim().toLowerCase();return ATH.map((a,i)=>i).filter(i=>{const a=ATH[i],t=TRK[i];if(!TF.all&&a.r==="直接"&&!(t&&t.p.length)&&!(t&&t.ev.length>1))return false;
+ if(!q)return true;return[a.n,a.ja,a.s,a.sp,a.js,a.ps,a.h,...trOrig(i).map(k=>TOI[k].full)].join(" ").toLowerCase().includes(q)})}
+function trTrackRender(){const box=$("#tlist");if(!box)return;const l=trList();$("#tcount").textContent=`${l.length}人`;
+ box.innerHTML=l.slice(0,TF.n||60).map(i=>{const a=ATH[i];return`<li class="ttr"><button data-ath="${a.i}" class="ttn"><b>${a.n}</b><span>${a.sp}・${DIVJ[a.d]}・${{直接:"直接",短大経由:"短大経由",他大学から:"他大学から",日本の大学から:"日本の大学から"}[a.r]||a.r}</span></button><p class="tch">${trChain(i)}</p></li>`}).join("");
+ $("#tmore2").hidden=l.length<=(TF.n||60)}
+VIEWS["j-track"]=()=>{const R=JSUM.route,T=R.reduce((t,r)=>t+r[1],0);
+ return`<p class="chn">先輩</p><h1 class="ch1">${R.filter(r=>r[0]!=="直接").reduce((s,r)=>s+r[1],0)}人が、短大や他の大学を経由している</h1>
+ <p class="body">名鑑の${T}人が、どのルートでいまの大学に入ったかを数えました。公式ロスターの前の所属（Previous School など）の記載をもとにしています。人数だけを載せ、個人ごとの経歴は載せていません。一人ひとりの経歴は、選手名鑑から大学公式のプロフィールでご覧ください。</p>
+ <div class="kpis4 tkp">${R.map(([k,n])=>`<div><b class="v">${n}<small>人</small></b><span>${{直接:"日本から直接",短大経由:"短大（JUCO）を経由",他大学から:"米国の他大学から移籍",日本の大学から:"日本の大学から"}[k]||k}</span></div>`).join("")}</div>
+ <p class="body">短大（JUCO）や他の大学を経由して入るルートについては、<button type="button" class="lnk0" data-go="g-transfer">転校・短大のページ</button>で詳しく説明しています。</p>
+ <p class="mut2">出典：各大学の公式ロスター（2026年12月5日に確認）。前の所属が書かれていない場合は「日本から直接」に数えています。</p>
+ <nav class="pn"><button class="pv" data-go="j-map"><small>前へ</small>出身の都道府県</button><button class="nx" data-go="j-schools"><small>次へ</small>受け入れ大学</button></nav>`};
+function trTrackSetup(){if(!$("#tlist")||!$("#tq"))return;TF.n=60;$("#tq").value=TF.q;trTrackRender();let t=0;$("#tq").addEventListener("input",e=>{clearTimeout(t);t=setTimeout(()=>{TF.q=e.target.value;TF.n=60;trTrackRender()},160)})}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-tall]"),m=e.target.closest("#tmore2");
+ if(a){TF.all=+a.dataset.tall;a.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===a));slideInd(a.parentNode);TF.n=60;trTrackRender()}else if(m){TF.n=(TF.n||60)+60;trTrackRender()}});
+
+/* ---------- プロフィールの中：道のり ---------- */
+// 道のりの地図のSVG（プロフィールを開いたあとに差し込む。開く動きを軽くするため）
+const TRMAP=new Map();
+function trMapFill(root){(root||document).querySelectorAll("[data-trm]").forEach(el=>{const h=TRMAP.get(el.dataset.trm);if(h){el.innerHTML=h;el.removeAttribute("data-trm")}})}
+function trProfile(a){const i=ATH.indexOf(a);if(i<0||!TRK[i])return"";const t=TRK[i],os=trOrig(i),steps=[];
+ // 道のりの各段階：[見出し, 名前, 補足, 地図上の点（なければnull）, 日本?]
+ if(t.h)steps.push(["出身地",`${t.h[0]}${t.h[4]}`,"",tjp(t.h[1],t.h[2]),1]);
+ os.filter(k=>!TOI[k].home).forEach(k=>{const o=TOI[k];steps.push([TRTYPE[o.type]||"日本での所属",o.full,o.pref+(o.city?o.city:"")+(o.conf===2?"（所在地は推定）":""),tjp(o.x,o.y),1,0,k])});
+ t.p.forEach(k=>{const s=PSI[k];steps.push([s[2]==="短大"?"短大（JUCO）":s[7]?"日本の大学・クラブ":"前の大学",s[1]||s[0],s[7]?"":s[3],s[4]==null?null:s[7]?tjp(s[4],s[5]):tus(s[4],s[5]),s[7],0,"p"+k])});
+ const d=trDest(i);steps.push(["いまの大学",a.s,(a.st==="cur"?`${a.se}年度ロスター`:a.st==="gone"?"最新ロスターに名前なし":"未確認")+(a.c?`・${a.c}`:""),d?tus(d.x,d.y):null,0,1]);
+ const sk=ASCH[a.i],hasS=typeof SCHX!=="undefined"&&SCHX[sk];
+ const P=steps.map((s,k)=>({p:s[3],jp:s[4],n:k+1,at:s[6]?`data-org="${s[6]}"`:s[5]&&hasS?`data-sch="${sk}"`:""})).filter(x=>x.p);
+ let map="";
+ if(P.length>1){let arcs="";for(let k=1;k<P.length;k++)arcs+=`<path d="${trArc(P[k-1].p,P[k].p,P[k-1].jp!==P[k].jp)}"/>`;
+  // 番号の札：近くに前の札があれば、ずらして重ならないようにする
+  const put=[];const tags=P.map((x,k)=>{let [bx,by]=[x.p[0]+18,x.p[1]-22];let g=0;while(put.some(q=>Math.hypot(q[0]-bx,q[1]-by)<38)&&g<6){bx+=36;g++}put.push([bx,by]);const last=k===P.length-1;
+   return`<g class="tgo"${x.at?` ${x.at} role="button" tabindex="0" aria-label="${x.n}番の詳しい情報"`:""}><circle class="tpt${last?" last":""}" cx="${x.p[0].toFixed(1)}" cy="${x.p[1].toFixed(1)}" r="${last?10:7}"/><line class="ttl" x1="${x.p[0].toFixed(1)}" y1="${x.p[1].toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}"/><circle class="ttg${last?" last":""}" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="17"/><text class="tnum" x="${bx.toFixed(1)}" y="${(by+7.5).toFixed(1)}">${x.n}</text></g>`}).join("");
+  const mid="trm"+i;TRMAP.set(mid,`<svg class="tsvg tmini" viewBox="0 0 1100 520" role="img" aria-label="${a.n}の道のりの地図（番号は下の一覧と同じ）">${trBase()}<g class="tsel">${arcs}</g>${tags}</svg>`);
+  map=`<div class="tmwrap" data-trm="${mid}"></div>`}
+ return`<div class="ptr"><h3>道のり</h3><p class="ptr-l">日本にいたころから、いまの大学まで。地図の番号は、下の一覧の番号と同じです。</p>${map}<ol class="pst">${steps.map((s,k)=>`<li${s[5]?' class="now"':""}><i class="pstn" aria-hidden="true">${k+1}</i><em>${s[0]}</em><b>${s[5]&&typeof schBtn==="function"?schBtn(a,s[1]):s[6]&&typeof orgBtn==="function"?orgBtn(s[6][0],s[6].slice(1),s[1],"schl"):s[1]}</b>${s[2]?`<span>${s[2]}</span>`:""}${!s[3]?`<span class="pnm">地図には入っていません（所在地が分からないため）</span>`:""}</li>`).join("")}</ol>
+ ${t.ev.length?`<p class="th">記録</p><ul class="pev">${t.ev.map(e=>`<li><time>${e[0].replace(/^(\d+)-0?(\d+)-0?(\d+)$/,"$1年$2月$3日")}</time>${e[2]}</li>`).join("")}</ul>`:""}</div>`}
+
+/* ---------- プロフィールの中：カンファレンス・ロスター・スタッツ（stats_data.js の STX） ---------- */
+// よく出る略語の日本語（表の下に、その表にある略語だけ説明を出す）
+const STJ={GP:"出場試合",GS:"先発",MIN:"出場時間（分）",G:"得点（ゴール）",A:"アシスト",PTS:"ポイント",SH:"シュート","SH%":"シュート決定率",SOG:"枠内シュート","SOG%":"枠内率",GW:"決勝点",PK:"PK得点","PK-ATT":"PK成功-試行",GA:"失点",GAA:"平均失点",SV:"セーブ","SV%":"セーブ率",SHO:"完封",
+ AVG:"打率",AB:"打数",R:"得点",H:"安打","2B":"二塁打","3B":"三塁打",HR:"本塁打",RBI:"打点",BB:"四球",SO:"三振",K:"三振",SB:"盗塁","SB-ATT":"盗塁-企図",OBP:"出塁率",SLG:"長打率","OB%":"出塁率","SLG%":"長打率",HBP:"死球",SF:"犠飛",TB:"塁打",ERA:"防御率","W-L":"勝-敗",W:"勝",L:"敗",APP:"登板",IP:"投球回",ER:"自責点",CG:"完投",
+ SP:"出場セット",KILLS:"キル","K/S":"1セットあたりキル",E:"エラー",TA:"アタック数",PCT:"アタック決定率",AST:"アシスト","A/S":"1セットあたりアシスト",SA:"サービスエース",SE:"サーブミス",DIG:"ディグ",DIGS:"ディグ","D/S":"1セットあたりディグ",BS:"ブロック（単独）",BA:"ブロック（アシスト）",BLK:"ブロック",RE:"レセプションミス",
+ REB:"リバウンド",STL:"スティール",TO:"ターンオーバー",FG:"フィールドゴール","FG%":"FG成功率","3PT":"3ポイント","3PT%":"3P成功率",FT:"フリースロー","FT%":"FT成功率",OFF:"オフェンスリバウンド",DEF:"ディフェンスリバウンド",PF:"ファウル",
+ RDS:"ラウンド",RD:"ラウンド",EVENTS:"大会",LOW:"最少スコア",T10:"トップ10","TOP 10":"トップ10",TOP10:"トップ10",
+ SINGLES:"シングルス",DOUBLES:"ダブルス",DUAL:"対抗戦",OVERALL:"通算"};
+function stJa(c){const k=String(c).toUpperCase().replace(/\s+/g," ");return STJ[k]||STJ[c]||""}
+const stDate=d=>d?d.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,"$1年$2月$3日"):"";
+function stProfile(a){const x=typeof STX!=="undefined"&&STX[a.i];
+ const ro=x&&x.ro||{},row=(k,v)=>v?`<div><dt>${k}</dt><dd>${v}</dd></div>`:"";
+ const ht=v=>{const m=/^(\d)[-'’ ]\s?(\d{1,2})/.exec(v||"");return m?`${v}（約${Math.round((+m[1]*12+ +m[2])*2.54)}cm）`:v};
+ const info=`<dl class="pdl pst2">${row("カンファレンス",a.c||"（カンファレンス未加盟）")}${row("ディビジョン",DIVJ[a.d])}${row("背番号",ro.number)}${row("身長",ht(ro.height))}${row("投打・利き手",ro.bats_throws||ro.hand)}${row("種目・距離",ro.event)}</dl>`;
+ const tb=x&&x.st&&x.st.length?x.st.map(t=>{const used=t[2].map(c=>[c,stJa(c)]).filter(c=>c[1]);
+  return`<div class="stt"><p class="stt-h">${t[4]?`${t[4]}　`:""}${t[0]||""}${t[1]?`<span>${t[1]}</span>`:""}</p><div class="stt-w"><table><thead><tr>${t[2].map(c=>`<th scope="col"${stJa(c)?` title="${stJa(c)}"`:""}>${c}</th>`).join("")}</tr></thead><tbody><tr>${t[3].map(v=>`<td>${v}</td>`).join("")}</tr></tbody></table></div>${used.length?`<p class="stt-g">${used.map(c=>`${c[0]}＝${c[1]}`).join("　")}</p>`:""}</div>`}).join("")
+  :`<p class="mut2">${x?"公式ページに、この選手の個人スタッツは載っていません（出場記録がない、または種目の性質上、個人の記録表がない場合があります）。":"スタッツはまだ取得できていません。"}</p>`;
+ return`<div class="pst3"><h3>カンファレンス・スタッツ</h3>${info}${tb}${x?`<p class="stt-src">出典：<a href="${x.src||a.u}" target="_blank" rel="noopener">大学公式サイトの選手ページ</a>（${stDate(x.ck)}に取得。毎週更新）</p>`:""}</div>`}
+
+/* ===== 受け入れ大学：大学・Athletics・チーム・ヘッドコーチ（v6） =====
+ データ：schools_data.js（TMX＝チーム、SCHX＝大学、COACH_SHEET＝コーチ写真のまとめ画像の大きさ）
+ つながり：大学・チーム ⇄ 種目。選手・コーチの個人の情報は、大学公式サイトへのリンクで見てもらう（2026-12-06）。プロフィール画面（#pdlg）の中で、大学→選手→大学…と行き来でき、「もどる」で戻れる */
+const schIds=sk=>(SCHX[sk]?SCHX[sk].tm:[]).flatMap(k=>TMX[k].ids);
+const schAth=sk=>schIds(sk).map(i=>ATH.find(a=>a.i===i)).filter(Boolean);
+const schBtn=(a,label)=>{const sk=ASCH[a.i];return SCHX[sk]?`<button class="schl" data-sch="${sk}">${label}<i aria-hidden="true">›</i></button>`:label};
+const schLoc=s=>[s.ci,s.st].filter(Boolean).join(", ");
+function coachPh(co,cls="cph"){if(co&&co.ph){const[n,c,r]=co.ph,S=COACH_SHEET;return`<span class="${cls}" role="img" aria-label="${co.nm}の写真（大学公式サイトより）" style="background-image:url(img/coach/c${n}.jpg);background-size:${S.cols*100}% ${S.rows*100}%;background-position:${S.cols>1?c/(S.cols-1)*100:0}% ${S.rows>1?r/(S.rows-1)*100:0}%"></span>`}
+ return`<span class="${cls} none" aria-hidden="true">${co?jInit(co.nm):"?"}</span>`}
+const tmName=t=>{const s=SP4.find(x=>x.k===t.sp);return s?s.ja:t.spj};
+// 大学の位置の小さな地図
+function schPin(sk){const p=SCH[sk];if(!p)return"";return`<svg class="schmap" viewBox="0 0 975 610" aria-hidden="true"><path class="tun" d="${GU.nation}"/><path class="tum" d="${GU.mesh}"/><circle class="schpg" cx="${p[0]}" cy="${p[1]}" r="34"/><circle class="schpd" cx="${p[0]}" cy="${p[1]}" r="13"/></svg>`}
+function teamBlock(k){const t=TMX[k],co=t.co,ath=t.ids.map(i=>ATH.find(a=>a.i===i)).filter(Boolean),s=SP4.find(x=>x.k===t.sp);
+ return`<section class="stm" id="tm-${k.replace(/\W/g,"_")}"><header class="stm-h"><span class="stm-pg">${pict(t.sp)}</span><div><h3>${tmName(t)}</h3><p>${[t.n?`ロスター${t.n}人${t.se?`（${t.se}）`:""}`:"",t.rec?`前シーズンの成績 ${t.rec}`:""].filter(Boolean).join("・")||"チームの情報"}</p></div>${s?`<button class="lnk sm" data-go="sp-${s.k}">種目のページ</button>`:""}</header>
+ ${co?`<div class="coach"><div class="coach-t"><p class="coach-ti">ヘッドコーチ（${co.ti}${co.se?`・${co.se}`:""}）</p><p class="coach-nm">${co.bu?`<a href="${co.bu}" target="_blank" rel="noopener">${co.nm}<span class="coach-ex">公式プロフィール（写真・経歴）↗</span></a>`:co.nm}</p>${co.sd?`<p class="coach-src"><a href="${co.sd}" target="_blank" rel="noopener">大学の公式スタッフ一覧</a></p>`:""}</div></div>`:`<p class="mut2">ヘッドコーチは確認中です（大学の公式サイトに、いまのヘッドコーチの記載が見つかりませんでした）。${t.url?`<a href="${t.url}" target="_blank" rel="noopener">チームの公式ページ</a>で確かめてください。`:""}</p>`}
+ <p class="th">このチームの日本出身の選手（${ath.length}人）</p><div class="pgrid">${ath.map(jCard).join("")}</div>
+ <p class="stm-ln">${t.url?`<a href="${t.url}" target="_blank" rel="noopener">チームの公式ページ</a>`:""}${t.ro?`<a href="${t.ro}" target="_blank" rel="noopener">公式ロスター</a>`:""}</p></section>`}
+function schView(sk,tk){const s=SCHX[sk];if(!s)return"";const ath=schAth(sk),os={};
+ return`<div class="pdh sdh"><div class="sdm">${schPin(sk)}</div><div class="pdt"><p class="pds">${DIVJ[s.dv]}・${s.cf||"カンファレンス未加盟"}${schLoc(s)?`・${schLoc(s)}`:SCH[sk]?`・${SCH[sk][3]}`:""}</p><h2 id="pdn">${s.nm}</h2>${s.an?`<p class="pdj">Athletics：${s.an}</p>`:""}<p class="pdb"><span class="bd ok">日本出身の選手 ${ath.length}人（名鑑・2026年12月）</span></p></div><button class="pdx" aria-label="閉じる" data-close>×</button></div>
+ <dl class="pdl">${[["ディビジョン",DIVJ[s.dv]],["カンファレンス",s.cf?(typeof schCfKey==="function"&&schCfKey(s)?`<button type="button" class="gl" data-gl="${schCfKey(s)}">${s.cf}</button>`:s.cf):"（未加盟）"],["所在地",schLoc(s)||(SCH[sk]?SCH[sk][3]:"")],["日本出身の選手がいるチーム",s.tm.map(k=>tmName(TMX[k])).join("・")],["Athleticsの公式サイト",s.au?`<a href="${s.au}" target="_blank" rel="noopener">${s.au.replace(/^https?:\/\//,"").replace(/\/$/,"")}</a>`:""]].filter(r=>r[1]).map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>
+ ${Object.keys(os).length?`<div class="sorg"><p class="th">この大学の日本出身選手の、日本での所属</p><p>${Object.entries(os).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<span>${TOI[k].full}${n>1?`<b>${n}</b>`:""}</span>`).join("")}</p></div>`:""}
+ ${typeof uniBlock==="function"?uniBlock(sk):""}
+ ${typeof proFromUni==="function"&&typeof UNIX!=="undefined"?(()=>{const uk=Object.keys(UNIX).find(k=>UNIX[k].sk===sk);return uk?pplUni(uk):""})():""}
+ ${s.tm.map(teamBlock).join("")}
+ <p class="pdf"><span>大学・チーム・ヘッドコーチの名前は、各大学のAthleticsの公式サイトで確認したものです（${TMX[s.tm[0]].ck?stDate(TMX[s.tm[0]].ck):"2026年12月"}、毎週更新）。選手・コーチの写真・経歴などは、リンク先の公式サイトでご覧ください。</span></p>`}
+
+/* ---------- 画面（#pdlg）の行き来：選手 ⇄ 大学 ---------- */
+let DCUR=null;const DST=[];
+const dlgName=e=>e.k==="f"?stfNm(STF.p.find(x=>x.i===e.id)||{}):e.k==="r"?carNm(CARS.p.find(x=>x.i===e.id)||{}):e.k==="p"?proNm(PROS.p.find(x=>x.i===e.id)||{}):e.k==="u"?UNIX[e.id].n:e.k==="c"?(GLK[e.id][1]):e.k==="a"?(ATH.find(x=>x.i===e.id)||{}).n:e.k==="g"?(e.id[0]==="o"?JO[+e.id.slice(1)][1]:(PSI[+e.id.slice(1)][1]||PSI[+e.id.slice(1)][0])):SCHX[e.id].nm;
+function dlgRender(e,back){const d=$("#pdlg");if(!d)return;let h="";
+ if(e.k==="a"){const a=ATH.find(x=>x.i===e.id);if(!a)return;h=jProfile(a)}else if(e.k==="g"){h=orgView(e.id);if(!h)return}else if(e.k==="u"){h=uniView(e.id);if(!h)return}else if(e.k==="p"){h=proView(e.id);if(!h)return}else if(e.k==="r"){h=carView(e.id);if(!h)return}else if(e.k==="f"){h=stfView(e.id);if(!h)return}else if(e.k==="c"){h=confView(e.id);if(!h)return}else{h=schView(e.id)}
+ const prev=DST[DST.length-1];
+ d.innerHTML=(prev?`<button class="dback" data-dback>← もどる：${dlgName(prev)}</button>`:"")+h;if(typeof phrases==="function")phrases(d);if(d.open&&typeof hdDlg==="function")hdDlg(d);DCUR=e;
+ if(!d.open){d.showModal();if(typeof hdDlg==="function")hdDlg(d);if(MOT())d.animate([{opacity:0,transform:"translateY(16px) scale(.98)"},{opacity:1,transform:"none"}],{duration:380,easing:"cubic-bezier(.16,1,.3,1)"})}
+ else if(MOT())d.animate([{opacity:.4,transform:back?"translateX(-14px)":"translateX(14px)"},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.16,1,.3,1)"});
+ d.scrollTop=0;const _x=d.querySelector(".pdx,.jd-x");if(_x&&!e.tk)try{_x.focus({preventScroll:true})}catch(_){}requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!e.tk)d.scrollTop=0;if(typeof trMapFill==="function")trMapFill(d)}));if(e.tk){const t=d.querySelector("#tm-"+e.tk.replace(/\W/g,"_"));if(t)t.scrollIntoView({block:"start"})}}
+function dlgGo(k,id,tk){const d=$("#pdlg");if(!d||!d.open){DST.length=0}else if(DCUR&&!(DCUR.k===k&&DCUR.id===id)){
+ // すでに通ってきた画面に戻るときは、その画面まで「もどる」と同じ扱いにする（行ったり来たりで履歴がふくらまないように）
+ const j=DST.findIndex(x=>x.k===k&&x.id===id);if(j>=0){DST.length=j;dlgRender({k,id,tk},1);return}DST.push(DCUR)}
+ dlgRender({k,id,tk})}
+jOpen=function(id){dlgGo("a",id)};
+function schOpen(sk,tk){if(SCHX[sk])dlgGo("s",sk,tk)}
+document.addEventListener("click",e=>{const s=e.target.closest("[data-sch]"),b=e.target.closest("[data-dback]");
+ if(b){const p=DST.pop();if(p)dlgRender(p,1);return}
+ if(s){e.preventDefault();schOpen(s.dataset.sch,s.dataset.tm)}});
+document.addEventListener("close",e=>{if(e.target&&e.target.id==="pdlg"){DST.length=0;DCUR=null}},true);
+
+/* ---------- ページ：受け入れ大学 ---------- */
+const SF={q:"",d:"",sp:"",o:"n"};
+function schList(){const q=SF.q.trim().toLowerCase();return Object.keys(SCHX).filter(sk=>{const s=SCHX[sk];if(SF.d&&s.dv!==SF.d)return false;
+ if(SF.sp&&!s.tm.some(k=>SF.sp==="他"?!JTOP.includes(TMX[k].spj):TMX[k].spj===SF.sp))return false;
+ if(!q)return true;return[s.nm,s.an,s.cf,s.ci,s.st,...s.tm.map(k=>tmName(TMX[k])),...s.tm.map(k=>TMX[k].co?TMX[k].co.nm:"")].join(" ").toLowerCase().includes(q)})
+ .sort((a,b)=>SF.o==="a"?SCHX[a].nm.localeCompare(SCHX[b].nm):schIds(b).length-schIds(a).length||SCHX[a].nm.localeCompare(SCHX[b].nm))}
+function schCard(sk){const s=SCHX[sk],n=schIds(sk).length;
+ return`<button class="scc" data-sch="${sk}"><span class="scc-n"><b>${n}</b>人</span><span class="scc-t"><b>${s.nm}</b><small>${DIVJ[s.dv]}・${s.cf||"未加盟"}・${schLoc(s)||(SCH[sk]?SCH[sk][3]:"")}</small></span><span class="scc-s">${s.tm.map(k=>{const t=TMX[k];return`<span class="scc-tm" title="${tmName(t)}">${pict(t.sp)}<em>${tmName(t)}</em>${t.co&&t.co.ph?coachPh(t.co,"cph sm"):""}</span>`}).join("")}</span></button>`}
+function schRender(){const box=$("#sgrid");if(!box)return;const L=schList();$("#scount").innerHTML=`<span class="pc-l">該当</span><b>${L.length}</b>校`;box.innerHTML=L.slice(0,SF.n||60).map(schCard).join("");$("#smore").hidden=L.length<=(SF.n||60);
+ const svg=$("#smap");SCH_ON=new Set(L);if(svg){svg.querySelectorAll("circle[data-sch]").forEach(c=>c.classList.toggle("off",!SCH_ON.has(c.dataset.sch)))}if(SZ)schStList()}
+/* ---------- 受け入れ大学の地図：州を選ぶ → 州が大きくなる → 州の中の大学を選ぶ（スマホで小さな点を押せないため） ---------- */
+let SZ=null,SCH_ON=null;
+const schStOf=k=>SCH[k]?SCH[k][3]:null;
+const usStJa=st=>typeof USJ!=="undefined"&&USJ[st]?USJ[st]:(GST[st]?GST[st].n:st);
+function schMapHTML(S,mx){SZ=null;SCH_ON=null;
+ const by={};S.forEach(k=>{const st=schStOf(k);if(st&&typeof GST!=="undefined"&&GST[st])(by[st]=by[st]||[]).push(k)});
+ const pts=S.filter(k=>SCH[k]&&GST[schStOf(k)]).sort((a,b)=>schIds(b).length-schIds(a).length);
+ return`<div class="smw" id="smw"><div class="smh"><p class="smt" id="smt">州を押すと、その州が大きくなり、大学を選べます。</p><button type="button" class="smback" id="smback" hidden>← 全米の地図に戻る</button></div>
+ <svg class="schall nat" id="smap" viewBox="0 0 975 610" role="img" aria-label="日本出身の選手がいる大学の地図。州を押すと拡大します">${Object.keys(GST).map(st=>by[st]?`<path class="stp" data-stz="${st}" d="${GST[st].d}"><title>${usStJa(st)}（${by[st].length}校）</title></path>`:`<path class="stp0" d="${GST[st].d}"/>`).join("")}<path class="tum" d="${GU.mesh}"/>${pts.map(k=>{const p=SCH[k],n=schIds(k).length,q=Math.sqrt(n/mx);return`<circle data-sch="${k}" data-st="${p[3]}" data-q="${q.toFixed(3)}" cx="${p[0]}" cy="${p[1]}" r="${(4+9*q).toFixed(1)}"><title>${SCHX[k].nm}（${n}人）</title></circle>`}).join("")}</svg>
+ <p class="mut2" id="smnote">円の大きさ＝日本出身の選手の人数。州を押すか、下の州の名前を押してください。</p>
+ <div class="stlist" id="stlist" hidden></div>
+ <p class="stch-h">州の名前から選ぶ</p><div class="stchips" id="stchips" role="group" aria-label="州から選ぶ">${Object.entries(by).sort((a,b)=>b[1].length-a[1].length||usStJa(a[0]).localeCompare(usStJa(b[0]),"ja")).map(([st,L])=>`<button type="button" data-stz="${st}" aria-pressed="false">${usStJa(st).replace(/州$/,"")}<b>${L.length}</b></button>`).join("")}</div>
+</div>`}
+let SVB_T=0;function svgVB(svg,to,done){const tk=++SVB_T;const fr=svg.getAttribute("viewBox").split(/\s+/).map(Number);const set=v=>svg.setAttribute("viewBox",v.map(x=>x.toFixed(1)).join(" "));
+ if(!MOT()){set(to);done&&done();return}const t0=performance.now(),D=420;const f=t=>{if(tk!==SVB_T)return;let a=Math.min(1,(t-t0)/D);a=1-Math.pow(1-a,3);set(fr.map((v,i)=>v+(to[i]-v)*a));if(a<1)requestAnimationFrame(f);else done&&done()};requestAnimationFrame(f)}
+function schZoom(st){const svg=$("#smap");if(!svg)return;SZ=st&&GST[st]?st:null;
+ let vb=[0,0,975,610];
+ if(SZ){let[x0,y0,x1,y1]=GST[SZ].b;const pad=Math.max(14,(x1-x0)*.08);x0-=pad;y0-=pad;x1+=pad;y1+=pad;let w=x1-x0,h=y1-y0;const mw=150;if(w<mw){x0-=(mw-w)/2;w=mw}const ar=975/610;if(w/h<ar){const nw=h*ar;x0-=(nw-w)/2;w=nw}else{const nh=w/ar;y0-=(nh-h)/2;h=nh}vb=[x0,y0,w,h]}
+ const ppu=(svg.clientWidth||600)/vb[2];
+ svg.classList.toggle("nat",!SZ);svg.classList.toggle("zm",!!SZ);
+ svg.querySelectorAll(".stp").forEach(p=>p.classList.toggle("sel",p.dataset.stz===SZ));
+ svg.querySelectorAll("circle[data-sch]").forEach(c=>{const q=+c.dataset.q,ins=!SZ||c.dataset.st===SZ;c.classList.toggle("oth",!ins);c.setAttribute("r",(SZ?(9+9*q)/ppu:4+9*q).toFixed(2))});
+ svgVB(svg,vb);
+ const b=$("#smback"),t=$("#smt"),n=$("#smnote");if(b)b.hidden=!SZ;
+ if(t)t.textContent=SZ?`${usStJa(SZ)}：円か、下の大学の名前を押すと、大学の画面が開きます。`:"州を押すと、その州が大きくなり、大学を選べます。";
+ if(n)n.hidden=!!SZ;
+ document.querySelectorAll("#stchips [data-stz]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.stz===SZ)));
+ schStList()}
+function schStList(){const box=$("#stlist");if(!box)return;if(!SZ){box.hidden=true;box.innerHTML="";return}
+ const L=Object.keys(SCHX).filter(k=>schStOf(k)===SZ&&(!SCH_ON||SCH_ON.has(k))).sort((a,b)=>schIds(b).length-schIds(a).length||SCHX[a].nm.localeCompare(SCHX[b].nm));
+ box.hidden=false;box.innerHTML=`<p class="stl-h">${usStJa(SZ)}の大学<span>${L.length}校</span></p>${L.length?`<div class="stl">${L.map(k=>{const x=SCHX[k];return`<button type="button" class="stl-b" data-sch="${k}"><span class="stl-n"><b>${schIds(k).length}</b>人</span><span class="stl-t"><b>${x.nm}</b><small>${DIVJ[x.dv]}${x.cf?"・"+x.cf:""}</small></span></button>`}).join("")}</div>`:`<p class="mut2">いまの絞り込みに合う大学は、この州にはありません。</p>`}`}
+document.addEventListener("click",e=>{const z=e.target.closest("[data-stz]");if(z&&z.closest("#smw")){e.preventDefault();const st=z.dataset.stz;schZoom(st===SZ&&z.tagName==="BUTTON"?null:st);if(z.tagName==="BUTTON"){const m=$("#smap");if(m)m.scrollIntoView({behavior:MOT()?"smooth":"auto",block:"center"})}return}
+ if(e.target.closest("#smback")){e.preventDefault();schZoom(null)}});
+VIEWS["j-schools"]=()=>{const S=Object.keys(SCHX),nT=Object.keys(TMX).length,nC=Object.values(TMX).filter(t=>t.co).length,div={I:0,II:0,III:0};S.forEach(k=>div[SCHX[k].dv]++);
+ const mx=Math.max(...S.map(k=>schIds(k).length));
+ return`<p class="chn">先輩</p><h1 class="ch1">全米${S.length}の大学、${nT}のチームに、日本出身の先輩がいる</h1>
+ <p class="body">名鑑の選手が在籍している大学です（2026年12月時点）。入学のしやすさや、大学の評価を示すものではありません。大学のAthletics（運動部全体）、チーム、ヘッドコーチ（大学公式のプロフィールへのリンク）、そのチームの日本出身の選手が分かります。大学を押すと、詳しい画面が開きます。</p>
+ <div class="kpis4 skp"><div><b class="v">${S.length}<small>校</small></b><span>日本出身の選手がいる大学（名鑑・2026年12月）</span></div><div><b class="v">${div.I}<small>校</small></b><span>D1</span></div><div><b class="v">${div.II}<small>校</small></b><span>D2</span></div><div><b class="v">${div.III}<small>校</small></b><span>D3</span></div></div>
+ ${schMapHTML(S,mx)}
+ <div class="pctl"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input id="sq" type="search" placeholder="大学名・州・カンファレンス・コーチ名で探す" aria-label="大学名・州・カンファレンス・コーチ名で探す" autocomplete="off"></label>
+ <div class="prow"><div class="seg" role="group" aria-label="ディビジョンで絞り込む">${[["","すべて"],["I","D1"],["II","D2"],["III","D3"]].map(([k,t])=>`<button aria-pressed="${k===SF.d}" data-sd="${k}">${t}</button>`).join("")}<span class="segi" data-h="1" aria-hidden="true"></span></div>
+ <div class="seg" role="group" aria-label="並べ方">${[["n","人数順"],["a","ABC順"]].map(([k,t])=>`<button aria-pressed="${k===SF.o}" data-so="${k}">${t}</button>`).join("")}<span class="segi" data-h="1" aria-hidden="true"></span></div><span class="pcount" id="scount" aria-live="polite"></span></div>
+ <div class="chips" role="group" aria-label="種目で絞り込む">${[["","すべての種目"],...JTOP.map(s=>[s,s]),["他","その他の種目"]].map(([k,t])=>`<button aria-pressed="${k===SF.sp}" data-ssp="${k}">${t}</button>`).join("")}</div></div>
+ <div class="sgrid" id="sgrid"></div><button class="pmore" id="smore" hidden>もっと見る</button>
+ <p class="mut2">大学・チーム・ヘッドコーチの情報は、各大学のAthleticsの公式サイトで確認しました（毎週更新）。${nC?`<span class="nw nokp">${nT}チーム</span>のうち<span class="nw nokp">${nC}チームで</span>、ヘッドコーチを確認できています。`:""}コーチの経歴は、公式の経歴をもとに運営者がまとめた日本語の要約です（原文は各大学の公式サイトで確かめてください）。写真と連絡先は、各大学の公式サイトで見られます。</p>
+ ${nextBtn()}`};
+function schSetup(){if(!$("#sgrid"))return;SF.n=60;$("#sq").value=SF.q;schRender();let t=0;$("#sq").addEventListener("input",e=>{clearTimeout(t);t=setTimeout(()=>{SF.q=e.target.value;SF.n=60;schRender()},160)})}
+document.addEventListener("click",e=>{const d=e.target.closest("[data-sd]"),o=e.target.closest("[data-so]"),p=e.target.closest("[data-ssp]"),m=e.target.closest("#smore");
+ const set=(b,k,at)=>{SF[k]=b.dataset[at];b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));slideInd(b.parentNode);SF.n=60;schRender()};
+ if(d)set(d,"d","sd");else if(o)set(o,"o","so");else if(p)set(p,"sp","ssp");else if(m){SF.n=(SF.n||60)+60;schRender()}});
+
+/* ---------- 種目ページ：この種目で日本出身の選手がいるチーム ---------- */
+function spTeams(k){const L=Object.entries(TMX).filter(([,t])=>t.sp===k).sort((a,b)=>b[1].ids.length-a[1].ids.length||SCHX[a[1].sk].nm.localeCompare(SCHX[b[1].sk].nm));if(!L.length)return"";
+ return`<h2 class="dh">日本出身の選手がいるチームとヘッドコーチ<span class="h2n">${L.length}チーム</span>${DBG.now}</h2><p class="body">ヘッドコーチの名前を押すと、大学公式サイトのヘッドコーチのページ（写真・経歴）が開きます。右の「チーム」を押すと、チームと日本出身の選手の詳しい画面が開きます。</p>
+ <div class="tmg tmg2">${L.map(([tk,t])=>coRow(tk,t)).join("")}</div>`}
+// メールアドレスなどのコピー
+document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b)return;const t=b.dataset.copy,done=()=>{b.textContent="コピーしました";setTimeout(()=>b.textContent="コピー",1600)};
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{});else{const r=document.createElement("textarea");r.value=t;document.body.append(r);r.select();try{document.execCommand("copy");done()}catch(x){}r.remove()}});
+
+/* ---------- ヘッドコーチの発言（quotes_data.js の QX。公開された記事・動画から。必ず出典つき） ---------- */
+const qDate=d=>d?d.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,"$1年$2月$3日").replace(/^(\d+)-0?(\d+)$/,"$1年$2月"):"";
+function quoteCard(q,a){return`<figure class="qt" data-uctx="quote:${a?a.i:""}"><blockquote><p class="qt-ja">${q.ja}</p>${q.en?`<p class="qt-en" lang="en">“${q.en}”</p>`:""}</blockquote>
+ <figcaption>${a?`<button class="qt-a" data-ath="${a.i}">${a.n}</button>について　`:""}<b>${q.c}</b>${q.t?`（${q.t}）`:""}${q.x?`・${q.x}`:""}<br><a href="${q.s}" target="_blank" rel="noopener">${q.k==="video"?"動画":"記事"}：${q.sn||hostOf(q.s)}${q.d?`（${qDate(q.d)}）`:""}</a></figcaption></figure>`}
+function athQuotes(a){const L=typeof QX!=="undefined"&&QX[a.i];if(!L||!L.length)return"";
+ return`<div class="pst3 pqt"><h3>ヘッドコーチの評価</h3><p class="ptr-l">大学の公式サイトや報道などで、ヘッドコーチがこの選手について話したことば。日本語は原文を訳したものです。出典のリンクから原文を確認できます。</p>${L.map(q=>quoteCard(q)).join("")}</div>`}
+function coachQuotes(tk){if(typeof QX==="undefined")return"";const t=TMX[tk];const L=t.ids.flatMap(i=>(QX[i]||[]).map(q=>[q,ATH.find(a=>a.i===i)])).filter(([q,a])=>a);if(!L.length)return"";
+ return`<details class="cqt"><summary>このコーチが日本出身の選手について話したこと（${L.length}件）</summary>${L.map(([q,a])=>quoteCard(q,a)).join("")}</details>`}
+
+/* ヘッドコーチの小さな行：本体を押すと、大学公式サイトのヘッドコーチ個人ページ（経歴）が開く。右の「チーム」で、このサイトのチーム詳細 */
+function coRow(tk,t){const s=SCHX[t.sk],co=t.co,u=co&&(co.bu||co.sd),ini=`<span class="cph none sm2" aria-hidden="true">${co?jInit(co.nm):"?"}</span>`,
+ body=`<span class="tmc-t"><b>${co?co.nm:"ヘッドコーチ：確認中"}</b><small>${s.nm}</small><span>${DIVJ[s.dv]}・${s.cf||"未加盟"}・日本出身 ${t.ids.length}人</span></span>`;
+ return`<div class="cr">${u?`<a class="cr-b" href="${u}" target="_blank" rel="noopener" aria-label="${co.nm}（${s.nm}）の公式プロフィールを大学のサイトで開く（新しいタブ）">${body}<span class="cr-ex" aria-hidden="true">${co.bu?"公式":"一覧"} ↗</span></a>`:`<button class="cr-b" data-sch="${t.sk}" data-tm="${tk}">${body}</button>`}<button class="cr-d" data-sch="${t.sk}" data-tm="${tk}" aria-label="${s.nm}のチームの詳細">チーム</button></div>`}
+
+function orgW(n){return String(n).replace(/(付属|附属|系属|県立|都立|府立|道立|市立|区立|大学(?=[^校院]))/g,"$1<wbr>").replace(/(?<![（・\s])(?=(高等学校|高等部|中等教育学校|インターナショナル|アカデミー|スクール|レディース|（))/g,"<wbr>").replace(/^<wbr>/,"").replace(/(<wbr>)+/g,"<wbr>")}
+/* ===== 日本の学校・クラブ（JO）と、NCAAの前の所属（PSI：短大・他大学・日本の大学）の詳しい画面 =====
+ データ：track_data.js（JO・PSI・TRK）と orgs_data.js（ORGX：公式サイトなど。各学校の公式サイトで確認したもの）
+ プロフィール画面（#pdlg）の中で、大学・選手と同じように行き来できる（school.js の dlgGo） */
+const ORG_ATH={o:{},p:{}};TRK.forEach((t,i)=>{if(!t)return;t.o.forEach(k=>(ORG_ATH.o[k]=ORG_ATH.o[k]||[]).push(i));t.p.forEach(k=>(ORG_ATH.p[k]=ORG_ATH.p[k]||[]).push(i))});
+const orgX=(g,k)=>typeof ORGX!=="undefined"&&ORGX[g]&&ORGX[g][k]||{};
+const orgBtn=(g,k,label,cls="orgl")=>`<button class="${cls}" data-org="${g}${k}">${label}<i aria-hidden="true">›</i></button>`;
+const hostOf=u=>u?u.replace(/^https?:\/\/(www\.)?/,"").replace(/\/.*$/,""):"";
+function jpPin(x,y){return`<svg class="schmap jpm" viewBox="0 0 460 520" aria-hidden="true">${Object.values(JGEO.p).map(d=>`<path class="tun" d="${d}"/>`).join("")}<circle class="schpg" cx="${x}" cy="${y}" r="26"/><circle class="schpd" cx="${x}" cy="${y}" r="10"/></svg>`}
+function usPin(x,y){return`<svg class="schmap" viewBox="0 0 975 610" aria-hidden="true"><path class="tun" d="${GU.nation}"/><path class="tum" d="${GU.mesh}"/><circle class="schpg" cx="${x}" cy="${y}" r="34"/><circle class="schpd" cx="${x}" cy="${y}" r="13"/></svg>`}
+const athCard=i=>{const a=ATH[i];return`<button class="sa" data-ath="${a.i}" aria-label="${a.n}の大学公式プロフィール"><span><b>${a.n}</b>${a.sp}・${DIVJ[a.d]}<br>${a.s}</span></button>`};
+// 選手たちの、いまの大学（押すと大学の画面へ）
+function orgDest(L){const m={};L.forEach(i=>{const a=ATH[i],sk=ASCH[a.i],key=sk!=null?sk:a.s;(m[key]=m[key]||{n:0,nm:a.s,sk}).n++});
+ return Object.values(m).sort((a,b)=>b.n-a.n).map(d=>typeof SCHX!=="undefined"&&SCHX[d.sk]?`<button class="odst" data-sch="${d.sk}">${d.nm}${d.n>1?`<b>${d.n}</b>`:""}<i aria-hidden="true">›</i></button>`:`<span class="odst">${d.nm}${d.n>1?`<b>${d.n}</b>`:""}</span>`).join("")}
+const linkRow=(t,u)=>u?[t,`<a href="${u}" target="_blank" rel="noopener">${hostOf(u)}</a>`]:null;
+function orgView(id){const g=id[0],k=+id.slice(1);
+ if(g==="o"){const o=JO[k];if(!o)return"";const x=orgX("jp",k),L=ORG_ATH.o[k]||[];
+  return`<div class="pdh sdh"><div class="sdm">${jpPin(o[5],o[6])}</div><div class="pdt"><p class="pds">日本の${TRTYPE[o[2]]||o[2]}・${o[3]}${x.city||o[4]||""}</p><h2 id="pdn">${orgW(o[1])}</h2>${x.en?`<p class="pdj">${x.en}</p>`:""}${typeof favBtn==="function"?`<p class="pd-fav">${favBtn("org","o"+k,o[1])}</p>`:""}<p class="pdb"><span class="bd ok">ここからNCAAへ ${L.length}人（名鑑・2026年12月）</span></p></div><button class="pdx" aria-label="閉じる" data-close>×</button></div>
+  <dl class="pdl">${[["種類",x.kind||TRTYPE[o[2]]||o[2]],["所在地",`${o[3]}${x.city||o[4]||""}${o[7]===2?"（名鑑の情報からの推定）":""}`],linkRow("公式サイト",x.url),linkRow("部活動・アカデミーのページ",x.club_url)].filter(r=>r&&r[1]).map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>
+  ${x.url?`<p class="org-off"><a class="org-ob" href="${x.url}" target="_blank" rel="noopener">${o[1]}の公式サイト<span aria-hidden="true">↗</span></a></p>`:""}
+  ${orgFlow(L,"o"+k)}
+  <div class="sorg"><p class="th">種目ごとに、どの大学へ（${L.length}人）</p></div>${orgBySport(L)}
+  <div class="sorg"><p class="th">いまの大学</p><p>${orgDest(L)}</p></div>${typeof pplOrg==="function"?pplOrg("o"+k):""}
+  ${x.amb?`<p class="mut2 oamb">この学校・クラブの情報には、名前の似た学校との区別や、所属・名称の変更など、確認しきれていない点があります。公式サイトで確かめてください。</p>`:""}<p class="pdf"><span>選手と所属の対応は、各大学の公式ロスター（選手のプロフィール）に書かれている出身校・所属をもとにしています。${x.src?`学校の情報は<a href="${x.src}" target="_blank" rel="noopener">公式サイト</a>で確認しました。`:""}${o[8]?`所在地は<a href="${o[8]}" target="_blank" rel="noopener">こちらのページ</a>で確認しました。`:""}</span><button class="lnk sm" data-go="j-map">出身校マップで見る</button></p>`}
+ const p=PSI[k];if(!p)return"";const x=orgX("prior",k),L=ORG_ATH.p[k]||[],jp=p[7];
+ const kind=p[2]==="短大"?"短大（JUCO）":jp?"日本の大学・クラブ":"米国の大学";
+ return`<div class="pdh sdh"><div class="sdm">${p[4]==null?"":jp?jpPin(p[4],p[5]):usPin(p[4],p[5])}</div><div class="pdt"><p class="pds">${kind}${x.assoc?`・${x.assoc}`:""}${p[3]&&!jp?`・${x.city?x.city+", ":""}${p[3]}`:""}</p><h2 id="pdn">${p[1]||p[0]}</h2>${p[1]&&p[1]!==p[0]?`<p class="pdj">${p[0]}</p>`:""}<p class="pdb"><span class="bd ok">ここを経てNCAAへ ${L.length}人（名鑑・2026年12月）</span></p></div><button class="pdx" aria-label="閉じる" data-close>×</button></div>
+ <dl class="pdl">${[["種類",kind],["所属する団体",x.assoc],["カンファレンス",x.conf],["所在地",jp?"":[x.city,x.state||p[3]].filter(Boolean).join(", ")],linkRow("公式サイト",x.url),linkRow("Athleticsの公式サイト",x.athletics_url)].filter(r=>r&&r[1]).map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>
+ ${x.url?`<p class="org-off"><a class="org-ob" href="${x.url}" target="_blank" rel="noopener">${p[1]||p[0]}の公式サイト<span aria-hidden="true">↗</span></a></p>`:""}
+ <div class="sorg"><p class="th">ここを経てNCAAでプレーしている選手（${L.length}人）</p></div>${orgBySport(L)}
+ <div class="sorg"><p class="th">いまの大学</p><p>${orgDest(L)}</p></div>${typeof pplOrg==="function"?pplOrg("p"+k):""}
+ ${x.amb?`<p class="mut2 oamb">この学校の情報には、名前の似た学校との区別や、所属・名称の変更など、確認しきれていない点があります。公式サイトで確かめてください。</p>`:""}<p class="pdf"><span>選手と前の所属の対応は、各大学の公式ロスター（選手のプロフィール）の「前の所属（Previous School）」の記載をもとにしています。${x.src?`学校の情報は<a href="${x.src}" target="_blank" rel="noopener">公式サイト</a>で確認しました。`:""}</span><button class="lnk sm" data-go="j-track">移籍の記録で見る</button></p>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-org]");if(!b)return;e.preventDefault();dlgGo("g",b.dataset.org)});
+// 地図の中の番号など（SVGの要素）も、キーボードのEnterで開けるように
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches('[role=button][data-org],[role=button][data-sch]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
+
+// 学校・クラブの画面：日本のこの学校から、アメリカの大学への地図
+function orgFlow(L,mid){if(!L.length||typeof trFlowSvg!=="function")return"";const R=trFlowSvg(L);const id="trm-"+mid;TRMAP.set(id,R.svg.replace('class="tsvg"','class="tsvg tmini"'));
+ return`<div class="sorg"><p class="th">日本から、アメリカの大学へ</p></div><div class="tmwrap" data-trm="${id}"></div>`}
+// 種目ごとに：選手の名前（押すと選手の画面）→ いまの大学（押すと大学の画面）
+function orgBySport(L){const G={};L.forEach(i=>{const a=ATH[i];(G[a.sp]=G[a.sp]||[]).push(i)});
+ return`<div class="orgsp">${Object.entries(G).sort((a,b)=>b[1].length-a[1].length).map(([sp,l])=>`<section><h4>${sp}<span>${l.length}人</span></h4><ul>${l.map(i=>{const a=ATH[i],sk=ASCH[a.i],ok=typeof SCHX!=="undefined"&&SCHX[sk];return`<li><button type="button" class="orgsp-n" data-ath="${a.i}">${a.n}</button><span class="orgsp-a" aria-hidden="true">→</span>${ok?`<button type="button" class="orgsp-u" data-sch="${sk}">${a.s}<small>${DIVJ[a.d]||""}</small></button>`:`<span class="orgsp-u">${a.s}<small>${DIVJ[a.d]||""}</small></span>`}</li>`}).join("")}</ul></section>`).join("")}</div>`}
+// プロフィールの「日本での所属」「前の所属」から、学校・クラブの詳しい情報へ
+function profOrg(a,g,txt){if(!txt)return txt;const t=TRK[ATH.indexOf(a)];const ks=t&&t[g]||[];if(!ks.length)return txt;
+ const nm=k=>g==="o"?(JO[k]&&JO[k][1]):(PSI[k]&&(PSI[k][1]||PSI[k][0]));
+ const L=ks.filter(nm);return`${L.length===1&&nm(L[0]).toLowerCase()===String(txt).trim().toLowerCase()?"":txt}<span class="porg">${ks.filter(nm).map(k=>orgBtn(g,k,nm(k))).join("")}</span>`}
+
+/* ---------- ページ：高校・クラブ（日本の学校・クラブごとに、どの種目で、どの大学へ）----------
+ 学校・クラブの名前は押すと詳しい画面、横の「公式サイト」で学校・クラブの公式ウェブサイトへ。
+ 学校と選手の対応は、大学の公式ロスターに大学自身が書いている出身校・所属だけ */
+const ORGST={k:"",sp:"",pf:"",q:"",go:""};
+const ORG_KJ={高校:"高校",クラブ:"クラブ",インター:"インターナショナルスクール",大学:"日本の大学"};
+function orgRows(){const q=ORGST.q.trim().toLowerCase();
+ return JO.map((o,k)=>({o,k,L:(ORG_ATH.o[k]||[]),x:orgX("jp",k)})).filter(r=>r.L.length&&(!ORGST.k||r.o[2]===ORGST.k)&&(!ORGST.pf||r.o[3]===ORGST.pf)&&(!ORGST.sp||r.L.some(i=>ATH[i].sp===ORGST.sp))&&(!q||[r.o[0],r.o[1],r.x.en||"",r.o[3],r.x.city||r.o[4]||""].join(" ").toLowerCase().includes(q)))}
+function orgDirMap(R){// 日本地図に学校・クラブの点（大きさ＝人数）。押すとその学校の画面
+ const pts=R.slice().sort((a,b)=>b.L.length-a.L.length).map(r=>{const n=ORGST.sp?r.L.filter(i=>ATH[i].sp===ORGST.sp).length:r.L.length;return`<g class="odm-p${r.o[2]==="クラブ"?" cl":""}" data-org="o${r.k}" role="button" tabindex="0" aria-label="${r.o[1]}（${n}人）"><circle class="hit" cx="${r.o[5]}" cy="${r.o[6]}" r="${(5+2.6*Math.sqrt(n)+6).toFixed(1)}"/><circle class="d" cx="${r.o[5]}" cy="${r.o[6]}" r="${(3.2+2.6*Math.sqrt(n)).toFixed(1)}"/><title>${r.o[1]}（${n}人）</title></g>`}).join("");
+ return`<figure class="odm"><svg viewBox="0 0 460 520" role="img" aria-label="日本の学校・クラブの場所と、そこからNCAAに進んだ先輩の人数">${Object.values(JGEO.p).map(d=>`<path class="odm-l" d="${d}"/>`).join("")}${pts}</svg><figcaption><span class="tlk"><i class="s"></i>学校</span><span class="tlk"><i class="c"></i>クラブ</span>点の大きさ＝人数。点を押すと、その学校・クラブの画面が開きます。</figcaption></figure>`}
+function orgDirBody(){const R=orgRows(),all=JO.map((o,k)=>({o,k,L:ORG_ATH.o[k]||[]})).filter(r=>r.L.length);
+ const kc={},pc={},sc={};all.forEach(r=>{kc[r.o[2]]=(kc[r.o[2]]||0)+1;pc[r.o[3]]=(pc[r.o[3]]||0)+1;new Set(r.L.map(i=>ATH[i].sp)).forEach(s=>sc[s]=(sc[s]||0)+1)});
+ const PF=Object.keys(JGEO.lab||{});const G={};R.forEach(r=>(G[r.o[3]]=G[r.o[3]]||[]).push(r));
+ const N=R.reduce((t,r)=>t+(ORGST.sp?r.L.filter(i=>ATH[i].sp===ORGST.sp).length:r.L.length),0);
+ return`<div class="org-f"><label class="org-q"><span>名前でさがす</span><input type="search" id="orgq" value="${String(ORGST.q).replace(/"/g,"&quot;")}" placeholder="例：〇〇高校、アカデミー" autocomplete="off"></label>
+ <label class="org-q"><span>都道府県</span><select id="orgpf"><option value="">すべて</option>${PF.filter(p=>pc[p]).map(p=>`<option${ORGST.pf===p?" selected":""}>${p}</option>`).join("")}</select></label></div>
+ <div class="chips" role="group" aria-label="学校・クラブの種類"><button data-orgk="" aria-pressed="${!ORGST.k}">すべて ${all.length}</button>${Object.keys(ORG_KJ).filter(k=>kc[k]).map(k=>`<button data-orgk="${k}" aria-pressed="${ORGST.k===k}">${ORG_KJ[k]} ${kc[k]}</button>`).join("")}</div>
+ <div class="chips" role="group" aria-label="種目"><button data-orgsp="" aria-pressed="${!ORGST.sp}">すべての種目</button>${Object.entries(sc).sort((a,b)=>b[1]-a[1]).map(([s,n])=>`<button data-orgsp="${s}" aria-pressed="${ORGST.sp===s}">${s} ${n}</button>`).join("")}</div>
+ ${orgDirMap(R)}
+ <h2 id="org-list">${R.length}の学校・クラブから、${N}人</h2>
+ ${R.length?Object.keys(G).sort((a,b)=>PF.indexOf(a)-PF.indexOf(b)).map(pf=>`<h3 class="pr-h3">${pf}<span>${G[pf].length}</span></h3><ul class="orgd">${G[pf].sort((a,b)=>b.L.length-a.L.length||a.o[1].localeCompare(b.o[1],"ja")).map(r=>{const L=ORGST.sp?r.L.filter(i=>ATH[i].sp===ORGST.sp):r.L,S={};L.forEach(i=>S[ATH[i].sp]=(S[ATH[i].sp]||0)+1);
+  return`<li><div class="orgd-h"><button type="button" class="orgd-n" data-org="o${r.k}"><b>${orgW(r.o[1])}</b><small>${r.x.kind||ORG_KJ[r.o[2]]||r.o[2]}・${r.o[3]}${r.x.city||r.o[4]||""}</small></button>${r.x.url?`<a class="orgd-o" href="${r.x.url}" target="_blank" rel="noopener" aria-label="${r.o[1]}の公式サイト（新しいタブ）">公式サイト<span aria-hidden="true">↗</span></a>`:""}</div>
+  <p class="orgd-s">${Object.entries(S).sort((a,b)=>b[1]-a[1]).map(([s,n])=>`<span>${s}<b>${n}</b></span>`).join("")}</p>
+  <ul class="orgd-a">${L.map(i=>{const a=ATH[i],sk=ASCH[a.i],ok=typeof SCHX!=="undefined"&&SCHX[sk];return`<li><button type="button" data-ath="${a.i}">${a.n}</button><span aria-hidden="true">→</span>${ok?`<button type="button" data-sch="${sk}">${a.s}</button>`:`<span>${a.s}</span>`}<small>${a.sp}・${DIVJ[a.d]||""}</small></li>`}).join("")}</ul></li>`}).join("")}</ul>`).join(""):`<p class="body">この条件に当てはまる学校・クラブは、まだ見つかっていません。</p>`}`}
+VIEWS["j-orgs"]=()=>{const all=JO.map((o,k)=>ORG_ATH.o[k]||[]).filter(l=>l.length),n=new Set(all.flat()).size;
+ return`${gHead("先輩｜高校・クラブ",`${all.length}の高校・クラブから、${n}人がNCAAへ`,`日本の高校・クラブチームごとに、どの種目で、どのアメリカの大学に進んだ先輩がいるかをまとめました。学校・クラブの名前を押すと、地図と、種目ごとの進学先が出ます。「公式サイト」から、学校・クラブの公式ウェブサイトに移れます。`)}
+ <div id="org-dir">${orgDirBody()}</div>
+ <section class="ab-s"><h2>この一覧の作り方</h2><ul class="ab-u"><li>先輩と学校・クラブの対応は、各大学の公式ロスター（選手のプロフィール）に、大学自身が書いている出身校・所属クラブだけを使っています（2026年12月5日に確認）。</li><li>学校・クラブの種類・所在地・公式サイトは、それぞれの公式サイトで確かめました。地図の点の位置は、学校・クラブの所在の市区町村です（一部は推定で、画面にそう書いています）。</li><li>入試の難易度（偏差値など）は、確かめられる一次資料がないため載せていません。進学の情報は、各学校の公式サイトでご確認ください。</li><li>載せてほしくない方、まちがいに気づいた方は「削除・訂正のご依頼」からお知らせください。すぐに対応します。</li></ul></section>
+ ${gNext()}`};
+function orgDirSetup(){const b=document.getElementById("org-dir");if(!b||b.dataset.on)return;b.dataset.on=1;
+ const re=(keep)=>{b.innerHTML=orgDirBody();if(typeof phrases==="function")phrases(b);bind();if(keep){const q=document.getElementById("orgq");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}};
+ let t=0;const bind=()=>{const q=document.getElementById("orgq"),p=document.getElementById("orgpf");
+  if(q)q.addEventListener("input",e=>{clearTimeout(t);t=setTimeout(()=>{ORGST.q=e.target.value;re(1)},200)});
+  if(p)p.addEventListener("change",e=>{ORGST.pf=e.target.value;re()})};bind();
+ b.addEventListener("click",e=>{const k=e.target.closest("[data-orgk]"),s=e.target.closest("[data-orgsp]");if(k){ORGST.k=k.dataset.orgk;re()}else if(s){ORGST.sp=s.dataset.orgsp;re()}})}
+
+/* ===== 用語の解説（タップで出る）と用語集ページ（g-terms） =====
+ GLO：[キー, 見出し, [本文中で探す表記…], 正式名・英語, 説明, 出典（GSRCのキー または [名前,URL]）, 関連ページ, 分類]
+ カンファレンス名は CONFX（conf_data.js、公式サイトで確認したもの）から自動で足す。
+ 本文の文字は書きかえず、表示したあとで最初に出てくる用語だけを、押せる形（.gl）にする。 */
+const GLC=["大学スポーツのしくみ","出場資格・進学","リクルート・お金","ビザ・留学","名簿・記録の表記","ポジションの略号","カンファレンス"];
+const GLO=[
+ ["ncaa","NCAA",["NCAA"],"National Collegiate Athletic Association（全米大学体育協会）","米国の大学スポーツを運営する、いちばん大きな団体。加盟校は、規模や奨学金の出し方によってディビジョン1・2・3（D1・D2・D3）に分かれます。","saf","g-div",0],
+ ["div","ディビジョン",["ディビジョン"],"Division","NCAAの中の区分。D1・D2・D3の3つがあり、運動部の予算や奨学金の出し方、試合数などのルールが違います。","saf","g-div",0],
+ ["d1","D1",["D1","ディビジョン1","DI"],"NCAA Division I","NCAAで最も規模の大きい区分。運動部の奨学金があり、テレビ中継される大会も多い区分です。","saf","g-div",0],
+ ["d2","D2",["D2","DII"],"NCAA Division II","NCAAの2番目の区分。運動部の奨学金がありますが、チーム全体で分け合う「部分的な奨学金」が多い区分です。","saf","g-div",0],
+ ["d3","D3",["D3","DIII"],"NCAA Division III","NCAAの3番目の区分。運動部としての奨学金（アスレティック・スカラシップ）はありません。学業成績や家計による大学の奨学金はあります。","saf","g-div",0],
+ ["naia","NAIA",["NAIA"],"National Association of Intercollegiate Athletics","NCAAとは別の、大学スポーツの団体。小規模な大学が多く加盟しています。出場資格の審査はNAIA独自の仕組みです。","naia","g-div",0],
+ ["njcaa","NJCAA",["NJCAA"],"National Junior College Athletic Association","2年制の短大（ジュニアカレッジ）の運動部の団体。短大で2年間プレーしてから、NCAAの4年制大学へ移る人もいます。",["NJCAA 公式サイト","https://www.njcaa.org/"],"j-track",0],
+ ["juco","短大（JUCO）",["JUCO","短大","ジュニアカレッジ","コミュニティカレッジ"],"Junior College（ジュニアカレッジ）","米国の2年制の大学。地域の公立のコミュニティカレッジが多く、ここから4年制大学へ編入する道があります。運動部は主にNJCAA（カリフォルニア州はCCCAA、北西部はNWAC）に加盟しています。",["NJCAA 公式サイト","https://www.njcaa.org/"],"j-track",0],
+ ["conf","カンファレンス",["カンファレンス"],"Conference","大学どうしのリーグ。多くは地域ごとにまとまり、シーズン中はカンファレンス内で優勝を争います。カンファレンスの優勝校は、NCAAの全国大会に出られることが多いです。","saf","g-div",0],
+ ["p4","パワー4",["パワー4","Power 4"],"Power Four","D1の中でも予算や注目度が特に大きい4つのカンファレンス（ACC、Big Ten、Big 12、SEC）をまとめた呼び方。",null,"g-div",0],
+ ["ath","Athletics",["Athletics Department","アスレティック・デパートメント"],"Athletics Department（運動部局）","大学の中で、すべての運動部をまとめて運営する部署。チームの情報、ロスター、ニュース、スタッフの名簿は、各大学のAthleticsの公式サイトに載っています。",null,"j-schools",0],
+ ["hc","ヘッドコーチ",["ヘッドコーチ"],"Head Coach","チームの監督。選手のスカウト（リクルート）と、だれに奨学金を出すかの判断に、大きな役割を持ちます。",null,"j-schools",0],
+ ["staffdir","スタッフダイレクトリー",["スタッフダイレクトリー","Staff Directory"],"Staff Directory（職員名簿）","大学のAthleticsの公式サイトにある、コーチや職員の名簿のページ。肩書や、仕事用の連絡先（メールアドレス）が公開されています。",null,"j-schools",0],
+ ["bio","公式の経歴（バイオ）",["バイオ","公式の経歴"],"Biography","大学の公式サイトにある、コーチや選手の紹介文。これまでの経歴、成績、指導の考え方などが書かれています。",null,"j-schools",0],
+ ["roster","ロスター",["ロスター"],"Roster（登録選手名簿）","チームに登録されている選手の一覧。大学の公式サイトに、学年・ポジション・出身地・出身校などと一緒に公開されます。このサイトの名鑑は、各大学の公式ロスターをもとにしています。","roster","j-people",0],
+ ["elig","出場資格",["出場資格","エリジビリティ"],"Eligibility","NCAAの試合に出るための条件。高校の成績（学業）と、プロとしての活動がないこと（アマチュア）などが審査されます。何年プレーできるかのルールも含みます。","intlpage","g-elig",1],
+ ["ec","NCAA Eligibility Center",["Eligibility Center","エリジビリティセンター"],"NCAA Eligibility Center（資格審査センター）","D1・D2でプレーしたい人の、学業とアマチュアの資格を審査するNCAAの窓口。留学生も登録が必要です。","reg","g-elig",1],
+ ["core","コア科目",["コア科目","コア16単位"],"Core Courses","出場資格の審査で数える、英語・数学・理科・社会などの主要科目。D1・D2では、高校で決められた数のコア科目を修める必要があります。","cbsa","g-elig",1],
+ ["gpa","GPA",["GPA"],"Grade Point Average（成績の平均値）","成績を4点満点などの数字にして平均したもの。NCAAの出場資格や大学の入学審査で使われます。","cbsa","g-elig",1],
+ ["red","レッドシャツ",["レッドシャツ"],"Redshirt","試合に出ずに練習だけをして、プレーできる年数を先に延ばす、これまでの仕組み。D1・D2では、2027年秋以降の入学者から年齢をもとにした新しい出場ルールになり、この仕組みは使われなくなります。","age","g-elig",1],
+ ["age","年齢ベースの出場ルール",["年齢ベース","5年ルール"],"Age-Based Eligibility","D1・D2が採用した新しい出場資格のルール。年齢と、フルタイムで入学した時期をもとに、プレーできる期間が決まります。","age","g-elig",1],
+ ["amat","アマチュア規定",["アマチュア"],"Amateurism","プロ契約や、プロとしての報酬を受けていないことを確かめる審査。日本でプロチームと関わった経験がある人は、特に確認が必要です。","pre","g-elig",1],
+ ["transfer","トランスファー（転校）",["トランスファー","転校"],"Transfer","在学中に別の大学へ移ること。NCAAでは、移る時期（ウィンドウ）や手続きにルールがあります。","four","g-transfer",1],
+ ["portal","トランスファーポータル",["トランスファーポータル","ポータル"],"Transfer Portal","転校を希望する選手の名前を登録する、NCAAのデータベース。登録すると、ほかの大学のコーチが連絡できるようになります。","four","g-transfer",1],
+ ["recruit","リクルート",["リクルート","リクルーティング"],"Recruiting","大学のコーチが選手を探して、入学をすすめる活動。NCAAでは、コーチが連絡してよい時期や方法がルールで決まっています。","cal","g-cal",2],
+ ["cal","リクルートカレンダー",["リクルートカレンダー"],"Recruiting Calendar","コーチが選手と連絡・面会してよい時期を、競技ごとに定めたNCAAの予定表。","cal","g-cal",2],
+ ["ov","公式訪問（オフィシャルビジット）",["公式訪問","オフィシャルビジット"],"Official Visit","大学の費用で、選手が大学を訪問すること。回数や時期にルールがあります。","visit","g-cal",2],
+ ["offer","オファー",["オファー"],"Offer（奨学金オファー）","大学が選手に、奨学金や入部を正式に申し出ること。D1では、以前のNLI（入学意思の書類）が、書面の奨学金オファーに置き換わりました。","nli","g-cal",2],
+ ["schol","運動部の奨学金",["スカラシップ","運動部の奨学金"],"Athletics Scholarship","運動部の選手に出る奨学金。D1・D2・NAIAにはあり、D3にはありません。全額のこともあれば、一部のこともあります。","saf","g-visa",2],
+ ["nil","NIL",["NIL"],"Name, Image and Likeness（名前・肖像の利用）","選手が自分の名前や写真を使って、広告やSNSなどで収入を得ること。留学生は、学生ビザの就労の制限があるため、米国内での活動に注意が必要です。","tcu","g-nil",2],
+ ["agent","エージェント",["エージェント"],"Agent","選手の代理人。NCAAの規則では、プロ契約の交渉などのためにエージェントと契約すると、出場資格に関わることがあります。","pre","g-elig",2],
+ ["compl","コンプライアンス",["コンプライアンス"],"Compliance（規則の担当部署）","大学のAthleticsの中で、NCAAの規則が守られているかを確かめる部署。出場資格やリクルートの規則で迷ったら、ここに確認します。",null,"g-cal",2],
+ ["f1","F-1ビザ",["F-1"],"F-1 Student Visa（学生ビザ）","米国の大学で学ぶ留学生のためのビザ。働ける範囲に制限があります。","cfr214","g-visa",3],
+ ["i20","I-20",["I-20"],"Form I-20","入学が決まった大学が発行する書類。F-1ビザの申請に必要です。","cfr214","g-visa",3],
+ ["cpt","CPT",["CPT"],"Curricular Practical Training","在学中に、学位の一部として認められた実習として働ける仕組み。大学の許可が必要です。","cfr214","g-work",3],
+ ["opt","OPT",["OPT"],"Optional Practical Training","専攻に関わる分野で、主に卒業後に働ける仕組み。移民局（USCIS）の許可が必要です。","cfr214","g-work",3],
+ ["naces","NACES",["NACES"],"National Association of Credential Evaluation Services","外国の学校の成績や単位を、米国の基準に置きかえて評価する機関の団体。WES、ECEなどが加盟しています。","intl","g-transfer",3],
+ ["fr","Fr.（1年）",["Fr."],"Freshman","大学1年生。公式ロスターの学年の表記です。",null,null,4],
+ ["so","So.（2年）",["So."],"Sophomore","大学2年生。",null,null,4],
+ ["jr","Jr.（3年）",["Jr."],"Junior","大学3年生。",null,null,4],
+ ["sr","Sr.（4年）",["Sr."],"Senior","大学4年生。",null,null,4],
+ ["gr","Gr.（大学院生）",["Gr.","大学院生"],"Graduate Student","大学を卒業して大学院に在籍しながら、残りの出場期間でプレーしている選手。",null,null,4],
+ ["rs","R-（レッドシャツの学年）",["R-Fr.","R-So.","R-Jr.","R-Sr.","RS"],"Redshirt","学年の前の「R-」は、レッドシャツの年があったことを示します（例：R-Fr.＝レッドシャツをした1年目）。",null,"g-elig",4],
+ ["stats","スタッツ",["スタッツ"],"Statistics（個人成績）","出場試合数、得点などの個人の記録。このサイトでは、大学の公式サイトに載っている数字だけを、そのままの表記で載せています。",null,null,4],
+ ["allam","オールアメリカン",["オールアメリカン"],"All-American","その年の全米で特に活躍した選手に贈られる表彰。競技ごとのコーチ協会などが選びます。",null,null,4],
+ ["allconf","オールカンファレンス",["オールカンファレンス"],"All-Conference","カンファレンスの中で、その年に特に活躍した選手に贈られる表彰。",null,null,4],
+ ["allacad","オールアカデミック",["オールアカデミック"],"All-Academic","競技の成績に加えて、学業成績も優れた選手に贈られる表彰。",null,null,4],
+ ["gk","GK",["GK"],"Goalkeeper","サッカーなどのゴールキーパー。",null,null,5],
+ ["df","DF",["DF"],"Defender","ディフェンダー（守備の選手）。",null,null,5],
+ ["mf","MF",["MF"],"Midfielder","ミッドフィールダー（中盤の選手）。",null,null,5],
+ ["fw","FW",["FW"],"Forward","フォワード（攻撃の選手）。",null,null,5],
+ ["oh","OH",["OH","アウトサイドヒッター"],"Outside Hitter","バレーボールのアウトサイドヒッター。",null,null,5],
+ ["mb","MB",["MB","ミドルブロッカー"],"Middle Blocker","バレーボールのミドルブロッカー。",null,null,5],
+ ["rhp","RHP・LHP",["RHP","LHP"],"Right/Left-Handed Pitcher","野球の右投げ・左投げの投手。",null,null,5],
+ ["inf","INF",["INF"],"Infielder","野球の内野手。",null,null,5]];
+const GLK={};GLO.forEach(g=>GLK[g[0]]=g);
+// カンファレンス（conf_data.js があれば）
+if(typeof CONFX!=="undefined")Object.entries(CONFX).forEach(([k,c])=>{const[dv,ab]=k.split("|");const key="cf:"+k;
+ const g=[key,ab,[ab],c.full||ab,[c.region?`加盟校の多くは${c.region}にあります。`:"",c.members?`加盟校は${c.members}校。`:"",c.note||""].filter(Boolean).join("")||`${DIVJ[dv]||""}のカンファレンス。`,c.url?[`${c.full||ab} 公式サイト`,c.url]:null,null,6,dv];
+ GLO.push(g);GLK[key]=g});
+// 本文の中で探す表：表記 → キー（同じ表記が複数あれば配列。例：NEC は D1 と D2 の両方）
+const GLM=new Map();GLO.forEach(g=>g[2].forEach(w=>{const a=GLM.get(w)||[];if(!a.includes(g[0]))a.push(g[0]);GLM.set(w,a)}));
+const GLRE=new RegExp(`(?<![A-Za-z0-9\\-])(${[...GLM.keys()].sort((a,b)=>b.length-a.length).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")})(?![A-Za-z0-9])`,"g");
+// 数字と単位（9校・6月23日・1年目）を離さない
+const glNum=s=>String(s).replace(/(\d)(?=[年月日人校回位歳倍割%か種章])/g,"$1\u2060");
+const glSrc=s=>{if(!s)return null;if(Array.isArray(s))return s;return GSRC[s]||null};
+
+/* ---------- 本文に「押せる用語」をつける ---------- */
+const GL_SKIP=".kv7-eb,.kv7-st,.hs7-q,a,button,svg,input,textarea,select,script,style,h1,.gl,.glp,#hdr,nav,.ticker,.stt table,label,.pg,code,.chips,.seg,title,.tbx svg,.ftr";
+const GL_BLOCK="p,li,dd,dt,td,h2,h3,h4,figcaption,.card,section,div";
+const GL_OPEN="（(「『【［",GL_CLOSE="）)」』】］、。，,.：:";
+// となりの文字片（改行位置の区切り <wbr> の向こう）の文字
+function glNb(t,d){let n=d<0?t.previousSibling:t.nextSibling,x="";while(n&&x.length<8){const c=n.nodeName==="WBR"?"":n.textContent||"";x=d<0?c+x:x+c;n=d<0?n.previousSibling:n.nextSibling}return d<0?x.slice(-8):x.slice(0,8)}
+function glAnnotate(root){if(!root)return;const seen=new WeakMap(),tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||!n.data.trim()||p.closest(GL_SKIP))return NodeFilter.FILTER_REJECT;GLRE.lastIndex=0;return GLRE.test(n.data)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+ const L=[];let n;while((n=tw.nextNode()))L.push(n);
+ for(const t of L){const blk=t.parentElement.closest(GL_BLOCK)||root;let used=seen.get(blk);if(!used){used=new Set();seen.set(blk,used)}
+  const s=t.data;let m,last=0,out=null;GLRE.lastIndex=0;
+  while((m=GLRE.exec(s))){const keys=GLM.get(m[1]);const id=keys.join(" ");if(used.has(id))continue;
+   // 「American」「Midwest」のような普通の英単語と同じ略称は、英語の文の中（前後が英単語）では用語にしない（例：American College Health）
+   if(/^[A-Z][a-z]+$/.test(m[1])&&keys.every(k=>/^cf:/.test(k))&&(/[A-Za-z][\s\u2060]+$/.test(glNb(t,-1)+s.slice(0,m.index))||/^[\s\u2060]+[A-Za-z]/.test(s.slice(m.index+m[1].length)+glNb(t,1))))continue;
+   used.add(id);
+   out=out||document.createDocumentFragment();
+   // 前の「（」や後ろの「）、」と離れて改行されないよう、ひとまとめにする
+   let i0=m.index,i1=m.index+m[1].length;while(i0>last&&GL_OPEN.includes(s[i0-1]))i0--;while(i1<s.length&&GL_CLOSE.includes(s[i1]))i1++;
+   if(i0>last)out.append(s.slice(last,i0));
+   const b=document.createElement("button");b.type="button";b.className="gl";b.dataset.gl=id;b.textContent=m[1];b.setAttribute("aria-haspopup","dialog");
+   if(i0<m.index||i1>m.index+m[1].length){const w=document.createElement("span");w.className="glw";w.append(s.slice(i0,m.index),b,s.slice(m.index+m[1].length,i1));out.append(w)}else out.append(b);last=i1}
+  if(out){if(last<s.length)out.append(s.slice(last));const bs=[...out.querySelectorAll(".gl")];t.replaceWith(out);bs.forEach(glGlue)}}}
+// 用語ボタンの前の「（」・後ろの「）、」が別の文字片（改行位置の区切りの向こう）にあるときも、まとめて改行させない
+function glGlue(b){if(b.parentElement.classList.contains("glw"))return;let p=b.previousSibling,q=b.nextSibling;const pre=[],post=[];
+ while(p&&p.nodeName==="WBR"){pre.push(p);p=p.previousSibling}let o="";if(p&&p.nodeType===3){let i=p.data.length;while(i>0&&GL_OPEN.includes(p.data[i-1]))i--;o=p.data.slice(i);if(o)p.data=p.data.slice(0,i)}
+ while(q&&q.nodeName==="WBR"){post.push(q);q=q.nextSibling}let c="";if(q&&q.nodeType===3){let i=0;while(i<q.data.length&&GL_CLOSE.includes(q.data[i]))i++;c=q.data.slice(0,i);if(c)q.data=q.data.slice(i)}
+ if(!o&&!c)return;const w=document.createElement("span");w.className="glw";b.replaceWith(w);if(o){pre.forEach(x=>x.remove());w.append(o)}w.append(b);if(c){post.forEach(x=>x.remove());w.append(c)}}
+// 画面が変わったら、少し待ってから（操作のじゃまをしないように、ひまなときに）つける
+let GLQ=new Set(),GLT=0;const glIdle=window.requestIdleCallback||(f=>setTimeout(f,60));
+function glQueue(el){if(!el)return;GLQ.add(el);if(GLT)return;GLT=1;glIdle(()=>{GLT=0;const L=[...GLQ];GLQ.clear();GLMO.disconnect();L.forEach(e=>{if(e.isConnected)glAnnotate(e)});glWatch()},{timeout:400})}
+const GLMO=new MutationObserver(ms=>{for(const m of ms)for(const a of m.addedNodes){if(a.nodeType===1&&!a.classList.contains("gl")&&!a.classList.contains("glp"))glQueue(a.closest&&a.closest(GL_BLOCK)||a)}});
+function glWatch(){["#main","#pdlg"].forEach(s=>{const e=document.querySelector(s);if(e)GLMO.observe(e,{childList:true,subtree:true})})}
+
+/* ---------- 解説の吹き出し（ポップオーバー。開いているプロフィール画面の上にも出る） ---------- */
+function glCard(k,full){const g=GLK[k];if(!g)return"";const s=glSrc(g[5]);
+ return`<div class="glc"><p class="glk">${GLC[g[7]]}${g[8]?`・${DIVJ[g[8]]}`:""}</p><p class="glt">${g[1]}</p>${g[3]&&g[3]!==g[1]?`<p class="glf">${g[3]}</p>`:""}<p class="gld">${glNum(g[4])}</p>
+ ${s?`<p class="gls">出典：<a href="${s[1]}" target="_blank" rel="noopener">${glNum(s[0])}</a></p>`:""}${g[6]&&!full?`<button class="glgo" data-go="${g[6]}">くわしいページへ ›</button>`:""}</div>`}
+let GLP=null;
+function glKeys(raw){if(GLK[raw])return[raw];const T=raw.split(" "),R=[];let c="";for(const t of T){c=c?c+" "+t:t;if(GLK[c]){R.push(c);c=""}}return R}
+function glShow(btn){if(!GLP){GLP=document.createElement("div");GLP.className="glp";GLP.id="glp";GLP.setAttribute("popover","auto");GLP.setAttribute("role","dialog");GLP.setAttribute("aria-label","用語の解説");document.body.append(GLP)}
+ const ks=glKeys(btn.dataset.gl);GLP.innerHTML=`<button class="glx" aria-label="用語の説明を閉じる" title="閉じる" popovertarget="glp" popovertargetaction="hide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>${ks.map(k=>glCard(k)).join("")}<button class="glall" data-go="g-terms">用語集をすべて見る</button>`;
+ try{GLP.showPopover()}catch(e){GLP.style.display="block"}if(typeof phrases==="function")phrases(GLP);
+ const r=btn.getBoundingClientRect(),W=innerWidth,H=innerHeight,pw=Math.min(340,W-24);GLP.style.width=pw+"px";
+ if(W<600){GLP.classList.add("sheet");GLP.style.left="";GLP.style.top=""}else{GLP.classList.remove("sheet");const ph=GLP.offsetHeight;let x=Math.min(Math.max(12,r.left+r.width/2-pw/2),W-pw-12),y=r.bottom+8;if(y+ph>H-12)y=Math.max(12,r.top-ph-8);GLP.style.left=x+"px";GLP.style.top=y+"px"}
+ GLP.querySelector(".glx").focus({preventScroll:true})}
+document.addEventListener("click",e=>{const b=e.target.closest(".gl");if(b){e.preventDefault();e.stopPropagation();glShow(b);return}
+ const go=e.target.closest(".glp [data-go]");if(go){try{GLP.hidePopover()}catch(x){}const d=$("#pdlg");if(d&&d.open)d.close()}},true);
+
+/* ---------- 用語集のページ ---------- */
+VIEWS["g-terms"]=()=>`<p class="chn">進学ガイド</p><h1 class="ch1">わからない言葉は、ここで確かめる</h1>
+ <p class="body">NCAAや米国の大学スポーツの専門用語を、日本語で短く説明しました。サイトの中で<button type="button" class="gl" data-gl="roster">点線の下線</button>がついた言葉は、押すとその場で説明が出ます。出典は、NCAAなどの公式の資料や、各カンファレンスの公式サイトです。</p>
+ <div class="pctl"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input id="gq" type="search" placeholder="用語・略語で探す（例：D2、ロスター、SEC）" aria-label="用語・略語で探す" autocomplete="off"></label>
+ <div class="chips" role="group" aria-label="分類">${["すべて",...GLC].map((c,i)=>`<button aria-pressed="${i===0}" data-gc="${i-1}">${c}</button>`).join("")}</div></div>
+ <div id="glist">${GLC.map((c,i)=>{const L=GLO.filter(g=>g[7]===i);return L.length?`<section class="gsec" data-gc="${i}"><h2>${c}<span class="h2n">${L.length}</span></h2><div class="ggrid">${L.map(g=>`<article class="gterm" id="t-${g[0].replace(/\W/g,"_")}" data-s="${(g[1]+" "+g[2].join(" ")+" "+g[3]+" "+g[4]).toLowerCase().replace(/"/g,"")}">${glCard(g[0],1)}${g[6]?`<button class="glgo" data-go="${g[6]}">くわしいページへ ›</button>`:""}</article>`).join("")}</div></section>`:""}).join("")}</div>
+ <p class="mut2" id="gnone" hidden>見つかりませんでした。別の言葉で探してください。</p>
+ ${nextBtn()}`;
+let GLF={q:"",c:-1};
+function glFilter(){let any=0;document.querySelectorAll("#glist .gsec").forEach(s=>{let n=0;s.querySelectorAll(".gterm").forEach(t=>{const ok=(!GLF.q||t.dataset.s.includes(GLF.q))&&(GLF.c<0||+s.dataset.gc===GLF.c);t.hidden=!ok;n+=ok});s.hidden=!n;any+=n});$("#gnone").hidden=!!any}
+function glSetup(){if(!$("#glist"))return;let t=0;$("#gq").addEventListener("input",e=>{clearTimeout(t);t=setTimeout(()=>{GLF.q=e.target.value.trim().toLowerCase();glFilter()},120)});GLF={q:"",c:-1}}
+document.addEventListener("click",e=>{const c=e.target.closest("[data-gc]");if(c&&c.tagName==="BUTTON"){GLF.c=+c.dataset.gc;c.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===c));glFilter()}});
+glWatch();
+
+/* ===== 名前のルール（サイト全体で統一する） =====
+ 1. 上のメニュー（群）＝短い名詞。ホーム／マイプラン／進学ガイド／お金／種目／先輩／進路／留学生活／ニュース／データ／20%法案／出典
+ 2. 下のメニュー（ページ）＝名詞で止める（〜の〜、A・B）。動詞・形容詞・英語では終わらない
+ 3. 見出しの上の小さな文字＝「群｜ページ」
+ 4. 見出し（h1）＝そのページが答える問い（〜？）。高校生が自分で口にする言葉で書く
+ 5. 答えが一言で言えるページは、見出しのすぐ下に「答え」を置く（元の見出しの結論を使う）
+ 6. 前へ／次への札＝行き先のページ名。別の群へ移るときは「群：ページ名」
+ 個別の種目ページは、見出し＝種目名、上の小さな文字＝「種目」 */
+const QS={
+ me:"わたしは、いつ何をすればいい？",
+ "me-years":"あと何年、プレーできる？",
+ "g-start":"アメリカのスポーツ留学とは？",
+ "g-road":"進学までに、いつ何をする？",
+ "g-elig":"試合に出るための条件は？",
+ "g-cal":"コーチと話せるのは、いつから？",
+ "g-div":"D1・D2・D3は、何が違う？",
+ "g-transfer":"日本の大学からでも行ける？",
+ "g-visa":"学生ビザで、何ができる？",
+ "g-work":"学生ビザで、どんな仕事ならできる？",
+ "g-nil":"留学生がNILをするとき、何に気をつける？",
+ "g-faq":"スポーツ留学で、よくある質問は？",
+ "g-terms":"この言葉、どういう意味？",
+ "c-about":"「Nスポ留学」は、どんなサイト？",
+ "c-index":"どこに、何が書いてある？",
+ "c-team":"だれが作って、だれが監修している？",
+ "m-aid":"奨学金は、どこまで出る？",
+ "m-pay":"大学やNILから、お金はもらえる？",
+ "m-calc":"自分で払うのは、いくら？",
+ "m-cost":"大学ごとの学費は、いくら？",
+ sp:"種目ごとに、留学生はどれくらい？",
+ "j-people":"どんな先輩がいる？",
+ "j-map":"先輩は、日本のどこから来た？",
+ "me-board":"いま、何をすればいい？",
+ "j-careers":"選手のほかに、どんな道がある？",
+ "j-staff":"アメリカの大学で働く日本出身の人は？",
+ "j-orgs":"どの高校・クラブから、NCAAに進んだ？",
+ "j-pros":"NCAAから、プロや日本代表になった先輩はいる？",
+ "j-track":"先輩は、どんな道を通ってきた？",
+ "j-schools":"先輩は、どの大学にいる？",
+ "j-japan":"日本出身の選手は、何人いる？",
+ "j-asia":"アジアからは、何人来ている？",
+ "l-top":"留学先で、何が壁になる？",
+ "l-model":"新しい環境に、どう慣れていく？",
+ "l-cope":"今日から、何を準備できる？",
+ "l-papers":"どの研究をもとにした？",
+ "l-time":"アメリカの大学は、日本と何時間ちがう？",
+ "u-news":"いま、何が起きている？",
+ "u-rules":"これから、規則はどう変わる？",
+ "u-log":"このサイトは、いつ何を更新した？",
+ "d-growth":"留学生は、どれくらい増えた？",
+ "d-sports":"留学生が多い種目は？",
+ "d-rookies":"1年生では、どうなっている？",
+ "d-world":"留学生は、どの国から来ている？",
+ "d-rules":"規則が変わると、何が起きる？",
+ "d-top":"トップの選手では、どうなっている？",
+ "d-cap":"20%の上限は、どのチームに効く？",
+ "b-now":"20%法案は、いまどうなっている？",
+ "b-timeline":"どんな経緯で、ここまで来た？",
+ "b-outlook":"これから、どうなる？",
+ "c-facts":"よく聞く話は、本当？",
+ "c-method":"データは、どう調べた？",
+ "s-list":"何を出典にした？",
+ "c-terms":"使う前に、知っておくことは？",
+ "c-privacy":"入れた情報は、どう扱われる？",
+ "c-remove":"載っている情報を、消してほしいときは？"};
+// 元の見出しが結論になっているページ：それを「答え」として残す
+const ANS=new Set(["g-div","g-transfer","j-people","j-pros","j-careers","j-staff","j-map","j-orgs","j-track","j-schools","j-japan","j-asia","l-model","d-growth","d-sports","d-rookies","d-world","d-rules","d-top","d-cap","b-now"]);
+function nameApply(p){if(!p||cur==="home")return;const r=RT[cur];if(!r)return;const G=GROUPS.find(g=>g.id===r.g),sport=cur.startsWith("sp-");
+ const ey=p.querySelector(".chn");if(ey)ey.textContent=sport?G.jp:`${G.jp}｜${r.jp}`;
+ const h=p.querySelector("h1");if(h&&QS[cur]){const old=h.textContent.replace(/\s+/g," ").trim(),oldH=h.innerHTML.trim();h.textContent=QS[cur];
+  /* 答えには元の見出しのHTMLを使う（改行しない指定 .nw などを残すため） */
+  if(ANS.has(cur)&&old&&old!==QS[cur])h.insertAdjacentHTML("afterend",`<p class="ans"><b>答え</b><span>${oldH}</span></p>`)}
+ // 前へ／次へ
+ p.querySelectorAll("nav.pn button[data-go]").forEach(b=>{const t=RT[b.dataset.go];if(!t)return;const sm=b.querySelector("small"),lab=sm?sm.outerHTML:"",tg=GROUPS.find(g=>g.id===t.g);
+  b.innerHTML=lab+(t.g===r.g||b.dataset.go==="home"?t.jp:`${tg.jp}：${t.jp}`)})}
+
+/* ===== v7（12/5夜）：ペルソナ検証で見つかった問題の修正 ===== */
+/* 1. 選手名鑑の検索：日本の学校名（漢字・略称）・都道府県・市町村でも探せるように。文字はNFKCでそろえ、カタカナ→ひらがなに */
+const jNorm=s=>String(s||"").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+const JKEY=new Map();
+function jKey(a){let k=JKEY.get(a);if(k)return k;const t=typeof TRK!=="undefined"?TRK[ATH.indexOf(a)]:null;const x=[a.n,a.ja,a.s,a.c,a.sp,a.h,a.js,a.ps];
+ if(t){(t.o||[]).forEach(i=>{const o=JO[i];if(o)x.push(o[0],o[1],o[3],o[4])});(t.p||[]).forEach(i=>{const o=PSI[i];if(o)x.push(o[0],o[1])});if(t.h)x.push(t.h[0],t.h[4])}
+ if(typeof SCHX!=="undefined"&&typeof ASCH!=="undefined"){const s=SCHX[ASCH[a.i]];if(s)x.push(s.nm,s.ja,s.st)}
+ k=jNorm(x.filter(Boolean).join(" "));JKEY.set(a,k);return k}
+if(typeof jFilter==="function"){jFilter=function(){const q=jNorm(JF.q.trim());return ATHS.filter(a=>(!JF.d||a.d===JF.d)&&(!JF.x||a.x===JF.x)&&(!JF.sp||(JF.sp==="他"?!JTOP.includes(a.sp):a.sp===JF.sp))&&(!JF.cur||a.st==="cur")&&(!q||q.split(/\s+/).every(w=>jKey(a).includes(w))))}}
+
+/* 2. 窓（選手・大学・用語）を開いたら履歴を1つ積む。「戻る」で窓だけを閉じ、ページを移ったら窓と用語の説明を閉じる */
+(()=>{const d=document.getElementById("pdlg");if(!d)return;let pushed=false;
+ new MutationObserver(()=>{if(d.open&&!pushed){pushed=true;try{history.pushState({dlg:1},"",location.href)}catch(e){}}}).observe(d,{attributes:true,attributeFilter:["open"]});
+ d.addEventListener("close",()=>{if(pushed){pushed=false;if(history.state&&history.state.dlg){try{history.back()}catch(e){}}}});
+ addEventListener("popstate",()=>{if(d.open&&pushed){pushed=false;if(typeof jClose==="function")jClose();else d.close()}});
+ addEventListener("hashchange",()=>{if(d.open){pushed=false;d.close()}const g=document.getElementById("glp");if(g){try{g.hidePopover()}catch(e){}}});
+})();
+
+/* 3. 固定の帯の位置：ヘッダーとサブメニューの実際の高さに合わせる */
+(()=>{const set=()=>{const h=document.getElementById("hdr");if(h)document.documentElement.style.setProperty("--hdrh",h.getBoundingClientRect().height+"px")};
+ addEventListener("resize",set,{passive:true});addEventListener("hashchange",()=>setTimeout(set,50));setTimeout(set,300);setTimeout(set,1200)})();
+
+/* 4. 出場資格の「あなたの評定で計算する」 */
+document.addEventListener("click",e=>{if(!e.target.closest("[data-gcjump]"))return;const t=$("#gc-h");if(!t)return;const hd=$("#hdr");scrollTo({top:t.getBoundingClientRect().top+scrollY-(hd?hd.offsetHeight:0)-12,behavior:MOT()?"smooth":"auto"})});
+
+/* 5. 改行の調整：小さな札・用語ボタンのすぐ後ろの「。」「、」が行頭に来ないように、また「各」「全」などと用語ボタンが離れないように、まとめて折り返さない */
+function glueInline(root){if(!root||!root.querySelectorAll)return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const L=[];let n;while((n=w.nextNode()))L.push(n);
+ L.forEach(t=>{const p=t.previousSibling,nx=t.nextSibling,v=t.nodeValue;if(!t.parentNode||t.parentNode.closest&&t.parentNode.closest("svg,script,style,.nw"))return;
+  if(p&&p.nodeType===1&&p.tagName!=="BR"&&p.textContent.length<=10&&(/^[。、）」』，．]/.test(v)||p.classList&&p.classList.contains("gl")&&/^[校人年月日回位種]/.test(v))&&getComputedStyle(p).display.startsWith("inline")){const s=document.createElement("span");s.className="nw";p.replaceWith(s);s.appendChild(p);const m=(v.match(/^[。、）」』，．]+/)||[v[0]])[0];s.appendChild(document.createTextNode(m));t.nodeValue=v.slice(m.length)}
+  else if(nx&&nx.nodeType===1&&nx.classList&&nx.classList.contains("gl")&&/[翌各全同両約計]$/.test(t.nodeValue)){const s=document.createElement("span");s.className="nw";const c=t.nodeValue.slice(-1);t.nodeValue=t.nodeValue.slice(0,-1);nx.replaceWith(s);s.appendChild(document.createTextNode(c));s.appendChild(nx)}})}
+if(typeof phrases==="function"){const _ph=phrases;phrases=function(r){_ph(r);try{glueInline(r)}catch(e){}}}
+if(typeof glAnnotate==="function"){const _ga=glAnnotate;glAnnotate=function(r){_ga(r);try{glueInline(r)}catch(e){}}}
+
+/* 6. 「I-20」「F-1」「H.R. 10351」のような記号つきの番号は、途中で改行しない */
+function glueCodes(root){if(!root||!root.querySelectorAll)return;const RE=/(?<![A-Za-z0-9])(?:[A-Z]{1,4}-\d{1,4}[A-Z]?|[A-Z]\.[A-Z]\.\s\d{1,5})(?![A-Za-z0-9])/g;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest("svg,script,style,.nw,input,textarea,select"))return NodeFilter.FILTER_REJECT;RE.lastIndex=0;return RE.test(n.data)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+ const L=[];let n;while((n=w.nextNode()))L.push(n);
+ L.forEach(t=>{const s=t.data,f=document.createDocumentFragment();let last=0,m;RE.lastIndex=0;while((m=RE.exec(s))){if(m.index>last)f.append(s.slice(last,m.index));const sp=document.createElement("span");sp.className="nw nokp";sp.textContent=m[0];f.append(sp);last=m.index+m[0].length}if(last<s.length)f.append(s.slice(last));t.replaceWith(f)})}
+if(typeof phrases==="function"){const _ph2=phrases;phrases=function(r){try{glueCodes(r)}catch(e){}_ph2(r)}}
+if(typeof glAnnotate==="function"){const _ga2=glAnnotate;glAnnotate=function(r){try{glueCodes(r)}catch(e){}_ga2(r)}}
+
+/* ===== 大学・カンファレンスの概要（v8）=====
+   サイトに出てくる大学名・カンファレンス名を押すと、概要が出る。
+   データ：uni_data.js（jp/make_uni.py が作る）
+     UNIX[key] = 大学のAthleticsの概要 {n 正式名, nk 愛称, as 所属団体と区分, cf カンファレンス, cfk 用語集のキー, loc 所在地, est 創立, ty 種類, enr 学生数, tm 競技の数, ad 体育局長, ven [[種類,名前]], col スクールカラー, au Athleticsの公式サイト, w 出典（Wikipedia）, sk 名鑑の大学キー, og 日本の学校の画面キー}
+     UNIM[表記] = "u:key" または "c:用語集のキー"（本文の中で探す表記）
+     CONFW[用語集のキー] = カンファレンスの追加情報 {fd 創立, hq 本部, cm コミッショナー, mb 加盟校数, w 出典} */
+const UNI_SKIP="a,button,svg,input,textarea,select,script,style,h1,#pdn,.pdh,.unf,.ucm,.glfx,.unlead,.gl,.unl,.glp,#hdr,nav,.ticker,label,code,.chips,.seg,title,.ftr,.kv7-eb,.kv7-st,.hs7-q,.nouni";
+let UNIRE=null;
+function uniRe(){if(UNIRE)return UNIRE;const ks=Object.keys(typeof UNIM!=="undefined"?UNIM:{});if(!ks.length)return null;
+ UNIRE=new RegExp(`(?<![A-Za-z0-9\\-'’&])(${ks.sort((a,b)=>b.length-a.length).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ /g,"[ \\u00a0]")).join("|")})(?![A-Za-z0-9\\-])`,"g");return UNIRE}
+// 大学名にマウスを重ねたときの説明。大学のデータは大きいので、重ねたときに初めて読む
+document.addEventListener("pointerover",e=>{const b=e.target.closest&&e.target.closest("button.unl[data-uni]");if(!b||b.title||e.pointerType==="touch")return;const u=UNIX[b.dataset.uni];if(u)b.title=`${u.n}の概要`});
+function uniBtn(w,v){const b=document.createElement("button");b.type="button";
+ if(v[0]==="c"){b.className="gl";b.dataset.gl=v.slice(2);b.setAttribute("aria-haspopup","dialog")}
+ else{b.className="unl";b.dataset.uni=v.slice(2);b.setAttribute("aria-haspopup","dialog")}
+ b.textContent=w;return b}
+// 地名・人名と同じ1語の学校名（例：Louisville）は、コーチの経歴・発言など文脈がはっきりした所（data-uctx）だけで探す
+const UNICR={};function uniMap(c){if(UNICR[c])return UNICR[c];const cm=c&&typeof UNIC!=="undefined"&&UNIC[c];if(!cm){UNICR[c]=[uniRe(),UNIM];return UNICR[c]}
+ const M=Object.assign({},UNIM,cm);UNICR[c]=[new RegExp(`(?<![A-Za-z0-9\\-'’&])(${Object.keys(M).sort((a,b)=>b.length-a.length).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ /g,"[ \\u00a0]")).join("|")})(?![A-Za-z0-9\\-])`,"g"),M];return UNICR[c]}
+function uniAnnotate(root){if(!uniRe()||!root||!root.querySelectorAll)return;
+ const cur=typeof DCUR!=="undefined"&&DCUR?DCUR:null;
+ const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||!/[A-Za-z大]/.test(n.data)||p.closest(UNI_SKIP))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});
+ const L=[];let n;while((n=tw.nextNode()))L.push(n);
+ for(const t of L){const cx=t.parentElement.closest("[data-uctx]"),[re,MM]=uniMap(cx?cx.dataset.uctx:"");
+  const s=t.data,map=[];let x="";for(let i=0;i<s.length;i++){if(s[i]!=="\u2060"){map.push(i);x+=s[i]}}map.push(s.length);
+  re.lastIndex=0;let m,last=0,out=null;
+  while((m=re.exec(x))){const w=m[1].replace(/\u00a0/g," "),v=MM[w];if(!v)continue;
+   // 開いている大学の画面の中では、その大学自身の名前は押せるようにしない
+   if(cur&&v[0]==="u"){const u=UNIX[v.slice(2)];if(u&&((cur.k==="s"&&u.sk===cur.id)||(cur.k==="u"&&v.slice(2)===cur.id)))continue}
+   const a=map[m.index],b=map[m.index+m[1].length];out=out||document.createDocumentFragment();if(a>last)out.append(s.slice(last,a));out.append(uniBtn(s.slice(a,b).replace(/\u2060/g,""),v));last=b}
+  if(out){if(last<s.length)out.append(s.slice(last));t.replaceWith(out)}}}
+// 改行の調整（phrases）の前につける：大学名が細かく分けられる前に探すため。用語の注釈（glAnnotate、窓の中など）の前にも
+if(typeof phrases==="function"){const _p0=phrases;phrases=function(r){try{uniAnnotate(r)}catch(e){}_p0(r)}}
+if(typeof glAnnotate==="function"){const _g0=glAnnotate;glAnnotate=function(r){try{uniAnnotate(r)}catch(e){}_g0(r)}}
+
+/* ---------- 大学の概要（Athletics） ---------- */
+const uniHost=u=>u.replace(/^https?:\/\//,"").replace(/^www\./,"").replace(/\/$/,"");
+function uniFacts(u){const R=[["愛称（チーム名）",u.nk],["所属",u.as],["カンファレンス",u.cf?(u.cfk?`<button type="button" class="gl" data-gl="${u.cfk}">${u.cf}</button>`:u.cf):""],
+ ["大学の対抗戦の競技",u.tm?`${u.tm}競技`:""],["体育局長（アスレティック・ディレクター）",u.ad],
+ ["おもな会場",(u.ven||[]).map(v=>`<span class="uvn"><small>${v[0]}</small>${v[1]}</span>`).join("")],
+ ["所在地",u.loc],["創立",u.est?`${u.est}年`:""],["種類",u.ty],["学生数",u.enr?`約${Number(u.enr).toLocaleString("ja-JP")}人`:""],["スクールカラー",u.col],
+ ["Athleticsの公式サイト",u.au?`<a href="${u.au}" target="_blank" rel="noopener">${uniHost(u.au)}</a>`:""]].filter(r=>r[1]);
+ return`<dl class="pdl unf">${R.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>`}
+function uniLead(u){const p=[];if(u.end)return`<p class="unlead"><b>${u.end[0]}しました。</b>いまは、この大学の代表チームでプレーすることはできません（<a href="${u.end[1]}" target="_blank" rel="noopener">出典</a>）。</p>`;if(u.nk)p.push(`チーム名は「${u.nk}」`);if(u.as)p.push(`${u.as}${u.cf?`の${u.cfk?`<button type="button" class="gl" data-gl="${u.cfk}">${u.cf}</button>`:u.cf}`:""}に所属`);if(u.tm)p.push(`${u.tm}の競技で大学の代表チームを持っています`);
+ return p.length?`<p class="unlead">${p.join("。").replace(/。(?=[^。]*$)/,"。")}。</p>`:""}
+function uniSrc(u){const L=[];if(u.w)L.push(`<a href="${u.w}" target="_blank" rel="noopener">Wikipedia（英語版）${u.wt?`「${u.wt}」`:""}</a>`);if(u.au)L.push(`<a href="${u.au}" target="_blank" rel="noopener">Athleticsの公式サイト</a>`);
+ return`<p class="pdf"><span>出典：${L.join("、")}（${u.ck?stDate(u.ck):"2026年12月"}に確認）。${u.sk?"所属・区分・公式サイトは、大学のAthleticsの公式サイトで確かめたものです。それ以外の項目は":"この画面の項目はすべて"}Wikipediaの記載によるもので、年によって変わります。最新の情報は大学の公式サイトで確かめてください。${u.w?`Wikipediaの部分は、英語版の記事の情報ボックス（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>）をもとに、運営者が抜き出して日本語にしたものです。`:""}</span></p>`}
+// 名鑑の大学の画面に入れる「Athleticsの概要」
+// お金のページ（money.js）の費用データがある大学は、1年間の費用（定価）と計算ツールへの入口を出す
+function uniCost(k){const m=typeof MONEY_U!=="undefined"&&MONEY_U[k];if(!m)return"";const coa=m[8]||m[9];if(!coa)return"";
+ const fx=typeof MC!=="undefined"&&MC.fx||150,Q=typeof mqStat==="function"?mqStat():null,[a,b,d]=typeof mqSeg==="function"?mqSeg(m):[m[4]||0,0,0];
+ const rank=Q?Q.C.filter(x=>x>coa).length+1:0,pc=x=>(x/coa*100).toFixed(2)+"%",pos=x=>Q?(x/Q.max*100).toFixed(2)+"%":"0";
+ const seg=[["s1","学費と諸費用（州外の学生）",a],["s2","寮と食事（学内）",b],["s3",m[8]?"教科書・生活費など":"教科書・住まい・生活費など（学外に住む場合）",d]].filter(x=>x[2]>0);
+ return`<div class="uncost"><p class="th">1年間の費用（定価・${MONEY_META.cy}年度・米国教育省 IPEDS）</p><p><b>${usd(coa)}</b><span>約${yen(coa*fx)}（1ドル＝${fx}円の目安）。奨学金をもらう前の金額です。</span></p>
+ <div class="uc-bar" aria-hidden="true">${seg.map(([c,,v])=>`<i class="${c}" style="width:${pc(v)}"></i>`).join("")}</div>
+ <ul class="uc-leg">${seg.map(([c,t,v])=>`<li><i class="${c}"></i><span>${t}</span><b>${usd(v)}</b></li>`).join("")}</ul>
+ ${Q?`<p class="th">${Q.n}校の中での位置</p><div class="uc-pos" aria-hidden="true">${Q.C.map(x=>`<i style="left:${pos(x)}"></i>`).join("")}<i class="md" style="left:${pos(Q.med)}"></i><b style="left:${pos(coa)}"></b></div>
+ <div class="uc-ax" aria-hidden="true"><span>安い</span><span class="uc-k"><i class="me"></i>この大学<i class="md"></i>真ん中<i class="ot"></i>ほかの大学</span><span>高い</span></div>
+ <p class="uc-rk">高いほうから <b>${rank}</b> 番目／${Q.n}校（真ん中は ${usd(Q.med)}）</p>`:""}
+ ${m[10]!=null?`<p class="uc-gr">大学独自の奨学金：1年生の <b>${m[10]}%</b> が受け、平均 <b>${usd(m[11])}</b>（${MONEY_META.ay}年度。米国の学生をふくむ数字で、留学生や選手だけの数字ではありません）</p>`:""}
+ <button type="button" class="lnk sm" data-mcuse="${k}">この大学で、自分で払う額を計算する</button></div>`}
+// 英語力の条件（research/toefl → eng_data.js。各大学の公式サイトで確かめたもの）
+const ENG_FL={r:"この点は目安（推奨）で、必ず満たす条件ではないと書かれています。",s:"合計点のほかに、技能（読む・聞く・話す・書く）ごとの点にも条件があります。",p:"看護・工学など、専攻によってはもっと高い点が必要です。",e:"英検も受け付けています（級は公式ページで確かめてください）。"};
+function uniEng(k){const e=typeof ENG!=="undefined"&&ENG[k];if(!e)return"";const [st,ibt,ns,ie,de,cd,url,fl,ck]=e;
+ const head=`<p class="th">英語力の条件（留学生が1年生で入学するとき）</p>`;
+ const src=url?`<p class="eng-src">出典：<a href="${url}" target="_blank" rel="noopener">大学の公式ページ</a>（${stDate(ck)}に確認）。NCAAの出場資格ではなく、大学に入学するための条件です。点は年によって変わるので、出願の前に必ず確かめてください。</p>`:"";
+ if(st==="x")return`<div class="uneng">${head}<p class="eng-na">大学の公式サイトで、最低点を確かめられませんでした（${stDate(ck)}）。出願の前に、大学の留学生の入試の担当（International Admissions）に確かめてください。</p></div>`;
+ if(st==="n")return`<div class="uneng">${head}<p class="eng-na">${fl.includes("q")?"入学の条件として、英語の試験の点を求めていないと書かれています。入学したあとに、英語の力を測るテストがあることがあります。":"最低点の決まりはなく、ほかの書類と合わせて判断すると書かれています。"}</p>${src}</div>`;
+ const f1=v=>v==null?null:(+v).toFixed(1);const C=[["TOEFL iBT",ibt,"0〜120"],["新しいTOEFL",f1(ns),"1〜6・2026年1月21日からの試験"],["IELTS",f1(ie),"0〜9"],["Duolingo",de,"10〜160"]].filter(c=>c[1]!=null);
+ const N=[...fl].map(f=>ENG_FL[f]).filter(Boolean);if(cd)N.push("点が足りなくても、大学の英語の授業を受けることを条件に入学できる制度があります。");
+ return`<div class="uneng">${head}<dl class="eng-g">${C.map(c=>`<div><dt>${c[0]}<small>${c[2]}</small></dt><dd>${c[1]}<span>以上</span></dd></div>`).join("")}</dl>${N.length?`<ul class="eng-n">${N.map(n=>`<li>${n}</li>`).join("")}</ul>`:""}${src}</div>`}
+function uniBlock(sk){if(typeof UNIX==="undefined")return"";const k=Object.keys(UNIX).find(k=>UNIX[k].sk===sk);if(!k)return"";const u=UNIX[k];
+ return`<section class="unb"><p class="th">Athleticsの概要</p>${uniLead(u)}${uniFacts(u)}${typeof tzBox==="function"?tzBox(k):""}${uniCost(k)}${uniEng(k)}${uniSrc(u)}</section>`}
+// 名鑑にない大学の画面
+function uniView(key){const u=UNIX[key];if(!u)return"";
+ return`<div class="pdh unh"><div class="pdt"><p class="pds">${[u.as,u.loc].filter(Boolean).join("・")||"大学"}</p><h2 id="pdn">${u.n}</h2>${u.nk?`<p class="pdj">Athletics：${u.nk}</p>`:""}${typeof favBtn==="function"?`<p class="pd-fav">${favBtn("school",key,u.n)}</p>`:""}</div><button class="pdx" aria-label="閉じる" data-close>×</button></div>
+ <section class="unb">${uniLead(u)}${uniFacts(u)}${typeof tzBox==="function"?tzBox(key):""}${uniCost(key)}${uniEng(key)}${typeof pplUni==="function"?pplUni(key):""}</section>${uniSrc(u)}`}
+
+/* ---------- カンファレンスの概要 ---------- */
+function confMembers(k){if(typeof UNIX==="undefined")return[];return Object.entries(UNIX).filter(([,u])=>u.cfk===k).sort((a,b)=>a[1].n.localeCompare(b[1].n))}
+function confFacts(k){const c=typeof CONFW!=="undefined"&&CONFW[k];if(!c)return"";const R=[["創立",c.fd?`${c.fd}年`:""],["本部",c.hq],["コミッショナー",c.cm],["加盟校",c.mb?`${c.mb}校`:""]].filter(r=>r[1]);
+ return R.length?`<dl class="glfx">${R.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>`:""}
+function confView(k){const g=GLK[k];if(!g)return"";const M=confMembers(k),c=typeof CONFW!=="undefined"&&CONFW[k]||{},s=glSrc(g[5]);
+ return`<div class="pdh unh"><div class="pdt"><p class="pds">カンファレンス${g[8]&&DIVJ[g[8]]?`・${DIVJ[g[8]]}`:""}</p><h2 id="pdn">${g[3]||g[1]}</h2>${g[3]&&g[3]!==g[1]?`<p class="pdj">略称：${g[1]}</p>`:""}</div><button class="pdx" aria-label="閉じる" data-close>×</button></div>
+ <section class="unb"><p class="unlead">${/[。.）]$/.test(g[4])?g[4]:g[4]+"。"}</p>${confFacts(k)}
+ ${M.length?`<p class="th">このサイトに出てくる加盟校（${M.length}校）</p><div class="ucm">${M.map(([uk,u])=>`<button type="button" class="unl" data-uni="${uk}">${u.n}${u.nk?`<small>${u.nk}</small>`:""}</button>`).join("")}</div>`:""}</section>
+ <p class="pdf"><span>出典：${[s?`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`:"",c.w?`<a href="${c.w}" target="_blank" rel="noopener">Wikipedia（英語版）</a>`:""].filter(Boolean).join("、")}</span></p>`}
+
+/* ---------- 押したとき ---------- */
+function uniOpen(key){const u=UNIX[key];if(!u)return;try{GLP&&GLP.hidePopover()}catch(e){}
+ if(u.sk&&SCHX[u.sk])return schOpen(u.sk);if(u.og)return dlgGo("g",u.og);dlgGo("u",key)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-uni]");if(b){e.preventDefault();uniOpen(b.dataset.uni);return}
+ const c=e.target.closest("[data-confv]");if(c){e.preventDefault();try{GLP&&GLP.hidePopover()}catch(x){}dlgGo("c",c.dataset.confv)}});
+// 用語の吹き出しで、カンファレンスなら「概要と加盟校」を足す
+if(typeof glCard==="function"){const _gc=glCard;glCard=function(k,full){let h=_gc(k,full);if(/^cf:/.test(k)){const n=confMembers(k).length;h=h.replace(/<\/div>$/,`${confFacts(k)}<button type="button" class="glgo" data-confv="${k}">カンファレンスの概要${n?`と、このサイトに出てくる加盟校（${n}校）`:""}を見る ›</button></div>`)}return h}}
+// 名鑑の大学のカンファレンス名 → 用語集のキー
+function schCfKey(s){if(!s||!s.cf||typeof CONFX==="undefined")return null;const k=s.dv+"|"+s.cf;if(CONFX[k])return"cf:"+k;const f=Object.keys(CONFX).find(x=>x.split("|")[0]===s.dv&&(CONFX[x].full===s.cf));return f?"cf:"+f:null}
+if(typeof DIVJ!=="undefined"){DIVJ.N=DIVJ.N||"NAIA";DIVJ.J=DIVJ.J||"短大（NJCAA）";DIVJ.C=DIVJ.C||"カナダ"}
+
+/* ---------- 日本との時差（大学ごと）。データは tz_data.js（geo/make_tz.js が、IPEDS の所在地の州・郡から作る）
+   アメリカの夏時間：3月の第2日曜の午前2時〜11月の第1日曜の午前2時（現地時間）。アリゾナ州（一部を除く）・ハワイ州は夏時間なし。日本は夏時間なし。
+   「いまの時刻」は、ブラウザの Intl（IANAのタイムゾーン）で計算するので、夏時間の切り替えも自動で正しくなる ---------- */
+const TZZ={
+ ET:{t:"東部時間",a:"ET",ia:"America/New_York",w:14,s:13,c:"#257de0",ex:"ニューヨーク・フロリダ・ボストンなど"},
+ CT:{t:"中部時間",a:"CT",ia:"America/Chicago",w:15,s:14,c:"#f47230",ex:"テキサス・シカゴ・テネシー州の中部と西部など"},
+ MT:{t:"山岳部時間",a:"MT",ia:"America/Denver",w:16,s:15,c:"#00b894",ex:"コロラド・ユタ・ニューメキシコなど"},
+ AZ:{t:"山岳部時間（アリゾナ州・夏時間なし）",a:"MST",ia:"America/Phoenix",w:16,s:16,c:"#f2a600",ex:"アリゾナ州（ナバホ・ネーションを除く）"},
+ PT:{t:"太平洋時間",a:"PT",ia:"America/Los_Angeles",w:17,s:16,c:"#ee7fac",ex:"カリフォルニア・オレゴン・ワシントンなど"},
+ AK:{t:"アラスカ時間",a:"AKT",ia:"America/Anchorage",w:18,s:17,c:"#008a17",ex:"アラスカ州"},
+ HI:{t:"ハワイ時間（夏時間なし）",a:"HST",ia:"Pacific/Honolulu",w:19,s:19,c:"#5b6b7c",ex:"ハワイ州"}};
+const TZ_ORD=["ET","CT","MT","AZ","PT","AK","HI"];
+/* 時差の表から外す：閉校・統合した学校、重複、米国外（2026年12月の点検） */
+["dowlingcollege","cardinalstritchuniversity","holynamesuniversity","birminghamsoutherncollege","globeinstituteoftechnology","aibcollegeofbusiness","saintjosephscollegeindiana","universityoftexaspanamerican","castletonuniversity","rutgersuniversity","simonfraseruniversity"].forEach(k=>{if(typeof UTZ!=="undefined")delete UTZ[k]});
+if(typeof UTZ!=="undefined"&&UTZ.campbellsvilleuniversity)UTZ.campbellsvilleuniversity[0]="ET";
+// 夏時間の期間（年ごと）：3月の第2日曜・11月の第1日曜
+const tzDst=y=>{const sun=(m,n)=>{const d=new Date(Date.UTC(y,m,1));const f=(7-d.getUTCDay())%7;return 1+f+7*(n-1)};return[`${y}年3月${sun(2,2)}日（日）`,`${y}年11月${sun(10,1)}日（日）`]};
+// 大学のキー → タイムゾーン（UNIX のキー、または名鑑の大学キー）
+let TZ_SK=null;
+function tzOf(k){if(typeof UTZ==="undefined")return null;if(UTZ[k])return UTZ[k];if(!TZ_SK){TZ_SK={};for(const u in UNIX)if(UNIX[u].sk)TZ_SK[UNIX[u].sk]=u}const u=TZ_SK[k];return u&&UTZ[u]?UTZ[u]:(typeof STZ!=="undefined"&&STZ[k])||null}
+// いまの現地の時刻と、日本との差（時間）
+function tzNow(z){const Z=TZZ[z];if(!Z)return null;const now=new Date();
+ const f=(tz,o)=>new Intl.DateTimeFormat("ja-JP",Object.assign({timeZone:tz},o)).format(now);
+ const part=tz=>{const p={};new Intl.DateTimeFormat("en-US",{timeZone:tz,year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(now).forEach(x=>p[x.type]=+x.value);return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)};
+ const diff=Math.round((part("Asia/Tokyo")-part(Z.ia))/3600000);
+ return{loc:f(Z.ia,{month:"numeric",day:"numeric",weekday:"short",hour:"2-digit",minute:"2-digit"}),ld:f(Z.ia,{month:"numeric",day:"numeric",weekday:"short"}),lt:f(Z.ia,{hour:"2-digit",minute:"2-digit"}),jp:f("Asia/Tokyo",{month:"numeric",day:"numeric",weekday:"short",hour:"2-digit",minute:"2-digit"}),diff,dst:diff===Z.s&&Z.s!==Z.w}}
+// 日本の時刻 h 時 → 現地の時刻（d 時間おくれ）
+const tzH=x=>x===12?"昼の12時":x===0?"夜中の0時":`${x<12?"午前":"午後"}${x%12}時`;
+const tzConv=(h,d)=>{let x=h-d,day="";if(x<0){x+=24;day="前日の"}return`${day}${tzH(x)}`};
+/* ---------- 世界時計：data-ia（IANAのタイムゾーン）を持つ要素を、1秒ごとに書きかえる ----------
+ data-f="t"：時:分:秒　"d"：月/日(曜)　"h"：24時間の帯の位置（--p）と昼夜　"r"：日本との差 */
+const TZF={};const tzFmt=(ia,k)=>TZF[ia+k]||(TZF[ia+k]=new Intl.DateTimeFormat("ja-JP",Object.assign({timeZone:ia},k==="t"?{hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}:k==="d"?{month:"numeric",day:"numeric",weekday:"short"}:{hour:"numeric",minute:"numeric",hourCycle:"h23"})));
+function tzHM(ia,now){const p={};tzFmt(ia,"h").formatToParts(now).forEach(x=>p[x.type]=+x.value);return p.hour+p.minute/60}
+const TZU={};function tzDiff(ia,now){const g=tz=>{const f=TZU[tz]||(TZU[tz]=new Intl.DateTimeFormat("en-US",{timeZone:tz,year:"numeric",month:"numeric",day:"numeric",hour:"numeric",hourCycle:"h23"}));const p={};f.formatToParts(now).forEach(x=>p[x.type]=+x.value);return Date.UTC(p.year,p.month-1,p.day,p.hour)};return Math.round((g("Asia/Tokyo")-g(ia))/3600000)}
+function tzTick(){const now=new Date();document.querySelectorAll("[data-ia]").forEach(el=>{const ia=el.dataset.ia,f=el.dataset.f;
+ if(f==="t"||f==="d"){const v=tzFmt(ia,f).format(now);if(el.textContent!==v)el.textContent=v}
+ else if(f==="h"){const h=tzHM(ia,now);el.style.setProperty("--p",(h/24*100).toFixed(2)+"%");const n=h<6||h>=18;const c=el.closest(".wc");if(c)c.classList.toggle("night",n)}
+ else if(f==="r"){const v="日本より"+tzDiff(ia,now)+"時間遅い";if(el.textContent!==v)el.textContent=v}})}
+let TZQ=0;const tzKick=()=>{if(TZQ)return;TZQ=requestAnimationFrame(()=>{TZQ=0;tzTick()})};
+function tzRun(){tzTick()}
+setInterval(()=>{if(!document.hidden&&document.querySelector("[data-ia]"))tzTick()},1000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)tzKick()});
+new MutationObserver(m=>{for(const r of m)for(const n of r.addedNodes)if(n.nodeType===1&&(n.matches("[data-ia]")||n.querySelector("[data-ia]"))){tzKick();return}}).observe(document.documentElement,{childList:true,subtree:true});
+// 地名の区切り（・）のあとでだけ折り返す（地名の途中で切らない）
+const tzEx=s=>{const a=String(s).split(/・(?!ネーション)/);return a.map((x,i)=>`<span class="tzex">${x.replace("（","<wbr>（").replace(/州の/,"州の<wbr>")}${i<a.length-1?"・":""}</span>`).join("<wbr>")};
+const tzClock=(ia,big)=>`<time class="wc-t${big?" big":""}" data-ia="${ia}" data-f="t">--:--:--</time><span class="wc-d" data-ia="${ia}" data-f="d"></span>`;
+const tzBar=ia=>`<span class="wc-bar" data-ia="${ia}" data-f="h" aria-hidden="true"><i></i></span>`;
+// 大学の画面に出す「日本との時差」
+function tzBox(k){const v=tzOf(k);if(!v)return"";const Z=TZZ[v[0]];const y=new Date().getFullYear();const d=tzDst(y);
+ return`<section class="tzb" style="--tz:${Z.c}"><p class="th">日本との時差</p>
+ <p class="tzb-z"><i aria-hidden="true"></i><b>${Z.t}</b><small>${Z.a}</small></p>
+ <div class="tzb-g">${Z.w===Z.s?`<div><span>1年中</span><b>${Z.w}<small>時間</small></b><em>日本より遅い</em></div>`:`<div><span>冬（11月〜3月）</span><b>${Z.w}<small>時間</small></b><em>日本より遅い</em></div><div><span>夏（3月〜11月）</span><b>${Z.s}<small>時間</small></b><em>日本より遅い</em></div>`}</div>
+ <div class="wc-pair"><div class="wc wc-loc" style="--tz:${Z.c}"><p class="wc-k">いまの現地</p>${tzClock(Z.ia)}${tzBar(Z.ia)}</div><div class="wc wc-jp"><p class="wc-k">いまの日本</p>${tzClock("Asia/Tokyo")}${tzBar("Asia/Tokyo")}</div></div>
+ <p class="tzb-e">${Z.w!==Z.s?`いまは<b data-ia="${Z.ia}" data-f="r"></b>です。夏時間は${d[0]}〜${d[1]}（現地時間の午前2時に切り替わります）。`:"この地域は夏時間がないため、時差は1年中同じです。"}</p>
+ <p class="tzb-l"><button type="button" class="lnk0" data-go="l-time">世界時計と、大学の地図を見る</button></p></section>`}
+// ---------- ページ：日本との時差 ----------
+const TZST={z:""};
+function tzMap(){const G=GEO.U;const pts=Object.entries(UTZ).filter(([k,v])=>v[2]&&(!TZST.z||v[0]===TZST.z));
+ return`<svg class="tsvg tzsvg" viewBox="0 0 ${G.w} ${G.h}" role="img" aria-label="アメリカの大学の位置と、タイムゾーン（色）"><path class="tz-n" d="${G.nation}"/><path class="tz-s" d="${G.mesh||G.states||""}"/>${pts.map(([k,v])=>`<circle class="tz-d" cx="${v[2][0]}" cy="${v[2][1]}" r="4.2" style="fill:${TZZ[v[0]].c}"><title>${UNIX[k].n}：${TZZ[v[0]].t}</title></circle>`).join("")}</svg>`}
+function tzTable(){const y=new Date().getFullYear();const d0=tzDst(y),d1=tzDst(y+1);
+ return`<div class="tbl"><table class="tzt"><thead><tr><th>タイムゾーン</th><th>冬<br><small>11月〜3月</small></th><th>夏<br><small>3月〜11月</small></th><th>いまの現地</th></tr></thead><tbody>
+ ${TZ_ORD.filter(z=>Object.values(UTZ).some(v=>v[0]===z)).map(z=>{const Z=TZZ[z];
+  return`<tr style="--tz:${Z.c}"><th scope="row"><i aria-hidden="true"></i>${Z.t}<small>${tzEx(Z.ex)}</small></th><td data-l="冬"><b>${Z.w}</b>時間</td><td data-l="夏"><b>${Z.s}</b>時間</td><td data-l="いまの現地"><b class="tz-live" data-ia="${Z.ia}" data-f="t">--:--:--</b><small data-ia="${Z.ia}" data-f="d"></small></td></tr>`}).join("")}
+ </tbody></table></div><p class="body tz-note">時差は「日本のほうが何時間進んでいるか」です。アメリカの夏時間は、<b>${d0[0]}〜${d0[1]}</b>、次は<b>${d1[0]}〜${d1[1]}</b>（どちらも現地時間の午前2時に切り替わります）。アリゾナ州（ナバホ・ネーションを除く）とハワイ州には夏時間がありません。日本にも夏時間はありません。</p>`}
+/* 1年の帯：夏時間の期間を塗る（今年）。今日の位置に印 */
+function tzYear(){const y=new Date().getFullYear(),day=(m,d)=>(Date.UTC(y,m,d)-Date.UTC(y,0,1))/864e5,len=day(11,31)+1;
+ const sun=(m,n)=>{const d=new Date(Date.UTC(y,m,1));return 1+(7-d.getUTCDay())%7+7*(n-1)};const a=day(2,sun(2,2)),b=day(10,sun(10,1));
+ const now=new Date(),t=(Date.UTC(y,now.getMonth(),now.getDate())-Date.UTC(y,0,1))/864e5,pc=x=>(x/len*100).toFixed(2)+"%";
+ const row=(lab,on,sub)=>`<div class="tzy-r"><p>${lab}${sub?`<small>${sub}</small>`:""}</p><div class="tzy-b">${on?`<i class="tzy-s" style="left:${pc(a)};width:${pc(b-a)}"><span>夏時間</span></i>`:`<em>夏時間なし</em>`}</div></div>`;
+ return`<figure class="ux-fig tzy" aria-label="${y}年の夏時間の期間"><figcaption>${y}年のカレンダー：夏時間のあいだは、日本との時差が1時間短くなります</figcaption>
+ <div class="tzy-m" aria-hidden="true"><span></span><div>${[...Array(12)].map((_,i)=>`<b style="left:${pc(day(i,1))}">${i+1}月</b>`).join("")}</div></div>
+ ${row("東部・中部・山岳部・太平洋・アラスカ",1,`${y}年3月${sun(2,2)}日〜11月${sun(10,1)}日`)}${row("アリゾナ州・ハワイ州",0)}${row("日本",0)}
+ <div class="tzy-t" aria-hidden="true"><span></span><div><i style="left:${pc(t)}">今日</i></div></div></figure>`}
+function tzList(){const by={};Object.entries(UTZ).forEach(([k,v])=>{if(TZST.z&&v[0]!==TZST.z)return;(by[v[0]]=by[v[0]]||[]).push(k)});
+ return TZ_ORD.filter(z=>by[z]).map(z=>{const Z=TZZ[z];const L=by[z].sort((a,b)=>UNIX[a].n.localeCompare(UNIX[b].n));
+  return`<details class="tzl" style="--tz:${Z.c}"${TZST.z?" open":""}><summary><i aria-hidden="true"></i><b>${Z.t}</b><span>${L.length}校・日本より${Z.w===Z.s?Z.w:`${Z.s}〜${Z.w}`}時間遅い</span></summary><ul>${L.map(k=>`<li><button type="button" class="unl" data-uni="${k}" aria-haspopup="dialog">${UNIX[k].n}</button><small>${UTZ[k][1]}</small></li>`).join("")}</ul></details>`}).join("")}
+function tzBody(){const cnt={};Object.values(UTZ).forEach(v=>cnt[v[0]]=(cnt[v[0]]||0)+1);
+ return`<div class="chips tz-chips" role="group" aria-label="タイムゾーンでしぼる"><button data-tzz="" aria-pressed="${!TZST.z}">すべて ${Object.keys(UTZ).length}校</button>${TZ_ORD.filter(z=>cnt[z]).map(z=>`<button data-tzz="${z}" aria-pressed="${TZST.z===z}" style="--tz:${TZZ[z].c}"><i aria-hidden="true"></i>${TZZ[z].t.replace(/（.*）/,"")}${z==="AZ"?"（アリゾナ）":""} ${cnt[z]}</button>`).join("")}</div>
+ <figure class="tz-fig">${tzMap()}<figcaption class="tz-lg">${TZ_ORD.filter(z=>cnt[z]).map(z=>`<span style="--tz:${TZZ[z].c}"><i aria-hidden="true"></i>${TZZ[z].t}</span>`).join("")}</figcaption></figure>
+ <h2>大学の一覧（タイムゾーンごと）</h2><p class="body">大学名を押すと、その大学の概要と、日本との時差・いまの現地の時刻が出ます。</p>${tzList()}`}
+VIEWS["l-time"]=()=>{const now=TZ_ORD.map(z=>{const Z=TZZ[z];return`<li class="wc" style="--tz:${Z.c}"><p class="wc-h"><i aria-hidden="true"></i><span>${z==="AZ"?"アリゾナ州":Z.t.replace(/（.*）/,"")}</span></p>${tzClock(Z.ia,1)}${tzBar(Z.ia)}<p class="wc-r"><b data-ia="${Z.ia}" data-f="r"></b>${Z.w===Z.s?`<span class="nw">（夏時間なし）</span>`:""}<small>${tzEx(Z.ex)}</small></p></li>`}).join("");
+ return`${gHead("留学生活｜日本との時差","アメリカの大学は、日本と何時間ちがう？","アメリカには、大学がある場所によって6つのタイムゾーンがあります。日本との時差は13〜19時間で、3月から11月の夏時間のあいだは、多くの地域で1時間短くなります。家族との連絡、試合の中継、オンライン面談や出願の締め切りの時刻を考えるときに使ってください。")}
+ <section class="tz-now" aria-label="世界時計"><h2>世界時計</h2><p class="body">いまの時刻を、1秒ごとに表示しています。下の帯は1日の24時間で、白い点がいまの時刻、紺色の部分が夜（午後6時〜午前6時）です。</p>
+ <div class="wc wc-jp wc-hero"><p class="wc-h"><i aria-hidden="true"></i><span>日本<em>東京</em></span></p>${tzClock("Asia/Tokyo",1)}${tzBar("Asia/Tokyo")}</div>
+ <ul class="tz-nl wcl">${now}</ul></section>
+ <h2>時差の一覧</h2>${tzTable()}
+ ${tzYear()}
+ <h2>大学がある場所と、タイムゾーン</h2><p class="body">点の色が、その大学のタイムゾーンです。同じ州の中でも、タイムゾーンが分かれる州があります（インディアナ州の北西部と南西部、テネシー州の東部、ケンタッキー州の西部、フロリダ州の西端、テキサス州のエルパソ、アイダホ州の北部など）。この一覧は、大学の所在地の郡で分けています。</p>
+ <div id="tz-body">${tzBody()}</div>
+ <section class="ab-s"><h2>気をつけること</h2><ul class="ab-u"><li><b>締め切りの時刻</b>：締め切りのタイムゾーンは、手続きごとに違います。案内に書かれたタイムゾーンを必ず確かめてください。日本では翌日になることがあります。</li><li><b>試合の中継</b>：現地の夜の試合は、日本では翌日の朝〜昼になります。</li><li><b>夏時間の切り替え</b>：3月と11月の切り替えの日は、日本との時差が1時間変わります。オンラインの約束は、相手の時刻で確かめましょう。</li><li>出典：アメリカのタイムゾーンの境界は連邦の規則（49 CFR Part 71）、夏時間の期間は連邦法（15 U.S.C. 260a）で決められています。大学の所在地は、米国教育省の大学データ（IPEDS 2024年）の郡によります。</li></ul></section>
+ ${gNext()}`};
+function tzSetup(){tzRun();const b=document.getElementById("tz-body");if(!b||b.dataset.on)return;b.dataset.on=1;
+ b.addEventListener("click",e=>{const c=e.target.closest("[data-tzz]");if(c){TZST.z=c.dataset.tzz;b.innerHTML=tzBody()}})}
+
+/* ---------- プロ・日本代表になった先輩（NCAA → プロ／日本代表）。データは pros_data.js（geo/make_pros.js が research/pros/*.json と research/natl/*.json から作る）
+   cat：p＝プロ、n＝日本代表（オリンピック・世界選手権など。プロでなくてもよい）、pn＝両方 ---------- */
+const PRO_SP={"m-basketball":"男子バスケットボール","w-basketball":"女子バスケットボール",baseball:"野球",softball:"ソフトボール",football:"アメリカンフットボール","m-icehockey":"男子アイスホッケー","w-icehockey":"女子アイスホッケー","m-soccer":"男子サッカー","w-soccer":"女子サッカー","w-volleyball":"女子バレーボール","m-volleyball":"男子バレーボール","m-tennis":"男子テニス","w-tennis":"女子テニス","m-golf":"男子ゴルフ","w-golf":"女子ゴルフ","m-track":"男子陸上","w-track":"女子陸上","m-swim":"男子競泳","w-swim":"女子競泳","m-diving":"男子飛込","w-diving":"女子飛込","m-wrestling":"男子レスリング","w-wrestling":"女子レスリング","m-fencing":"男子フェンシング","w-fencing":"女子フェンシング","m-rowing":"男子ボート","w-rowing":"女子ボート","m-gymnastics":"男子体操","w-gymnastics":"女子体操","w-fieldhockey":"女子ホッケー","m-waterpolo":"男子水球","w-waterpolo":"女子水球","m-ski":"男子スキー","w-ski":"女子スキー",rifle:"ライフル射撃","m-lacrosse":"男子ラクロス","w-lacrosse":"女子ラクロス","w-rugby":"女子ラグビー","m-xc":"男子クロスカントリー","w-xc":"女子クロスカントリー","w-beach":"ビーチバレー"};
+const proSpJa=k=>PRO_SP[k]||k;
+const proCol=k=>{const b=String(k).replace(/^[mw]-/,"").replace(/^track$/,"run");return typeof SPC!=="undefined"&&SPC[b]||"#1f3b57"};
+const proLv=l=>String(l||"").replace(/^NCAA\s*D?([123])$/i,"NCAA D$1").replace(/^NCAA Division ([I]+)$/i,(m,r)=>"NCAA D"+r.length).replace(/^NJCAA.*$/,"短大（NJCAA）").replace(/^JUCO.*$|^California community college.*$/i,"短大").replace(/^NAIA$/,"NAIA");
+const proHow=h=>String(h||"").replace(/^draft \((\d{4}) ([A-Za-z ]*?Supplemental Draft)\)/i,"$1年 $2").replace(/^draft \((\d{4}) ([A-Za-z ]*?(?:Super)?Draft)\s*/i,"$1年 $2（").replace(/→standard\)/,"→通常契約)").replace(/\bSuperDraft\b/g,"スーパードラフト").replace(/[・,]\s*(\d{4})\)/,"、$1年)").replace(/\btwo-way\b/gi,"2ウェイ契約").replace(/\bD-League\b/g,"Dリーグ").replace(/\b(\d+)(?:st|nd|rd|th) round\b/gi,"$1巡目").replace(/\b(\d+)(?:st|nd|rd|th) (?:overall )?pick\b/gi,"全体$1位").replace(/\bround (\d+)\b/gi,"$1巡目").replace(/\bpick (\d+)\b/gi,"全体$1位").replace(/(巡目|位),\s*/g,"$1・").replace(/・(\d{4})）|,\s*(\d{4})\)/g,(m,a,b)=>"、"+(a||b)+"年）").replace(/\bundrafted free agent\b/gi,"ドラフト外で契約").replace(/\bfree agent\b/gi,"FA契約").replace(/\bsupplemental draft\b/gi,"サプリメンタル・ドラフト").replace(/\bdraft\b/gi,"ドラフト").replace(/\btrade[d]?\b/gi,"トレード").replace(/\bsigned\b/gi,"契約").replace(/\bloan\b/gi,"期限付き移籍").replace(/\btransfer\b/gi,"移籍").replace(/\bpractice squad\b/gi,"プラクティス・スクワッド").replace(/\bround\b/gi,"巡目").replace(/\bpick\b/gi,"位").replace(/\bsupplemental\b/gi,"サプリメンタル").replace(/\s*\(\s*/g,"（").replace(/\s*\)\s*/g,"）");
+// 名前：漢字が確かめられた人は漢字、そうでない人はローマ字だけ
+const proNm=p=>p.ja||p.en,proSub=p=>p.ja?p.en:"";
+const proLast=p=>p.pro[p.pro.length-1]||[];
+const proNCAA=p=>p.us.filter(u=>/^NCAA/.test(u[1])).slice(-1)[0]||p.us[p.us.length-1]||[];
+const proIsP=p=>/p/.test(p.cat||"p"),proIsN=p=>/n/.test(p.cat||"");
+// 大学のあとに競技をした国・地域（プロ＋卒業後の拠点）
+const proPlaces=p=>new Set([...p.pro.map(x=>x[2]),...(p.af||[]).map(x=>x[1])].filter(k=>k&&PROS.c[k]));
+// 代表の大会のうち、いちばん大きいもの（カードに出す）
+const PRO_NK=["オリンピック","パラリンピック","世界選手権","ワールドカップ","世界室内選手権","世界リレー","パンパシフィック選手権","アジア大会","アジア選手権","ユニバーシアード"];
+const proTopNat=p=>(p.nat||[]).slice().sort((a,b)=>(PRO_NK.indexOf(a[2])+1||9)-(PRO_NK.indexOf(b[2])+1||9)||(b[1]||0)-(a[1]||0))[0];
+const PROST={sp:"",cat:"",a:null};
+// プロになった方法の分類
+const PRO_HOWJ={dr:"ドラフトで指名",fa:"ドラフト外・自由契約で",jp:"日本に帰ってプロに",ot:"そのほか（クラブとの契約など）"};
+// 大学のあと、最初にプロになったときの契約で分ける（あとで日本に戻った人も、最初がドラフト外ならドラフト外）
+function proHowC(p){const f=p.pro[0];if(!f)return"ot";const s=String(f[4]||"");
+ if(/draft|ドラフト/i.test(s)&&!/undrafted|ドラフト外/i.test(s))return"dr";
+ if(f[2]==="jp")return"jp";
+ if(/undrafted|free agent|ドラフト外|two-way|\bFA\b/i.test(s)||(/^(NBA|MLB|NFL|MLS|NWSL|CFL|WNBA|NHL)/.test(f[1]||"")&&!/MLS NEXT Pro/.test(f[1]||"")))return"fa";
+ return"ot"}
+// リーグ名をそろえる（同じリーグの旧名・表記ゆれ・「A / B」のような複数書き）。1行から、リーグの一覧を返す
+const PRO_LGN=[[/^NBA D-League$/,"NBA G League"],[/^B\.LEAGUE（B3）$/,"B.LEAGUE"],[/マイナーリーグ/,"MLB傘下マイナーリーグ"],[/^NPBファーム/,"NPB"],[/^Xリーグ/,"Xリーグ"],[/^日本女子プロゴルフ(協会|ツアー)（JLPGA）$/,"日本女子プロゴルフツアー（JLPGA）"],[/^(ATP)?チャレンジャー$/,"ATPチャレンジャー"],[/^ITFワールドテニスツアー/,"ITFワールドテニスツアー"],[/^PGA Tour$/i,"PGAツアー"]];
+const proLgs=x=>{const r=String(x&&x[1]||"");if(/マイナーリーグ/.test(r))return["MLB傘下マイナーリーグ"];return[...new Set(r.split(/\s*[\/／]\s*/).map(t=>{t=t.trim();for(const[re,v]of PRO_LGN)if(re.test(t))return v;return t}).filter(Boolean))]};
+const proNatK=p=>new Set((p.nat||[]).map(x=>x[2]||"そのほかの国際大会"));
+// 属性（どれか1つ）で、当てはまる先輩にしぼる。l＝見出し、f＝当てはまるか、n＝表示名
+const PRO_A={
+ how:{l:"プロになった方法",f:(p,v)=>proIsP(p)&&proHowC(p)===v,n:v=>PRO_HOWJ[v]||v},
+ lg:{l:"最後に所属したリーグ",f:(p,v)=>proIsP(p)&&proLgs(proLast(p)).includes(v),n:v=>v},
+ pl:{l:"所属したことのあるリーグ",f:(p,v)=>p.pro.some(x=>proLgs(x).includes(v)),n:v=>v},
+ nat:{l:"日本代表として出た大会",f:(p,v)=>proIsN(p)&&proNatK(p).has(v),n:v=>v},
+ ct:{l:"大学のあと競技を続けた国・地域",f:(p,v)=>proPlaces(p).has(v),n:v=>PROS.c[v]?PROS.c[v][2]:v},
+ pf:{l:"出身の都道府県",f:(p,v)=>p.pf===v,n:v=>v},
+ un:{l:"アメリカの大学",f:(p,v)=>p.us.some(u=>/^NCAA/.test(u[1])&&u[0]===v),n:v=>v}};
+const proA=(p,a)=>!a||!PRO_A[a.t]||PRO_A[a.t].f(p,a.v);
+function proBase(){return PROS.p.filter(p=>(!PROST.sp||p.sp===PROST.sp)&&(!PROST.cat||(PROST.cat==="p"?proIsP(p):proIsN(p))))}
+function proList(){return proBase().filter(p=>proA(p,PROST.a))}
+// 押すと、その属性の先輩の一覧にしぼるボタン（ページの中・1人の画面の中で共通）
+const proAB=(t,v,n)=>{const on=PROST.a&&PROST.a.t===t&&PROST.a.v===v;return`<li class="prab"><button type="button" data-praj="${t}|${String(v).replace(/"/g,"&quot;")}" aria-pressed="${on}"><span>${PRO_A[t].n(v)}</span><b>${n}<small>人</small></b></button></li>`};
+const proCnt=(L,t,keys)=>{const N={};L.forEach(p=>keys(p).forEach(k=>{if(k)N[k]=(N[k]||0)+1}));return N};
+// 地図1：日本（出身の都道府県）→ アメリカの大学
+function proFlowSvg(L){const S=new Map(),P={};let arcs="";
+ L.forEach(p=>{const a=JGEO.lab[p.pf];P[p.pf]=(P[p.pf]||0)+1;const u=p.us.filter(u=>u[4]);if(!a||!u.length)return;const n=proNCAA(p),b=(n[4]?n:u[u.length-1]);
+  const A=tjp(a[0],a[1]),B=tus(b[4][0],b[4][1]);arcs+=`<path class="ta" style="stroke:${proCol(p.sp)}" d="${trArc(A,B,1)}"/>`;
+  const k=b[0];if(!S.has(k))S.set(k,{xy:B,l:[]});S.get(k).l.push(p)});
+ const ud=[...S.entries()].sort((a,b)=>b[1].l.length-a[1].l.length).map(([k,o])=>`<g class="tdu"><circle class="d" cx="${o.xy[0].toFixed(1)}" cy="${o.xy[1].toFixed(1)}" r="${trRu(o.l.length)}"/><title>${k}（${o.l.map(proNm).join("・")}）</title></g>`).join("");
+ const od=Object.entries(P).map(([pf,n])=>{const a=JGEO.lab[pf];if(!a)return"";const p=tjp(a[0],a[1]);return`<g class="tdo"><circle class="d" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${trR(n)}"/><title>${pf}（${n}人）</title></g>`}).join("");
+ return`<svg class="tsvg prsvg" viewBox="0 0 1100 520" role="img" aria-label="先輩の、出身の都道府県からアメリカの大学への移動">${trBase()}<g class="tas pra">${arcs}</g><g class="tus">${ud}</g><g class="tos">${od}</g></svg>`}
+// 地図2：アメリカの大学 → 大学のあと競技を続けた国・地域
+function proCtryN(L){const N={};L.forEach(p=>proPlaces(p).forEach(k=>N[k]=(N[k]||0)+1));return N}
+function proWorldSvg(L){const G=GEO.W,C=PROS.c,N=proCtryN(L);
+ const hub=C.us,E=Object.entries(N).sort((a,b)=>a[1]-b[1]);
+ const arc=(a,b)=>{const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,d=Math.hypot(b[0]-a[0],b[1]-a[1]);return`M${a[0]},${a[1]}Q${mx.toFixed(1)},${(my-d*.28).toFixed(1)} ${b[0]},${b[1]}`};
+ const rr=n=>(4+2.6*Math.sqrt(n)).toFixed(1);
+ const lines=E.filter(([k])=>k!=="us").map(([k,n])=>`<path class="pw-a" d="${arc(hub,C[k])}" style="stroke-width:${(1+Math.log2(1+n)*1.2).toFixed(2)}"/>`).join("");
+ // 名前のラベル：重ならないように、置けるところだけ（人数の多い順）
+ const box=[],lab=[];[...E].reverse().forEach(([k,n])=>{const p=C[k],t=`${p[2]} ${n}人`,w=t.length*13+6,r=+rr(n);let x=p[0]+r+4,y=p[1]+5;if(x+w>G.w-4)x=p[0]-r-4-w;const R=[x,y-14,x+w,y+4];if(box.some(b=>R[0]<b[2]&&R[2]>b[0]&&R[1]<b[3]&&R[3]>b[1]))return;box.push(R);lab.push(`<text class="pw-t" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${p[2]} <tspan>${n}人</tspan></text>`)});
+ const dots=E.map(([k,n])=>`<g><circle class="pw-d${k==="us"?" us":k==="jp"?" jp":""}" cx="${C[k][0]}" cy="${C[k][1]}" r="${rr(n)}"/><title>${C[k][2]}：${n}人</title></g>`).join("");
+ return`<svg class="tsvg pwsvg" viewBox="0 0 ${G.w} ${G.h}" role="img" aria-label="先輩が、大学のあとに競技を続けた国・地域と人数"><path class="pw-s" d="${G.sphere}"/><path class="pw-l" d="${G.land}"/><path class="pw-u" d="${G.usa}"/><g>${lines}</g><g>${dots}</g><g>${lab.join("")}</g></svg>`}
+function proCtryList(L){const N=proCtryN(L);
+ return`<ul class="pr-cl">${Object.entries(N).sort((a,b)=>b[1]-a[1]).map(([k,n])=>proAB("ct",k,n)).join("")}</ul>`}
+// カード：出身 → NCAAの大学 → プロのリーグ／代表の大会
+function proCard(p){const n=proNCAA(p),l=proLast(p),ck=l[2]&&PROS.c[l[2]]?PROS.c[l[2]][2]:"",t=proTopNat(p);
+ const end=l[1]?`<span>${l[1]}${ck?`<em>${ck}</em>`:""}</span>`:t?`<span>${t[0]}<em>日本代表</em></span>`:"";
+ const tags=`${proIsP(p)?`<i class="prt p">プロ</i>`:""}${proIsN(p)?`<i class="prt n">日本代表</i>`:""}`;
+ return`<li><button class="prc" data-pro="${p.i}" style="--sc:${proCol(p.sp)}"><span class="prc-sp">${p.path?`<span class="prc-x">競技を変えて</span>${p.ps}`:proSpJa(p.sp)}</span><b>${proNm(p)}</b>${proSub(p)?`<small>${proSub(p)}</small>`:""}<span class="prc-t">${tags}</span>
+ <span class="prc-r"><span>${p.pf}</span><i aria-hidden="true">→</i><span>${n[0]||""}<em>${proLv(n[1])}</em></span>${end?`<i aria-hidden="true">→</i>${end}`:""}</span>${p.path?`<span class="prc-path">${p.path}</span>`:""}</button></li>`}
+// 競技を変えてプロになった人（NCAAの種目と、プロの種目がちがう人）
+function proCross(L){const X=L.filter(p=>p.path);if(!X.length)return"";
+ return`<section class="pr-x"><h2>競技を変えて、プロになった先輩</h2><p class="body">日本でやっていた競技、NCAAでやった競技、プロの競技が、それぞれちがう先輩です。大学での経験が、別の競技のプロにつながることもあります。</p>
+ <ul class="pr-xl">${X.map(p=>`<li><button class="pr-xc" data-pro="${p.i}"><b class="nokp">${proNm(p)}</b>${proSub(p)?`<small>${proSub(p)}</small>`:""}<ol class="pr-xp nokp">${p.path.split(/\s*→\s*/).map((s,k,a)=>`<li><span>${s}</span><em>${k===0?"日本":k===a.length-1?"プロ":"NCAA"}</em></li>`).join("")}</ol>${p.hl?`<span class="pr-xh">${p.hl}</span>`:""}</button></li>`).join("")}</ul></section>`}
+// どんな先輩か：プロになった方法・最後のリーグ・代表の大会
+function proWho(L){const P=L.filter(proIsP),N=L.filter(proIsN);let h="";
+ const ul=(t,N,ord)=>`<ul class="pr-cl">${Object.entries(N).sort(ord||((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"ja"))).map(([k,n])=>proAB(t,k,n)).join("")}</ul>`;
+ if(P.length){const how=proCnt(P,"how",p=>[proHowC(p)]);
+  h+=`<div><h3 class="pr-h3">どうやってプロになったか<span>${P.length}人</span></h3>${ul("how",how,(a,b)=>Object.keys(PRO_HOWJ).indexOf(a[0])-Object.keys(PRO_HOWJ).indexOf(b[0]))}
+  <h3 class="pr-h3">最後に所属したリーグ</h3>${ul("lg",proCnt(P,"lg",p=>proLgs(proLast(p))))}
+  <h3 class="pr-h3">所属したことのあるリーグ・ツアー</h3>${ul("pl",proCnt(P,"pl",p=>[...new Set(p.pro.flatMap(proLgs))]))}</div>`}
+ if(N.length){h+=`<div><h3 class="pr-h3">日本代表として出た大会<span>${N.length}人</span></h3>${ul("nat",proCnt(N,"nat",p=>[...proNatK(p)]),(a,b)=>(PRO_NK.indexOf(a[0])+1||9)-(PRO_NK.indexOf(b[0])+1||9))}
+  <p class="pr-note">1人が複数の大会に出ていれば、それぞれに数えています。プロでない人もふくみます。</p></div>`}
+ h+=`<div><h3 class="pr-h3">出身の都道府県</h3>${ul("pf",proCnt(L,"pf",p=>[p.pf]))}
+  <h3 class="pr-h3">アメリカの大学</h3>${ul("un",proCnt(L,"un",p=>[...new Set(p.us.filter(u=>/^NCAA/.test(u[1])).map(u=>u[0]))]))}</div>`;
+ return`<div class="pr-who"><p class="pr-who-l">項目を押すと、当てはまる先輩だけの一覧になります。</p>${h}</div>`}
+// しぼり込み中の表示
+function proAF(){const a=PROST.a;if(!a||!PRO_A[a.t])return"";return`<div class="pr-af" role="status"><span>しぼり込み中</span><b>${PRO_A[a.t].l}：${PRO_A[a.t].n(a.v)}</b><button type="button" data-praj="">解除する</button></div>`}
+function proBody(){const B=proBase(),L=proList(),cnt={},cc={"":PROS.p.length,p:PROS.p.filter(proIsP).length,n:PROS.p.filter(proIsN).length};
+ PROS.p.filter(p=>!PROST.cat||(PROST.cat==="p"?proIsP(p):proIsN(p))).forEach(p=>cnt[p.sp]=(cnt[p.sp]||0)+1);
+ const G={};L.forEach(p=>(G[p.sp]=G[p.sp]||[]).push(p));
+ const ttl=PROST.cat==="p"?"プロになった先輩":PROST.cat==="n"?"日本代表になった先輩":PROST.a?"当てはまる先輩":"すべての先輩";
+ return`<div class="pr-cat" role="group" aria-label="プロ・日本代表でしぼる">${[["","すべて"],["p","プロ"],["n","日本代表"]].map(([k,t])=>`<button data-prcat="${k}" aria-pressed="${PROST.cat===k}">${t}<small>${cc[k]}人</small></button>`).join("")}</div>
+ ${proAF()}<div class="chips pr-chips" role="group" aria-label="種目でしぼる"><button data-prsp="" aria-pressed="${!PROST.sp}">すべての種目</button>${Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<button data-prsp="${k}" aria-pressed="${PROST.sp===k}">${proSpJa(k)} ${n}</button>`).join("")}</div>
+ ${L.length?`<h2>日本から、アメリカの大学へ</h2><p class="body">出身の都道府県から、プレーしたアメリカの大学（NCAA）への線です。色は種目、点の大きさは人数です。</p>
+ <figure class="pr-fig">${proFlowSvg(L)}</figure>
+ <h2>アメリカの大学から、世界へ</h2><p class="body">大学のあと、プロとして、または代表をめざして競技を続けた国・地域と人数です。日本に帰って競技を続けた人もふくみます（1人が複数の国でプレーしていれば、それぞれに数えています）。</p>
+ <figure class="pr-fig">${proWorldSvg(L)}</figure>${proCtryList(B)}
+ <h2>どんな先輩たちか</h2><p class="body">${stDate(PROS.ck)}時点です。</p>${proWho(B)}
+ ${PROST.cat==="n"?"":proCross(L)}
+ <h2 id="pr-list">${PROST.sp?proSpJa(PROST.sp)+"の":""}${ttl}（${L.length}人）</h2>${proAF()}<p class="body">名前を押すと、日本からプロ・日本代表までの道のりと出典が出ます。</p>
+ ${Object.entries(G).map(([k,l])=>`<h3 class="pr-h3">${proSpJa(k)}<span>${l.length}人</span></h3><ul class="prl">${l.map(proCard).join("")}</ul>`).join("")}`:`<p class="body">この条件に当てはまる先輩は、まだ見つかっていません。</p>${proAF()}`}`}
+VIEWS["j-pros"]=()=>{const N=PROS.p.length,NP=PROS.p.filter(proIsP).length,NN=PROS.p.filter(proIsN).length,S=new Set(PROS.p.map(p=>p.sp)).size,C=new Set(PROS.p.flatMap(p=>[...proPlaces(p)])).size,U=new Set(PROS.p.map(p=>proNCAA(p)[0])).size;
+ return`${gHead("先輩｜プロ・日本代表になった先輩",`日本で育った${N}人が、NCAAからプロや日本代表に`,`日本で育ち、アメリカの大学でNCAAのチームに入り、そのあとプロになった人、日本代表としてオリンピックや世界選手権に出た人です。NBA、MLB、NFL、MLS、ヨーロッパのリーグ、日本のBリーグやWEリーグ、競技を変えてプロレスのWWEへ進んだ先輩もいます。`)}
+ ${senSw("j-pros")}
+ <dl class="pr-st"><div><dt>先輩</dt><dd>${N}<span>人</span></dd></div><div><dt>プロ</dt><dd>${NP}<span>人</span></dd></div><div><dt>日本代表</dt><dd>${NN}<span>人</span></dd></div><div><dt>種目</dt><dd>${S}</dd></div><div><dt>アメリカの大学</dt><dd>${U}<span>校</span></dd></div><div><dt>競技を続けた国・地域</dt><dd>${C}</dd></div></dl>
+ <div id="pr-body">${proBody()}</div>
+ <section class="ab-s pr-meth"><h2>この一覧の作り方</h2><ul class="ab-u"><li>載せた人：日本で育ち（都道府県が分かる人）、アメリカの大学でNCAA（D1〜D3）のチームに在籍し、そのあと、①プロのリーグ・ツアー・団体と契約した人、または②日本代表として、オリンピック・パラリンピック、世界選手権・ワールドカップ、パンパシフィック選手権・アジア大会・アジア選手権、ユニバーシアード（世界大学競技大会）などのシニアの国際大会に、日本代表として出場した・代表に選ばれた人です。プロでない人もふくみます。ジュニア（U20など）だけの代表歴は数えていません。</li><li>載せていない人：日本で生まれて海外で育った人、短大（NJCAAなど）やNAIAだけでNCAAの経験がない人、社会人・アマチュアのリーグだけで代表歴のない人、情報の確かさが足りない人。</li><li>名前：漢字は、日本の競技団体・所属先・報道などで確かめられた人だけ漢字で書いています。確かめられない人は、ローマ字で書いています。</li><li>確かめ方：大学の公式ロスター、リーグ・球団・クラブの公式サイト、日本の競技団体・JOC・国際競技団体の公式記録。移籍の年など一部は報道・Wikipediaで補い、出典にその旨を書いています。</li><li>${stDate(PROS.ck)}時点です。調べきれていない先輩がいる可能性があります。載っていない先輩や、まちがいに気づいた方は、<button class="lnk0" data-go="c-remove">削除・訂正のご依頼</button>からお知らせください。</li></ul></section>
+ ${gNext()}`};
+function proSetup(){const b=document.getElementById("pr-body");if(!b||b.dataset.on)return;b.dataset.on=1;
+ b.addEventListener("click",e=>{const c=e.target.closest("[data-prsp]");if(c){PROST.sp=c.dataset.prsp;if(PROST.a&&!proList().length)PROST.a=null;b.innerHTML=proBody();return}
+  const g=e.target.closest("[data-prcat]");if(g){PROST.cat=g.dataset.prcat;if(PROST.sp&&!proBase().length)PROST.sp="";if(PROST.a&&!proList().length)PROST.a=null;b.innerHTML=proBody()}})
+ if(PROST.go){PROST.go=0;requestAnimationFrame(()=>{const h=document.getElementById("pr-list");if(h)h.scrollIntoView({block:"start",behavior:"auto"})})}}
+// 属性のボタン（ページの中・1人の画面の中）：その属性の先輩の一覧へ
+// keep：一覧ページの中で押したときは、種目・プロ／日本代表のしぼり込みをそのまま残す（ボタンの人数はその中で数えているため）
+function proGoA(t,v,keep){PROST.a=t?{t,v}:null;if(t&&!keep){PROST.sp="";PROST.cat=""}
+ const d=document.getElementById("pdlg");if(d&&d.open)try{d.close()}catch(_){}
+ const b=document.getElementById("pr-body");
+ if(cur==="j-pros"&&b){b.innerHTML=proBody();if(typeof phrases==="function")phrases(b);if(t){const h=document.getElementById("pr-list");if(h)h.scrollIntoView({block:"start",behavior:MOT()?"smooth":"auto"})}}
+ else{PROST.go=1;location.hash="j-pros"}}
+document.addEventListener("click",e=>{const x=e.target.closest("[data-praj]");if(!x)return;e.preventDefault();const s=x.dataset.praj,k=s.indexOf("|");proGoA(k<0?"":s.slice(0,k),k<0?"":s.slice(k+1),!!x.closest("#pr-body"))});
+// 欧文の特殊な文字（Ł・ź など）は、見出しの欧文フォントにないため、ふつうの欧文フォントで出す
+const proLx=t=>/[À-ɏ]/.test(t)?`<span class="lx">${t}</span>`:t;
+// 年：「2019-」→「2019年〜」、「2010-2014」→「2010〜2014年」
+const proYr=y=>{y=String(y||"").trim();if(!y)return"";if(/^\d{4}-$/.test(y))return y.slice(0,4)+"年〜";if(/^\d{4}-\d{4}$/.test(y))return y.replace("-","〜")+"年";return y+(/\d$/.test(y)?"年":"")};
+// サイトの中の画面へのつながり：アメリカの大学（大学の画面）、日本の学校・クラブ（学校の画面）
+const proNrm=t=>String(t||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\(.*?\)|（.*?）/g,"").replace(/^the /,"").replace(/[^a-z0-9]/g,"");
+let PRO_UK=null;
+function proUniKey(n){if(typeof UNIX==="undefined")return"";
+ if(!PRO_UK){PRO_UK=new Map();const E=Object.entries(UNIX);E.forEach(([k,u])=>PRO_UK.set(proNrm(u.n),k));
+  // 「University of Tennessee, Knoxville」→「University of Tennessee」も同じ大学（同じ名前の別の大学がないときだけ）
+  E.forEach(([k,u])=>{if(!/,/.test(u.n))return;const b=proNrm(u.n.replace(/,.*$/,""));if(!PRO_UK.has(b))PRO_UK.set(b,k)})}
+ return PRO_UK.get(proNrm(n))||""}
+const PRO_ORG_AL={"早稲田実業高校":"早稲田実業学校高等部"};
+function proOrgId(t){if(typeof JO==="undefined")return"";t=String(t||"").replace(/（.*?）/g,"").trim();t=PRO_ORG_AL[t]||t;if(!t)return"";
+ const n=t.replace(/高校$/,"高等学校"),PF=/(県立|都立|府立|道立|市立|区立|付属|附属|系属)$/;
+ const ok=x=>{const raw=String(x||""),y=raw.replace(/（.*?）/g,"").trim();if(!y)return false;
+  return y===t||y===n||(y.endsWith(n)&&PF.test(y.slice(0,-n.length)))||(n.endsWith(y)&&PF.test(n.slice(0,-y.length)))||raw.includes("旧・"+n)};
+ let k=JO.findIndex(o=>ok(o[1]));if(k>=0)return"o"+k;
+ if(typeof PSI!=="undefined"){k=PSI.findIndex(q=>q[7]&&(ok(q[1])||ok(q[0])));if(k>=0)return"p"+k}return""}
+// 大学・学校の画面に出す「ここからプロ・日本代表になった先輩」
+function proFromUni(key){return PROS.p.filter(p=>p.us.some(u=>/^NCAA/.test(u[1])&&proUniKey(u[0])===key))}
+function proFromOrg(id){return PROS.p.filter(p=>[...(p.js||[]),...(p.jl||[]).map(j=>j[0])].some(s=>proOrgId(s)===id)||p.us.some(u=>{const k=/^NCAA/.test(u[1])&&proUniKey(u[0]);return k&&UNIX[k].og===id}))}
+function proMini(L,t){if(!L.length)return"";return`<div class="sorg pr-mini"><p class="th">${t}（${L.length}人）</p><ul>${L.map(p=>`<li><button type="button" class="lnk0" data-pro="${p.i}">${proNm(p)}</button><span>${proSpJa(p.sp)}・${[proIsP(p)?"プロ":"",proIsN(p)?"日本代表":""].filter(Boolean).join("・")}</span></li>`).join("")}</ul></div>`}
+// 大学・学校の画面に出す、アスリート以外の道に進んだ先輩・NCAAの大学で働くスタッフ
+function carFromUni(key){return typeof CARS==="undefined"?[]:CARS.p.filter(p=>p.us.some(u=>/^NCAA/.test(u[1])&&proUniKey(u[0])===key))}
+function carFromOrg(id){return typeof CARS==="undefined"?[]:CARS.p.filter(p=>String(p.js||"").split(/[、,／\/]/).some(s=>s.trim()&&proOrgId(s)===id)||p.us.some(u=>{const k=/^NCAA/.test(u[1])&&proUniKey(u[0]);return k&&UNIX[k].og===id}))}
+function stfFromUni(key){return typeof STF==="undefined"?[]:STF.p.filter(p=>[p.cur,...(p.usu||[]),...p.st.filter(s=>s[3]&&s[3].us).map(s=>s[1])].some(n=>proUniKey(n)===key))}
+function stfFromOrg(id){return typeof STF==="undefined"?[]:STF.p.filter(p=>(p.jpu||[]).some(s=>proOrgId(s)===id)||p.st.some(s=>/日本の大学・学校|高校/.test(s[0])&&proOrgId(s[1])===id))}
+function pplMini(id,tit,pros,cars,stfs){const g=[];
+ if(pros.length)g.push(`<p class="th">${tit[0]}（${pros.length}人）</p><ul>${pros.map(p=>`<li><button type="button" class="lnk0" data-pro="${p.i}">${proNm(p)}</button><span>${proSpJa(p.sp)}・${[proIsP(p)?"プロ":"",proIsN(p)?"日本代表":""].filter(Boolean).join("・")}</span></li>`).join("")}</ul>`);
+ if(cars.length)g.push(`<p class="th">${tit[1]}（${cars.length}人）</p><ul>${cars.map(p=>`<li><button type="button" class="lnk0" data-car="${p.i}">${carNm(p)}</button><span>${(typeof CAR_F!=="undefined"&&CAR_F[p.now])||""}</span></li>`).join("")}</ul>`);
+ if(stfs.length)g.push(`<p class="th">${tit[2]}（${stfs.length}人）</p><ul>${stfs.map(p=>`<li><button type="button" class="lnk0" data-stf="${p.i}">${stfNm(p)}</button><span>${p.cur}・${p.role}</span></li>`).join("")}</ul>`);
+ return g.length?`<div class="sorg pr-mini">${g.join("")}</div>`:""}
+const PPL_U=["この大学からプロ・日本代表になった先輩","この大学を出て、アスリート以外の道に進んだ先輩","この大学で学んだ・働いた、日本出身のスタッフ"];
+const PPL_O=["ここからNCAAを経て、プロ・日本代表になった先輩","ここからNCAAを経て、アスリート以外の道に進んだ先輩","ここを卒業して、NCAAの大学で働くスタッフ"];
+const pplUni=key=>pplMini(key,PPL_U,proFromUni(key),carFromUni(key),stfFromUni(key));
+const pplOrg=id=>pplMini(id,PPL_O,proFromOrg(id),carFromOrg(id),stfFromOrg(id));
+const proBtn=(a,t)=>`<button type="button" class="pr-lk" ${a}>${t}</button>`;
+const proQ=v=>String(v).replace(/"/g,"&quot;");
+// 1人の画面（#pdlg）
+function proView(id){const p=PROS.p.find(x=>x.i===id);if(!p)return"";
+ const jl=(p.jl||[]).filter(j=>j[1]||j[2]);
+ const org=s=>{const id=proOrgId(s);return id?proBtn(`data-org="${id}"`,s):s};
+ const st=[[proBtn(`data-praj="pf|${proQ(p.pf)}"`,p.pf)+(p.ct?" "+p.ct:""),"出身",jl.length?"":(p.js.length?p.js.map(org).join("、"):""),"jp"],
+  ...jl.map(j=>[org(j[0]),"日本の"+(j[1]||"学校"),[j[2],j[3]&&j[3]!==p.pf?j[3]:""].filter(Boolean).join("・"),"jp"]),
+  ...p.us.map(u=>{const k=/^NCAA/.test(u[1])?proUniKey(u[0]):"";return[k?proBtn(`data-uni="${k}"`,u[0]):u[0],proLv(u[1]),[u[2],proYr(u[3])].filter(Boolean).join("・"),"us"]}),
+  ...p.pro.map(x=>{const cl=x[2]&&PROS.c[x[2]]&&x[1].toLowerCase()===String(PROS.cen&&PROS.cen[x[2]]||"").toLowerCase();
+   const lb=x[1]===x[0]?"プロツアー":cl?"プロのクラブ":proLgs(x).map(l=>proBtn(`data-praj="pl|${proQ(l)}"`,l)).join(" / ");
+   return[proLx(x[0]),lb+(x[2]&&PROS.c[x[2]]?"（"+PROS.c[x[2]][2]+"）":""),[proYr(x[3]),proHow(x[4])].filter(Boolean).join("・"),"pro"]}),
+  ...(p.af||[]).map(a=>[proLx(a[0]),"大学のあとの拠点"+(a[1]&&PROS.c[a[1]]?"（"+PROS.c[a[1]][2]+"）":""),proYr(a[2]),"af"])];
+ const nat=p.nat||[];
+ const lab=[proIsP(p)?"プロ":"",proIsN(p)?"日本代表":""].filter(Boolean).join("・");
+ return`<div class="pdh unh"><div class="pdt"><p class="pds">${p.path?p.path:`${typeof RT!=="undefined"&&RT["sp-"+p.sp]?proBtn(`data-go="sp-${p.sp}"`,proSpJa(p.sp)):proSpJa(p.sp)}・${lab}になった先輩`}</p><h2 id="pdn">${proNm(p)}</h2><p class="pdj">${[proSub(p),p.by?`<span class="nw">${p.by}年生まれ</span>`:""].filter(Boolean).join("・")}</p>${typeof favBtn==="function"?`<p class="pd-fav">${favBtn("pro",p.i,proNm(p))}</p>`:""}</div><button class="pdx" aria-label="閉じる" data-close>×</button></div>
+ ${p.hl?`<p class="pr-hl">${p.hl}</p>`:""}
+ <h3 class="pr-h3">日本から、いまの場所までの道のり</h3>${proRouteSvg(p)}<ol class="pr-tl">${st.map(s=>`<li class="${s[3]}"><b>${s[0]}</b><span>${s[1]}</span>${s[2]?`<small>${s[2]}</small>`:""}</li>`).join("")}</ol>
+ ${nat.length?`<h3 class="pr-h3">日本代表として</h3><ul class="pr-nat">${nat.map(n=>`<li><b>${n[2]?proBtn(`data-praj="nat|${proQ(n[2])}"`,n[0]):n[0]}</b><span>${[n[3]==="登録"?"代表に選ばれた":"",n[4]].filter(Boolean).join("・")}</span></li>`).join("")}</ul>`:""}
+ ${proSame(p)}
+ <h3 class="pr-h3">出典</h3><ul class="pr-src">${p.src.map(s=>`<li><a href="${s[0]}" target="_blank" rel="noopener">${s[0].replace(/^https?:\/\/(www\.)?/,"").split("/")[0]}</a>${s[2]?"":"<em>報道・二次情報</em>"}<span>${s[1]}</span></li>`).join("")}</ul>
+ <p class="pdf"><span>${stDate(PROS.ck)}時点。${p.kv?"漢字の表記を公開資料で確かめられていないため、ローマ字で書いています。":""}${p.cf==="m"?"この人の情報の一部は、公式の資料でなく報道・Wikipediaによるものです。":""}まちがいに気づいた方は「削除・訂正のご依頼」からお知らせください。</span></p>`}
+// ホーム：リーグ・代表の大会から、当てはまる先輩をさがす
+function proHomeFind(){const P=PROS.p.filter(proIsP),N=PROS.p.filter(proIsN);
+ const lg=Object.entries(proCnt(P,"pl",p=>[...new Set(p.pro.flatMap(proLgs))])).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ const nt=Object.entries(proCnt(N,"nat",p=>[...proNatK(p)])).sort((a,b)=>(PRO_NK.indexOf(a[0])+1||9)-(PRO_NK.indexOf(b[0])+1||9)).slice(0,4);
+ return`<div class="hpr-f"><p>リーグ・大会から、その道に進んだ先輩をさがす</p><ul class="pr-cl">${lg.map(([k,n])=>proAB("pl",k,n)).join("")}${nt.map(([k,n])=>proAB("nat",k,n)).join("")}</ul></div>`}
+// 先輩のページの上：「現役の先輩」と「プロ・日本代表になった先輩」を行き来する
+function senSw(on){const n1=typeof JSUM!=="undefined"?JSUM.records:"",n2=PROS.p.length,n3=typeof CARS!=="undefined"?CARS.p.length:0,n4=typeof STF!=="undefined"?STF.p.length+(STF.cw||[]).length:0;
+ const b=(id,sm,t,n)=>`<button type="button" data-go="${id}"${on===id?' aria-current="page"':""}><small>${sm}</small><b>${t}</b><span>${n}人</span></button>`;
+ return`<nav class="sen-sw s4" aria-label="先輩の種類">${b("j-people","いまNCAAでプレーしている","現役の先輩",n1)}${b("j-pros","大学のあと、プロ・日本代表に","プロ・日本代表になった先輩",n2)}${n3?b("j-careers","コーチ・スポーツの仕事・会社・起業","アスリート以外の道に進んだ先輩",n3):""}${n4?b("j-staff","コーチ・トレーナー・S&C・運営","NCAAの大学で働くスタッフ",n4):""}</nav>`}
+// 1人の画面の下：この人と同じ属性の先輩（自分のほかにいるものだけ）
+function proSame(p){const R=[],seen=new Set(),add=(t,v)=>{if(!v)return;const k=t+"|"+v;if(seen.has(k))return;seen.add(k);const n=PROS.p.filter(q=>PRO_A[t].f(q,v)).length;if(n>1)R.push([t,v,n])};
+ add("pf",p.pf);p.us.filter(u=>/^NCAA/.test(u[1])).forEach(u=>add("un",u[0]));p.pro.forEach(x=>proLgs(x).forEach(l=>add("pl",l)));[...proPlaces(p)].forEach(k=>add("ct",k));if(proIsN(p))[...proNatK(p)].forEach(k=>add("nat",k));if(proIsP(p))add("how",proHowC(p));
+ if(!R.length)return"";return`<h3 class="pr-h3">同じ道を通った先輩</h3><ul class="pr-same">${R.map(([t,v,n])=>`<li><button type="button" data-praj="${t}|${String(v).replace(/"/g,"&quot;")}"><small>${PRO_A[t].l}</small><b>${PRO_A[t].n(v)}</b><span>${n}人</span></button></li>`).join("")}</ul>`}
+// 1人の道のりの地図：日本 → アメリカの大学 → プロ・拠点の国・地域（世界地図の上に、順番の番号つき）
+function proRouteSvg(p){const G=GEO.W,C=PROS.c;const pts=[["jp","日本"],["us","アメリカの大学"]];
+ const add=(k,t)=>{if(!k||!C[k])return;const l=pts[pts.length-1];if(l[0]===k){if(l[1].indexOf(t)<0)l[1]+="・"+t;return}pts.push([k,C[k][2]+"で"+t])};
+ p.pro.forEach(x=>add(x[2],"プロ"));(p.af||[]).forEach(a=>add(a[1],"競技"));
+ const arc=(a,b)=>{const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,d=Math.hypot(b[0]-a[0],b[1]-a[1]);return`M${a[0]},${a[1]}Q${mx.toFixed(1)},${(my-d*.3).toFixed(1)} ${b[0]},${b[1]}`};
+ let ln="";for(let k=1;k<pts.length;k++)ln+=`<path class="prr-a" d="${arc(C[pts[k-1][0]],C[pts[k][0]])}" marker-end="url(#prr-m)"/>`;
+ const xs=pts.map(([k])=>C[k][0]),x0=Math.max(0,Math.min(...xs)-90),x1=Math.min(G.w,Math.max(...xs)+90),ys=pts.map(([k])=>C[k][1]),y0=Math.max(0,Math.min(...ys)-110),y1=Math.min(G.h,Math.max(...ys)+60);
+ // 同じ場所に戻る点（日本→アメリカ→日本）は、番号を横に並べる
+ const R=Math.max(9,(x1-x0)/44),seen={};const dots=pts.map(([k,t],i)=>{const n=seen[k]=(seen[k]||0)+1,c=C[k],x=(c[0]+(n-1)*R*2.3).toFixed(1);return`<g class="prr-d"><circle cx="${x}" cy="${c[1]}" r="${R.toFixed(1)}"/><text x="${x}" y="${c[1]}" dominant-baseline="central" style="font-size:${(R*1.15).toFixed(1)}px">${i+1}</text></g>`}).join("");
+ return`<figure class="prr"><svg viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}" role="img" aria-label="${proNm(p)}さんの道のり：${pts.map(x=>x[1]).join("、")}"><defs><marker id="prr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z"/></marker></defs><path class="pw-l" d="${G.land}"/><path class="pw-u" d="${G.usa}"/>${ln}${dots}</svg>
+ <figcaption><ol class="prr-l">${pts.map(x=>`<li>${x[1]}</li>`).join("")}</ol></figcaption></figure>`}
+function proOpen(id){if(typeof dlgGo==="function")dlgGo("p",id)}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-pro]");if(!t||t.closest(".ac-wrap"))return;e.preventDefault();proOpen(t.dataset.pro)});
+
+/* ---------- アスリート以外の道に進んだ先輩（j-careers）。データは careers_data.js（jp/make_careers.py が作る）
+ 情報源は、職場・チーム・会社・大学の公式ページと、本人が自分の経歴を語ったインタビュー記事だけ（SNSは使わない） ---------- */
+const CAR_F={coach:"コーチ・監督",pro:"スポーツの専門職",admin:"スポーツの運営・ビジネス",found:"起業・経営",biz:"会社員・専門職"};
+const CAR_FD={coach:"大学・高校・クラブ・代表チームのコーチや監督",pro:"通訳・アスレティックトレーナー・分析・スカウトなど",admin:"大学の体育局・リーグ・球団やクラブのフロント",found:"会社を立ち上げた・経営している",biz:"会社員・医師・教員など、スポーツ以外の仕事"};
+const CARST={f:"",sp:"",a:null,go:0};
+const carNm=p=>p.ja||p.en,carSub=p=>p.ja?p.en:"";
+const carLast=p=>p.car[p.car.length-1]||[];
+const carCtry=k=>typeof PROS!=="undefined"&&PROS.c[k]?PROS.c[k][2]:k==="jp"?"日本":k==="us"?"アメリカ":k;
+const carLv=l=>typeof proLv==="function"?proLv(l):l;
+// 属性：押すと、当てはまる先輩の一覧にしぼる
+const CAR_A={
+ now:{l:"いまの仕事の分野",f:(p,v)=>p.now===v,n:v=>CAR_F[v]||v},
+ fld:{l:"これまでに経験した分野",f:(p,v)=>p.car.some(c=>c[2]===v),n:v=>CAR_F[v]||v},
+ ct:{l:"働いた国・地域",f:(p,v)=>p.car.some(c=>c[3]===v),n:v=>carCtry(v)},
+ lv:{l:"アメリカの大学の区分",f:(p,v)=>p.us.some(u=>carLv(u[1])===v),n:v=>v},
+ un:{l:"アメリカの大学",f:(p,v)=>p.us.some(u=>u[0]===v),n:v=>v},
+ pf:{l:"出身の都道府県",f:(p,v)=>p.pf===v,n:v=>v},
+ sp:{l:"大学でやった種目",f:(p,v)=>p.sp===v,n:v=>typeof proSpJa==="function"?proSpJa(v):v}};
+const carA=(p,a)=>!a||!CAR_A[a.t]||CAR_A[a.t].f(p,a.v);
+const carBase=()=>CARS.p.filter(p=>(!CARST.f||p.now===CARST.f)&&(!CARST.sp||p.sp===CARST.sp));
+const carList=()=>carBase().filter(p=>carA(p,CARST.a));
+const carCnt=(L,keys)=>{const N={};L.forEach(p=>new Set(keys(p).filter(Boolean)).forEach(k=>N[k]=(N[k]||0)+1));return N};
+const carAB=(t,v,n)=>{const on=CARST.a&&CARST.a.t===t&&CARST.a.v===v;return`<li class="prab"><button type="button" data-caraj="${t}|${String(v).replace(/"/g,"&quot;")}" aria-pressed="${on}"><span>${CAR_A[t].n(v)}</span><b>${n}<small>人</small></b></button></li>`};
+const carUl=(t,N,ord)=>`<ul class="pr-cl">${Object.entries(N).sort(ord||((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(String(b[0]),"ja"))).map(([k,n])=>carAB(t,k,n)).join("")}</ul>`;
+function carWho(B){const FO=Object.keys(CAR_F);
+ return`<div class="pr-who"><p class="pr-who-l">項目を押すと、当てはまる先輩だけの一覧になります。</p>
+ <div><h3 class="pr-h3">いまの仕事の分野</h3>${carUl("now",carCnt(B,p=>[p.now]),(a,b)=>FO.indexOf(a[0])-FO.indexOf(b[0]))}
+ <h3 class="pr-h3">これまでに経験した分野</h3>${carUl("fld",carCnt(B,p=>p.car.map(c=>c[2])),(a,b)=>FO.indexOf(a[0])-FO.indexOf(b[0]))}
+ <h3 class="pr-h3">働いた国・地域</h3>${carUl("ct",carCnt(B,p=>p.car.map(c=>c[3])))}</div>
+ <div><h3 class="pr-h3">大学でやった種目</h3>${carUl("sp",carCnt(B,p=>[p.sp]))}
+ <h3 class="pr-h3">アメリカの大学の区分</h3>${carUl("lv",carCnt(B,p=>p.us.map(u=>carLv(u[1]))))}
+ <h3 class="pr-h3">出身の都道府県</h3>${carUl("pf",carCnt(B,p=>[p.pf]))}</div>
+ <div><h3 class="pr-h3">アメリカの大学</h3>${carUl("un",carCnt(B,p=>p.us.map(u=>u[0])))}</div></div>`}
+function carAF(){const a=CARST.a;if(!a||!CAR_A[a.t])return"";return`<div class="pr-af" role="status"><span>しぼり込み中</span><b>${CAR_A[a.t].l}：${CAR_A[a.t].n(a.v)}</b><button type="button" data-caraj="">解除する</button></div>`}
+function carCard(p){const u=p.us[p.us.length-1]||[],l=carLast(p);
+ return`<li><button class="prc crc" data-car="${p.i}" style="--sc:${typeof proCol==="function"?proCol(p.sp):"#1f3b57"}"><span class="prc-sp">${typeof proSpJa==="function"?proSpJa(p.sp):p.sp}</span><b>${carNm(p)}</b>${carSub(p)?`<small>${carSub(p)}</small>`:""}<span class="prc-t"><i class="prt c-${p.now}">${CAR_F[p.now]||""}</i></span>
+ <span class="prc-r">${p.pf?`<span>${p.pf}</span><i aria-hidden="true">→</i>`:""}<span>${u[0]||""}<em>${carLv(u[1]||"")}</em></span><i aria-hidden="true">→</i><span>${l[0]||""}<em>${l[1]||""}</em></span></span></button></li>`}
+function carBody(){const B=carBase(),L=carList(),FO=Object.keys(CAR_F),fc={"":CARS.p.length},sc={};CARS.p.forEach(p=>fc[p.now]=(fc[p.now]||0)+1);CARS.p.filter(p=>!CARST.f||p.now===CARST.f).forEach(p=>sc[p.sp]=(sc[p.sp]||0)+1);
+ const G={};L.forEach(p=>(G[p.now]=G[p.now]||[]).push(p));
+ return`<div class="pr-cat car-cat" role="group" aria-label="仕事の分野でしぼる">${[["","すべて"],...FO.filter(k=>fc[k]).map(k=>[k,CAR_F[k]])].map(([k,t])=>`<button data-carf="${k}" aria-pressed="${CARST.f===k}">${t}<small>${fc[k]}人</small></button>`).join("")}</div>
+ ${carAF()}<div class="chips pr-chips" role="group" aria-label="種目でしぼる"><button data-carsp="" aria-pressed="${!CARST.sp}">すべての種目</button>${Object.entries(sc).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<button data-carsp="${k}" aria-pressed="${CARST.sp===k}">${typeof proSpJa==="function"?proSpJa(k):k} ${n}</button>`).join("")}</div>
+ <h2>どんな先輩たちか</h2><p class="body">${typeof stDate==="function"?stDate(CARS.ck):CARS.ck}時点です。</p>${carWho(B)}
+ <h2 id="car-list">${CARST.a||CARST.f||CARST.sp?"当てはまる先輩":"すべての先輩"}（${L.length}人）</h2>${carAF()}<p class="body">名前を押すと、日本からいまの仕事までの道のりと出典が出ます。</p>
+ ${L.length?FO.filter(k=>G[k]).map(k=>`<h3 class="pr-h3">${CAR_F[k]}<span>${G[k].length}人</span></h3><p class="mut2">${CAR_FD[k]}</p><ul class="prl">${G[k].map(carCard).join("")}</ul>`).join(""):`<p class="body">この条件に当てはまる先輩は、まだ見つかっていません。</p>`}`}
+VIEWS["j-careers"]=()=>{const N=CARS.p.length,U=new Set(CARS.p.flatMap(p=>p.us.map(u=>u[0]))).size,S=new Set(CARS.p.map(p=>p.sp)).size;
+ return`${gHead("先輩｜アスリート以外の道に進んだ先輩",`NCAAのあと、コーチ・スポーツの仕事・会社や起業へ`,`日本で育ち、アメリカの大学で競技したあと、コーチ、通訳やトレーナーなどのスポーツの専門職、球団や大学の運営、会社員、起業など、選手とはちがう道で活躍している先輩です。大学での経験が、どんな仕事につながっているかを見られます。`)}
+ ${typeof senSw==="function"?senSw("j-careers"):""}
+ <dl class="pr-st"><div><dt>先輩</dt><dd>${N}<span>人</span></dd></div>${Object.keys(CAR_F).map(k=>{const n=CARS.p.filter(p=>p.now===k).length;return n?`<div><dt>${CAR_F[k]}</dt><dd>${n}<span>人</span></dd></div>`:""}).join("")}<div><dt>アメリカの大学</dt><dd>${U}<span>校</span></dd></div><div><dt>種目</dt><dd>${S}</dd></div></dl>
+ <div id="car-body">${carBody()}</div>
+ <section class="ab-s pr-meth"><h2>この一覧の作り方</h2><ul class="ab-u"><li>載せた人：日本で育ち、アメリカの大学（NCAA・NAIA・短大）で学生アスリートとして競技し、そのあと選手以外の仕事をしている（していた）人です。プロ選手・日本代表になった人は「プロ・日本代表になった先輩」にいます（コーチなどになった人は、こちらにも載せることがあります）。</li><li>使った情報：職場・チーム・会社・大学の公式ページ（スタッフ紹介・役員紹介・プレスリリース）と、本人が自分の経歴を語ったインタビュー記事、在籍を確かめるための大学の公式ロスターだけです。SNS・個人のブログは使っていません。</li><li>生年月日・住所・収入は載せていません。名前の漢字は、公式ページか本人のインタビューで確かめられた人だけです。</li><li>まだ一部の人しか調べられていません。順に増やします。載せてほしくない方、まちがいに気づいた方は「削除・訂正のご依頼」からお知らせください。</li></ul></section>
+ ${typeof gNext==="function"?gNext():""}`};
+function carSetup(){const b=document.getElementById("car-body");if(!b||b.dataset.on)return;b.dataset.on=1;
+ b.addEventListener("click",e=>{const f=e.target.closest("[data-carf]"),s=e.target.closest("[data-carsp]");
+  if(f){CARST.f=f.dataset.carf;if(CARST.sp&&!carBase().length)CARST.sp="";if(CARST.a&&!carList().length)CARST.a=null;b.innerHTML=carBody();if(typeof phrases==="function")phrases(b);return}
+  if(s){CARST.sp=s.dataset.carsp;if(CARST.a&&!carList().length)CARST.a=null;b.innerHTML=carBody();if(typeof phrases==="function")phrases(b)}});
+ if(CARST.go){CARST.go=0;requestAnimationFrame(()=>{const h=document.getElementById("car-list");if(h)h.scrollIntoView({block:"start"})})}}
+// keep：一覧ページの中で押したときは、分野・種目のしぼり込みを残す（ボタンの人数はその中で数えているため）
+function carGoA(t,v,keep){CARST.a=t?{t,v}:null;if(t&&!keep){CARST.f="";CARST.sp=""}
+ const d=document.getElementById("pdlg");if(d&&d.open)try{d.close()}catch(_){}
+ const b=document.getElementById("car-body");
+ if(cur==="j-careers"&&b){b.innerHTML=carBody();if(typeof phrases==="function")phrases(b);if(t){const h=document.getElementById("car-list");if(h)h.scrollIntoView({block:"start",behavior:MOT()?"smooth":"auto"})}}
+ else{CARST.go=1;location.hash="j-careers"}}
+document.addEventListener("click",e=>{const x=e.target.closest("[data-caraj]");if(!x)return;e.preventDefault();const s=x.dataset.caraj,k=s.indexOf("|");carGoA(k<0?"":s.slice(0,k),k<0?"":s.slice(k+1),!!x.closest("#car-body"))});
+// 1人の道のり：日本 → アメリカの大学 → 仕事をした国（世界地図の上に番号）
+function carRouteSvg(p){if(typeof GEO==="undefined"||typeof PROS==="undefined")return"";const G=GEO.W,C=PROS.c;const pts=[["jp","日本"],["us","アメリカの大学"]];
+ p.car.forEach(c=>{const k=c[3];if(!k||!C[k])return;const l=pts[pts.length-1];if(l[0]===k){if(l[1].indexOf("仕事")<0)l[1]+="・仕事";return}pts.push([k,C[k][2]+"で仕事"])});
+ const arc=(a,b)=>{const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,d=Math.hypot(b[0]-a[0],b[1]-a[1]);return`M${a[0]},${a[1]}Q${mx.toFixed(1)},${(my-d*.3).toFixed(1)} ${b[0]},${b[1]}`};
+ let ln="";for(let k=1;k<pts.length;k++)ln+=`<path class="prr-a" d="${arc(C[pts[k-1][0]],C[pts[k][0]])}" marker-end="url(#crr-m)"/>`;
+ const xs=pts.map(([k])=>C[k][0]),ys=pts.map(([k])=>C[k][1]),x0=Math.max(0,Math.min(...xs)-90),x1=Math.min(G.w,Math.max(...xs)+90),y0=Math.max(0,Math.min(...ys)-110),y1=Math.min(G.h,Math.max(...ys)+60);
+ const R=Math.max(9,(x1-x0)/44),seen={};const dots=pts.map(([k],i)=>{const n=seen[k]=(seen[k]||0)+1,c=C[k],x=(c[0]+(n-1)*R*2.3).toFixed(1);return`<g class="prr-d"><circle cx="${x}" cy="${c[1]}" r="${R.toFixed(1)}"/><text x="${x}" y="${c[1]}" dominant-baseline="central" style="font-size:${(R*1.15).toFixed(1)}px">${i+1}</text></g>`}).join("");
+ return`<figure class="prr"><svg viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}" role="img" aria-label="${carNm(p)}さんの道のり：${pts.map(x=>x[1]).join("、")}"><defs><marker id="crr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z"/></marker></defs><path class="pw-l" d="${G.land}"/><path class="pw-u" d="${G.usa}"/>${ln}${dots}</svg>
+ <figcaption><ol class="prr-l">${pts.map(x=>`<li>${x[1]}</li>`).join("")}</ol></figcaption></figure>`}
+// 同じ道を通った先輩（自分のほかにいる属性だけ）
+function carSame(p){const R=[],seen=new Set(),add=(t,v)=>{if(!v)return;const k=t+"|"+v;if(seen.has(k))return;seen.add(k);const n=CARS.p.filter(q=>CAR_A[t].f(q,v)).length;if(n>1)R.push([t,v,n])};
+ add("now",p.now);p.car.forEach(c=>add("fld",c[2]));add("sp",p.sp);p.us.forEach(u=>{add("un",u[0]);add("lv",carLv(u[1]))});add("pf",p.pf);p.car.forEach(c=>add("ct",c[3]));
+ if(!R.length)return"";return`<h3 class="pr-h3">同じ道を通った先輩</h3><ul class="pr-same">${R.map(([t,v,n])=>`<li><button type="button" data-caraj="${t}|${String(v).replace(/"/g,"&quot;")}"><small>${CAR_A[t].l}</small><b>${CAR_A[t].n(v)}</b><span>${n}人</span></button></li>`).join("")}</ul>`}
+const carYr=y=>typeof proYr==="function"?proYr(y):y;
+function carView(id){const p=CARS.p.find(x=>x.i===id);if(!p)return"";
+ const B=(a,t)=>typeof proBtn==="function"?proBtn(a,t):t,Q=v=>String(v).replace(/"/g,"&quot;");
+ const org=s=>{const id=typeof proOrgId==="function"?proOrgId(s):"";return id?B(`data-org="${id}"`,s):s};
+ const st=[[p.pf?B(`data-caraj="pf|${Q(p.pf)}"`,p.pf):"日本","出身",p.js?String(p.js).split("、").map(org).join("、"):"","jp"],
+  ...p.us.map(u=>{const k=/^NCAA/.test(u[1])&&typeof proUniKey==="function"?proUniKey(u[0]):"";return[k?B(`data-uni="${k}"`,u[0]):u[0],carLv(u[1]),[u[2],carYr(u[3])].filter(Boolean).join("・"),"us"]}),
+  ...p.car.map(c=>[c[0],c[1],[c[3]?B(`data-caraj="ct|${Q(c[3])}"`,carCtry(c[3])):"",carYr(c[4])].filter(Boolean).join("・"),"pro"])];
+ const off=(p.src||[]).find(s=>s[2]===1);
+ return`<div class="pdh unh"><div class="pdt"><p class="pds">${typeof RT!=="undefined"&&RT["sp-"+p.sp]&&typeof proBtn==="function"?proBtn(`data-go="sp-${p.sp}"`,proSpJa(p.sp)):(typeof proSpJa==="function"?proSpJa(p.sp):p.sp)}・${CAR_F[p.now]?(typeof proBtn==="function"?proBtn(`data-caraj="now|${p.now}"`,CAR_F[p.now]):CAR_F[p.now]):""}</p><h2 id="pdn">${carNm(p)}</h2>${carSub(p)?`<p class="pdj">${carSub(p)}</p>`:""}${typeof favBtn==="function"?`<p class="pd-fav">${favBtn("car",p.i,carNm(p))}</p>`:""}</div><button class="pdx" aria-label="閉じる" data-close>×</button></div>
+ ${p.hl?`<p class="pr-hl">${p.hl}</p>`:""}
+ ${off?`<p class="org-off" style="padding:0 20px"><a class="org-ob" href="${off[0]}" target="_blank" rel="noopener">公式のプロフィール<span aria-hidden="true">↗</span></a></p>`:""}
+ <h3 class="pr-h3">日本から、いまの仕事までの道のり</h3>${carRouteSvg(p)}<ol class="pr-tl">${st.map(s=>`<li class="${s[3]}"><b>${s[0]}</b><span>${s[1]}</span>${s[2]?`<small>${s[2]}</small>`:""}</li>`).join("")}</ol>
+ ${carSame(p)}
+ <h3 class="pr-h3">出典</h3><ul class="pr-src">${p.src.map(s=>`<li><a href="${s[0]}" target="_blank" rel="noopener">${s[0].replace(/^https?:\/\/(www\.)?/,"").split("/")[0]}</a><em>${s[2]===2?"本人のインタビュー":s[2]===3?"大学の公式ロスター":"公式ページ"}</em><span>${s[1]}</span></li>`).join("")}</ul>
+ <p class="pdf"><span>${typeof stDate==="function"?stDate(CARS.ck):CARS.ck}時点。肩書きは変わることがあります。最新の情報は公式ページでご確認ください。まちがいに気づいた方は「削除・訂正のご依頼」からお知らせください。</span></p>`}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-car]");if(!t||t.closest(".ac-wrap"))return;e.preventDefault();if(typeof dlgGo==="function")dlgGo("r",t.dataset.car)});
+
+/* ---------- NCAAの大学で働く日本出身のスタッフ（j-staff）。データは staff_data.js（jp/make_staff.py が作る）
+ 情報源は、各大学の体育局の公式スタッフ紹介（staff directory・bio）と、体育局の公式ニュースだけ。元学生アスリートでなくても載せる ---------- */
+const STF_F={coach:"コーチ",med:"トレーナー",perf:"S&C・分析",admin:"運営"};
+const STF_FD={coach:"ヘッドコーチ・アシスタントコーチ・大学院生のアシスタントコーチなど",med:"アスレティックトレーナー・理学療法士など、選手のけがの予防と治療（医療）",perf:"ストレングス＆コンディショニング（S&C、体づくり）・スポーツ科学・分析",admin:"体育局全体や競技の運営、広報、学業支援など"};
+const STFST={f:"",a:null,go:0};
+const stfNm=p=>p.ja||p.en,stfSub=p=>p.ja?p.en:"";
+const stfSp=p=>p.sp.map(s=>typeof proSpJa==="function"?proSpJa(s):s).join("・");
+// 属性：押すと、当てはまる人の一覧にしぼる
+const STF_A={
+ now:{l:"いまの仕事",f:(p,v)=>p.now===v,n:v=>STF_F[v]||v},
+ pf:{l:"出身の都道府県",f:(p,v)=>p.pf===v,n:v=>v},
+ jpu:{l:"日本で卒業した学校",f:(p,v)=>p.jpu.includes(v),n:v=>v},
+ usu:{l:"アメリカで学んだ大学",f:(p,v)=>p.usu.includes(v),n:v=>v},
+ cst:{l:"いま働いている州",f:(p,v)=>p.cst===v,n:v=>typeof GST!=="undefined"&&GST[v]?`${GST[v].n}（${v}）`:v},
+ sp:{l:"担当している種目",f:(p,v)=>p.sp.includes(v),n:v=>typeof proSpJa==="function"?proSpJa(v):v},
+ ath:{l:"学生アスリートだったか",f:(p,v)=>(p.ath?"y":"n")===v,n:v=>v==="y"?"学生アスリートだった":"選手経験の記載なし"}};
+const stfA=(p,a)=>!a||!STF_A[a.t]||STF_A[a.t].f(p,a.v);
+const stfBase=()=>STF.p.filter(p=>!STFST.f||p.now===STFST.f);
+const stfList=()=>stfBase().filter(p=>stfA(p,STFST.a));
+const stfCnt=(L,keys)=>{const N={};L.forEach(p=>new Set(keys(p).filter(Boolean)).forEach(k=>N[k]=(N[k]||0)+1));return N};
+const stfAB=(t,v,n)=>{const on=STFST.a&&STFST.a.t===t&&STFST.a.v===v;return`<li class="prab"><button type="button" data-stfaj="${t}|${String(v).replace(/"/g,"&quot;")}" aria-pressed="${on}"><span${t==="now"?' class="nw"':""}>${STF_A[t].n(v)}</span><b>${n}<small>人</small></b></button></li>`};
+const stfUl=(t,N,ord)=>`<ul class="pr-cl">${Object.entries(N).sort(ord||((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(String(b[0]),"ja"))).map(([k,n])=>stfAB(t,k,n)).join("")}</ul>`;
+function stfWho(B){const FO=Object.keys(STF_F);
+ return`<div class="pr-who"><p class="pr-who-l">項目を押すと、当てはまる人だけの一覧になります。</p>
+ <div><h3 class="pr-h3">いまの仕事</h3>${stfUl("now",stfCnt(B,p=>[p.now]),(a,b)=>FO.indexOf(a[0])-FO.indexOf(b[0]))}
+ <h3 class="pr-h3">出身の都道府県</h3>${stfUl("pf",stfCnt(B,p=>[p.pf]))}
+ <h3 class="pr-h3">学生アスリートだったか</h3>${stfUl("ath",stfCnt(B,p=>[p.ath?"y":"n"]))}</div>
+ <div><h3 class="pr-h3">日本で卒業した学校</h3>${stfUl("jpu",stfCnt(B,p=>p.jpu))}
+ <h3 class="pr-h3">担当している種目</h3>${stfUl("sp",stfCnt(B,p=>p.sp))}</div>
+ <div><h3 class="pr-h3">アメリカで学んだ大学</h3>${stfUl("usu",stfCnt(B,p=>p.usu))}
+ <h3 class="pr-h3">いま働いている州</h3>${stfUl("cst",stfCnt(B,p=>[p.cst]))}</div></div>`}
+function stfAF(){const a=STFST.a;if(!a||!STF_A[a.t])return"";return`<div class="pr-af" role="status"><span>しぼり込み中</span><b>${STF_A[a.t].l}：${STF_A[a.t].n(a.v)}</b><button type="button" data-stfaj="">解除する</button></div>`}
+function stfCard(p){const u=p.usu[p.usu.length-1]||"";
+ return`<li><button class="prc crc stc" data-stf="${p.i}" style="--sc:${typeof proCol==="function"&&p.sp[0]?proCol(p.sp[0]):"#1f3b57"}"><span class="prc-sp">${p.sp.length?stfSp(p):"体育局"}</span><b>${stfNm(p)}</b>${stfSub(p)?`<small>${stfSub(p)}</small>`:""}<span class="prc-t"><i class="prt s-${p.now}">${STF_F[p.now]||""}</i></span>
+ <span class="prc-r">${p.pf?`<span>${p.pf}</span><i aria-hidden="true">→</i>`:""}${p.jpu[0]?`<span>${p.jpu[0]}</span><i aria-hidden="true">→</i>`:""}${u&&u!==p.cur?`<span>${u}</span><i aria-hidden="true">→</i>`:""}<span>${p.cur}<em>${p.role}</em></span></span></button></li>`}
+// 全員の道のり：日本の出身地・学校 → アメリカの大学・職場（線は1人ずつ、いまの職場は赤い点）
+function stfAllSvg(L){if(typeof trBase!=="function")return"";let arcs="",dots="";const seen=new Set();
+ L.forEach(p=>{const P=p.st.filter(s=>s[3]).map(s=>s[3].jp?tjp(...s[3].jp):tus(...s[3].us));const J=p.st.filter(s=>s[3]).map(s=>!!s[3].jp);
+  for(let k=1;k<P.length;k++)arcs+=`<path d="${trArc(P[k-1],P[k],J[k-1]!==J[k])}"/>`;
+  P.forEach((q,k)=>{const key=q.map(v=>v.toFixed(0)).join(",")+(k===P.length-1?"n":"");if(seen.has(key))return;seen.add(key);dots+=`<circle class="${k===P.length-1?"tpt last":J[k]?"tpt jp":"tpt"}" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${k===P.length-1?7:5}"/>`})});
+ return`<svg class="tsvg stf-all" viewBox="0 0 1100 520" role="img" aria-label="日本の出身地・学校から、アメリカの大学と職場までの道のり（${L.length}人）">${trBase()}<g class="tsel">${arcs}</g>${dots}</svg>`}
+function stfBody(){const B=stfBase(),L=stfList(),FO=Object.keys(STF_F),fc={"":STF.p.length};STF.p.forEach(p=>fc[p.now]=(fc[p.now]||0)+1);
+ const G={};L.forEach(p=>(G[p.now]=G[p.now]||[]).push(p));
+ return`<div class="pr-cat car-cat" role="group" aria-label="仕事でしぼる">${[["","すべて"],...FO.filter(k=>fc[k]).map(k=>[k,STF_F[k]])].map(([k,t])=>`<button data-stff="${k}" aria-pressed="${STFST.f===k}"><span class="nw">${t}</span><small>${fc[k]}人</small></button>`).join("")}</div>
+ ${stfAF()}
+ <h2>日本から、アメリカの大学で働くまで</h2><p class="body">日本の出身地・卒業した学校（青い点）から、アメリカで学んだ大学、いまの職場（赤い点）までを線で結んでいます。${STFST.a||STFST.f?"しぼり込んだ人だけを表示しています。":""}</p>
+ <figure class="stf-map">${stfAllSvg(L)}<figcaption class="tleg"><span class="tlk"><i class="s"></i>日本の出身地・学校</span><span class="tlk"><i class="u"></i>アメリカの大学・前の職場</span><span class="tlk"><i class="n"></i>いまの職場</span></figcaption></figure>
+ <h2>どんな人たちか</h2><p class="body">${typeof stDate==="function"?stDate(STF.ck):STF.ck}時点です。</p>${stfWho(B)}
+ <h2 id="stf-list">${STFST.a||STFST.f?"当てはまる人":"すべての人"}（${L.length}人）</h2>${stfAF()}<p class="body">名前を押すと、日本からいまの職場までの道のりの地図と出典が出ます。</p>
+ ${L.length?FO.filter(k=>G[k]).map(k=>`<h3 class="pr-h3">${STF_F[k]}<span>${G[k].length}人</span></h3><p class="mut2">${STF_FD[k]}</p><ul class="prl">${G[k].map(stfCard).join("")}</ul>`).join(""):`<p class="body">この条件に当てはまる人は、まだ見つかっていません。</p>`}`}
+VIEWS["j-staff"]=()=>{const N=STF.p.length,U=new Set([...STF.p.map(p=>p.cur),...(STF.cw||[]).map(c=>c.u)]).size,S=new Set(STF.p.map(p=>p.cst).filter(Boolean)).size;
+ return`${gHead("先輩｜NCAAの大学で働く日本出身のスタッフ",`コーチ、トレーナー、S&C、運営。アメリカの大学スポーツを支える日本出身の人たち`,`日本で生まれ育ち、いまNCAAの大学の体育局で働いている人です。学生アスリートだった人も、そうでない人もいます。日本の大学を出てからアメリカの大学院で資格を取り、アスレティックトレーナーやS&Cコーチになった人も多くいます。`)}
+ ${typeof senSw==="function"?senSw("j-staff"):""}
+ <dl class="pr-st"><div><dt>全体</dt><dd>${N+(STF.cw||[]).length}<span>人</span></dd></div>${Object.keys(STF_F).map(k=>{const n=STF.p.filter(p=>p.now===k).length;return n?`<div><dt>${STF_F[k]}</dt><dd>${n}<span>人</span></dd></div>`:""}).join("")}${(STF.cw||[]).length?`<div><dt>学生アスリートを経た先輩</dt><dd>${STF.cw.length}<span>人</span></dd></div>`:""}<div><dt>いまの職場</dt><dd>${U}<span>校</span></dd></div><div><dt>州</dt><dd>${S}</dd></div></dl>
+ <div id="stf-body">${stfBody()}</div>
+ ${STF.cw&&STF.cw.length&&typeof carCard==="function"?`<h2 id="stf-cw"><span class="nw">学生アスリートを経て、</span><span class="nw">いまNCAAの大学で働く先輩</span><span class="h2n">${STF.cw.length}人</span></h2><p class="body">アメリカの大学で選手だったあと、いまNCAAの大学でコーチなどをしている人です。「アスリート以外の道に進んだ先輩」の一覧にいます（情報源には、本人のインタビュー記事もふくみます）。名前を押すと、その人の道のりが出ます。</p><ul class="prl">${STF.cw.map(c=>{const p=CARS.p.find(x=>x.i===c.i);return p?carCard(p):""}).join("")}</ul>`:""}
+ <section class="ab-s pr-meth"><h2>この一覧の作り方</h2><ul class="ab-u"><li>載せた人：日本で生まれ育ち、いまNCAA加盟校の体育局で働いていることが、その大学の公式スタッフ紹介で確かめられた人です。名前が日本風というだけでは載せていません。</li><li>情報源：各大学の体育局の公式スタッフ紹介（staff directory・個人の紹介ページ）と、体育局の公式ニュースだけです。SNS・個人のブログ・報道は使っていません。前の職場の情報は、その職場の公式スタッフ紹介で確かめたものもあります。</li><li>出身地・学校・前の職場は、公式の紹介に書いてあるものだけです。書いていないものは空けています。年齢・家族・住所・給与は載せていません。</li><li>地図の点は、日本は都道府県または学校の所在地の都道府県の中心、アメリカは大学の所在地（分からないときは州の中心）です。</li><li>肩書きや職場は変わることがあります。載っている方で、訂正や削除を希望される方は「削除・訂正のご依頼」からお知らせください。</li></ul></section>
+ ${typeof gNext==="function"?gNext():""}`};
+function stfSetup(){const b=document.getElementById("stf-body");if(!b||b.dataset.on)return;b.dataset.on=1;
+ b.addEventListener("click",e=>{const f=e.target.closest("[data-stff]");if(f){STFST.f=f.dataset.stff;if(STFST.a&&!stfList().length)STFST.a=null;b.innerHTML=stfBody();if(typeof phrases==="function")phrases(b)}});
+ if(STFST.go){STFST.go=0;requestAnimationFrame(()=>{const h=document.getElementById("stf-list");if(h)h.scrollIntoView({block:"start"})})}}
+// keep：一覧ページの中で押したときは、仕事のしぼり込みを残す（ボタンの人数はその中で数えているため）
+function stfGoA(t,v,keep){STFST.a=t?{t,v}:null;if(t&&!keep)STFST.f="";
+ const d=document.getElementById("pdlg");if(d&&d.open)try{d.close()}catch(_){}
+ const b=document.getElementById("stf-body");
+ if(cur==="j-staff"&&b){b.innerHTML=stfBody();if(typeof phrases==="function")phrases(b);if(t){const h=document.getElementById("stf-list");if(h)h.scrollIntoView({block:"start",behavior:MOT()?"smooth":"auto"})}}
+ else{STFST.go=1;location.hash="j-staff"}}
+document.addEventListener("click",e=>{const x=e.target.closest("[data-stfaj]");if(!x)return;e.preventDefault();const s=x.dataset.stfaj,k=s.indexOf("|");stfGoA(k<0?"":s.slice(0,k),k<0?"":s.slice(k+1),!!x.closest("#stf-body"))});
+// 1人の道のり（日本地図とアメリカ地図の上に番号）
+function stfRoute(p){const P=p.st.map((s,k)=>({n:k+1,p:s[3]?(s[3].jp?tjp(...s[3].jp):tus(...s[3].us)):null,jp:!!(s[3]&&s[3].jp)})).filter(x=>x.p);
+ if(P.length<2)return"";let arcs="";for(let k=1;k<P.length;k++)arcs+=`<path d="${trArc(P[k-1].p,P[k].p,P[k-1].jp!==P[k].jp)}"/>`;
+ const put=[];const tags=P.map((x,k)=>{let [bx,by]=[x.p[0]+18,x.p[1]-22];let g=0;while(put.some(q=>Math.hypot(q[0]-bx,q[1]-by)<38)&&g<8){bx+=36;g++}put.push([bx,by]);const last=k===P.length-1;
+  return`<g class="tgo"><circle class="tpt${last?" last":""}" cx="${x.p[0].toFixed(1)}" cy="${x.p[1].toFixed(1)}" r="${last?10:7}"/><line class="ttl" x1="${x.p[0].toFixed(1)}" y1="${x.p[1].toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}"/><circle class="ttg${last?" last":""}" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="17"/><text class="tnum" x="${bx.toFixed(1)}" y="${(by+7.5).toFixed(1)}">${x.n}</text></g>`}).join("");
+ const mid="stm-"+p.i;TRMAP.set(mid,`<svg class="tsvg tmini" viewBox="0 0 1100 520" role="img" aria-label="${stfNm(p)}さんの道のりの地図（番号は下の一覧と同じ）">${trBase()}<g class="tsel">${arcs}</g>${tags}</svg>`);
+ return`<div class="tmwrap" data-trm="${mid}"></div>`}
+// 道のりの1行を、サイトの中の画面につなぐ：出身地→同じ都道府県の人、日本の学校→学校の画面、アメリカの大学・職場→大学の画面
+function stfLk(p,s){const B=(a,t)=>typeof proBtn==="function"?proBtn(a,t):t,Q=v=>String(v).replace(/"/g,"&quot;"),n=s[1];
+ if(s[0]==="出身地"&&p.pf)return B(`data-stfaj="pf|${Q(p.pf)}"`,n);
+ if(/日本の大学・学校|高校/.test(s[0])){const id=typeof proOrgId==="function"?proOrgId(n):"";if(id)return B(`data-org="${id}"`,n);if((p.jpu||[]).includes(n))return B(`data-stfaj="jpu|${Q(n)}"`,n);return n}
+ if(/アメリカの大学|いまの職場|前の職場/.test(s[0])&&s[3]&&s[3].us){const k=typeof proUniKey==="function"?proUniKey(n):"";if(k)return B(`data-uni="${k}"`,n)}
+ return n}
+// 同じ道を通った人（自分のほかにいる属性だけ）
+function stfSame(p){const R=[],seen=new Set(),add=(t,v)=>{if(!v)return;const k=t+"|"+v;if(seen.has(k))return;seen.add(k);const n=STF.p.filter(q=>STF_A[t].f(q,v)).length;if(n>1)R.push([t,v,n])};
+ add("now",p.now);add("pf",p.pf);p.jpu.forEach(v=>add("jpu",v));p.usu.forEach(v=>add("usu",v));add("cst",p.cst);p.sp.forEach(v=>add("sp",v));
+ if(!R.length)return"";return`<h3 class="pr-h3">同じ道を通った人</h3><ul class="pr-same">${R.map(([t,v,n])=>`<li><button type="button" data-stfaj="${t}|${String(v).replace(/"/g,"&quot;")}"><small>${STF_A[t].l}</small><b>${STF_A[t].n(v)}</b><span>${n}人</span></button></li>`).join("")}</ul>`}
+function stfView(id){const p=STF.p.find(x=>x.i===id);if(!p)return"";const off=(p.src||[]).find(s=>s[2]===1)||p.src[0];
+ return`<div class="pdh unh"><div class="pdt"><p class="pds">${STF_F[p.now]&&typeof proBtn==="function"?proBtn(`data-stfaj="now|${p.now}"`,STF_F[p.now]):(STF_F[p.now]||"")}${p.sp.length?"・"+p.sp.map(s=>typeof RT!=="undefined"&&RT["sp-"+s]&&typeof proBtn==="function"?proBtn(`data-go="sp-${s}"`,proSpJa(s)):(typeof proSpJa==="function"?proSpJa(s):s)).join("・"):""}</p><h2 id="pdn">${stfNm(p)}</h2>${stfSub(p)?`<p class="pdj">${stfSub(p)}</p>`:""}${typeof favBtn==="function"?`<p class="pd-fav">${favBtn("stf",p.i,stfNm(p))}</p>`:""}</div><button class="pdx" aria-label="閉じる" data-close>×</button></div>
+ ${p.hl?`<p class="pr-hl">${p.hl}</p>`:""}
+ ${off?`<p class="org-off" style="padding:0 20px"><a class="org-ob" href="${off[0]}" target="_blank" rel="noopener">大学の公式スタッフ紹介<span aria-hidden="true">↗</span></a></p>`:""}
+ <div class="ptr"><h3>道のり</h3><p class="ptr-l">日本にいたころから、いまの職場まで。地図の番号は、下の一覧の番号と同じです。</p>${stfRoute(p)}
+ <ol class="pst">${p.st.map((s,k)=>`<li${k===p.st.length-1?' class="now"':""}><i class="pstn" aria-hidden="true">${k+1}</i><em>${s[0]}</em><b>${stfLk(p,s)}</b>${s[2]?`<span>${s[2]}</span>`:""}${!s[3]&&s[0]!=="高校"?`<span class="pnm">地図には入っていません（${s[0]==="出身地"?"出身の都道府県が書かれていないため":"アメリカ以外、または所在地が分からないため"}）</span>`:""}</li>`).join("")}</ol></div>
+ ${p.ath?`<p class="pr-hl" style="margin-top:10px">学生アスリートとして：${p.ath}</p>`:""}
+ ${stfSame(p)}
+ <h3 class="pr-h3">出典</h3><ul class="pr-src">${p.src.map(s=>`<li><a href="${s[0]}" target="_blank" rel="noopener">${s[0].replace(/^https?:\/\/(www\.)?/,"").split("/")[0]}</a><em>大学の公式ページ</em><span>${s[1]}</span></li>`).join("")}</ul>
+ <p class="pdf"><span>${typeof stDate==="function"?stDate(STF.ck):STF.ck}時点。肩書きや職場は変わることがあります。最新の情報は大学の公式ページでご確認ください。まちがいに気づいた方は「削除・訂正のご依頼」からお知らせください。</span></p>`}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-stf]");if(!t||t.closest(".ac-wrap"))return;e.preventDefault();if(typeof dlgGo==="function")dlgGo("f",t.dataset.stf)});
+
+/* ===== サイト内検索（ヘッダーの「検索」・/ キー・Ctrl/⌘+K）と、索引のページ（c-index） =====
+ ・はじめて開いたときに、全ページを（画面には出さずに）組み立てて、見出し（h2）ごとに本文を集める
+ ・カタカナとひらがな、大文字と小文字、全角と半角は区別しない
+ ・結果を押すと、そのページの、その見出しの中で最初に言葉が出てくる場所まで移動して、言葉に色をつける
+ ・選手・プロ・大学・用語は、それぞれの詳しい画面（#pdlg）や用語集を開く */
+const SR={idx:null,ents:null,q:"",sel:0,items:[]};
+const srEsc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const srRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+/* 1語を、かな・大小文字を区別しない正規表現にする */
+function srPat(t){if(/^[A-Za-z0-9][A-Za-z0-9.\-]*$/.test(t))return`(?<![A-Za-z])${srRe(t)}${t.length<=4?"(?![A-Za-z])":""}`;return[...t].map(c=>{const k=c.charCodeAt(0);
+ if(k>=0x3041&&k<=0x3096)return`[${c}${String.fromCharCode(k+0x60)}]`;
+ if(k>=0x30a1&&k<=0x30f6)return`[${String.fromCharCode(k-0x60)}${c}]`;
+ return srRe(c)}).join("")}
+function srTokens(q){return q.normalize("NFKC").trim().split(/[\s　]+/).filter(Boolean).slice(0,5)}
+const srPage=id=>{const G=GROUPS.find(g=>g.id===RT[id].g);return G&&G.id!=="home"?`${G.jp}｜${RT[id].jp}`:RT[id].jp};
+
+/* ---------- 索引づくり：全ページを組み立てて、見出しごとに分ける ---------- */
+function srBuild(){if(SR.idx)return SR.idx;const out=[],keep=cur,T=document.createElement("template");
+ for(const id of ORDER){if(id==="c-index"||!VIEWS[id])continue;let h="";try{cur=id;h=VIEWS[id]()}catch(e){continue}
+  T.innerHTML=h;const R=T.content;R.querySelectorAll("script,style,nav.pn,.pn,svg title,[aria-hidden=true]").forEach(x=>x.remove());
+  const h1=R.querySelector("h1");let sec={r:id,n:0,h:(typeof QS!=="undefined"&&QS[id])||(h1?h1.textContent:RT[id].jp),t:""};out.push(sec);let n=0;
+  const w=document.createTreeWalker(R,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);let x,lastB=null;
+  while((x=w.nextNode())){if(x.nodeType===1){if(x.tagName==="H2"){n++;sec={r:id,n,h:x.textContent.replace(/\s+/g," ").trim(),t:""};out.push(sec)}continue}
+   if(x.parentNode&&x.parentNode.closest&&x.parentNode.closest("h2"))continue;const v=x.nodeValue.replace(/[⁠­]/g,"").replace(/\s+/g," ");if(v.trim()){let bk=x.parentNode;while(bk&&bk.tagName&&(/^(B|STRONG|EM|I|A|SUP|SUB|MARK|ABBR|SMALL|CODE)$/.test(bk.tagName)||(bk.tagName==="SPAN"&&/\b(nwr?|gl)\b/.test(bk.className))))bk=bk.parentNode;if(bk!==lastB&&sec.t&&!/\s$/.test(sec.t))sec.t+="　";lastB=bk;sec.t+=v}}}
+ cur=keep;SR.idx=out.filter(s=>s.t.trim()||s.n);return SR.idx}
+function srEnts(){if(SR.ents)return SR.ents;const E=[];
+ if(typeof GLO!=="undefined")GLO.forEach(g=>E.push({k:"用語",n:g[1],s:g[3]&&g[3]!==g[1]?g[3]:"",x:[g[1],...g[2],g[3]].join(" "),go:{gl:g[0]}}));
+ if(typeof SPORD!=="undefined")SPORD.forEach(s=>E.push({k:"種目",n:s.ja,s:"種目のページ",x:s.ja+" "+(s.en||""),go:{r:"sp-"+s.k}}));
+ if(typeof ATH!=="undefined")ATH.forEach(a=>E.push({k:"選手",n:a.n,s:[a.s,a.sp].filter(Boolean).join("・"),x:[a.ja,a.n,a.s,a.sp].join(" "),go:{d:"a",id:a.i}}));
+ if(typeof PROS!=="undefined")PROS.p.forEach(p=>E.push({k:"プロ・代表",n:typeof proNm==="function"?proNm(p):(p.ja||p.en),s:p.en&&p.ja?p.en:"",x:[p.ja,p.en].join(" "),go:{d:"p",id:p.i}}));
+ if(typeof UNIX!=="undefined")for(const k in UNIX)E.push({k:"大学",n:UNIX[k].n,s:UNIX[k].st||"",x:[UNIX[k].n,UNIX[k].ja||""].join(" "),go:{d:"u",id:k}});
+ SR.ents=E;return E}
+
+/* ---------- 検索 ---------- */
+function srFind(q){const T=srTokens(q);if(!T.length)return{ents:[],secs:[]};const R=T.map(t=>new RegExp(srPat(t),"i"));
+ const ents=srEnts().map(e=>{if(!R.every(r=>r.test(e.x)))return null;const m=R[0].exec(e.n);return{e,sc:(m?(m.index===0?30:15):0)+(e.k==="用語"?12:e.k==="種目"?10:0)-e.n.length/40}}).filter(Boolean).sort((a,b)=>b.sc-a.sc);
+ const RG=T.map(t=>new RegExp(srPat(t),"gi"));
+ const secs=srBuild().map(s=>{const all=s.h+" "+s.t;if(!R.every(r=>r.test(all)))return null;let sc=0;
+  T.forEach((t,i)=>{if(R[i].test(s.h))sc+=12;if(R[i].test(RT[s.r].jp))sc+=8;const c=(s.t.match(RG[i])||[]).length;sc+=Math.min(c,8)});if(s.n===0)sc+=1;if(s.r==="s-list"||s.r==="c-method")sc-=6;return{s,sc}}).filter(Boolean).sort((a,b)=>b.sc-a.sc);
+ return{ents,secs,T}}
+function srSnip(t,T){const r=new RegExp(T.map(srPat).join("|"),"i"),m=r.exec(t);if(!m)return srEsc(t.slice(0,90))+(t.length>90?"…":"");
+ const a=Math.max(0,m.index-36),b=Math.min(t.length,m.index+m[0].length+60);
+ return(a>0?"…":"")+srEsc(t.slice(a,b)).replace(new RegExp(T.map(x=>srPat(srEsc(x))).join("|"),"gi"),"<mark>$&</mark>")+(b<t.length?"…":"")}
+const srMark=(s,T)=>srEsc(s).replace(new RegExp(T.map(x=>srPat(srEsc(x))).join("|"),"gi"),"<mark>$&</mark>");
+
+/* ---------- 画面（ダイアログ） ---------- */
+const SR_SUG=["奨学金","学費","ビザ","OPT","NIL","出場資格","GPA","編入","解禁日","時差","20%","英語","D3","寮"];
+function srDlg(){let d=$("#sdlg");if(d)return d;d=document.createElement("dialog");d.id="sdlg";d.setAttribute("aria-label","サイト内を検索");
+ d.innerHTML=`<div class="sr-top"><label class="sr-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input id="srq" type="search" enterkeyhint="search" autocomplete="off" placeholder="サイト内を検索（例：奨学金、OPT、時差）" aria-label="検索する言葉" aria-controls="srr" role="combobox" aria-expanded="false" aria-autocomplete="list"></label><button type="button" class="sr-x" data-srclose aria-label="検索を閉じる" title="閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="sr-body" id="srr" role="listbox" aria-label="検索結果"></div>
+ <p class="sr-ft"><button type="button" data-go="c-index" data-srclose>索引（言葉の一覧）から探す ›</button><span class="sr-kb">↑↓で選ぶ・Enterで開く・Escで閉じる</span></p>`;
+ document.body.append(d);
+ const q=d.querySelector("#srq");let tm=0;
+ q.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>srRender(q.value),110)});
+ q.addEventListener("keydown",e=>{const n=SR.items.length;if(e.key==="ArrowDown"&&n){e.preventDefault();srSel((SR.sel+1)%n)}else if(e.key==="ArrowUp"&&n){e.preventDefault();srSel((SR.sel-1+n)%n)}else if(e.key==="Enter"){e.preventDefault();const it=SR.items[SR.sel];if(it)it.click()}});
+ d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-srclose]")){srClose();return}
+  const s=e.target.closest("[data-srs]");if(s){q.value=s.dataset.srs;srRender(q.value);q.focus();return}
+  const it=e.target.closest(".sr-it");if(it){srOpen(JSON.parse(it.dataset.go),SR.q)}});
+ d.addEventListener("close",()=>document.documentElement.classList.remove("sr-on"));
+ return d}
+function srSel(i){SR.sel=i;SR.items.forEach((x,j)=>x.setAttribute("aria-selected",j===i));const x=SR.items[i];if(x){x.scrollIntoView({block:"nearest"});$("#srq").setAttribute("aria-activedescendant",x.id)}}
+function srRender(q){SR.q=q;const b=$("#srr"),inp=$("#srq");
+ if(!srTokens(q).length){b.innerHTML=`<p class="sr-h">よく探されている言葉</p><div class="sr-sug">${SR_SUG.map(s=>`<button type="button" data-srs="${s}">${s}</button>`).join("")}</div>
+  <p class="sr-h">ページから探す</p><div class="sr-pages">${GROUPS.filter(g=>g.id!=="home"&&g.id!=="sports"&&g.id!=="data").map(g=>`<div><b>${g.jp}</b>${g.subs.map(s=>`<button type="button" data-go="${s[0]}" data-srclose>${s[1]}</button>`).join("")}</div>`).join("")}</div>`;
+  SR.items=[];inp.setAttribute("aria-expanded","false");return}
+ const {ents,secs,T}=srFind(q);const by={};ents.forEach(x=>(by[x.e.k]=by[x.e.k]||[]).push(x.e));let i=0;
+ const ent=k=>by[k]?`<section class="sr-g"><h3>${k}<span>${by[k].length}</span></h3>${by[k].slice(0,k==="用語"||k==="種目"?6:5).map(e=>`<button type="button" class="sr-it sr-e" role="option" id="sri${i++}" data-go='${JSON.stringify(e.go)}'><span class="sr-k sr-k-${{"用語":"g","種目":"s","選手":"a","プロ・代表":"p","大学":"u"}[k]}">${k}</span><b>${srMark(e.n,T)}</b>${e.s?`<small>${srEsc(e.s)}</small>`:""}</button>`).join("")}${by[k].length>5&&k!=="用語"&&k!=="種目"?`<p class="sr-more">ほか${by[k].length-5}件。言葉を足すと、しぼりこめます。</p>`:""}</section>`:"";
+ const pg=secs.length?`<section class="sr-g"><h3>ページの中<span>${secs.length}</span></h3>${secs.slice(0,40).map(({s})=>`<button type="button" class="sr-it" role="option" id="sri${i++}" data-go='${JSON.stringify({r:s.r,n:s.n})}'><span class="sr-p">${srEsc(srPage(s.r))}</span><b>${srMark(s.h,T)}</b><small>${srSnip(s.t,T)}</small></button>`).join("")}${secs.length>40?`<p class="sr-more">ほか${secs.length-40}件。言葉を足すと、しぼりこめます。</p>`:""}</section>`:"";
+ const r0=new RegExp("^"+srPat(T[0]),"i"),P=["選手","プロ・代表","大学"],strong=P.filter(k=>by[k]&&r0.test(by[k][0].n.replace(/^[^\w぀-鿿]+/,""))),weak=P.filter(k=>!strong.includes(k));
+ const top=["用語","種目",...strong].map(ent).join("");
+ b.innerHTML=(top+pg+weak.map(ent).join(""))||`<p class="sr-none">「${srEsc(q)}」は見つかりませんでした。<br>言葉を短くするか、ちがう書き方（カタカナ・英語・略語）でためしてください。<button type="button" data-go="c-index" data-srclose>索引から探す ›</button></p>`;
+ SR.items=[...b.querySelectorAll(".sr-it")];inp.setAttribute("aria-expanded",SR.items.length?"true":"false");if(SR.items.length)srSel(0);b.scrollTop=0}
+function srShow(q){const d=srDlg();if(!d.open){d.showModal();document.documentElement.classList.add("sr-on");if(MOT())d.animate([{opacity:0,transform:"translateY(-10px)"},{opacity:1,transform:"none"}],{duration:240,easing:"cubic-bezier(.16,1,.3,1)"})}
+ const i=$("#srq");if(q!=null)i.value=q;srRender(i.value);i.focus();i.select();
+ if(!SR.idx){const b=$("#srr");if(srTokens(i.value).length)b.innerHTML=`<p class="sr-h">ページを読みこんでいます…</p>`;setTimeout(()=>{srBuild();srRender(i.value)},30)}}
+function srClose(){const d=$("#sdlg");if(d&&d.open)d.close()}
+
+/* ---------- 結果を開く ---------- */
+function srOpen(g,q){srClose();
+ if(g.d){if(typeof dlgGo==="function")dlgGo(g.d,g.id);return}
+ const r=g.gl?"g-terms":g.r,f=g.gl?()=>{const el=document.getElementById("t-"+g.gl.replace(/\W/g,"_"));if(el)srFocus(el)}:()=>srHit(g.n||0,q);
+ if(cur===r){f();return}const old=$("#main .panel");go(r);srWait(old,f)}
+/* 新しいページが描かれるのを待ってから動かす */
+function srWait(old,f){let k=0;const t=setInterval(()=>{const p=$("#main .panel");if((p&&p!==old)||++k>80){clearInterval(t);setTimeout(f,MOT()?380:0)}},40)}
+function srOpenUp(el){for(let p=el;p;p=p.parentElement){if(p.tagName==="DETAILS")p.open=true;if(p.hidden&&p.closest("#main"))p.hidden=false}}
+function srFocus(el){srOpenUp(el);el.scrollIntoView({block:"center",behavior:MOT()?"smooth":"auto"});el.classList.remove("sr-flash");void el.offsetWidth;el.classList.add("sr-flash")}
+/* n番目の見出しの中で、最初に言葉が出てくる場所へ。ページ全体の、同じ言葉に色をつける */
+function srHit(n,q){const m=$("#main"),T=srTokens(q||"");const hs=[...m.querySelectorAll(".panel h2")];const h=n?hs[n-1]:null;
+ const r=T.length?new RegExp(T.map(srPat).join("|"),"gi"):null;let first=null;const ranges=[];
+ if(r){const w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT);let x;
+  while((x=w.nextNode())){if(!x.nodeValue.trim())continue;r.lastIndex=0;let mm;while((mm=r.exec(x.nodeValue))){const g=document.createRange();g.setStart(x,mm.index);g.setEnd(x,mm.index+mm[0].length);if(ranges.length<400)ranges.push(g);
+   if(!first&&(!h||(h.compareDocumentPosition(x)&Node.DOCUMENT_POSITION_FOLLOWING)))first=x.parentElement;if(!mm[0].length)break}}}
+ if(window.CSS&&CSS.highlights&&typeof Highlight!=="undefined"){CSS.highlights.set("sr-hit",new Highlight(...ranges))}
+ const tg=first||h;if(tg)srFocus(tg);else if(h)srFocus(h)}
+
+/* ---------- 開き方：ヘッダーの検索ボタン、/ キー、Ctrl/⌘+K ---------- */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-srch]");if(b){e.preventDefault();srShow(b.dataset.srch||null)}});
+document.addEventListener("keydown",e=>{const t=e.target,typing=t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+ if((e.key==="k"||e.key==="K")&&(e.metaKey||e.ctrlKey)){e.preventDefault();srShow();return}
+ if(e.key==="/"&&!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();srShow()}});
+
+/* ---------- 索引のページ ---------- */
+/* [見出し, 読み（ひらがな）, 本文で探す表記…]。用語集の言葉は自動で足す。本文に1回も出てこない言葉は出さない */
+const IDX_W=[
+ ["奨学金","しょうがくきん","奨学金","スカラシップ"],["学費","がくひ","学費","授業料"],["生活費","せいかつひ","生活費"],["寮","りょう","寮"],["保険","ほけん","保険"],
+ ["税金","ぜいきん","税金","課税","租税条約"],["租税条約","そぜいじょうやく","租税条約"],["時差","じさ","時差"],["夏時間","なつじかん","夏時間"],["タイムゾーン","たいむぞーん","タイムゾーン"],
+ ["ビザ","びざ","ビザ"],["SEVIS","sevis","SEVIS"],["DSO","dso","DSO"],["留学生","りゅうがくせい","留学生"],["人数制限","にんずうせいげん","人数制限","上限"],
+ ["20%法案","20","20%"],["収益分配","しゅうえきぶんぱい","収益分配","レベニューシェア"],["ハウス和解","はうすわかい","House","ハウス和解","和解"],["解禁日","かいきんび","解禁日"],
+ ["編入","へんにゅう","編入"],["単位","たんい","単位"],["英語の試験","えいごのしけん","TOEFL","IELTS","Duolingo","英語の試験","英語力"],["TOEFL","toefl","TOEFL"],["SAT・ACT","sat","SAT","ACT"],
+ ["成績証明書","せいせきしょうめいしょ","成績証明書"],["卒業","そつぎょう","卒業"],["大学院","だいがくいん","大学院"],["学業","がくぎょう","学業"],
+ ["適応","てきおう","適応"],["ホームシック","ほーむしっく","ホームシック"],["カルチャーショック","かるちゃーしょっく","カルチャーショック"],["孤独","こどく","孤独"],["メンタルヘルス","めんたるへるす","メンタル"],
+ ["けが","けが","けが","ケガ","怪我"],["家族","かぞく","家族","保護者"],["締め切り","しめきり","締め切り"],["面談・面接","めんだん","面談","面接"],
+ ["プロ","ぷろ","プロ"],["日本代表","にほんだいひょう","日本代表"],["オリンピック","おりんぴっく","オリンピック","五輪"],["ドラフト","どらふと","ドラフト"],["就職","しゅうしょく","就職"],
+ ["アルバイト・仕事","あるばいと","アルバイト","オンキャンパス","働く"],["移籍","いせき","移籍"],["出身校","しゅっしんこう","出身校","出身高校"],["高校","こうこう","高校"],
+ ["社会人・年齢","しゃかいじん","社会人","年齢"],["コーチ","こーち","コーチ"],["連絡（メール）","れんらく","メール","連絡"],["ハイライト動画","はいらいとどうが","ハイライト","動画"],
+ ["米国教育省","べいこくきょういくしょう","教育省","IPEDS"],["裁判","さいばん","裁判","訴訟","判決"],["法案","ほうあん","法案"],["議会","ぎかい","議会","上院","下院"],
+ ["サッカー","さっかー","サッカー"],["テニス","てにす","テニス"],["ゴルフ","ごるふ","ゴルフ"],["陸上","りくじょう","陸上"],["水泳","すいえい","水泳","競泳"],["野球","やきゅう","野球"],
+ ["ソフトボール","そふとぼーる","ソフトボール"],["バスケットボール","ばすけっとぼーる","バスケットボール"],["バレーボール","ばれーぼーる","バレーボール"],["アメリカンフットボール","あめりかんふっとぼーる","アメリカンフットボール","アメフト"],
+ ["レスリング","れすりんぐ","レスリング"],["アイスホッケー","あいすほっけー","アイスホッケー"],["ボート","ぼーと","ボート"],["フェンシング","ふぇんしんぐ","フェンシング"],["体操","たいそう","体操"]];
+const IDX_RD={"短大（JUCO）":"たんだい","公式の経歴（バイオ）":"こうしきのけいれき","出場資格":"しゅつじょうしかく","年齢ベースの出場ルール":"ねんれいべーすのしゅつじょうるーる","アマチュア規定":"あまちゅあきてい","公式訪問（オフィシャルビジット）":"こうしきほうもん","運動部の奨学金":"うんどうぶのしょうがくきん","コア科目":"こあかもく","トランスファー（転校）":"とらんすふぁー"};
+const IDX_SKIP=new Set(["home","c-terms","c-privacy","c-rights","c-remove","u-log","s-list"]);const KROW="あかさたなはまやらわ",KSTART="あかさたなはまやらわん";
+function idxRow(rd){const c=(rd||"").normalize("NFKC")[0]||"";if(/[0-9]/.test(c))return"0-9";if(/[a-z]/i.test(c))return c.toUpperCase();
+ const h=c.normalize("NFD")[0];const k=h.charCodeAt(0);const kana=k>=0x30a1&&k<=0x30f6?String.fromCharCode(k-0x60):h;
+ const T="あいうえおぁぃぅぇぉ|かきくけこ|さしすせそ|たちつてとっ|なにぬねの|はひふへほ|まみむめも|やゆよゃゅょ|らりるれろ|わをん".split("|");const i=T.findIndex(r=>r.includes(kana));return i>=0?KROW[i]:"他"}
+const toHira=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+function idxTerms(){const L=[];const seen=new Set();
+ if(typeof GLO!=="undefined")GLO.forEach(g=>{const rd=IDX_RD[g[1]]||toHira(g[1]);seen.add(g[1]);L.push({w:g[1],rd,f:[...new Set([g[1].replace(/（.*?）/,""),...g[2]])],gl:g[0]})});
+ IDX_W.forEach(([w,rd,...f])=>{if(seen.has(w))return;L.push({w,rd,f})});
+ const S=srBuild();
+ L.forEach(t=>{const r=new RegExp(t.f.filter(Boolean).map(srPat).join("|"),"i");const hit=[],byR={};
+  S.forEach(s=>{if(IDX_SKIP.has(s.r))return;if(r.test(s.h)||r.test(s.t)){if(!byR[s.r]){byR[s.r]={r:s.r,n:s.n,h:s.h,c:0};hit.push(byR[s.r])}byR[s.r].c++}});t.hit=hit.sort((a,b)=>b.c-a.c)});
+ return L.filter(t=>t.hit.length).sort((a,b)=>a.rd.localeCompare(b.rd,"ja"))}
+VIEWS["c-index"]=()=>`<p class="chn">このサイト｜索引</p><h1 class="ch1">どこに、何が書いてある？</h1>
+ <p class="lead">このサイトに出てくる大事な言葉を、五十音とABCの順にならべました。言葉の下のページ名を押すと、そのページの、その言葉が出てくる場所へ移動します。</p>
+ <div class="ix-ctl"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input id="ixq" type="search" placeholder="索引の言葉をしぼりこむ（例：ビザ）" aria-label="索引の言葉をしぼりこむ" autocomplete="off"></label>
+ <button type="button" class="ix-full" data-srch="">サイト全体を検索する</button></div>
+ <nav class="ix-az" aria-label="頭の文字で移動" id="ixaz"></nav>
+ <div id="ixb" aria-live="polite"><p class="body">索引をつくっています…</p></div>
+ <p class="mut2" id="ixnone" hidden>この言葉は索引にありません。<button type="button" class="lnk0" data-srch="">サイト全体を検索する</button></p>
+ ${nextBtn()}`;
+function idxRender(){const b=$("#ixb");if(!b)return;const L=idxTerms(),G={};L.forEach(t=>{const k=idxRow(t.rd);(G[k]=G[k]||[]).push(t)});
+ const ord=[...KROW,..."ABCDEFGHIJKLMNOPQRSTUVWXYZ","0-9","他"].filter(k=>G[k]);
+ $("#ixaz").innerHTML=[...KROW,"A-Z","0-9"].map(k=>{const on=k==="A-Z"?ord.some(x=>/^[A-Z]$/.test(x)):G[k];const tgt=k==="A-Z"?ord.find(x=>/^[A-Z]$/.test(x)):k;return on?`<a href="#ix-${tgt}" data-ixj="${tgt}">${k}</a>`:`<span aria-hidden="true">${k}</span>`}).join("");
+ b.innerHTML=`<p class="ix-n">${L.length}語</p>`+ord.map(k=>`<section class="ix-s" id="ix-${k}" data-ixs><h2>${k}</h2><ul class="ix-l">${G[k].map(t=>`<li data-ixw="${srEsc((t.w+" "+t.rd+" "+t.f.join(" ")).toLowerCase())}"><p class="ix-w"><b>${t.w}</b>${/^[ぁ-ゖー]/.test(t.rd)&&t.rd!==toHira(t.w)?`<small>${t.rd}</small>`:""}</p>
+  <p class="ix-p">${t.gl?`<button type="button" class="gl ix-gl" data-gl="${t.gl}">意味を見る</button>`:""}${t.hit.slice(0,8).map(h=>`<button type="button" data-ixgo='${JSON.stringify({r:h.r,n:h.n,q:t.f[0]})}' title="${srEsc(h.h)}">${srEsc(RT[h.r].jp)}</button>`).join("")}${t.hit.length>8?`<button type="button" class="ix-more" data-srch="${srEsc(t.f[0])}">ほか${t.hit.length-8}ページ</button>`:""}</p></li>`).join("")}</ul></section>`).join("")}
+function srSetup(id){if(id!=="c-index")return;setTimeout(()=>{idxRender();const q=$("#ixq");if(q)q.addEventListener("input",()=>{const v=q.value.trim().normalize("NFKC").toLowerCase(),r=v?new RegExp(srPat(v),"i"):null;let n=0;
+  document.querySelectorAll("#ixb li[data-ixw]").forEach(li=>{const on=!r||r.test(li.dataset.ixw);li.hidden=!on;if(on)n++});
+  document.querySelectorAll("[data-ixs]").forEach(s=>s.hidden=!s.querySelector("li:not([hidden])"));$("#ixnone").hidden=n>0})},20)}
+document.addEventListener("click",e=>{const j=e.target.closest("[data-ixj]");if(j){e.preventDefault();const s=document.getElementById("ix-"+j.dataset.ixj);if(s)s.scrollIntoView({behavior:MOT()?"smooth":"auto"});return}
+ const g=e.target.closest("[data-ixgo]");if(g){const o=JSON.parse(g.dataset.ixgo);srOpen({r:o.r,n:o.n},o.q)}});
+
+/* ===== 見やすさの部品 =====
+ ・長いページ（見出しh2が4つ以上）の先頭に「このページの内容」の目次を自動で置く */
+const TOC_SKIP=new Set(["home","c-index","g-terms","me","s-list"]);
+function uxToc(id){const m=$("#main"),p=m&&m.querySelector(".panel");if(!p||TOC_SKIP.has(id)||id.startsWith("sp-")||p.querySelector(".ptoc"))return;
+ const hs=[...p.querySelectorAll("h2")].filter(h=>!h.closest("details:not([open]),dialog,.ptoc,[hidden],.sr-g")&&h.offsetParent!==null);if(hs.length<4)return;
+ const nm=h=>{const c=h.cloneNode(true);c.querySelectorAll(".h2n,.cf,sup,small").forEach(x=>x.remove());const t=c.textContent.replace(/\s+/g," ").trim().replace(/^\d+[.．]\s*/,"");return [...t].length>20?t.replace(/（[^（）]*）$/,""):t};
+ hs.forEach((h,i)=>{if(!h.id)h.id="sec-"+(i+1)});
+ const nav=document.createElement("nav");nav.className="ptoc";nav.setAttribute("aria-label","このページの内容");
+ nav.innerHTML=`<p class="ptoc-h">このページの内容<span>${hs.length}</span></p><ol>${hs.map((h,i)=>`<li${i>=6?' class="ptoc-x"':""}><a href="#${cur}" data-toc="${h.id}"><span class="ptoc-n">${String(i+1).padStart(2,"0")}</span><span class="ptoc-t">${nm(h)}</span></a></li>`).join("")}</ol>`;
+ const hero=p.querySelector(".phero");if(hero)hero.after(nav);else p.prepend(nav);if(typeof phrases==="function")phrases(nav);else if(typeof glueNum==="function")glueNum(nav)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tocall]");if(b){b.closest(".ptoc").classList.add("all");b.remove();return}const a=e.target.closest("[data-toc]");if(!a)return;e.preventDefault();const h=document.getElementById(a.dataset.toc);if(h){h.scrollIntoView({behavior:MOT()?"smooth":"auto"});h.classList.remove("sr-flash");void h.offsetWidth;h.classList.add("sr-flash")}});
+function uxSetup(id){uxToc(id);uxChk()}
+/* 短いセル（タグなし・16字まで）は、途中で折り返さない */
+const uxNw=c=>typeof c==="string"&&!/[<\s]/.test(c)&&[...c].length<=16?`<span class="nw">${c}</span>`:c;
+/* 比べる表：cols＝列見出し（1列目は行の見出し）、rows＝[行の見出し, セル…]。「—」はそのページで扱っていない項目 */
+function uxCmp(cols,rows,o={}){return`<div class="tbl cmpw${o.cls?" "+o.cls:""}"><table class="stack cmp"${o.cap?` aria-label="${o.cap}"`:""}><thead><tr>${cols.map((c,i)=>`<th scope="col"${i&&o.col&&o.col[i-1]?` style="--cc:${o.col[i-1]}"`:""}>${c}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c=>`<td${c==="—"?' class="cmp-na"':""}>${uxNw(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${o.note?`<p class="cmp-note">${o.note}</p>`:""}`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-jumpq]");if(!b)return;const el=document.querySelector("#main "+b.dataset.jumpq);if(el){el.scrollIntoView({behavior:MOT()?"smooth":"auto",block:"center"});el.classList.remove("sr-flash");void el.offsetWidth;el.classList.add("sr-flash")}});
+/* 押してチェックできる確認リスト（data-chk="キー"）。チェックはこの端末にだけ保存する */
+function uxChk(){document.querySelectorAll("#main [data-chk]").forEach(L=>{if(L.dataset.on)return;L.dataset.on=1;const k="ck:"+L.dataset.chk;let S=[];try{S=JSON.parse(localStorage.getItem(k)||"[]")}catch(e){}
+ const lis=[...L.children].filter(x=>x.tagName==="LI");L.classList.add("ckl");
+ const bar=document.createElement("p");bar.className="ckl-p";bar.setAttribute("aria-live","polite");L.before(bar);
+ const upd=()=>{const n=lis.filter(li=>li.classList.contains("done")).length;bar.innerHTML=`<span class="ckl-g"><i style="width:${(n/lis.length*100).toFixed(0)}%"></i></span><b>${n}/${lis.length}</b> 確認ずみ<small>（チェックは、この端末にだけ保存されます）</small>`};
+ lis.forEach((li,i)=>{const b=document.createElement("button");b.type="button";b.className="ckb";b.setAttribute("aria-label",`${i+1}番目を確認ずみにする`);const on=S.includes(i);b.setAttribute("aria-pressed",on);li.classList.toggle("done",on);li.prepend(b);
+  b.addEventListener("click",()=>{const v=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",v);li.classList.toggle("done",v);const s=lis.map((x,j)=>x.classList.contains("done")?j:-1).filter(j=>j>=0);try{localStorage.setItem(k,JSON.stringify(s))}catch(e){}upd()})});upd()})}
+/* 押せる名前（大学名などのボタン）は1つの塊として扱われるので、その直後の「）、。」や直前の「（」で改行されてしまう。
+   ボタンと前後の約物を、改行しない入れ物（.unw）にまとめる。ボタンの中の文字は、ふつうに折り返す */
+function uxGlue(root){if(!root||!root.querySelectorAll)return;const W=s=>[...s].reduce((a,c)=>a+(c.charCodeAt(0)<256?.55:1),0);
+ root.querySelectorAll(".unl,button.gl,.cf,button.lnk0").forEach(b=>{if(b.dataset.gd||b.closest(".ucm,.tzl"))return;b.dataset.gd=1;
+ const nx=b.nextSibling,pv=b.previousSibling;const mA=nx&&nx.nodeType===3&&nx.nodeValue.match(/^[⁠]*[）」』】〉》)、。，．,.:：；;！？!?ー…]+/);const mB=pv&&pv.nodeType===3&&pv.nodeValue.match(/[（「『【〈《(]+[⁠]*$/);if(!mA&&!mB)return;
+ if(b.classList.contains("unl")){const t=document.createElement("span");t.className="unt";while(b.firstChild)t.append(b.firstChild);b.append(t);b.classList.add("unx");
+  if(mB){pv.nodeValue=pv.nodeValue.slice(0,-mB[0].length);const s=document.createElement("span");s.className="unp";s.textContent=mB[0];b.prepend(s)}
+  if(mA){nx.nodeValue=nx.nodeValue.slice(mA[0].length);const s=document.createElement("span");s.className="unp";s.textContent=mA[0];b.append(s)}return}
+ if(W(b.textContent)>12)return;
+ const w=document.createElement("span");w.className="unw";b.before(w);
+ if(mB){pv.nodeValue=pv.nodeValue.slice(0,-mB[0].length);w.append(mB[0])}w.append(b);
+ if(mA){nx.nodeValue=nx.nodeValue.slice(mA[0].length);w.append(mA[0])}})}
+/* ---------- 見出しの折り返しを整える（2026-12-07） ----------
+ ① 読点のあとに1〜5字だけ残して折り返しているとき（例：「先輩は、どんな／道を通ってきた？」）→ 読点のところで折り返す
+ ② 2行に入りそうなのに3行以上になっているとき → 文字を少しずつ小さくして2行に（もとの85%まで。入らなければ元に戻す）
+ 見出しの中の札（名鑑・集計年など）や、読み・英語の小さい行は数えない。作り手が <br> を入れた見出しは①をしない。 */
+const HD_SEL="h1,h2,.kv7-h,#pdn";
+function hdTexts(h){const fs=parseFloat(getComputedStyle(h).fontSize),T=[],tw=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);let t;
+ while((t=tw.nextNode())){let ok=true;for(let e=t.parentElement;e&&e!==h;e=e.parentElement){const d=getComputedStyle(e);if(d.display!=="inline"||parseFloat(d.fontSize)<fs*.8){ok=false;break}}if(ok&&t.nodeValue.trim())T.push(t)}return T}
+function hdRows(h){const fs=parseFloat(getComputedStyle(h).fontSize),ys=[];hdTexts(h).forEach(t=>{const rg=document.createRange();rg.selectNodeContents(t);[...rg.getClientRects()].forEach(q=>{if(q.width<1)return;if(!ys.some(y=>Math.abs(y-q.top)<fs*.5))ys.push(q.top)})});return ys.length}
+const hdTop=(t,i)=>{const rg=document.createRange();rg.setStart(t,i);rg.setEnd(t,i+1);const q=rg.getClientRects()[0];return q?q.top:null};
+function hdComma(h){if(h.querySelector("br:not(.hdbr)"))return;const fs=parseFloat(getComputedStyle(h).fontSize),C=[];
+ hdTexts(h).forEach(t=>{for(let i=0;i<t.nodeValue.length;i++){if(/[\s\u2060\u200b]/.test(t.nodeValue[i]))continue;const y=hdTop(t,i);if(y!=null)C.push({t,i,c:t.nodeValue[i],y})}});
+ for(let j=0;j<C.length-1;j++){if(C[j].c!=="、")continue;if(C[j].t.parentElement.closest(".nw,.nwr"))continue;
+  let cut=-1;for(let k=j+1;k<C.length&&k<=j+6;k++){if(C[k].y-C[j].y>fs*.5){cut=k;break}}
+  if(cut<=j+1)continue;
+  const before=hdRows(h),br=document.createElement("br");br.className="hdbr";const {t,i}=C[j];
+  if(i<t.nodeValue.length-1){const rest=t.splitText(i+1);rest.parentNode.insertBefore(br,rest)}else t.parentNode.insertBefore(br,t.nextSibling);
+  if(hdRows(h)<=Math.max(2,before))return;br.remove();h.normalize();return}}
+function hdShrink(h,min){if(hdRows(h)<3)return true;const fs=parseFloat(getComputedStyle(h).fontSize);
+ for(let f=.96;f>=min-.001;f-=.02){h.style.fontSize=(fs*f).toFixed(1)+"px";if(hdRows(h)<=2){h.dataset.hdfit=1;return true}}h.style.fontSize="";return false}
+function hdOne(h){if(h.dataset.hdok||!h.offsetParent||parseFloat(getComputedStyle(h).fontSize)<17)return;const q=h.getBoundingClientRect(),vh=innerHeight;if(!h.closest("dialog")&&(q.bottom<-vh||q.top>2*vh))return;if(!hdRows(h))return;
+ const fz=parseFloat(getComputedStyle(h).fontSize),min=h.closest("#pdlg")?Math.max(.76,16/fz):Math.max(.8,18/fz);try{hdComma(h);if(!hdShrink(h,min)){const br=h.querySelector("br.hdbr");if(br){br.remove();h.normalize();hdShrink(h,min)}}}catch(_){}h.dataset.hdok=1}
+function hdFit(root){root=root||document;if(!root.querySelectorAll)return;if(root.matches&&root.matches(HD_SEL))hdOne(root);root.querySelectorAll(HD_SEL).forEach(hdOne)}
+function hdRefit(root){if(!root||!root.querySelectorAll)return;const L=[...root.querySelectorAll("[data-hdok]")];if(root.dataset&&root.dataset.hdok)L.push(root);
+ L.forEach(h=>{delete h.dataset.hdok;if(h.dataset.hdfit){h.style.fontSize="";delete h.dataset.hdfit}h.querySelectorAll("br.hdbr").forEach(b=>b.remove());h.normalize()});hdFit(root)}
+function hdDlg(d){hdRefit(d);requestAnimationFrame(()=>hdRefit(d));setTimeout(()=>hdRefit(d),400)}
+function hdReset(){document.querySelectorAll("br.hdbr").forEach(b=>{const q=b.parentNode;b.remove();q&&q.normalize()});document.querySelectorAll("[data-hdfit]").forEach(h=>{h.style.fontSize="";delete h.dataset.hdfit});document.querySelectorAll("[data-hdok]").forEach(h=>delete h.dataset.hdok)}
+let HDS=0;addEventListener("scroll",()=>{clearTimeout(HDS);HDS=setTimeout(()=>hdFit(document),120)},{passive:true});
+let HDT=0;addEventListener("resize",()=>{clearTimeout(HDT);HDT=setTimeout(()=>{hdReset();hdFit(document)},200)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{hdReset();hdFit(document)});
+
+/* ===== お金（奨学金のしくみ・収益分配とNIL・費用の計算・大学ごとの学費）
+ 費用は米国教育省 NCES「IPEDS」（2024-25年度の公表価格）。大学独自の奨学金の割合と平均額は2023-24年度（米国の学生を含む1年生全体の数字）。
+ 決まり（奨学金の上限・Alston・収益分配・NIL・ビザ・税）の根拠は research/money/facts.json、目安の数字は research/money/estimates.json。
+ 個々の選手の奨学金の有無・金額は扱わない。 ===== */
+const MC_KEY="beyond_money";
+const MC=(()=>{let d=null;try{d=JSON.parse(localStorage.getItem(MC_KEY)||"null")}catch(e){}
+ return Object.assign({u:"",res:"on",dv:"D1",sch:"none",pct:50,amt:0,merit:0,need:0,sp:"",ins:0,trv:0,one:1,fx:150,yrs:4,inc:3,man:null,q:"",fd:"",so:"coa",lim:60},d||{})})();
+const mcSave=()=>{try{const{q,fd,so,lim,...k}=MC;localStorage.setItem(MC_KEY,JSON.stringify(k))}catch(e){}};
+const usd=x=>x==null||isNaN(x)?"—":"$"+Math.round(x).toLocaleString("en-US");
+const yen=x=>x==null||isNaN(x)?"—":(Math.abs(x)>=1e4?(Math.round(x/1e4)).toLocaleString("ja-JP")+"万円":Math.round(x).toLocaleString("ja-JP")+"円");
+const MDV=v=>!v?"":/NCAA D1/.test(v)?"D1":/NCAA D2/.test(v)?"D2":/NCAA D3/.test(v)?"D3":/NAIA/.test(v)?"NAIA":/NJCAA.*ディビジョンIII$/.test(v)?"NJCAA3":/NJCAA.*ディビジョンII$/.test(v)?"NJCAA2":/NJCAA.*ディビジョンI$/.test(v)?"NJCAA1":/NJCAA/.test(v)?"NJCAA":/CCCAA|NWAC/.test(v)?"JC":v;
+const MDVJ={D1:"NCAA D1",D2:"NCAA D2",D3:"NCAA D3",NAIA:"NAIA",NJCAA1:"NJCAA 1部",NJCAA2:"NJCAA 2部",NJCAA3:"NJCAA 3部",NJCAA:"NJCAA",JC:"短大（州の協会）",USCAA:"USCAA"};
+
+/* ---------- 大学ごとの学費（一覧） ---------- */
+const MU=()=>typeof MONEY_U==="undefined"?{}:MONEY_U;
+const muCoa=u=>u[8]||u[9]||null;
+/* 一覧・選択肢は、同じ大学（IPEDSの番号 u[14]）を1つにまとめる（区分の分かるもの・照合の確かなものを残す） */
+let _MU1=null;const MU1=()=>{if(_MU1)return _MU1;const R={high:3,medium:2,low:1},best={};
+ Object.entries(MU()).forEach(([k,u])=>{const id=u[14]||k,b=best[id];const sc=(u[1]?10:0)+(R[u[12]]||0);if(!b||sc>b[0])best[id]=[sc,k]});
+ return _MU1=Object.fromEntries(Object.values(best).map(([,k])=>[k,MU()[k]]))};
+const mDivTxt=u=>MDVJ[MDV(u[1])]||u[1]||(u[15]==="2-year"?"短大（区分の情報なし）":"区分の情報なし");
+const MFD=[["","すべて"],["D1","D1"],["D2","D2"],["D3","D3"],["NAIA","NAIA"],["JC","短大（NJCAAなど）"]];
+const mFit=(u,f)=>!f||(f==="JC"?(u[15]==="2-year"&&!/NCAA D|NAIA/.test(u[1]))||/NJCAA|JC|CCCAA|NWAC/.test(MDV(u[1])+u[1]):MDV(u[1])===f);
+function mcList(){const q=MC.q.trim().toLowerCase(),L=Object.entries(MU1()).filter(([k,u])=>mFit(u,MC.fd)&&(!q||u[0].toLowerCase().includes(q)||u[2].toLowerCase()===q));
+ const S={coa:(a,b)=>(muCoa(b[1])||0)-(muCoa(a[1])||0),coaa:(a,b)=>(muCoa(a[1])||9e9)-(muCoa(b[1])||9e9),tu:(a,b)=>(b[1][4]||0)-(a[1][4]||0),nm:(a,b)=>a[1][0].localeCompare(b[1][0])}[MC.so]||(()=>0);L.sort(S);return L}
+function mcRows(){const L=mcList(),V=L.slice(0,MC.lim);
+ return `<p class="mq-n" aria-live="polite">${L.length}校${L.length>V.length?`（うち${V.length}校を表示）`:""}</p>${L.length?"":`<p class="mq-hint">見つかりませんでした。大学名は英語（例：Stanford）、州は略称（例：FL）で入れてください。</p>`}
+ ${mqChart(V)}
+ <details class="mv-tbl"><summary>表で見る（同じ大学）</summary><div class="tw"><table class="mq-t"><thead><tr><th>大学</th><th>区分</th><th>学費と諸費用<small>州外の学生</small></th><th>寮と食事<small>学内</small></th><th>年間の費用<small>合計の目安</small></th><th>大学独自の奨学金<small>米国の学生を含む1年生で受けた割合・平均</small></th><th></th></tr></thead><tbody>
+ ${V.map(([k,u])=>`<tr><td data-l="大学"><button type="button" class="mq-u" data-uni="${k}">${u[0]}</button><small>${u[2]}・${{pub:"州立など（公立）",np:"私立",fp:"私立（営利）"}[u[3]]||""}</small></td><td data-l="区分">${mDivTxt(u)}</td><td data-l="学費と諸費用">${usd(u[4])}</td><td data-l="寮と食事">${u[5]?usd(u[5]):"学内寮なし"}</td><td data-l="年間の費用"><b>${usd(muCoa(u))}</b>${!u[8]&&u[9]?`<small>学外に住む場合</small>`:""}</td><td data-l="独自の奨学金">${u[10]!=null?`${u[10]}%・${usd(u[11])}`:"—"}</td><td><button type="button" class="mq-go" data-mcuse="${k}">計算に使う</button></td></tr>`).join("")}</tbody></table></div></details>
+ ${L.length>V.length?`<button type="button" class="mq-more" data-mcmore>もっと見る（あと${L.length-V.length}校）</button>`:""}`}
+function mcCostView(){return `<div class="mq-f"><label class="mq-s"><span>大学名で探す</span><input type="search" id="mcq" value="${MC.q.replace(/"/g,"&quot;")}" placeholder="英語の大学名か州の略称（例：Hawaii、CA）" autocomplete="off"></label>
+ <label class="sel mq-so"><span>並べ方</span><select id="mcso">${[["coa","年間の費用が高い順"],["coaa","年間の費用が安い順"],["tu","学費が高い順"],["nm","名前の順（A→Z）"]].map(([v,t])=>`<option value="${v}"${MC.so===v?" selected":""}>${t}</option>`).join("")}</select></label></div>
+ <div class="chips mq-fd" role="group" aria-label="区分で絞る">${MFD.map(([v,t])=>`<button type="button" data-mcfd="${v}" aria-pressed="${MC.fd===v}">${t}</button>`).join("")}</div>
+ <div id="mcl">${mcRows()}</div>`}
+const mcLRe=()=>{const l=document.getElementById("mcl");if(l)l.innerHTML=mcRows()};
+document.addEventListener("input",e=>{if(e.target.id==="mcq"){MC.q=e.target.value;MC.lim=60;mcLRe()}});
+document.addEventListener("change",e=>{if(e.target.id==="mcso"){MC.so=e.target.value;mcLRe()}});
+document.addEventListener("click",e=>{const f=e.target.closest("[data-mcfd]");if(f){MC.fd=f.dataset.mcfd;MC.lim=60;f.parentElement.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===f));mcLRe();return}
+ if(e.target.closest("[data-mcmore]")){MC.lim+=60;mcLRe();return}
+ const u=e.target.closest("[data-mcuse]");if(u){mcPickU(u.dataset.mcuse);location.hash="m-calc"}});
+
+/* ---------- 費用の計算 ---------- */
+/* MK：決まりと一度だけかかる費用（research/money/facts.json で確認した数字。確認できないものは null にして画面に出さない） */
+const MK={sevis:350,visa:185,naiaec:170,fxNote:"為替は、入力した数字（1ドル＝何円）で換算しています。"};
+function mcPickU(k){const u=MU()[k];if(!u)return;MC.u=k;MC.man=null;const d=MDV(u[1]);if(d)MC.dv=d;MC.res=u[8]?"on":"off";if(MC.dv==="D3"&&!["none"].includes(MC.sch))MC.sch="none";mcSave()}
+function mcCost(){const u=MU()[MC.u],m=MC.man;
+ if(m)return{tu:+m.tu||0,rb:+m.rb||0,bk:+m.bk||0,ot:+m.ot||0,src:"man"};
+ if(!u)return null;
+ const on=MC.res==="on"&&u[8];
+ /* 学外：大学が公表しているのは合計（u[9]）だけ。そのほかの生活費は学内と同じ額とみて、残りを住まいと食事にする。内訳を足すと、必ず公表の合計になる（2026-12-30 まで、そのほかの生活費を引いたまま足していなかった） */
+ const rest=Math.max(0,(u[9]||0)-(u[4]||0)-(u[6]||0)),oo=Math.min(u[7]||0,rest);
+ return{tu:u[4]||0,rb:on?u[5]||0:rest-oo,bk:u[6]||0,ot:on?u[7]||0:oo,src:on?"on":"off",coaPub:on?u[8]:u[9]}}
+/* アイビーリーグ8校は、運動部の奨学金を出さない（Ivy League「Prospective Athlete Information」） */
+const IVY=new Set(["Brown University","Columbia University in the City of New York","Cornell University","Dartmouth College","Harvard University","University of Pennsylvania","Princeton University","Yale University"]);
+const mcIvy=()=>{const u=MU()[MC.u];return !!(u&&IVY.has(u[0]))};
+const mcNoAth=()=>MC.dv==="D3"||MC.dv==="NJCAA3"||mcIvy();
+function mcYear(c,f){const tu=c.tu*f,rb=c.rb*f,bk=c.bk*f,ot=c.ot*f,coa=tu+rb+bk+ot,gia=tu+rb+bk;
+ const ath=mcNoAth()?0:({none:0,full:coa,gia:gia,tuit:tu,pct:gia*MC.pct/100,amt:+MC.amt||0}[MC.sch]||0);
+ const inst=(+MC.merit||0)+(+MC.need||0);let aid=ath+inst,capped=false;if(aid>coa){aid=coa;capped=true}
+ const extra=((+MC.ins||0)+(+MC.trv||0))*f;
+ return{tu,rb,bk,ot,coa,gia,ath,inst,aid,capped,extra,net:Math.max(0,coa+extra-aid)}}
+function mcCalc(){const c=mcCost();if(!c)return null;const y0=mcYear(c,1),n=Math.max(1,Math.min(6,+MC.yrs||4)),yr=[];
+ for(let i=0;i<n;i++)yr.push(mcYear(c,Math.pow(1+(+MC.inc||0)/100,i)).net);
+ const one=MC.one?[MK.sevis,MK.visa,MC.dv==="NAIA"?MK.naiaec:null].filter(x=>x!=null).reduce((s,x)=>s+x,0):0;
+ return Object.assign(y0,{c,one,yr,tot:one+yr.reduce((s,x)=>s+x,0)})}
+const mcN=(id,v,lab,opt={})=>`<label class="mq-i"><span>${lab}</span><span class="mq-iw">${opt.pre??"$"}<input type="number" inputmode="numeric" min="0" step="${opt.step||100}" id="${id}" value="${v??0}"${opt.max?` max="${opt.max}"`:""}>${opt.suf||""}</span>${opt.note?`<small>${opt.note}</small>`:""}</label>`;
+const mcR=(name,val,L)=>`<div class="mq-rg" role="radiogroup">${L.map(([v,t,sub,dis])=>`<label class="mq-ro${dis?" dis":""}"><input type="radio" name="${name}" value="${v}"${String(val)===String(v)?" checked":""}${dis?" disabled":""}><span><b>${t}</b>${sub?`<small>${sub}</small>`:""}</span></label>`).join("")}</div>`;
+function mcUniOpts(){const by={};Object.entries(MU1()).forEach(([k,u])=>{const d=mDivTxt(u);(by[d]=by[d]||[]).push([k,u[0]])});
+ const ord=["NCAA D1","NCAA D2","NCAA D3","NAIA","NJCAA 1部","NJCAA 2部","NJCAA 3部","NJCAA","短大（州の協会）","USCAA","短大（区分の情報なし）","区分の情報なし"];
+ return `<option value="">大学を選ぶ（${Object.keys(MU1()).length}校）</option><option value="__man"${MC.man?" selected":""}>金額を自分で入れる</option>`+ord.filter(d=>by[d]).map(d=>`<optgroup label="${d}">${by[d].sort((a,b)=>a[1].localeCompare(b[1])).map(([k,n])=>`<option value="${k}"${!MC.man&&MC.u===k?" selected":""}>${n}</option>`).join("")}</optgroup>`).join("")}
+const MSPK=()=>typeof MONEY_SP==="undefined"?[]:MONEY_SP;
+const mcSp=()=>MSPK().find(s=>s.k===MC.sp);
+/* 種目と区分から、奨学金の「平均的な割合」の目安（上限÷平均の部員数。大学が上限まで出す前提の上限値） */
+function mcAvgPct(){const s=mcSp();if(!s)return null;const f=MC.dv==="D2"?s.d2f:MC.dv==="D1"?s.d1f:null;return f==null?null:Math.min(100,Math.round(f*100))}
+function mcIn(){const u=MU()[MC.u],ivy=mcIvy(),d3=mcNoAth(),s=mcSp(),ap=mcAvgPct();
+ return `<div class="mq-in" data-calc="money">
+ <p class="mq-pre">この計算は<b>目安</b>です。大学の公式な費用・奨学金の額・税金ではありません。費用は米国教育省の統計（IPEDS、${MONEY_META.cy}年度）の公表価格で、実際は大学・学年・住む場所・保険・渡航費などで変わります。<b>税金は計算に入っていません。</b>入力した数字は、この端末の中だけで計算し、どこにも送りません。</p>
+ <section class="mq-sec"><h3><i>1</i>大学と住まい</h3>
+  <label class="sel mq-uni"><span>大学</span><select id="mcu">${mcUniOpts()}</select></label>
+  ${MC.man?`<div class="mq-g2">${mcN("mcm-tu",MC.man.tu,"学費と諸費用（1年）")}${mcN("mcm-rb",MC.man.rb,"寮と食事（1年）")}${mcN("mcm-bk",MC.man.bk,"教科書など（1年）")}${mcN("mcm-ot",MC.man.ot,"そのほかの生活費（1年）")}</div>
+   <label class="sel"><span>区分</span><select id="mcdv">${Object.entries({D1:"NCAA D1",D2:"NCAA D2",D3:"NCAA D3",NAIA:"NAIA",NJCAA1:"NJCAA 1部",NJCAA2:"NJCAA 2部",NJCAA3:"NJCAA 3部"}).map(([v,t])=>`<option value="${v}"${MC.dv===v?" selected":""}>${t}</option>`).join("")}</select></label>`
+  :u?`<p class="mq-u1"><b>${u[0]}</b><span>${mDivTxt(u)}・${u[2]}・${{pub:"州立など（公立）",np:"私立",fp:"私立（営利）"}[u[3]]||""}</span></p>
+   ${u[8]&&u[9]?mcR("mcres",MC.res,[["on","学内の寮に住む"],["off","学外に住む"]]):`<p class="mq-hint">${u[8]?"学内の寮に住む場合の費用です。":"この大学は学内の寮の費用を出していないため、学外に住む場合の費用です。"}</p>`}`:`<p class="mq-hint">大学を選ぶと、その大学が公表している1年間の費用（${MONEY_META.cy}年度）が入ります。一覧にない大学は「金額を自分で入れる」を選んでください。</p>`}
+ </section>
+ <section class="mq-sec"><h3><i>2</i>運動部の奨学金</h3>
+  ${d3?`<p class="mq-hint warn">${ivy?"アイビーリーグの8校は、運動部の奨学金も学業の奨学金も出しません。家計にもとづく奨学金（3）だけです。":(MC.dv==="D3"?"D3":"NJCAAの3部")+"には、運動部の奨学金がありません。学業や家計にもとづく奨学金（3）だけです。"}</p>`:""}
+  ${mcR("mcsch",d3?"none":MC.sch,[["none","なし"],["gia","授業料・寮と食事・教科書","いわゆる「全額」",d3],["full","1年間の費用すべて","生活費の分まで出る場合",d3],["tuit","授業料と諸費用だけ","",d3],["pct","一部（割合）","授業料・寮と食事・教科書に対する割合",d3],["amt","金額で入れる","オファーの書面の金額",d3]])}
+  ${MC.sch==="pct"&&!d3?`<label class="sel"><span>種目（平均的な割合の目安を出す）</span><select id="mcsp"><option value="">種目を選ぶ</option>${MSPK().map(x=>`<option value="${x.k}"${MC.sp===x.k?" selected":""}>${x.ja}</option>`).join("")}</select></label>
+   ${ap!=null?`<p class="mq-hint">${s.ja}（${MC.dv}）で、<b>チームの奨学金の上限を部員の平均人数で割ると、1人あたり約${ap}%</b>です（種目を選ぶと、割合にこの数字が入ります。自由に変えられます）。大学が上限まで出した場合の数字で、実際はもっと低いことが多く、選手によって大きく違います。<button type="button" class="mq-lk" data-mcap="${ap}">${ap}%を入れてみる</button></p>`:s?`<p class="mq-hint">この種目と区分の組み合わせには、平均的な割合の目安がありません。</p>`:""}
+   <label class="mq-rng"><span>割合 <b id="mcpv">${MC.pct}%</b></span><input type="range" id="mcpct" min="1" max="100" step="1" value="${MC.pct}"></label>`:""}
+  ${MC.sch==="amt"&&!d3?mcN("mcamt",MC.amt,"運動部の奨学金（1年）"):""}
+  <p class="mq-hint">競技の実力と奨学金の割合を対応させた公式の表はありません。オファーの金額は、大学・種目・その年の予算と、あなたの評価で決まります。<button type="button" class="mq-lk" data-go="m-aid">奨学金のしくみ</button></p>
+ </section>
+ <section class="mq-sec"><h3><i>3</i>学業・家計の奨学金（大学独自）</h3>
+  <div class="mq-g2">${mcN("mcmerit",MC.merit,"学業の成績による奨学金（1年）")}${mcN("mcneed",MC.need,"家計による奨学金（1年）")}</div>
+  ${{D3:"D3では、この欄が中心です。選手にも、ほかの学生と同じ基準で出すことが決まっています。",NAIA:"NAIAでは、大学独自の学業の奨学金もチームの上限に数えますが、成績のよい学生（新入生は高校のGPA 3.75以上など）は数えない決まりがあります。",D1:"運動部の奨学金と合わせて、1年間の費用（Cost of Attendance）までです。",D2:"運動部の奨学金と合わせて、1年間の費用（Cost of Attendance）までです。"}[MC.dv]?`<p class="mq-hint">${{D3:"D3では、この欄が中心です。選手にも、ほかの学生と同じ基準で出すことが決まっています。",NAIA:"NAIAでは、大学独自の学業の奨学金もチームの上限に数えますが、成績のよい学生（新入生は高校のGPA 3.75以上など）は数えない決まりがあります。",D1:"運動部の奨学金と合わせて、1年間の費用（Cost of Attendance）までです。",D2:"運動部の奨学金と合わせて、1年間の費用（Cost of Attendance）までです。"}[MC.dv]}</p>`:""}
+  ${u&&u[10]!=null?`<p class="mq-hint">${u[0]}では、2023-24年度の1年生（米国の学生を含む）の<b>${u[10]}%</b>が大学独自の奨学金を受け、<b>平均${usd(u[11])}</b>でした。留学生にも出るかどうかは、大学によって違います。<button type="button" class="mq-lk" data-mcavg>この平均額を「学業の成績による奨学金」に入れてみる</button></p>`:""}
+  <p class="mq-hint">留学生は、米国政府の奨学金・学生ローン（ペル奨学金など）の対象外です。留学生の学部生のうち、米国の大学からのお金が主な資金だった人は13.3%でした（IIE Open Doors、2025/26年度）。</p>
+ </section>
+ <section class="mq-sec"><h3><i>4</i>そのほかの費用</h3>
+  <div class="mq-g2">${mcN("mcins",MC.ins,"保険（1年）",{note:"大学の保険に入る場合など"})}${mcN("mctrv",MC.trv,"日本との往復の渡航費（1年）")}</div>
+  <label class="mq-ck"><input type="checkbox" id="mcone"${MC.one?" checked":""}><span>最初の1回だけかかる費用を足す（SEVIS費 $350・学生ビザの申請料 $185${MC.dv==="NAIA"?"・NAIAの登録料 $170":""}）</span></label>
+ </section>
+ <section class="mq-sec"><h3><i>5</i>計算の前提</h3>
+  <div class="mq-g3">${mcN("mcfx",MC.fx,"1ドル＝",{pre:"",suf:"円",step:1})}${mcN("mcyrs",MC.yrs,"年数",{pre:"",suf:"年",step:1,max:6})}${mcN("mcinc",MC.inc,"毎年の値上がり",{pre:"",suf:"%",step:.5})}</div>
+  <p class="mq-hint">為替と値上がりは仮の数字です。自分で変えてください。</p>
+ </section></div>`}
+/* 会員の仕組みとつないだとき：1年目の額と内訳はここで見せ、何年分かの合計と比べ方は会員の画面へ（gcApp と同じ考え方。2026-12-30） */
+const mcApp=()=>`<div class="app-in"><h3>詳しい結果は、無料の会員登録をすると見られます</h3><ul><li>卒業までの合計と、年ごとの額</li><li>奨学金の形を変えたときの比較</li><li>為替が変わったときの比較</li></ul>
+ <p><a class="ab-btn" href="${SITE_CFG.app}signup?from=cost">登録して詳しい結果を見る</a></p><p class="mut2">登録できるのは高校1年生からです。ここで入れた条件は送られないので、登録したあとの画面でもう一度入れてください。もう登録した人は<a href="${SITE_CFG.app}login?next=/me/cost">ログイン</a>へ。</p></div>`;
+function mcOut(){const r=mcCalc(),fx=+MC.fx||0;if(!r)return `<div class="mq-out empty"><p>大学を選ぶか、金額を入れると、ここに自分で払う額の目安が出ます。</p></div>`;
+ const all=r.coa+r.extra,bar=(v,cls)=>all>0?`<i class="${cls}" style="--w:${(v/all*100).toFixed(1)}%"></i>`:"";
+ const instShow=Math.max(0,r.aid-Math.min(r.ath,r.aid));
+ const rows=[["学費と諸費用",r.tu],["寮と食事",r.rb],["教科書など",r.bk],["そのほかの生活費",r.ot],r.extra?["保険・渡航費",r.extra]:null].filter(Boolean);
+ const minus=[r.ath?["運動部の奨学金",Math.min(r.ath,r.aid)]:null,instShow?["学業・家計の奨学金",instShow]:null].filter(Boolean);
+ return `<div class="mq-out" aria-live="polite">
+ <div class="mq-big" id="mqbig"><span>自分で払う額の目安（1年目）</span><b>${usd(r.net)}</b><em>約${yen(r.net*fx)}（税金は含みません）</em></div><p class="mq-tax">税金は入っていません。F-1の学生は、奨学金のうち寮・食事など授業料以外にあたる部分に、原則14%の源泉徴収がかかります。<button type="button" class="lnk0" data-go="m-aid">税金の説明</button></p>
+ ${r.extra||!all?"":`<p class="mq-miss">保険と渡航費は、まだ入っていません（0ドルで計算しています）。下の入力欄で足せます。</p>`}
+ ${all>0?`<a class="mq-stk" href="#mqbig" data-mqstk>1年目に自分で払う額 <b>${usd(r.net)}</b><span>内訳へ</span></a>`:""}
+ <div class="mq-bar" aria-hidden="true">${bar(Math.min(r.aid,all),"aid")}${bar(r.net,"net")}</div>
+ <p class="mq-lg"><span class="aid">奨学金</span><span class="net">自分で払う</span></p>
+ <table class="mq-bd"><tbody>${rows.map(([t,v])=>`<tr><th>${t}</th><td>${usd(v)}</td></tr>`).join("")}<tr class="sum"><th>1年間の費用</th><td>${usd(all)}</td></tr>
+ ${minus.map(([t,v])=>`<tr class="mn"><th>${t}</th><td>−${usd(v)}</td></tr>`).join("")}<tr class="sum"><th>自分で払う（1年目）</th><td>${usd(r.net)}</td></tr></tbody></table>
+ ${r.capped?`<p class="mq-w">奨学金の合計は、1年間の費用（Cost of Attendance）をこえられないため、費用までで止めています。</p>`:""}
+ ${APP_ON()?mcApp():`<div class="mq-tot"><span>${r.yr.length}年間の合計${r.one?"（最初の1回の費用を含む）":""}</span><b>${usd(r.tot)}</b><em>約${yen(r.tot*fx)}</em></div>
+ ${r.yr.length>1?`<ol class="mq-yrs">${r.yr.map((v,i)=>`<li><span>${i+1}年目</span><b>${usd(v)}</b></li>`).join("")}</ol>`:""}`}
+ <details class="mq-about"><summary><span>この結果について（必ず読んでください）</span></summary><ol>
+  <li>正式な金額は、志望校の「Cost of Attendance（年間の費用の目安）」と、奨学金のオファーの書面で確かめてください。奨学金の額は、大学・種目・あなたの条件で決まり、毎年見直されることがあります。</li>
+  <li>収益分配（大学から選手への支払い）とNIL（名前・肖像の利用による収入）は、この計算に入れていません。全体の傾向は<button type="button" class="mq-lk" data-go="m-pay">収益分配・NIL</button>のページにあります。あなたが受け取れる金額の予測ではありません。</li>
+  <li>F-1ビザ（学生ビザ）の留学生は、米国内でのNIL活動による収入が、原則として認められていません。大学からの収益分配を受け取ってよいかについても、2026年12月時点で米国政府の明確な指針はありません。必ず大学の留学生担当（DSO）に確かめてください。</li>
+  <li>税金（米国での課税・源泉徴収、日本での課税）は、この計算に含めていません。奨学金のうち寮と食事などの分は、米国で課税の対象になることがあります。大学の留学生担当と、税の専門家に確かめてください。</li>
+  <li>このツールは、お金の運用・借入れ・保険についての助言ではありません。</li></ol></details>
+ <p class="mq-src">費用：U.S. Department of Education, National Center for Education Statistics「IPEDS」${MONEY_META.cy}年度（COST1_2024・DRVCOST2024）、大学独自の奨学金：同 ${MONEY_META.ay}年度（SFA2324）、${MONEY_META.got}取得。SEVIS費：ICE、学生ビザの申請料：米国国務省（連邦官報）、NAIAの登録料：NAIA。${MK.fxNote}</p></div>`}
+function mcCalcView(){return `<div class="mq" id="mcalc">${mcIn()}${mcOut()}</div>`}
+function mcRe(keep){const el=document.getElementById("mcalc");if(!el)return;const a=document.activeElement,id=a&&a.id,ss=a&&a.selectionStart;
+ if(keep){const o=el.querySelector(".mq-out");if(o)o.outerHTML=mcOut();return}
+ el.outerHTML=mcCalcView();if(id){const n=document.getElementById(id);if(n){n.focus({preventScroll:true});try{if(ss!=null)n.setSelectionRange(ss,ss)}catch(e){}}}}
+const MCN={mcamt:"amt",mcmerit:"merit",mcneed:"need",mcins:"ins",mctrv:"trv",mcfx:"fx",mcyrs:"yrs",mcinc:"inc"};
+document.addEventListener("input",e=>{const t=e.target;if(!t.closest||!t.closest("#mcalc"))return;
+ if(MCN[t.id]){MC[MCN[t.id]]=Math.max(0,+t.value||0);mcSave();mcRe(true);return}
+ if(t.id==="mcpct"){MC.pct=+t.value;const v=document.getElementById("mcpv");if(v)v.textContent=MC.pct+"%";mcSave();mcRe(true);return}
+ if(/^mcm-/.test(t.id)&&MC.man){MC.man[t.id.slice(4)]=Math.max(0,+t.value||0);mcSave();mcRe(true)}});
+document.addEventListener("change",e=>{const t=e.target;if(!t.closest||!t.closest("#mcalc"))return;
+ if(t.id==="mcu"){if(t.value==="__man"){const c=mcCost();MC.man=c?{tu:c.tu,rb:c.rb,bk:c.bk,ot:c.ot}:{tu:0,rb:0,bk:0,ot:0};}else if(t.value)mcPickU(t.value);else{MC.u="";MC.man=null}mcSave();mcRe();return}
+ if(t.id==="mcdv"){MC.dv=t.value;if(MC.dv==="D3")MC.sch="none";mcSave();mcRe();return}
+ if(t.name==="mcres"){MC.res=t.value;mcSave();mcRe();return}
+ if(t.name==="mcsch"){MC.sch=t.value;mcSave();mcRe();return}
+ if(t.id==="mcone"){MC.one=t.checked?1:0;mcSave();mcRe(true);return}
+ if(t.id==="mcsp"){MC.sp=t.value;const ap=mcAvgPct();if(ap!=null)MC.pct=Math.max(1,ap);mcSave();mcRe()}});
+document.addEventListener("click",e=>{const ap=e.target.closest("[data-mcap]");if(ap){MC.pct=Math.max(1,Math.min(100,Math.round(+ap.dataset.mcap)));mcSave();mcRe();return}
+ if(e.target.closest("[data-mcavg]")){const u=MU()[MC.u];if(u&&u[11]){MC.merit=u[11];mcSave();mcRe()}}});
+
+/* ---------- ページ ---------- */
+const MSRC={ipeds:["米国教育省 NCES「IPEDS」データファイル（COST1_2024・DRVCOST2024・SFA2324・HD2024）","https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx"]};
+Object.assign(STORY_SRC,Object.fromEntries(Object.entries(MSRC).map(([k,v])=>["m_"+k,v])));
+const mcite=(...ks)=>cite(...ks.map(k=>"m_"+k));
+VIEWS["m-calc"]=()=>`${gHead("お金｜費用の計算","自分で払う額を計算する","大学を選び、奨学金の形を選ぶと、1年間と卒業までに自分で払う額の目安が出ます。入れた数字は、この端末の中にだけ保存されます。")}
+ ${mcCalcView()}
+ <div class="note">この計算は目安です。法律・税金・ビザの判断をするものではありません。実際の金額は、大学が出す書面（奨学金のオファー、Cost of Attendance）と、大学の留学生担当で確かめてください。</div>
+ ${mcite("ipeds","ivy","irs14")}${gNext()}`;
+VIEWS["m-cost"]=()=>`${gHead("お金｜大学ごとの学費","大学ごとの、1年間の費用","アメリカの大学が国に届け出ている、2024-25年度の費用（定価）です。奨学金をもらう前の金額です。学費は「州外の学生」の金額を使っています（州の住民向けの安い学費は、ふつう留学生には当てはまらないため）。留学生向けの費用が別にかかる大学もあります。")}
+ ${mcCostView()}
+ ${APP_ON()?`<div class="app-in"><h3>種目や英語の点でもさがせます</h3><p>無料の会員登録をすると、種目・区分・場所・公表の費用・英語の試験の点を組み合わせて、条件に合う大学をさがせます。</p>
+ <p><a class="ab-btn" href="${SITE_CFG.app}signup?from=schools">登録して大学をさがす</a></p><p class="mut2">登録できるのは高校1年生からです。もう登録した人は<a href="${SITE_CFG.app}login?next=/me/schools">ログイン</a>へ。</p></div>`:""}
+ <div class="note">数字は米国教育省のデータ（IPEDS）にある、大学の公表価格です。「年間の費用」は、学費と諸費用・寮と食事・教科書など・そのほかの生活費を足したもので、大学が出す Cost of Attendance と同じ考え方です。大学独自の奨学金の割合と平均額は、米国の学生を含む1年生全体の数字で、留学生や選手だけの数字ではありません。日本の大学など、米国外の大学は載っていません。</div>
+ ${mcite("ipeds")}${gNext()}`;
+
+
+/* ===== 奨学金・収益分配・NIL の出典（research/money/facts.json・estimates.json で開いて確かめたもの） ===== */
+Object.assign(MSRC,{
+ ncaasch:["NCAA「Scholarships and Financial Aid」","https://www.ncaa.org/student-athletes/scholarships-and-financial-aid/"],
+ ff:["NCAA「2026-27 Divisional Facts and Figures」","https://ncaaorg.s3.amazonaws.com/ncaa/common/2026-27_NCAADivisionalFactsandFigures.pdf"],
+ d1man:["NCAA Division I Manual（Bylaw 15）","https://web3.ncaa.org/lsdbi/reports/getReport/90008"],
+ d2sch:["NCAA「Division II Athletics Scholarships」","https://www.ncaa.org/division-ii/governance/membership-and-institutional-resources/athletics-scholarships/"],
+ d3aid:["NCAA「Division III Financial Aid Reporting Program」","https://www.ncaa.org/division-iii/governance/membership-and-institutional-resources/financial-aid-reporting-program/"],
+ naiah:["NAIA Official Handbook 2025-26（Policy XIII）","https://www.naia.org/wp-content/uploads/2026/05/2025_Official_Handbook.pdf"],
+ naiaint:["NAIA「International Students」","https://www.naia.org/student-athletes/prospective/international-students/"],
+ njcaa:["Keaau High School Counseling「NJCAA」（NJCAAの規定の紹介・二次情報）","https://sites.google.com/k12.hi.us/keaau-hs-counseling-updates/preparing-for-college-athletics/njcaa"],
+ roster:["College Sports Commission「Roster Limits」","https://www.collegesportscommission.org/focus-areas/roster-limits/"],
+ sport:["NCAA Sports Sponsorship and Participation（平均の部員数）","https://ncaaorg.s3.amazonaws.com/research/sportpart/RES_SportsSponsorshipParticipationRatesReport.xlsx"],
+ iie:["IIE Open Doors「Primary Source of Funding」2025/26","https://opendoorsdata.org/wp-content/uploads/2026/11/Census_Primary-Source-of-Funding_OD26_Website.xlsx"],
+ fsa:["米国教育省「2026-27 Federal Student Aid Handbook」Vol.1 Ch.2","https://fsapartners.ed.gov/sites/default/files/2026-2027/2026-2027_Federal_Student_Aid_Handbook/_knowledge-center_fsa-handbook_2026-2027_vol1_ch2-us-citizenship-eligible-noncitizens.pdf"],
+ nacubo:["Higher Ed Dive（NACUBO 2025 Tuition Discounting Study の報道・二次情報）","https://www.highereddive.com/news/tuition-discount-rate-reaches-57-for-private-nonprofits-nacubo-says/821554/"],
+ irs421:["IRS「Topic No. 421 Scholarships, Fellowship Grants, and Other Grants」","https://www.irs.gov/taxtopics/tc421"],
+ ivy:["Ivy League「Prospective Athlete Information」","https://ivyleague.com/sports/2017/7/28/information-psa-index.aspx"],
+ irs14:["IRS「Withholding federal income tax on scholarships, fellowships and grants」","https://www.irs.gov/individuals/international-taxpayers/withholding-federal-income-tax-on-scholarships-fellowships-and-grants"],
+ treaty:["財務省「日米租税条約（英文・統合版）」","https://www.mof.go.jp/tax_policy/summary/international/tax_convention/USA_ST_en.pdf"],
+ cscfaq:["College Sports Commission「FAQ」","https://www.collegesportscommission.org/resources/faq/"],
+ cscrs:["College Sports Commission「Revenue Sharing」","https://www.collegesportscommission.org/focus-areas/revenue-sharing/"],
+ cscnil:["College Sports Commission「NIL」","https://www.collegesportscommission.org/focus-areas/nil/"],
+ cscpr:["College Sports Commission（収益分配1年目の発表）","https://www.collegesportscommission.org/college-sports-commission-tracks-1-8-billion-in-payments-to-athletes-in-first-year-of-revenue-sharing/"],
+ cscrep:["College Sports Commission「School Revenue Share Compensation Report」","https://www.collegesportscommission.org/school-revenue-share-compensation-report/"],
+ cscnilrep:["College Sports Commission「NIL Go Payments Compensation Report」","https://www.collegesportscommission.org/nil-go-transparency-report/"],
+ cscdata:["College Sports Commission「Compensation Data」","https://www.collegesportscommission.org/college-sports-commission-compensation-data/"],
+ alston:["On3「Alston awards」（二次情報）","https://www.on3.com/news/alston-awards-ncaa-v-alston-supreme-court-of-the-united-states-brett-kavanaugh"],
+ nilpol:["NCAA「Interim NIL Policy」","https://ncaaorg.s3.amazonaws.com/ncaa/NIL/NIL_InterimPolicy.pdf"],
+ cfr:["8 CFR 214.2(f)(9)（コーネル大学 LII）","https://www.law.cornell.edu/cfr/text/8/214.2"],
+ sevp:["SEVP Broadcast Message 2107-02（2021年7月19日）","https://www.ice.gov/doclib/sevis/pdf/bcm2107-02.pdf"],
+ icem:["Ice Miller LLP（法律事務所の解説・二次情報）","https://www.icemiller.com/thought-leadership/international-college-athletes-remain-in-limbo-after-house-v-ncaa-decision-considerations-for-international-athletes-in-name-image-and-likeness-and-revenue-sharing-opportunities"],
+ fiba:["FIBA「Q&A Guide for International Players Exploring NCAA」","https://about.fiba.basketball/en/q-and-a-guide-for-ncaa-international-players"]
+});
+Object.assign(STORY_SRC,Object.fromEntries(Object.entries(MSRC).map(([k,v])=>["m_"+k,v])));
+
+const mFr=x=>x==null?"—":Math.round(x*100)+"%";
+const mUsd0=x=>x==null?"—":"$"+Number(x).toLocaleString("en-US");
+/* F-1 の注意（数字と同じ大きさで、同じ画面に出す） */
+const mF1=()=>`<div class="mq-f1" role="note"><b>留学生（F-1ビザ）の方へ</b><p>大学からの収益分配と、アメリカ国内でのNILの報酬を、F-1ビザの学生が受け取ってよいかについて、国土安全保障省（DHS）・学生交流プログラム（SEVP）の指針は、2026年12月時点で出ていません${conf("","u","m_sevp")}。SEVPの最後の発信は2021年7月19日の「検討を続ける」です。無許可の就労と判断されると、在留資格を失うおそれがあります。<b>受け取る前に、必ず大学の留学生担当（DSO）と、移民法の専門家に相談してください。</b>下の数字は、アメリカの選手全体の分布で、留学生がもらえる額ではありません。</p></div>`;
+
+VIEWS["m-aid"]=()=>{const S=MSPK();
+ const D=[["","D1","D2","D3","NAIA","NJCAA（短大）"],
+  ["運動部の奨学金","あり","あり","なし","あり","1部・2部はあり、<span class=\"nw\">3部はなし</span>"],
+  ["上限の決まり方","和解に参加した大学：部員数の上限まで、何人にでも出せる。不参加の大学：競技ごとの上限（全額換算または人数）","競技ごとに、チーム全体で全額何人分まで（全額換算）","競技の実力を考えた<span class=\"nw\">奨学金は禁止</span>","競技ごとに、チーム全体で全額何人分まで（全額換算）","1部：全額まで／2部：授業料・諸費・教科書と教材250ドルまで"],
+  ["受けている選手の割合","70%","77%","80%が競技以外の奨学金（成績・家計）","公表の数字なし","公表の数字なし"],
+  ["出せる上限（1人）","年間の費用<span class=\"nw\">（COA）まで</span>","年間の費用<span class=\"nw\">（COA）まで</span>","一般の学生と同じ基準","年間の費用<span class=\"nw\">（COA）まで</span>","区分ごとの範囲"]];
+ return`${gHead("お金｜奨学金","奨学金は、<br>どこまで出る？","「全額奨学金」は、学費だけでなく寮・食事・教科書までふくむ言葉です。ただ、多くの選手は全額ではなく一部をもらっています。ディビジョンと競技で、出る額の考え方が大きく変わります。")}
+ <div class="kpis4 g-k">${[["70<small>%</small>","D1で運動部の奨学金を受ける選手","p","m_ff"],["77<small>%</small>","D2で運動部の奨学金を受ける選手","p","m_ff"],["0","D3の運動部の奨学金<span class=\"nw\">（ほかの奨学金はある）</span>","p","m_ff"],["13.3<small>%</small>","アメリカの大学が主な資金源の、学部の留学生","p","m_iie"]].map(([v,t,c,k])=>`<div class="kpi"><b class="v">${v}</b><span>${t} ${conf("",c,k)}</span></div>`).join("")}</div>
+ <h2>ディビジョンごとの違い</h2>
+ <div class="tbl"><table class="stack dvt"><thead><tr>${D[0].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${D.slice(1).map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join("")}</tr>`).join("")}</tbody></table></div>
+ <p class="body">D1でも、アイビーリーグの8校（Brown・Columbia・Cornell・Dartmouth・Harvard・Penn・Princeton・Yale）は、運動部の奨学金も学業の奨学金も出しません。家計にもとづく奨学金だけです${conf("","p","m_ivy")}。</p>
+ <p class="body">割合は、NCAAの2026-27年度の資料の数字です${conf("","p","m_ff")}。NJCAAの区分は、NJCAAの規定を紹介した高校のページで確かめたもので、二次情報です${conf("","s","m_njcaa")}。</p>
+ <h2>「全額」とは、何をふくむか</h2>
+ <div class="grid g2"><div class="card"><h3>全額奨学金の中身 ${conf("","p","m_d1man")}</h3><p class="mut2">NCAAの規則では、授業料と諸費、寮と食事、教科書、そのほかの修学にかかる費用で、大学が計算する「年間の費用（Cost of Attendance）」が上限です。NAIAの全額も、年間の費用全体です。</p></div>
+ <div class="card"><h3>1年ごとの約束 ${conf("","p","m_ncaasch")}</h3><p class="mut2">NCAAは「奨学金はふつう1年ごと、更新は保証されない」と説明しています。ただしD1では、競技の成績・けが・病気など競技上の理由で、減らしたり更新しなかったりすることはできません（Bylaw 15.3.4.3）。</p></div></div>
+ <h2>競技ごとの上限と、1人あたりの平均</h2>
+ <p class="body">「全額換算」は、チーム全体で全額何人分まで出せるかです。たとえば上限9人分を30人で分けると、平均は1人30%になります。下の「1人あたりの平均」は、上限を平均の部員数で割った計算で、実際にもらっている額ではありません${conf("","d","m_sport")}。和解に参加したD1の大学では、旧上限がなくなり、部員数の上限の範囲で出せるようになりました（2025-26年度から）。</p>
+ ${mvBox("aid","cap")}
+ <details class="mv-tbl"><summary>表で見る</summary><div class="tbl"><table class="stack mq-sp"><thead><tr><th>競技</th><th>D1 旧上限（2024-25まで）</th><th>D1 部員数の上限（和解参加校）</th><th>D1 1人あたりの平均（旧上限）</th><th>D2 上限</th><th>D2 1人あたりの平均</th><th>NAIA 上限</th></tr></thead><tbody>${S.map(s=>`<tr><th scope="row">${s.ja}</th><td>${s.d1o==null?"—":s.d1o+(s.d1t==="h"?"人（人数）":"人分")}</td><td>${s.d1r==null?"—":s.d1r+"人"}</td><td>${mFr(s.d1f)}</td><td>${s.d2==null?"—":s.d2+"人分"}</td><td>${mFr(s.d2f)}</td><td>${s.na==null?"—":s.na+"人分"}</td></tr>`).join("")}</tbody></table></div></details>
+ <p class="body">「人数」の競技（バスケットボールなど）は、1人ごとに全額を出す数え方です。平均が100%を超える競技は、平均の部員数が上限より少ないためです。競技の実力やレベルごとに、いくら出るかを示した公式の表はありません${conf("","u")}。</p>
+ <h2>留学生がもらえる、競技以外の奨学金</h2>
+ <div class="grid g3"><div class="card"><h3>国の奨学金は対象外 ${conf("","p","m_fsa")}</h3><p class="mut2">F-1ビザの学生は、ペル奨学金や連邦ローンなど、アメリカ政府の学生支援を受けられません。</p></div>
+ <div class="card"><h3>大学の主な資金は13.3% ${conf("","p","m_iie")}</h3><p class="mut2">アメリカの大学からの奨学金が主な資金源の学部の留学生は、13.3%です（2025/26年度、IIE Open Doors）。多くは自分や家族のお金です。</p></div>
+ <div class="card"><h3>私立大学の割引率 ${conf("","s","m_nacubo")}</h3><p class="mut2">私立大学の1年生は、定価から平均57.1%の割引（大学独自の奨学金）を受けています（2025-26年度の速報値、NACUBOの調査の報道）。米国の学生をふくむ数字です。</p></div></div>
+ <p class="body">D3には運動部の奨学金がありませんが、成績や家計にもとづく奨学金は、一般の学生と同じ基準で受けられます。NAIAでは、成績のよい1年生（高校のGPA 3.75以上など）の学業奨学金は、競技の上限に数えません${conf("","p","m_naiah")}。</p>
+ <h2>税金について（計算はしません）</h2>
+ <figure class="ux-fig txb" aria-label="奨学金の、税金がかからない部分とかかる部分"><div class="txb-bar"><div class="txb-f"><span class="tg tg-g">非課税</span><b>授業料・必須の諸費・<span class="nwr">教科書と教材</span></b></div><div class="txb-t"><span class="tg tg-n">課税</span><b>寮・食事・旅費</b><small>F-1の学生は、原則14%が源泉徴収</small></div></div><figcaption>奨学金を、使いみちで2つに分けた図です。帯の長さは、金額の割合ではありません。「全額」の奨学金でも、寮・食事の分には税金がかかります。</figcaption></figure>
+ <div class="note"><p>アメリカでは、奨学金のうち非課税なのは、授業料・必須の諸費・教科書と教材に使う部分だけです。寮・食事・旅費に使う部分は課税されます${conf("","p","m_irs421")}。F-1ビザの学生は、課税される部分から原則14%が源泉徴収されます${conf("","p","m_irs14")}。日米租税条約の学生の条項（第19条）は、主に、アメリカの外から受け取る生活費・学費を対象としています。当てはまるかどうかは個別の判断です${conf("","p","m_treaty")}。このサイトでは税額を計算しません。大学の留学生担当と、税の専門家に確かめてください。</p></div>
+ <div class="note">このサイトは、個々の選手の奨学金の有無や金額を扱いません。実際の額は、大学が出すオファーの書面と、年間の費用（Cost of Attendance）で確かめてください。</div>
+ <h2>有料のサービスを使うときに確かめること</h2>
+ <div class="note"><p>大学探しや、コーチへの売り込みを手伝う有料のサービスがあります（留学会社・スポーツ留学の業者・仲介のサポート会社などと呼ばれます）。頼むかどうかは自由ですが、契約の前に次のことを確かめてください。約束と違う、詐欺かもしれないと感じたら、契約の前に、消費生活センター（消費者ホットライン188）に相談できます。</p><ul data-chk="agent">
+ <li>NCAA Eligibility Center への登録は、本人と家族が公式サイトで行うものです。</li>
+ <li>奨学金を出すか、いくら出すかを決めるのは、大学のコーチと大学です。「奨学金を保証する」という約束は、だれにもできません。</li>
+ <li>料金の総額、返金の条件、何をしてくれるかを、書面で受け取ってください。</li>
+ <li>「これまでの実績」は、どの選手が、どの大学に、どんな条件で入ったかまで聞いてください。</li></ul></div>
+ ${mcite("ncaasch","ff","d1man","d2sch","d3aid","ivy","naiah","njcaa","roster","sport","iie","fsa","nacubo","irs421","irs14","treaty")}${gNext()}`};
+
+VIEWS["m-pay"]=()=>{const S=MSPK().filter(s=>s.rs||s.nil);
+ return`${gHead("お金｜収益分配・NIL","大学やNILから、<br>お金はもらえる？","2025年の和解で、大学が選手に直接お金を払えるようになりました（収益分配）。会社などから名前や肖像の使用料をもらうNILも広がっています。ただ、どちらも多くの選手にとっては小さな額で、留学生にはビザの問題があります。")}
+ ${mF1()}
+ <h2>大学からの支払い（収益分配）</h2>
+ <div class="kpis4 g-k">${[["$20.5<small>M</small>","1校が1年に払える上限（2025-26年度）","p","m_cscrs"],["307<small>校</small>","1年目に実際に払った大学（参加は319校）","p","m_cscpr"],["34,915<small>人</small>","1年目に受け取った選手","p","m_cscpr"],["$1.77<small>B</small>","1年目の支払いの合計","p","m_cscpr"]].map(([v,t,c,k])=>`<div class="kpi"><b class="v">${v}</b><span>${t} ${conf("",c,k)}</span></div>`).join("")}</div>
+ <p class="body">上限は、5つの主要リーグの平均収入の22%で決まります${conf("","p","m_cscrs")}。2026-27年度の上限は、College Sports Commission（CSC）のページによって約2,130万〜2,158万ドルと数字が分かれています${conf("","p","m_cscrs")}。上限には、大学からのNILの支払いと、Alstonの学業の報奨金と、旧上限を超えて増やした奨学金が数えられます。学外のNILは数えません${conf("","p","m_cscrs")}。払うかどうか、だれにいくら払うかは大学が決めます。多くの大学は、アメリカンフットボールと男女のバスケットボールに大半を配分しています${conf("","s")}。</p>
+ <h2>Alston（学業の報奨金）</h2>
+ <p class="body">2021年の最高裁判決（NCAA対Alston）のあと、大学は学業の成績に応じたお金を払えるようになりました。1人の年間の上限は5,980ドルと、大学や報道が説明しています${conf("","s","m_alston")}。和解後は収益分配の上限に数えられ、2025-26年度の支給総額は4,203万ドルでした${conf("","p","m_cscpr")}。</p>
+ <h2>NIL（名前・肖像の使用料）</h2>
+ <div class="kpis4 g-k">${[["46,478<small>件</small>","NIL Goを通った契約（2026年8月31日まで）","p","m_cscdata"],["$582<small>M</small>","その契約の合計額","p","m_cscdata"],["$600","この額以上の学外の契約は、報告が必要","p","m_cscfaq"],["2021<small>年</small>","NCAAがNILを解禁した年","p","m_nilpol"]].map(([v,t,c,k])=>`<div class="kpi"><b class="v">${v}</b><span>${t} ${conf("",c,k)}</span></div>`).join("")}</div>
+ <p class="body">D1の選手は、留学生をふくめ、合計600ドル以上の学外のNIL契約をNIL Goに報告する義務があります${conf("","p","m_cscfaq")}。プレーの対価や、入学の勧誘としての支払いは禁止のままです${conf("","p","m_nilpol")}。NAIAでも選手はNILの報酬を受けられます（報告が必要）${conf("","p","m_naiah")}。</p>
+ <h2>競技ごとの、全体の分布（2025-26年度）</h2>
+ <p class="mq-f1s" role="note">留学生（F-1ビザ）が受け取れるかどうかの注意は、<button type="button" class="lnk0" data-jumpq=".mq-f1">このページの先頭の「留学生（F-1ビザ）の方へ」</button>にまとめています。</p>
+ <p class="body">CSCが公表した、競技ごとの集計です。<b>個人の金額ではなく、アメリカの大学の<span class="nw">選手全体の分布</span></b>です。「受け取った割合」は、主要4リーグ（A4）の部員のうち、大学から1ドル以上受け取った人の割合です。CSCの人数からこのサイトが計算した割合です${conf("","d","m_cscdata")}。中央値と上位25%の境目は、受け取った人だけの数字で、受け取っていない人はふくみません${conf("","p","m_cscdata")}。学外NILは、NIL Goを通った2025年6月11日〜2026年6月30日の契約の合計額で、1年あたりの額ではありません。</p>
+ ${mvBox("pay","pct")}
+ <details class="mv-tbl"><summary>表で見る</summary><div class="tbl"><table class="stack mq-sp"><thead><tr><th>競技</th><th>収益分配を受け取った割合（A4）</th><th>収益分配の中央値（A4・受け取った人）</th><th>上位25%の境目（A4）</th><th>収益分配の中央値（A4以外）</th><th>学外NILの中央値（A4・契約のあった人）</th><th>学外NILの中央値（A4以外）</th></tr></thead><tbody>${S.map(s=>{const r=s.rs||{},n=s.nil||{};return`<tr><th scope="row">${s.ja}</th><td>${r.pct==null?"—":r.pct+"%"}</td><td>${mUsd0(r.p50)}</td><td>${mUsd0(r.p75)}</td><td>${mUsd0(r.np50)}</td><td>${mUsd0(n.p50)}</td><td>${mUsd0(n.np50)}</td></tr>`}).join("")}</tbody></table></div></details>
+ <p class="body">「—」は、CSCが数字を出していないところです（人数が少ない、または集計の区分がちがう）。男女のバスケットボールとアメリカンフットボールは、リーグ別・ポジション別の集計のため、この表には入れていません。A4は、ACC・Big Ten・Big 12・SECです。</p>
+ <div class="note">このサイトは、個々の選手のNIL・収益分配・奨学金・収入を扱いません。数字は、CSCが公表した全体の集計と、公的な資料にもとづく目安です。法律・税金・ビザの判断をするものではありません。</div>
+ ${mcite("cscfaq","cscrs","cscpr","cscnil","cscdata","cscrep","cscnilrep","alston","nilpol","cfr","sevp","icem","fiba")}${gNext()}`};
+
+/* ===== 競技ごとのグラフ（収益分配・NIL／奨学金の上限）。項目はタブで切り替え、競技を押すと全部の数字が出る（2026-12-07） ===== */
+const MVS={};
+const mvSex=s=>/^w-|^softball$/.test(s.k)?"w":"m";
+function mvAxis(mx){const r=mx/4,p=Math.pow(10,Math.floor(Math.log10(r))),f=r/p,st=(f<=1.5?1:f<=2.25?2:f<=3.5?2.5:f<=7.5?5:10)*p,top=mx*1.06,T=[];for(let v=0;v<=top+1e-9;v+=st)T.push(+v.toFixed(6));return{T,top}}
+const mvYen=v=>v>=1e4?(v/1e4)+"万ドル":v>=1e3?(v/1e3)+"千ドル":v?"$"+v:"0";
+function mvCfg(id){const S=MSPK();
+ if(id==="pay"){const L=S.filter(s=>s.rs||s.nil),r=s=>s.rs||{},n=s=>s.nil||{};
+  return{S:L,ttl:"収益分配・NILの、競技ごとの分布（2025-26年度）",tabs:[
+  {k:"pct",tab:"受け取った割合",h:"大学から収益分配を受け取った部員の割合（A4）",kind:"sq",v:s=>r(s).pct,lab:s=>r(s).pct+"%",ax:"%",
+   note:`■1つが、部員10人のうちの1人です。主要4リーグ（A4）の部員のうち、大学から1ドル以上受け取った人の割合で、CSCの人数からこのサイトが計算しました${conf("","d","m_cscdata")}。`,leg:[["on","受け取った"],["off","受け取っていない"]]},
+  {k:"rs",tab:"収益分配の額（A4）",h:"大学からの収益分配の額（A4・受け取った人）",kind:"rg",v:s=>r(s).p50,v2:s=>r(s).p75,lab:s=>mUsd0(r(s).p50),ax:"$",ex:1,
+   note:`受け取った人だけの数字で、受け取っていない人はふくみません${conf("","p","m_cscdata")}。`,leg:[["m","中央値（真ん中の人）"],["x","上位25%の境目まで"]]},
+  {k:"rsn",tab:"収益分配の額（A4以外）",h:"大学からの収益分配の中央値（A4以外の大学・受け取った人）",kind:"bar",v:s=>r(s).np50,lab:s=>mUsd0(r(s).np50),ax:"$",
+   note:`受け取った人だけの数字です${conf("","p","m_cscdata")}。`,leg:[["m","中央値（真ん中の人）"]]},
+  {k:"nil",tab:"学外NILの額（A4）",h:"学外NILの額（A4・契約のあった人）",kind:"rg",v:s=>n(s).p50,v2:s=>n(s).p75,lab:s=>mUsd0(n(s).p50),ax:"$",ex:1,
+   note:`NIL Goを通った、2025年6月11日〜2026年6月30日の契約の合計額で、1年あたりの額ではありません${conf("","p","m_cscdata")}。`,leg:[["m","中央値（真ん中の人）"],["x","上位25%の境目まで"]]},
+  {k:"niln",tab:"学外NILの額（A4以外）",h:"学外NILの中央値（A4以外の大学・契約のあった人）",kind:"bar",v:s=>n(s).np50,lab:s=>mUsd0(n(s).np50),ax:"$",
+   note:`NIL Goを通った、2025年6月11日〜2026年6月30日の契約の合計額です${conf("","p","m_cscdata")}。`,leg:[["m","中央値（真ん中の人）"]]}],
+  det:s=>[["受け取った割合（A4）",r(s).pct==null?null:`${r(s).pct}%<small>（10人に約${Math.round(r(s).pct/10)}人）</small>`],
+   ["収益分配（A4）",r(s).p50==null?null:`中央値 ${mUsd0(r(s).p50)}<small>上位25%の境目 ${mUsd0(r(s).p75)}${r(s).n?`・受け取った人 ${Number(r(s).n).toLocaleString("en-US")}人`:""}</small>`],
+   ["収益分配（A4以外）",r(s).np50==null?null:`中央値 ${mUsd0(r(s).np50)}`],
+   ["学外NIL（A4）",n(s).p50==null?null:`中央値 ${mUsd0(n(s).p50)}<small>上位25%の境目 ${mUsd0(n(s).p75)}${n(s).n?`・契約のあった人 ${Number(n(s).n).toLocaleString("en-US")}人`:""}</small>`],
+   ["学外NIL（A4以外）",n(s).np50==null?null:`中央値 ${mUsd0(n(s).np50)}`]]}}
+ const u=(x,s)=>x==null?"":x+(s.d1t==="h"?"人":"人分");
+ return{S,ttl:"競技ごとの、奨学金の上限と1人あたりの平均",tabs:[
+  {k:"cap",tab:"D1の上限と部員数",h:"D1：奨学金の旧上限と、和解に参加した大学の部員数の上限",kind:"rg",v:s=>s.d1o,v2:s=>s.d1r,lab:s=>`${s.d1r==null?"—":s.d1r+"人"}<small>旧 ${u(s.d1o,s)}</small>`,sl:s=>"旧上限 "+u(s.d1o,s),ax:"人",
+   note:`濃い部分が旧上限（2024-25年度まで）、うすい部分までが部員数の上限です。和解に参加した大学では旧上限がなくなり、部員数の上限まで奨学金を出せるようになりました${conf("","p","m_roster")}。「人分」は全額換算、「人」は人数での数え方です。`,leg:[["m","旧上限（2024-25年度まで）"],["x","部員数の上限まで（和解参加校）"]]},
+  {k:"d1f",tab:"D1の1人あたり平均",h:"D1：旧上限で、1人あたり平均どれだけ出るか",kind:"gauge",v:s=>s.d1f,lab:s=>mFr(s.d1f),ax:"%",
+   note:`旧上限を平均の部員数で割った計算で、実際にもらっている額ではありません${conf("","d","m_sport")}。点線が全額（100%）です。`,leg:[["m","1人あたりの平均"],["full","全額（100%）"]]},
+  {k:"d2",tab:"D2の上限",h:"D2：競技ごとの奨学金の上限（全額換算）",kind:"bar",v:s=>s.d2,lab:s=>s.d2==null?"—":s.d2+"人分",ax:"人",
+   note:`チーム全体で、全額何人分まで出せるかです${conf("","p","m_d2sch")}。`,leg:[["m","上限（全額換算）"]]},
+  {k:"d2f",tab:"D2の1人あたり平均",h:"D2：1人あたり平均どれだけ出るか",kind:"gauge",v:s=>s.d2f,lab:s=>mFr(s.d2f),ax:"%",
+   note:`上限を平均の部員数で割った計算で、実際にもらっている額ではありません${conf("","d","m_sport")}。点線が全額（100%）です。`,leg:[["m","1人あたりの平均"],["full","全額（100%）"]]},
+  {k:"na",tab:"NAIAの上限",h:"NAIA：競技ごとの奨学金の上限（全額換算）",kind:"bar",v:s=>s.na,lab:s=>s.na==null?"—":s.na+"人分",ax:"人",
+   note:`チーム全体で、全額何人分まで出せるかです${conf("","p","m_naiah")}。`,leg:[["m","上限（全額換算）"]]}],
+  det:s=>[["D1 旧上限（2024-25まで）",s.d1o==null?null:u(s.d1o,s)],["D1 部員数の上限（和解参加校）",s.d1r==null?null:s.d1r+"人"],["D1 1人あたりの平均",s.d1f==null?null:mFr(s.d1f)],
+   ["D2 上限",s.d2==null?null:s.d2+"人分"],["D2 1人あたりの平均",s.d2f==null?null:mFr(s.d2f)],["NAIA 上限",s.na==null?null:s.na+"人分"]]}}
+function mvTrack(t,s,A){const v=t.v(s);if(v==null)return`<span class="mv-na">数字なし</span>`;
+ const W=x=>Math.max(.6,Math.min(100,x/A.top*100)).toFixed(2)+"%",G=A.T.map(x=>`<i class="mv-g" style="left:${(x/A.top*100).toFixed(2)}%"></i>`).join("");
+ if(t.kind==="sq"){const on=Math.round(v/10);return`<span class="mv-sq" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<on?"on":""}"></i>`).join("")}</span>`}
+ const v2=t.v2?t.v2(s):null,full=t.kind==="gauge"?`<i class="mv-full" style="left:${(1/A.top*100).toFixed(2)}%"></i>`:"";
+ return`<span class="mv-tr">${G}${v2!=null&&v2>v?`<i class="mv-x" style="width:${W(v2)}"></i>`:""}<i class="mv-m" style="width:${W(v)}"></i>${full}</span>`}
+function mvInner(id){const C=mvCfg(id),st=MVS[id],t=C.tabs.find(x=>x.k===st.t)||C.tabs[0];
+ let L=C.S.filter(s=>!st.g||mvSex(s)===st.g);
+ if(st.s==="v")L=L.slice().sort((a,b)=>(t.v(b)??-1)-(t.v(a)??-1));
+ const V=L.filter(s=>t.v(s)!=null),mx=Math.max(...V.map(s=>Math.max(t.v(s),t.v2&&t.v2(s)||0)),t.kind==="gauge"?1.02:0),A=t.kind==="sq"?{T:[],top:100}:mvAxis(mx||1);
+ const hi=V.length?V.reduce((a,b)=>t.v(b)>t.v(a)?b:a):null,lo=V.length?V.reduce((a,b)=>t.v(b)<t.v(a)?b:a):null,los=lo?V.filter(s=>t.v(s)===t.v(lo)):[];
+ const nm=L2=>L2.length>1?`${L2[0].ja}など${L2.length}競技`:L2[0].ja,tl=x=>t.sl?t.sl(x):t.lab(x).replace(/<small>.*$/,"");
+ const ax=t.kind==="sq"?"":`<div class="mv-ax" aria-hidden="true"><span></span><span class="mv-axt">${A.T.map((x,i)=>`<i style="left:${(x/A.top*100).toFixed(2)}%"><span>${t.ax==="$"?mvYen(x):t.ax==="%"?Math.round(x*100)+"%":x}</span></i>`).join("")}${t.kind==="gauge"?`<b style="left:${(1/A.top*100).toFixed(2)}%">全額</b>`:""}</span><span></span></div>`;
+ const sel=C.S.find(s=>s.k===st.sel);
+ return`<div class="mv-tabs" role="tablist" aria-label="見る項目">${C.tabs.map(x=>`<button type="button" role="tab" id="mvt-${id}-${x.k}" aria-selected="${x.k===t.k}" aria-controls="mvp-${id}" tabindex="${x.k===t.k?0:-1}" data-mvt="${x.k}">${x.tab}</button>`).join("")}</div>
+ <div class="mv-p" id="mvp-${id}" role="tabpanel" aria-labelledby="mvt-${id}-${t.k}">
+ <p class="mv-h">${t.h}</p>
+ ${hi?`<div class="mv-sum"><p><span>いちばん大きい</span><b>${hi.ja}</b><em>${tl(hi)}</em></p><p><span>いちばん小さい</span><b>${nm(los)}</b><em>${tl(lo)}</em></p><p><span>数字のある競技</span><b>${V.length}<small>／${L.length}競技</small></b></p></div>`:""}
+ <div class="mv-ctl"><div class="chips mv-c" role="group" aria-label="男女で絞る">${[["","すべて"],["m","男子"],["w","女子"]].map(([v,x])=>`<button type="button" data-mvg="${v}" aria-pressed="${(st.g||"")===v}">${x}</button>`).join("")}</div>
+ <div class="chips mv-c" role="group" aria-label="並べ方">${[["v","大きい順"],["o","競技の順"]].map(([v,x])=>`<button type="button" data-mvs="${v}" aria-pressed="${st.s===v}">${x}</button>`).join("")}</div></div>
+ ${t.ex?`<div class="mv-ex" aria-hidden="true"><span class="mv-exb">${[2,3,4,5,6,8,10,13,17].map((h,i)=>`<i class="${i===4?"md":i===6?"q3":""}" style="height:${h*2}px"></i>`).join("")}</span><span class="mv-ext"><b>中央値</b>受け取った人を額の順に並べたときの、真ん中の人の額<br><b class="q">上位25%の境目</b>上から4分の1の位置の人の額<small>（図は説明のためのもの）</small></span></div>`:""}
+ <ul class="mv-leg">${t.leg.map(([c,x])=>`<li><i class="${c}"></i>${x}</li>`).join("")}</ul>
+ ${ax}<div class="mv-l">${L.map(s=>`<button type="button" class="mv-r${s.k===st.sel?" on":""}" data-mvr="${s.k}" aria-pressed="${s.k===st.sel}"><span class="mv-n">${s.ja}</span><span class="mv-b">${mvTrack(t,s,A)}</span><span class="mv-v">${t.v(s)==null?"—":t.lab(s)}</span></button>`).join("")}</div>
+ <p class="mv-note">${t.note}</p>
+ <div class="mv-d" aria-live="polite">${mvDet(C,sel)}</div></div>`}
+function mvDet(C,s){if(!s)return`<p class="mv-hint">競技を押すと、その競技の数字がまとめて出ます。</p>`;
+ return`<p class="mv-dn">${s.ja}</p><dl>${C.det(s).map(([k,v])=>`<div><dt>${k}</dt><dd>${v==null?`<span class="mut">数字なし</span>`:v}</dd></div>`).join("")}</dl>`}
+function mvBox(id,def){MVS[id]=MVS[id]||{t:def,g:"",s:"v",sel:""};return`<div class="mv" data-mv="${id}">${mvInner(id)}</div>`}
+function mvRe(w,focusSel){const id=w.dataset.mv;w.innerHTML=mvInner(id);if(typeof phrases==="function")phrases(w);if(focusSel){const f=w.querySelector(focusSel);f&&f.focus({preventScroll:true})}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mvt],[data-mvg],[data-mvs],[data-mvr]");if(!b)return;const w=b.closest("[data-mv]");if(!w)return;const st=MVS[w.dataset.mv],d=b.dataset;let f;
+ if(d.mvt!=null){st.t=d.mvt;f=`[data-mvt="${d.mvt}"]`}else if(d.mvg!=null){st.g=d.mvg;f=`[data-mvg="${d.mvg}"]`}else if(d.mvs!=null){st.s=d.mvs;f=`[data-mvs="${d.mvs}"]`}else{st.sel=st.sel===d.mvr?"":d.mvr;f=`[data-mvr="${d.mvr}"]`}
+ mvRe(w,f)});
+document.addEventListener("keydown",e=>{const b=e.target.closest&&e.target.closest("[data-mvt]");if(!b||!/^(ArrowLeft|ArrowRight|Home|End)$/.test(e.key))return;const B=[...b.parentElement.querySelectorAll("[data-mvt]")],i=B.indexOf(b);
+ const j=e.key==="Home"?0:e.key==="End"?B.length-1:(i+(e.key==="ArrowRight"?1:-1)+B.length)%B.length;e.preventDefault();B[j].click()});
+document.addEventListener("mouseover",e=>{const r=e.target.closest&&e.target.closest(".mv-r");if(!r)return;const w=r.closest("[data-mv]"),d=w&&w.querySelector(".mv-d");if(!d||d.dataset.h===r.dataset.mvr)return;d.dataset.h=r.dataset.mvr;const C=mvCfg(w.dataset.mv);d.innerHTML=mvDet(C,C.S.find(s=>s.k===r.dataset.mvr))});
+document.addEventListener("mouseout",e=>{const l=e.target.closest&&e.target.closest(".mv-l");if(!l||l.contains(e.relatedTarget))return;const w=l.closest("[data-mv]"),d=w.querySelector(".mv-d");delete d.dataset.h;const C=mvCfg(w.dataset.mv);d.innerHTML=mvDet(C,C.S.find(s=>s.k===MVS[w.dataset.mv].sel))});
+
+/* ---------- 大学ごとの学費のグラフ（押すと大学の画面に、費用の内訳が出る） ---------- */
+let _MQS=null;const mqStat=()=>{if(_MQS)return _MQS;const C=Object.values(MU1()).map(muCoa).filter(Boolean).sort((a,b)=>a-b),n=C.length,med=n%2?C[(n-1)/2]:(C[n/2-1]+C[n/2])/2;return _MQS={C,n,med,max:C[n-1]}};
+const mqSeg=u=>{const c=muCoa(u)||0,t=u[4]||0,r=u[8]&&u[5]?u[5]:0;return[t,r,Math.max(0,c-t-r)]};
+function mqChart(V){if(!V.length)return"";const Q=mqStat(),A=mvAxis(Q.max),P=x=>(x/A.top*100).toFixed(2)+"%";
+ return`<div class="mq-ch"><ul class="mv-leg"><li><i class="s1"></i>学費と諸費用（州外の学生）</li><li><i class="s2"></i>寮と食事（学内）</li><li><i class="s3"></i>教科書・生活費など</li><li><i class="md"></i>${Q.n}校の真ん中 ${usd(Q.med)}</li></ul>
+ <div class="mv-ax" aria-hidden="true"><span></span><span class="mv-axt">${A.T.map(x=>`<i style="left:${P(x)}"><span>${mvYen(x)}</span></i>`).join("")}</span><span></span></div>
+ <div class="mq-l">${V.map(([k,u])=>{const c=muCoa(u),[a,b,d]=mqSeg(u);return`<button type="button" class="mq-r" data-uni="${k}"><span class="mq-rn"><b>${u[0]}</b><small>${u[2]}・${mDivTxt(u)}</small></span><span class="mv-b">${c?`<span class="mv-tr">${A.T.map(x=>`<i class="mv-g" style="left:${P(x)}"></i>`).join("")}<span class="mq-st" style="width:${P(c)}"><i class="s1" style="flex:${a}"></i>${b?`<i class="s2" style="flex:${b}"></i>`:""}${d?`<i class="s3" style="flex:${d}"></i>`:""}</span><i class="mq-md" style="left:${P(Q.med)}"></i></span>`:`<span class="mv-na">数字なし</span>`}</span><span class="mv-v">${c?`${usd(c)}<small>約${yen(c*MC.fx)}</small>`:"—"}</span></button>`}).join("")}</div>
+ <p class="mv-note">大学を押すと、費用の内訳と、${Q.n}校の中での位置が出ます。円は1ドル＝${MC.fx}円で計算した目安です${conf("","d")}。${V.some(([,u])=>!u[8]&&u[9])?"学内寮の情報がない大学は、学外に住む場合の費用です。":""}</p></div>`}
+
+/* ===== このサイトについて：免責・規約／プライバシー／権利表記／削除・訂正（法務レビュー research/legal/review.md 3-1〜3-6） =====
+ SITE_CFG.form に、削除・訂正の受付フォーム（Google フォームなど。回答は運営者だけが見られる設定）のURLを入れる。
+ SITE_CFG.repo に、GitHub のリポジトリのURLを入れる（Issues の案内に使う）。空のときは、その案内を出さない。 */
+/* SITE_CFG.sb：アカウント機能。Supabase の Project URL と、公開してよい鍵（anon / publishable key）。service_role の鍵は絶対に入れない。
+   SITE_CFG.operator：運営者の氏名（または屋号）と、連絡先。アカウント機能を公開する前に必ず入れる（個人情報保護法 第32条） */
+/* SITE_CFG.app：会員の仕組み（別のリポジトリ nsporyugaku-app）のアドレス。最後に / をつける。空のあいだは、登録への入口を出さず、計算の結果もすべてこのサイトで見せる。
+   本番は空のまま。開発用の書き出し（DEV=1 export_public.py）だけが、開発環境のアドレスを入れる */
+const SITE_CFG={url:"https://nsporyugaku.com/",app:"",social:{x:"",instagram:"",tiktok:"",facebook:"",line:"",youtube:""},form:"",repo:"",enacted:"2026年12月5日",sb:{url:"",key:""},mail:false,operator:{name:"「Nスポ留学」運営事務局",rep:"",addr:"",contact:"matsuo.lab.tsukuba@gmail.com",url:"",about:"米国の大学（NCAA）でのスポーツ留学を考える中高生と保護者の方に向けて、公開されている情報を日本語でまとめています。監修者・制作者のプロフィールは「監修者・運営者」のページにあります。"}};
+const SITE_NAME="Nスポ留学",SITE_TAG="NCAAでスポーツ留学をしたいと思ったら、最初にみるウェブサイト";
+const APP_ON=()=>/^https:\/\/[a-z0-9.-]+\/$/.test(SITE_CFG.app);
+const abSec=(h,body)=>`<section class="ab-s"><h2>${h}</h2>${body}</section>`;
+const abP=(...L)=>L.map(x=>`<p class="body">${x}</p>`).join("");
+const abL=L=>`<ol class="ab-l">${L.map(x=>`<li>${x}</li>`).join("")}</ol>`;
+const abFoot=()=>`<p class="ab-d">［${SITE_CFG.enacted} 制定］</p>`;
+const abForm=()=>SITE_CFG.form?`<p><a class="ab-btn" href="${SITE_CFG.form}" target="_blank" rel="noopener">削除・訂正のご依頼フォームを開く</a></p><p class="ab-note">運営者のお問い合わせフォームが開きます。ご相談の内容の欄に「削除・訂正の依頼」と、対象のページ・お名前・ご依頼の内容をお書きください。</p>`:(SITE_CFG.operator&&/@/.test(SITE_CFG.operator.contact)?`<p><a class="ab-btn" href="mailto:${SITE_CFG.operator.contact}?subject=${encodeURIComponent("削除・訂正の依頼")}">削除・訂正をメールで依頼する</a></p><p class="ab-note">運営者（${SITE_CFG.operator.name}）宛てのメール（<span class="mail">${SITE_CFG.operator.contact}</span>）が開きます。対象のページ・お名前・ご依頼の内容をお書きください。</p>`:`<p class="ab-pend">受付の窓口は準備中です。</p>`);
+// アカウント機能を公開しているか（Supabase の URL と鍵を入れたとき）。規約・ポリシーの「アカウント」の節は、このときだけ出す
+const AB_ACC=()=>!!(SITE_CFG.sb&&SITE_CFG.sb.url&&SITE_CFG.sb.key);
+const AB_MAIL=()=>AB_ACC()&&SITE_CFG.mail===true;
+const AB_OP=()=>SITE_CFG.operator&&SITE_CFG.operator.name?SITE_CFG.operator.name:"";
+/* 運営者情報：SITE_CFG.operator に入れた項目だけを出す。値は、運営者の公式サイトに載っている情報をそのまま写す（推測で埋めない） */
+const abOpDl=()=>{const o=SITE_CFG.operator||{};const R=[["運営","name"],["代表","rep"],["所在地","addr"],["お問い合わせ","contact"],["公式サイト","url"],["概要","about"]].filter(([,k])=>o[k]);
+ return`<div class="ab-ext"><div class="ab-e"><dl>${R.map(([t,k])=>`<dt>${t}</dt><dd>${k==="url"?`<a href="${acEsc(o.url)}" target="_blank" rel="noopener">${acEsc(o.url)}</a>`:k==="contact"&&/@/.test(o.contact)?`<a class="mail" href="mailto:${acEsc(o.contact)}">${acEsc(o.contact)}</a>`:k==="contact"&&/^https?:/.test(o.contact)?`<a href="${acEsc(o.contact)}" target="_blank" rel="noopener">お問い合わせフォーム</a>`:acEsc(o[k])}</dd>`).join("")}</dl></div></div>`};
+const AB_KEYS=["beyond_gy","beyond_grades","beyond_money","beyond_prof","beyond_nseen","beyond_board","beyond_fav"];
+
+VIEWS["c-terms"]=()=>`${gHead("このサイト｜免責事項・利用規約","免責事項・利用規約","このサイトを使う前に読んでください。18歳未満の方は、保護者の方と一緒に読んでください。")}
+<h2 class="ab-h">免責事項</h2>
+${abSec("1. このサイトについて",abP(`このサイト「${SITE_NAME}」（${SITE_TAG}。以下「本サイト」）は、日本の中学生・高校生と保護者の方に向けて、アメリカの大学スポーツ（NCAAなど）への進学に関する一般的な情報を、日本語でまとめた非公式の情報サイトです。`,"本サイトは、NCAA（全米大学体育協会）、NAIA、各カンファレンス、民間の仲介サービス、各大学、各競技団体、その他の団体とは関係がなく、これらの団体から承認・後援・推薦を受けたものではありません。本サイトに出てくる団体名・大学名・大会名などは、各団体の名称または商標であり、説明のためにだけ使っています。"))}
+${abSec("2. 情報の正確さ",abP("本サイトは、公式の資料（NCAAの規則・発表、米国政府の発表など）と、信頼できる報道をもとに作っています。ただし、NCAAの規則、ビザ・在留の制度、法案、大学の費用などは、ひんぱんに変わります。各ページの「〇年〇月〇日時点」の表示より後に変わっていることがあります。","本サイトは、内容が正確・完全・最新であることを保証しません。"))}
+${abSec("3. 専門家の助言ではありません",abP("本サイトの内容は一般的な情報です。法律、ビザ・在留資格、税金、お金の運用、医療についての、あなた個人に向けた助言ではありません。","出場資格の判定はNCAA Eligibility Centerと各大学が、ビザ・在留資格の判断は米国政府と大学の留学生担当（DSO）が、税金は税務当局と税の専門家が行います。出願・契約・書類の提出・お金の支払いの前に、必ず志望校の担当者と公式の情報で確かめてください。必要なときは、弁護士・税理士などの専門家に相談してください。"))}
+${abSec("4. 計算ツールについて",abP("出場期間、コアGPA、費用などの計算ツールは、入力した条件に、公開されている規則・データを機械的に当てはめた「目安」を出すものです。実際の結果は、学校の成績の換算方法、大学の判断、規則の例外などによって変わります。計算結果だけを根拠に、進路やお金のことを決めないでください。"))}
+${abSec("5. 実在の人物・大学の情報について",abP(`選手・コーチ・大学についての情報は、大学の公式サイトなどで公開されている情報をもとに、確認した日付とともに載せています。所属や記録は変わることがあります。本人や関係者の方で、訂正や削除を希望される場合は、<button class="lnk0" data-go="c-remove">削除・訂正のご依頼</button>のページからお知らせください。`))}
+${abSec("6. 外部のサイト",abP("本サイトから外部のサイトへリンクしています。リンク先の内容や、リンク先で起きたことについて、本サイトは責任を負いません。"))}
+${abSec("7. 責任の範囲",abP("本サイトの利用によって生じた損害について、運営者は、運営者に故意または重大な過失がある場合を除き、責任を負いません。"))}
+${abSec("8. 変更",abP("この免責事項は、予告なく変更することがあります。変更後の内容は、このページに載せた時点から適用します。"))}
+${abFoot()}
+<h2 class="ab-h">利用規約</h2>
+${abP("本サイトを利用する方は、次のことに同意したものとします。18歳未満の方は、保護者の方と一緒に読んでください。")}
+${abSec("1. 利用料",abP(AB_ACC()?"本サイトは無料で利用できます。希望する方は、無料のアカウントを作れます。アカウントを作らなくても、すべてのページと計算ツールを使えます。":APP_ON()?"本サイトの記事は、会員登録をしないで、無料で読めます。「残りの出場期間」「成績（GPA）」「費用」の詳しい結果と、自分の予定表を見るときだけ、無料の会員登録が要ります。会員登録は、同じ運営事務局の別のサイトで行います。":"本サイトは無料で利用できます。会員登録はありません。"))}
+${AB_ACC()?abSec("1-2. アカウント",abL(["アカウントは、ご本人のメールアドレスで、1人1つ作れます。他人のメールアドレスで作ること、他人のアカウントを使うことは禁止します。","18歳未満の方は、保護者の方の同意を得てから作ってください。","パスワードはご自身で管理し、他の人に教えないでください。他のサイトと同じパスワードは使わないでください。2段階認証の設定をおすすめします。","アカウントは、マイページからいつでも削除できます。削除すると、アカウントに保存したデータはすべて消え、元に戻せません。","運営者は、この規約に反する使い方があったとき、そのアカウントを止め、または削除することがあります。","運営者は、アカウントの機能を変更し、または終了することがあります。終了するときは、原則として30日前までにこのサイトでお知らせし、その間はデータをダウンロードできるようにします。","アカウントで扱う情報は、プライバシーポリシーのとおりに扱います。"].concat(AB_MAIL()?["「メールでのお知らせ」は、ご本人が受け取ることに同意した場合だけ送ります。届くニュースの選び方は、マイページでいつでも変えられ、メールの最後のリンクやマイページから、いつでも止められます。メールの内容は本サイトのニュースと同じく一般的な情報で、内容の正確さについては「免責事項」のとおりです。"]:[]))):""}
+${abSec("2. 本サイトの内容の利用",abL(["本サイトで運営者が書いた文章・図表は、出典として本サイトの名前とページのURLを示せば、個人の学習や、学校・部活動での説明に使えます。",`写真、引用した発言、他のサイトのデータなど、運営者以外の人が権利を持つものは、それぞれの権利者の条件に従ってください<span class="nw">（<button class="lnk0" data-go="c-rights">権利表記</button>のページを参照）</span>。`,"選手・コーチなど実在の人物の情報を、まとめて複製・再配布すること、営業・勧誘・広告・名簿作りに使うこと、本人への一斉の連絡に使うことは禁止します。","本サイトを機械的に大量に取得して、サーバーに負担をかけることは禁止します。"]))}
+${abSec("3. 禁止事項",abL(["法令または公序良俗に反すること","他人の権利（著作権、肖像権、プライバシーなど）を侵害すること","本サイトの運営を妨げること","本サイトがNCAA・大学などの公式サイトであるかのように紹介すること"]))}
+${abSec("4. 本サイトが行わないこと",abP("本サイトは、出願書類・ビザ申請書類・NCAA Eligibility Centerの登録などの作成や代行、個別の法律・税金・ビザについての相談、大学やコーチの紹介・仲介、選手の売り込みを行いません。"))}
+${abSec("5. 免責",abP("上の「免責事項」のとおりです。"))}
+${abSec("6. 変更・中止",abP("運営者は、本サイトの内容を変更し、または本サイトの公開を中止することがあります。"))}
+${abSec("7. 準拠法",abP("この規約は日本法に従って解釈します。"))}
+${AB_OP()?abSec("運営者情報",abOpDl()):""}
+${abFoot()}${gNext()}`;
+
+VIEWS["c-privacy"]=()=>`${gHead("このサイト｜プライバシー","プライバシーポリシーと、解析の設定",`本サイトの運営者（${AB_OP()||"個人"}。以下「運営者」）は、利用者の情報と、本サイトに載せている人物の情報を、次のとおり扱います。外部送信に関する公表事項（電気通信事業法第27条の12）をふくみます。`)}
+<div class="ab-box" id="an-set"><h2>解析の設定</h2><div id="an-state">${typeof anState==="function"?anState():""}</div>
+<h3>この端末に保存したデータ</h3><p class="body">マイプラン・コアGPAの計算・卒業年の選択・費用の計算で入れた内容を、この端末から消せます。</p><p><button class="ab-btn" data-abclr="1">保存したデータを消す</button> <span class="ab-msg" id="ab-msg" role="status"></span></p></div>
+<h2 class="ab-h">第1部　本サイトを利用する方の情報</h2>
+${abSec("1. 端末の中だけに保存する情報",abP("「マイプラン」「わたしの進捗」「コアGPAの計算」「卒業年の選択」「費用の計算」で入力した内容（種目、いまの段階、卒業年、生年月日、成績、入学年月、金額、目標、志望校の段階とメモ、お気に入りなど）は、お使いのブラウザの中（localStorage）にだけ保存します。運営者や外部に送ることはありません。","このページ上の「保存したデータを消す」ボタン、またはブラウザのサイトデータの削除で、いつでも消せます。共用の端末では、使い終わったら消してください。"))}
+${AB_ACC()?abSec("1-2. アカウントを作った方の情報",abP("アカウントを作った方について、次の情報を、アカウントのサービスのデータベース（Supabase。下の2.（3））に保存します。")+`<div class="ab-ext"><div class="ab-e"><dl><dt>保存する情報</dt><dd>メールアドレス、パスワード（元に戻せない形に変換したもの。運営者もパスワードそのものは見られません）、登録・ログインの日時、2段階認証を設定したかどうか、プロフィール（表示名・立場・高校卒業年・種目・目指す区分・都道府県。表示名と都道府県は任意）、同意した規約とポリシーの版と日時、保護者の同意の有無（本人の申告）、マイプランなどで入れた内容、お気に入りに入れた選手・大学</dd>
+${AB_MAIL()?`<dt>メールでのお知らせを受け取る方だけ</dt><dd>受け取るかどうか、届くニュースの選び方（分野・種目・区分・大学・カンファレンス）、届く回数、受け取りに同意した日時と同意した文面の版、止めた日時、送ったニュースの記録。同意した日時と止めた日時は、特定電子メールの送信の適正化等に関する法律にもとづく記録として残します。メールは、送信を委託する事業者（Resend。Plus Five Five, Inc.、米国）を通して送り、その事業者には、メールアドレスとメールの内容が送られます</dd>`:""}<dt>同意した方だけ</dt><dd>閲覧の記録：開いたページ、その前のページ、開いた時刻、滞在した時間、端末の種類（スマホ・タブレット・パソコン）。マイページの「閲覧の記録」で、いつでもやめられます。やめた時点から記録しません</dd>
+<dt>利用目的</dt><dd>（1）ログインと、ほかの端末で同じ入力・お気に入りを使えるようにするため　（2）なりすましや不正なログインを防ぐため　（3）どんな人が、どんな選手・大学・ページに関心を持っているかを集計し、サイトの改善と、統計としての情報発信に使うため（統計は、個人を特定できない形にしてから公表します）　（4）規約・ポリシーの重要な変更や、アカウントの機能の終了を、メールでお知らせするため${AB_MAIL()?"　（5）ご本人が希望した場合に、ご本人が選んだ条件に合う本サイトのニュースを、メールで届けるため":""}</dd>
+<dt>運営者が見る方法</dt><dd>運営者だけが見られる Google スプレッドシート（Google LLC、米国）に、10分ごとに書き出します。運営者以外の人とは共有しません</dd>
+<dt>第三者への提供</dt><dd>法令にもとづく場合を除き、ご本人の同意なく第三者に提供しません。広告のために使うこと、販売することはありません</dd>
+<dt>保存期間</dt><dd>アカウントを削除するまで。${AB_MAIL()?"ただし、メールでのお知らせを受け取ったことのある方がアカウントを削除したときは、法律で求められる同意の記録（メールアドレス、同意した日時と文面の版、止めた日時）だけを、削除の日から1か月残し、そのあと自動的に消します。":""}閲覧の記録は13か月で自動的に消します。アカウントを削除すると、データベースから直ちに消え、スプレッドシートからも次の書き出し（10分以内）で消えます（バックアップからは、サービスの定める期間の後に消えます）</dd>
+<dt>ご本人ができること</dt><dd>マイページから、プロフィールの訂正、閲覧の記録への同意の取り消し、保存しているデータすべてのダウンロード（開示）、アカウントの削除ができます。そのほかの開示・訂正・利用停止などのご請求は、下の「11. 運営者」の連絡先へどうぞ</dd>
+<dt>パスワードの確認</dt><dd>アカウントを作るとき・パスワードを変えるとき、そのパスワードが過去に漏れたものでないかを、Have I Been Pwned（下の2.（4））で確かめます。パスワードを変換した値の最初の5文字だけを送るので、パスワードそのものやメールアドレスは送りません</dd>
+<dt>ブラウザに保存するもの</dt><dd>ログインの状態を保つための鍵（localStorage の beyond-auth）。ログアウトすると消えます</dd>
+<dt>18歳未満の方</dt><dd>保護者の方の同意を得てから登録してください。保護者の方は、上の「ご本人ができること」をお子さんと一緒に、または「11. 運営者」へのご請求で行えます</dd></dl></div></div>`):""}
+${abSec("2. 外部に送信される情報（電気通信事業法第27条の12にもとづく公表）",abP("本サイトでは、利用者の端末から、次の事業者に情報が送信されます。")+`<div class="ab-ext">${[["（1）Google アナリティクス 4（アクセス解析）","Google LLC（米国）","閲覧したページのURL、参照元のURL、閲覧日時、滞在時間、ページ内の操作（クリック・タップ・スクロールなど）、端末・OS・ブラウザの種類、画面の大きさ、言語の設定、おおよその地域（IPアドレスから推定。Google アナリティクス 4 は IPアドレスを記録・保存しないとしています）、Cookie などに保存される識別子（例：_ga、_ga_［測定ID］）","本サイトの利用状況を集計し、読みやすさ・使いやすさを改善するため","https://policies.google.com/technologies/partner-sites","下の「5. 解析を止める方法」のとおり。Google アナリティクス オプトアウト アドオン（https://tools.google.com/dlpage/gaoptout）も使えます。"],["（2）GitHub Pages（本サイトの配信）","GitHub, Inc.（米国）","IPアドレス、閲覧したページ、閲覧日時、ブラウザの種類など（ページを配信するために必要な情報）","本サイトを配信し、安全に運用するため","https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement",""],...(AB_ACC()?[["（3）Supabase（アカウント・データベース）※アカウントを使う方だけ","Supabase Inc.（米国。データは東京のサーバーに保存）","メールアドレス、パスワード、上の「1-2.」の情報、IPアドレス、ブラウザの種類（ログインの安全のため）","ログイン、データの保存、不正なログインの防止のため","https://supabase.com/privacy","アカウントを作らなければ、送信されません"],["（4）Have I Been Pwned（漏れたパスワードの確認）※アカウントを作る・パスワードを変える方だけ","Superlative Enterprises Pty Ltd（オーストラリア）","パスワードを SHA-1 で変換した値の最初の5文字、IPアドレス","過去に漏れたパスワードを使わないようにして、アカウントを守るため","https://haveibeenpwned.com/Privacy",""]]:[])].map(([h,to,info,why,pol,opt])=>`<div class="ab-e"><h3>${h}</h3><dl><dt>送信先</dt><dd>${to}</dd><dt>送信される情報</dt><dd>${info}</dd><dt>利用目的</dt><dd>${why}</dd><dt>事業者による情報の利用</dt><dd><a href="${pol}" target="_blank" rel="noopener">${pol.replace(/^https:\/\//,"")}</a></dd>${opt?`<dt>オプトアウト</dt><dd>${opt}</dd>`:""}</dl></div>`).join("")}</div>`+abP("文字の表示には、端末に入っているフォントを使い、外部のフォントは読み込みません。"))}
+${abSec("3. 運営者が受け取る情報",abP("運営者は、Google アナリティクスの管理画面で、上の情報を集計した結果を見ることができます。運営者は、これらの情報から、利用者の氏名などを調べることはしません。氏名・メールアドレスなどを解析ツールに送ることもしません。"))}
+${abSec("4. Cookie と同意",`<ul class="ab-u"><li>日本など、欧州経済領域（EEA）・英国・スイス以外からのアクセスでは、アクセス解析を有効にした状態で表示し、いつでも止められるようにしています。</li><li>EEA・英国・スイスからのアクセスでは、同意をいただくまで、アクセス解析の Cookie を使いません。表示されるバナーで「同意する」を選んだ場合だけ有効にします。</li><li>ブラウザの Global Privacy Control（GPC）の設定がオンの場合は、アクセス解析を止めます。</li></ul>`)}
+${abSec("5. 解析を止める方法",abP("このページの上の「解析の設定」で「止める」を選ぶと、その端末では Google アナリティクスの読み込みを止めます（設定はブラウザの中に保存します）。ブラウザのサイトデータを削除した場合は、もう一度設定してください。"))}
+${abSec("6. 保存期間",abP("Google アナリティクスのデータの保存期間は2か月に設定しています。"))}
+${abSec("7. 18歳未満の方へ",abP(AB_ACC()?"本サイトは中学生・高校生も使うことを想定しています。本サイトは、利用者の氏名を集めません。アカウントを作らない場合、マイプランに入れた情報は端末の中にだけ保存されます。アカウントを作る場合は、保護者の方の同意を得てからにしてください（上の「1-2.」）。":"本サイトは中学生・高校生も使うことを想定しています。本サイトは、利用者の氏名・連絡先を集めません。マイプランに入れた情報は、端末の中にだけ保存されます。"))}
+<h2 class="ab-h">第2部　本サイトに載せている人物の情報</h2>
+${abSec("8. 載せている情報と取得元",`<ul class="ab-u"><li>日本出身の選手：氏名（公式ロスターの英語表記）、在籍する大学・区分・種目と、大学公式サイトの本人のプロフィールへのリンク。写真・学年・出身地・出身校・成績などは載せず、リンク先の公式サイトで見ていただく形にしています。出身の都道府県と進学のルートは、人数の集計だけを載せています。取得元は、各大学の公式ロスターです。</li><li>ヘッドコーチ：氏名、肩書きと、大学公式サイトの本人のプロフィール・スタッフ一覧へのリンク。取得元は、各大学の公式サイトです。</li><li>確認した日付を、各画面に表示しています。</li></ul>`)}
+${abSec("9. 利用目的",abP("日本の中学生・高校生と保護者が、アメリカの大学スポーツへの進学の実例（どんな学校・種目・道すじで進学しているか）を知るための参考情報として、公開するためです。","運営者は、これらの情報を、営業・勧誘・広告・名簿の販売などには使いません。個人のNIL（名前・肖像の利用）、収益分配、奨学金、収入、けが、退部の理由などは載せません。"))}
+${abSec("10. 削除・訂正・利用停止のご依頼",abP(`ご本人（18歳未満の方は保護者の方も）は、ご自身の情報の削除・訂正・利用の停止を求めることができます。<button class="lnk0" data-go="c-remove">削除・訂正のご依頼</button>のページから、メールでお知らせください。ご本人であることを確かめたうえで、原則として7日以内に非表示にし、その結果をお知らせします。いったん非表示にした方の情報は、定期の更新で再び載せることはありません。`))}
+${AB_ACC()?abSec("10-2. 外国にある事業者への委託と、安全のための措置",`<ul class="ab-u"><li>アカウントの情報は、米国の事業者（Supabase Inc.、Google LLC${AB_MAIL()?"、メールの送信は Plus Five Five, Inc.（Resend）":""}）に保存・処理を委託しています。運営者は、これらの事業者と、個人情報の保護に関する法律の求める措置に相当する内容をふくむ契約（利用規約・データ処理の条件）を結び、その状況を定期的に確かめています。米国の個人情報の保護の制度は、個人情報保護委員会の「外国における個人情報の保護に関する制度等の調査」で確かめられます。ご請求があれば、この措置について、さらに詳しくお知らせします。</li><li>安全のための措置：通信の暗号化（HTTPS）、パスワードの変換保存、行ごとのアクセス制御（ご本人は自分のデータだけを読み書きでき、運営者用の集計は専用の鍵でだけ読めます）、2段階認証、漏れたパスワードの拒否、運営者のアカウントの2段階認証、スプレッドシートを共有しないこと。</li><li>万一、情報の漏えいなどが起き、法令で定める場合にあたるときは、個人情報保護委員会に報告し、ご本人にお知らせします。</li></ul>`):""}
+${abSec("11. 運営者",AB_OP()?abP("本サイトは、次の者が運営しています。")+abOpDl()+abP(SITE_CFG.operator.addr?"":"運営者の住所は、個人情報の保護に関する法律にもとづいてご請求があった場合、遅滞なくお知らせします。"):abP("本サイトは個人が運営しています。運営者の氏名と住所は、個人情報の保護に関する法律にもとづいてご請求があった場合、遅滞なくお知らせします（「削除・訂正のご依頼」のフォームからご請求ください）。"))}
+${abSec("12. 変更",abP("このポリシーを変更したときは、このページで変更日とともにお知らせします。"))}
+${abFoot()}${gNext()}`;
+
+VIEWS["c-rights"]=()=>`${gHead("このサイト｜権利表記","引用・画像の権利表記","本サイトで使っている写真・引用・データの扱いと、本サイトの内容を使うときの条件です。")}
+${abSec("本サイトのオリジナルの内容",`<ul class="ab-u"><li>運営者が書いた文章と、運営者が作った図表は、出典として「${SITE_NAME}」とページのURLを示せば、個人の学習や、学校・部活動での説明に使えます（<button class="lnk0" data-go="c-terms">利用規約</button>の2）。</li><li>プログラムのコード：MIT ライセンス（GitHub のリポジトリの LICENSE を参照）。</li><li>上の2つに、次の第三者の素材と、実在の人物に関する情報はふくみません。</li></ul>`)}
+${abSec("写真",`<ul class="ab-u"><li>Wikimedia Commons の自由ライセンスの写真だけを使います。写真ごとに、作品名・作者・ライセンス・元のページを表示します。</li><li>表示の形式：写真：「作品名」作者名／CC BY 2.0／Wikimedia Commons（トリミング・縮小）</li><li>トリミング・縮小・色の変更をしたときは、その旨を書きます。CC BY-SA の写真を加工したものは、同じ CC BY-SA の条件で提供します。</li><li>選手・コーチの写真と、大学・チームの公式サイトの写真は載せていません。</li><li>NCAA・カンファレンス・大学のロゴは使いません。</li></ul>`)}
+${abSec("引用（記事・発言）",`<ul class="ab-u"><li>引用は、本サイトの説明に必要な部分だけ（原則として2文以内）にします。</li><li>引用部分は、枠（引用のブロック）や「 」で、本サイトの文章とはっきり分けます。</li><li>英語の発言は、原文と日本語訳を並べ、訳は運営者によるものです。</li><li>出典として、発言した人、媒体名、日付、URLを示します。</li><li>記事の全文や大部分の翻訳は載せません。ニュースは、運営者の言葉で短くまとめ、元の記事にリンクします。</li></ul>`)}
+${abSec("Wikipedia",abP("大学・カンファレンスの概要の一部は、英語版 Wikipedia の記事の情報ボックス（CC BY-SA 4.0）から、運営者が抜き出して日本語にしたものです。各画面に記事へのリンクと確認日を示します。この部分は CC BY-SA 4.0 の条件で提供します。"))}
+${abSec("統計・データ",abP("NCAA の統計、米国教育省（IPEDS）などのデータは、出典名・年度・取得日を示して使います。"))}
+${abSec("地図",abP("Natural Earth（パブリックドメイン）、us-atlas（米国勢調査局のデータにもとづく。ISC ライセンス）。"))}
+${gNext()}`;
+
+VIEWS["c-remove"]=()=>`${gHead("このサイト｜削除・訂正","削除・訂正のご依頼","本サイトに載っているご本人（選手・コーチなど。18歳未満の方は保護者の方も）、大学・チームの関係者、写真・文章の権利者の方は、次のメールでお知らせください。")}
+<div class="ab-box">${abForm()}</div>
+${abSec("お知らせいただきたいこと",`<ul class="ab-u"><li>対象のページ（URLか、ページの名前）と、対象の人物・写真・文章</li><li>ご依頼の内容（削除・訂正・利用の停止）と、その理由（任意）</li><li>ご本人・権利者との関係</li><li>返信先のメールアドレス</li></ul>`)}
+${abSec("対応",`<ul class="ab-u"><li>ご本人であることを確かめたうえで、原則7日以内に、対象の情報を非表示にします（ご本人からのご依頼の場合、理由は問いません）。</li><li>ご本人・権利者であることを確かめるため、追加でお尋ねすることがあります。</li><li>非表示にした情報は、定期の更新でも再び載せません。</li>${SITE_CFG.repo?`<li>事実の誤り（人物に関係しないもの：規則・日付・数字など）は、<a href="${SITE_CFG.repo}/issues" target="_blank" rel="noopener">GitHub の Issues</a> でもお知らせいただけます。Issues は誰でも見られるため、個人の情報や削除のご依頼は書かないでください。</li>`:""}</ul>`)}
+${gNext()}`;
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-abclr]");if(!b)return;
+ if(!confirm("この端末に保存した、マイプラン・評定・費用の計算などの入力を消します。よろしいですか？"))return;
+ AB_KEYS.forEach(k=>{try{localStorage.removeItem(k)}catch(_){}});location.reload()});
+
+/* ---------- 監修者・運営者（c-team）
+   事実は筑波大学 研究者情報（TRIOS）・KAKEN・J-STAGEで確かめたもの。山田晋三さんの役職（体育スポーツ局 次長）は監修者本人（松尾）からの情報。
+   顔写真：松尾博一は本人提供の写真。山田晋三は関係者提供の写真（本人の了承を確認すること）。菊地康介は本人の所属チームのプロフィール写真（2026-12-06 ユーザー提供のスクリーンショット）を、顔の大きさをそろえて切り抜いたもの。経歴は KICK-TEE LAB 公式サイト（about.html）と researchmap（2026-12-10 確認）、本人からの情報による。GA は 2026年10月〜、TA は 2026年11月〜（本人）。 ---------- */
+const TEAM_LAB={name:"「Nスポ留学」運営事務局",mail:"matsuo.lab.tsukuba@gmail.com"};
+const TEAM=[
+ {id:"yamada",n:"山田 晋三",r:"やまだ しんぞう",en:"Shinzo Yamada",img:"img/team/yamada.jpg",ini:"山田",
+  role:"運営代表",pos:["筑波大学 体育スポーツ局 次長","筑波大学 准教授"],
+  prof:"筑波大学の運動部を支える体育スポーツ局で、大学スポーツの運営と改革にあたっています。筑波大学アスレチックデパートメントの立ち上げにかかわり、学生アスリートの支援や、大学スポーツのあり方についての研究・実践を続けています。",
+  car:[["2017年","筑波大学大学院 修士課程 修了"],["現在","筑波大学 体育スポーツ局 次長・准教授"]],
+  works:[
+   ["寄稿", "座談会 大学スポーツがつくる\"誇り\"と\"つながり\"：ブランディング戦略としての新展開", "乾眞寛・本荘雅章・椿雅人・山田晋三・須藤智徳、大学時報 75(427)、14–29、2026年", "https://ndlsearch.ndl.go.jp/books/R000000004-I034649730"],
+   ["寄稿", "未来創造のスポーツ共創への挑戦", "山田晋三、大学時報 73(415)、74–79、2024年", "https://ndlsearch.ndl.go.jp/books/R000000004-I033412192"],
+   ["論文", "Unraveling the Current Issues in and Defining the Status of University Athletics in Japan: A Scoping Study", "Kasahara H., Yamada S., Rakwal R., Matsuo H.、Asian Sports Management Review 16、45–59、2022年", ""],
+   ["報告", "大学における運動部活動の位置付けと その活動を通して身につけて欲しい能力", "高木英樹・山田晋三・松尾博一・坂上輝将・山中裕太、大学体育研究 43、69–80、2021年", "http://hdl.handle.net/2241/0002001076"],
+   ["報告", "筑波大学アスレチックデパートメントにおける2020 NCAAコンベンション視察研修", "松尾博一・山田晋三、大学体育研究 43、125–131、2021年", "http://hdl.handle.net/2241/0002001089"],
+   ["学会発表", "スコーピング研究を用いた日本の大学スポーツが抱える課題の特定", "笠原春香・山田晋三・ラクワール ランディープ・松尾博一、日本体育・スポーツ・健康学会 第71回大会、2021年", "https://doi.org/10.20693/jspehssconf.71.0_335"],
+   ["学会発表", "学生アスリートのウェルビーイングに影響を与える要因の特定", "海老原加英・山田晋三・稲垣和希・松尾博一、日本体育・スポーツ・健康学会 第71回大会、2021年", "https://doi.org/10.20693/jspehssconf.71.0_291"],
+   ["学会発表", "A study of the Current State of Student Athletes in Japanese University from the Perspective of Well-being", "Ebihara K., Yamada S., Matsuo H.、International Academy Conference、2020年", ""],
+   ["学会発表", "Issues in Japanese University Athletics: A Scoping Study", "Kasahara H., Yamada S., Matsuo H.、International Academy Conference、2020年", ""],
+   ["報告", "筑波大学アスレチックデパートメント発足の経緯とその足跡", "高木英樹・山田晋三・佐藤壮二郎、大学体育研究 42、37–46、2020年", "http://hdl.handle.net/2241/00159927"],
+   ["寄稿", "大学スポーツのマネジメント", "山田晋三、現代スポーツ評論 39、97–106、2018年", "https://ndlsearch.ndl.go.jp/books/R000000004-I029399867"]],
+  src:[["筑波大学 研究者情報（TRIOS）","https://trios.tsukuba.ac.jp/researcher/0000004678"]]},
+ {id:"matsuo",n:"松尾 博一",r:"まつお ひろかず",en:"Hirokazu Matsuo",img:"img/team/matsuo.jpg",ini:"松尾",
+  role:"監修",pos:["筑波大学 体育系 助教","博士（コーチング学）"],
+  prof:"米国の大学スポーツ（NCAA）と、日本出身の留学生アスリートの適応を研究しています。2017年から2018年まで、ミネソタ大学（School of Kinesiology）の客員研究員として、米国の大学スポーツの運営を現地で学びました。元Xリーグ選手（IBM BIG BLUE）で、筑波大学アメリカンフットボール部の顧問も務めています。",
+  car:[["2012年","筑波大学 体育専門学群 卒業"],["2014年","筑波大学大学院 博士前期課程 修了（修士・体育学）"],["2017〜18年","ミネソタ大学 School of Kinesiology 客員研究員（トビタテ！留学JAPAN 第5期）"],["2019年","筑波大学大学院 博士後期課程 修了（博士・コーチング学）"],["2019年","筑波大学 体育系 助教（つくば国際スポーツアカデミー）"],["2020年〜","筑波大学 体育系 助教（体育センター）"],["2023年","日本スポーツ産業学会 学会賞"],["2025年〜","日本アメリカンフットボール協会 指導者育成委員会 委員長"]],
+  works:[
+   ["研究課題", "米国NCAAにおける日本人留学生アスリートの競技的・学業的・社会文化的適応過程", "科研費 若手研究（25K20962）、研究代表者、2025〜2027年度", "https://kaken.nii.ac.jp/ja/grant/KAKENHI-PROJECT-25K20962/"],
+   ["学会発表", "社会的投資収益率（SROI）を用いた観戦型スポーツイベントの社会的価値評価：大学が主催するホームゲームイベントを事例として", "松尾博一、大学体育スポーツ研究フォーラム（全国大学体育連合）、2025年", ""],
+   ["学会発表", "教育現場における正課外活動としての運動部活動の未来", "松尾博一（招待・ランチョンセミナー）／稲垣和希・松尾博一、日本コーチング学会 第36回学会大会、2025年", ""],
+   ["論文", "The Japanese Intercollegiate Athletic Department and Categorization of Organizational Structure into Three Dimensions", "Kasahara H., Rakwal R., Matsuo H.、Asian Sport Management Review 18、1–43、2024年", ""],
+   ["論文", "米国大学スポーツのホームゲーム事業に関与するステークホルダーに関する研究―ハワイ大学アスレチック・デパートメントを事例として―", "塚本拓也・松尾博一、帝京経済学研究 57(2)、1–20、2024年", "http://hdl.handle.net/10682/5975"],
+   ["論文", "米国大学に所属する適応期における日本人留学生アスリートの成果に影響を与える先行要因への認識―NCAA D1に所属する学生を対象とした質的研究―", "塚本拓也・松尾博一・笠原春香・海老原加英・藤野素宏、スポーツ産業学研究 32(4)、463–480、2022年", "https://doi.org/10.5997/sposun.32.4_463"],
+   ["論文", "Unraveling the Current Issues in and Defining the Status of University Athletics in Japan: A Scoping Study", "Kasahara H., Yamada S., Rakwal R., Matsuo H.、Asian Sports Management Review 16、45–59、2022年", ""],
+   ["論文", "ナショナルフットボールリーグを目指す日本人アメリカンフットボール選手の課題", "松尾博一・松元剛、コーチング学研究 35(2)、285–294、2022年", "https://doi.org/10.24776/jcoaching.35.2_285"],
+   ["論文", "日本における国際的なスポーツ人材育成のための海外短期研修の開発に関する事例的研究―3大学の事例を比較して―", "塚本拓也・大山高・松尾博一、スポーツ産業学研究 32(1)、117–135、2022年（2023年 日本スポーツ産業学会 学会賞）", "https://doi.org/10.5997/sposun.32.1_117"],
+   ["学会発表", "日本の大学スポーツ統括部局の組織構造における評価項目の策定 組織構造の3次元の観点から", "笠原春香・松尾博一、日本体育・スポーツ・健康学会 第72回大会、2022年", "https://doi.org/10.20693/jspehssconf.72.0_277"],
+   ["共同研究", "日本人学生アスリートの海外スポーツ留学における課題の特定と、中高生を対象とした「グローバルスポーツ教育プログラム」の開発", "研究代表者、2021〜2023年", ""],
+   ["学会発表", "UT Athletic Department: The initiative for reforming a system to support student-athletes", "Matsuo H.（招待）、CSR (NTNU) x FHSS (UT) Sport Forum Online、2021年", ""],
+   ["学会発表", "スコーピング研究を用いた日本の大学スポーツが抱える課題の特定", "笠原春香・山田晋三・ラクワール ランディープ・松尾博一、日本体育・スポーツ・健康学会 第71回大会、2021年", "https://doi.org/10.20693/jspehssconf.71.0_335"],
+   ["学会発表", "学生アスリートのウェルビーイングに影響を与える要因の特定", "海老原加英・山田晋三・稲垣和希・松尾博一、日本体育・スポーツ・健康学会 第71回大会、2021年", "https://doi.org/10.20693/jspehssconf.71.0_291"],
+   ["研究資料", "米国における大学生アスリートへのライフスキル開発支援プログラムの実態―ミネソタ大学の事例―", "松尾博一、大学体育研究 43、31–43、2021年", "http://hdl.handle.net/2241/0002001070"],
+   ["報告", "筑波大学アスレチックデパートメントにおける2020 NCAAコンベンション視察研修", "松尾博一・山田晋三、大学体育研究 43、125–131、2021年", "http://hdl.handle.net/2241/0002001089"],
+   ["論文", "A study of the effect of Student Support Programs provided by an university athletic department on Student Athletes' Well-Being", "Ebihara K., Matsuo H.、Sport and Olympic-Paralympic Studies Journal、2020年", ""],
+   ["学会発表", "Institutional Collaboration for Checking Stress Levels and Providing Psychological Support for University Athletes during the Spread of Covid-19", "Amemiya R., Matsuo H., Hiroyama T., Sakairi Y.、Tsukuba Global Science Week 2020、2020年", ""],
+   ["学会発表", "A study of the Current State of Student Athletes in Japanese University from the Perspective of Well-being", "Ebihara K., Yamada S., Matsuo H.、International Academy Conference、2020年", ""],
+   ["学会発表", "Issues in Japanese University Athletics: A Scoping Study", "Kasahara H., Yamada S., Matsuo H.、International Academy Conference、2020年", ""],
+   ["論文", "米国の大学におけるスポーツアドミニストレーターとしてのアスレチックディレクターの機能", "松尾博一・松元剛、大学体育スポーツ学研究 17、58–69、2020年", "https://doi.org/10.20723/jpeshe.17.0_58"],
+   ["論文", "Current Status of College Sports in Japan – An Outline of University Sports Reform", "Matsuo H., Matsumoto G.、Sport and Olympic-Paralympic Studies Journal、2019年", ""],
+   ["研究資料", "米国におけるNational Collegiate Athletic Association（NCAA）の歴史的変遷", "松尾博一・相澤くるみ・井上雄平・松元剛、大学体育研究 40、47–64、2018年", "http://hdl.handle.net/2241/00151273"],
+   ["報告", "Japan College Sport Research Project : NCAA Convention 2018におけるセミナー", "松元剛・松尾博一・山田幸雄、大学体育研究 40、75–81、2018年", "http://hdl.handle.net/2241/00151275"]],
+  src:[["筑波大学 研究者情報（TRIOS）","https://trios.tsukuba.ac.jp/researcher/0000004304"],["researchmap","https://researchmap.jp/matsuo.hirokazu"],["KAKEN 研究者ページ","https://nrid.nii.ac.jp/ja/nrid/1000020835251/"]]},
+ {id:"kikuchi",n:"菊地 康介",r:"きくち こうすけ",en:"Kosuke Kikuchi",img:"img/team/kikuchi.jpg",ini:"菊地",
+  role:"制作・調査",pos:["筑波大学大学院 スポーツ・オリンピック学学位プログラム","筑波大学 体育系 リサーチ・アシスタント","筑波大学 体育スポーツ局 大学院生アシスタント・ティーチング・アシスタント","KICK-TEE LAB 代表"],
+  prof:"筑波大学大学院で、大学スポーツとスポーツガバナンスを研究しています。科研費プロジェクト「米国NCAAにおける日本人留学生アスリートの競技的・学業的・社会文化的適応過程」の研究補助と、筑波大学 体育スポーツ局での米国の大学スポーツ（NCAA）の調査にあたっています。学部時代は、筑波大学アメリカンフットボール部で選手とスタッフを務め、主務としてチームの運営を担いました。",
+  car:[["2022〜26年","筑波大学 情報学群 知識情報・図書館学類"],["2022〜25年","筑波大学アメリカンフットボール部 選手（WR/RB）・スタッフ（主務）"],["2023〜24年","筑波大学 体育スポーツ局「TSUKUBA LIVE!」 ホームゲームの企画・運営・広報"],["2025年〜","日本アメリカンフットボール協会 強化育成・指導者育成・国際事業の企画"],["2026年3月","KICK-TEE LAB 開業（代表）"],["2026年10月〜","筑波大学大学院 スポーツ・オリンピック学学位プログラム"],["2026年10月〜","筑波大学 体育スポーツ局 大学院生アシスタント（NCAAの調査）"],["2026年11月〜","筑波大学 体育スポーツ局 ティーチング・アシスタント（授業「スポーツが変われば、大学が変わる」）"],["2026年12月〜","筑波大学 体育系 リサーチ・アシスタント"]],
+  wh:"研究・活動",
+  works:[
+   ["研究補助","米国NCAAにおける日本人留学生アスリートの競技的・学業的・社会文化的適応過程","科研費 若手研究（25K20962、研究代表者：松尾博一）、リサーチ・アシスタント、2026年12月〜","https://kaken.nii.ac.jp/ja/grant/KAKENHI-PROJECT-25K20962/"],
+   ["学術調査","2026 NACDA & Affiliates Convention での学術調査（立案・実施）","2026年6月","https://researchmap.jp/kosuke.kikuchi/academic_contribution/54510217"],
+   ["学術調査","2026 NCAA Convention での学術調査（立案・実施）","2026年1月","https://researchmap.jp/kosuke.kikuchi/academic_contribution/54510215"],
+   ["研究会発表","アメリカンフットボール試合観戦者の身体知形成プロセス ―『からだメタ認知』の視座に基づく観戦体験の質的構造化―","菊地康介・松尾博一・松原正樹、人工知能学会 第48回身体知研究会（SIG-SKL-048）、予稿集 48(4)、16–23、2026年3月","https://researchmap.jp/kosuke.kikuchi/published_papers/54510257"]],
+  src:[["researchmap","https://researchmap.jp/kosuke.kikuchi"],["KICK-TEE LAB プロフィール","https://www.kick-tee-lab.com/about.html"]]}];
+const tmEsc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tmPh=p=>p.img?`<img src="${p.img}" alt="${p.n}の顔写真" width="240" height="240" loading="lazy" decoding="async">`:`<span class="tm-ini" aria-hidden="true">${p.ini}</span>`;
+function tmCard(p){return`<article class="tm-c" id="tm-${p.id}" aria-labelledby="tmn-${p.id}">
+ <header class="tm-hd"><div class="tm-ph">${tmPh(p)}</div><div><p class="tm-role">${p.role}</p><h2 class="tm-n" id="tmn-${p.id}">${p.n}<small>${p.r}／${p.en}</small></h2><ul class="tm-pos">${p.pos.map(x=>`<li>${x}</li>`).join("")}</ul></div></header>
+ <p class="tm-prof">${p.prof}</p>
+ <h3 class="tm-h">経歴</h3><dl class="tm-car">${p.car.map(([y,t])=>`<dt>${y}</dt><dd>${t}</dd>`).join("")}</dl>
+ <h3 class="tm-h">${p.wh||"NCAA・米国と日本の大学スポーツ・学生アスリートに関する研究業績"}</h3>
+ <ol class="tm-w">${p.works.map(([k,t,m,u])=>`<li><span class="tm-k">${k}</span><b>${u?`<a href="${u}" target="_blank" rel="noopener">${t}</a>`:t}</b><small>${m}</small></li>`).join("")}</ol>
+ <p class="tm-src">出典：${p.src.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("・")}</p></article>`}
+VIEWS["c-team"]=()=>`${gHead("このサイト｜監修者・運営者","監修者と運営者","このサイトは、運営事務局が運営し、大学スポーツの研究者が監修しています。制作と調査は、菊地康介が担当しています。")}
+<div class="tm-list">${TEAM.map(tmCard).join("")}</div>
+<section class="tm-op" aria-labelledby="tmop"><h2 id="tmop" class="ab-h">運営者</h2><dl class="tm-car"><dt>運営</dt><dd>${TEAM_LAB.name}</dd><dt>制作・調査</dt><dd>菊地 康介</dd><dt>連絡先</dt><dd><a class="mail" href="mailto:${TEAM_LAB.mail}">${TEAM_LAB.mail}</a></dd></dl>
+<p class="tm-note">このサイトは、運営事務局が作っている情報サイトで、筑波大学の公式見解を示すものではありません。運営代表・監修者・制作者は個人として参加しており、所属する組織（筑波大学 体育系・体育スポーツ局など）の業務として行っているものではありません。筑波大学への進学の案内や、特定の大学・サービスの推薦も行いません。このサイトは研究のためのデータ収集を目的としていません。NCAA（全米大学体育協会）・米国の各大学とも関係はありません。</p></section>${typeof gNext==="function"?gNext():""}`;
+/* ホームの最後に置く、監修者の小さな紹介 */
+const teamHome=()=>`<section class="tm-home" aria-labelledby="tmhh"><div class="tm-home-in"><p class="sec-over dk">運営・監修・制作</p><h2 class="sec-h dk two" id="tmhh"><span class="nw">大学スポーツの研究者が、</span><br><span class="nw">監修しています</span></h2>
+ <ul class="tm-hl">${TEAM.map(p=>`<li><button type="button" data-go="c-team" class="tm-hb"><span class="tm-ph sm">${tmPh(p)}</span><span><b>${p.n}</b><small>${p.role}｜${p.id==="kikuchi"?"筑波大学大学院 スポーツ・オリンピック学学位プログラム":p.pos[0]+(p.id==="yamada"?"・准教授":"")}</small></span></button></li>`).join("")}</ul>
+ <p class="tm-hop">運営：${TEAM_LAB.name}<br>連絡先：<a class="mail" href="mailto:${TEAM_LAB.mail}">${TEAM_LAB.mail}</a></p>
+ <button class="lnk" data-go="c-about">「Nスポ留学」とは</button> <button class="lnk" data-go="c-team">運営代表・監修者・制作者のプロフィールと研究業績</button></div></section>`;
+
+/* ---------- 「Nスポ留学」とは（c-about）
+   サイトの名前で検索した人に、何のサイトで、だれが作り、何ができるかを伝えるページ（2026-12-30）。
+   書いてよいのは、ほかのページや免責・規約にすでにあることだけ。数は変わるので書かない ---------- */
+const abGo=(r,t)=>`<button class="lnk0" data-go="${r}">${t}</button>`;
+VIEWS["c-about"]=()=>`${gHead("このサイト｜Nスポ留学とは","「Nスポ留学」とは",`「${SITE_NAME}」は、アメリカの大学でスポーツを続けたい日本の中高生と、その保護者・指導者のための情報サイトです。NCAA（全米大学体育協会）を中心に、出場資格・リクルートの時期・費用・留学生活を、日本語で説明しています。だれでも無料で読めます。`)}
+<h2 class="ab-h">このサイトでわかること</h2>
+<ul class="ab-u ab-w">
+<li>${abGo("g-road","いつ、何をするか")}：高校1年生から渡米までの道のり</li>
+<li>${abGo("g-elig","試合に出るための条件")}：成績（GPA）、高校の卒業、アマチュア資格</li>
+<li>${abGo("g-cal","コーチと連絡できる時期")}：種目ごとのリクルートの解禁日</li>
+<li>${abGo("g-div","D1・D2・D3の違い")}：NAIA・短大との比べ方</li>
+<li>${abGo("m-aid","奨学金")}と${abGo("m-calc","費用の計算")}：自分で払う額の目安</li>
+<li>${abGo("sp","種目ごとのページ")}：留学生の割合と、日本出身の選手の人数</li>
+<li>${abGo("u-news","最新ニュース")}と${abGo("u-rules","規則の改正")}：これから何が変わるか</li>
+</ul>
+<h2 class="ab-h">だれが作っている？</h2>
+<p class="body">${TEAM_LAB.name}が運営しています。運営代表は山田晋三、監修は松尾博一（筑波大学 体育系 助教）、制作と調査は菊地康介です。経歴と研究業績は、${abGo("c-team","監修者と運営者のページ")}にあります。</p>
+<h2 class="ab-h">大切にしていること</h2>
+<ul class="ab-u">
+<li>規則や費用は、NCAAや米国政府などの公式の資料で確かめ、確認した日付と、もとの資料へのリンクをつけます（${abGo("s-list","出典一覧")}）。</li>
+<li>特定の大学・エージェント・サービスを勧めません。</li>
+<li>このサイトの独自の推定には、推定だとわかる印をつけます（${abGo("c-method","データの調べ方")}）。</li>
+<li>まちがいが見つかったら直し、${abGo("u-log","更新履歴")}に残します。</li>
+</ul>
+<h2 class="ab-h">このサイトについての質問</h2>
+<p class="body">スポーツ留学そのものの質問は、${abGo("g-faq","よくある質問")}にまとめています。</p>
+${abSec("NCAAの公式サイトですか？",abP("いいえ。非公式の情報サイトです。NCAA、NAIA、米国の各大学とは関係がありません。出願や契約の前には、NCAAの公式サイトと志望校の担当者に、最新の情報を確かめてください。"))}
+${abSec("どの種目がわかりますか？",abP(`NCAAの種目を、種目ごとのページにまとめています。${abGo("sp","種目一覧")}から選んでください。`))}
+${abSec("まだ中学生ですが、読んでも役に立ちますか？",abP(`はい。NCAAの成績の条件は、中学3年生からの科目も関係します。まず${abGo("g-elig","出場資格")}を読んでください。`))}
+${abSec("前とアドレスや名前が変わりましたか？",abP(`前の名前は「${SITE_TAG}」です。いまの名前は「${SITE_NAME}」で、2026年12月30日から、アドレスも nsporyugaku.com になりました。前のアドレスを開いても、このサイトに移ります。`))}
+${abSec("問い合わせ先は？",abP(`<a class="mail" href="mailto:${TEAM_LAB.mail}">${TEAM_LAB.mail}</a> にお送りください。載っている情報の訂正や削除のご依頼は、${abGo("c-remove","削除・訂正のページ")}をご覧ください。`))}
+${typeof gNext==="function"?gNext():""}`;
+
+/* ---------- よくある質問（g-faq）
+   はじめて調べる人が、質問の言葉のまま検索してたどり着くページ（2026-12-30）。
+   答えは、ほかのページに出典つきで書いてあることだけを短く言い直し、くわしいページへつなぐ。
+   規則や数字を直したときは、ここも直す ---------- */
+const fqMid=()=>{const v=Object.values(MU1()).map(muCoa).filter(Boolean).sort((a,b)=>a-b),n=v.length;return{n,m:n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2}};
+const fqR=(...L)=>`<p class="fq-r">くわしく：${L.map(([r,t])=>`<button class="lnk0" data-go="${r}">${t}</button>`).join("、")}</p>`;
+const fqS=(q,a,...go)=>`<section class="ab-s"><h3>${q}</h3><p class="body">${a}</p>${fqR(...go)}</section>`;
+VIEWS["g-faq"]=()=>{const c=fqMid(),R=JSUM.route,all=R.reduce((t,x)=>t+x[1],0),jc=(R.find(x=>x[0]==="短大経由")||[])[1];return `${gHead("進学ガイド｜よくある質問","スポーツ留学のよくある質問","アメリカの大学（NCAA）へのスポーツ留学について、はじめて調べる中高生と保護者がよく迷うことに、短く答えます。規則は毎年変わります。くわしい条件と、もとの資料は、それぞれのページで確かめてください。")}
+<h2 class="ab-h">成績と英語</h2>
+${fqS("成績は、どのくらい必要？","NCAAのD1はコア科目（英語・国語、数学、理科、社会など）16単位でGPA 2.3以上、D2は2.2以上です。日本の高校の評定に直すと、コア科目の評定の平均でD1は3.3以上、D2は3.2以上にあたります。調査書の評定平均値とは別の数字です。D3は、各大学が決めます。",["g-elig","出場資格"])}
+${fqS("いつの成績から見られる？","D1とD2では、中学3年生から高校3年生までの4年分です。中学生のうちから、主要5教科の評定が関係します。",["g-elig","出場資格"],["g-road","道のり"])}
+${fqS("英語の試験の点数は必要？","NCAAの出場資格に、英語の試験はありません。ただし、大学に入学するときに、TOEFLなどの点数を大学から求められます。必要な点数は、大学ごとにちがいます。",["g-road","道のり"])}
+<h2 class="ab-h">お金</h2>
+${fqS("1年間に、いくらかかる？",`このサイトで調べた${c.n}校では、学費・寮と食事・教科書・生活費を合わせた1年間の費用の真ん中の額は、約${(Math.round(c.m/100)*100).toLocaleString("en-US")}ドルです（2024-25年度の公表価格。奨学金をもらう前の額で、渡航費と保険は入っていません）。`,["m-calc","費用の計算"],["m-cost","大学ごとの学費"])}
+${fqS("スポーツの奨学金で、全額まかなえる？","全額もらえる選手もいますが、多くは一部です。運動部の奨学金があるのはD1・D2・NAIAと、短大の1部・2部です。D3には運動部の奨学金がありません（成績などによる、ほかの奨学金はあります）。",["m-aid","奨学金"])}
+${fqS("留学中に、アルバイトはできる？","学生ビザ（F-1）では、学内の仕事ができます。授業期間は週20時間までです。許可なく学外で働くと、在留資格の違反になります。始める前に、必ず大学の留学生担当（DSO）に確かめてください。",["g-work","学生ビザで働く"])}
+<h2 class="ab-h">コーチとの連絡</h2>
+${fqS("自分から、大学のコーチに連絡していい？","はい。選手からの連絡は、いつでもできます。ただし、コーチが返事をできる日は、区分と種目ごとに決まっています。",["g-cal","解禁日"])}
+${fqS("どの区分を選べばいい？","強さだけで決まるものではありません。奨学金があるか、学業の基準、出場できる期間、コーチと話せる時期がちがいます。D3は、学業と競技の両立を重んじる区分です。",["g-div","D1・D2・D3"])}
+<h2 class="ab-h">進む道</h2>
+${fqS("日本の大学に入ってからでも、行ける？","道はあります。ただし、D1とD2では、日本の大学にフルタイムで入学した時から5年の出場期間が始まります。移るのが遅いほど、プレーできる年数は短くなります。",["g-transfer","編入・単位"],["me-years","残りの出場期間"])}
+${fqS("短大から4年制の大学に移る人もいる？",`います。このサイトの名鑑の日本出身の選手${all}人のうち、${jc}人が、アメリカの短大を経由していました（2026年12月、各大学の公式の名簿で調査）。`,["j-track","進学のルート"])}
+${fqS("この道を通れば、必ず入学できる？","いいえ。入学を決めるのは大学、出場の資格を決めるのはNCAAなどの団体、ビザを決めるのは米国政府です。このサイトは、特定の大学やエージェントを勧めていません。",["c-about","Nスポ留学とは"],["c-terms","免責・規約"])}
+${gcite("cbsa","japan","lsdbi")}${gNext()}`};
+
+/* ---------- アメリカのスポーツ留学とは（g-start）
+   NCAA という言葉を知らない中高生と保護者が、「アメリカ スポーツ留学」「アメリカ 大学 スポーツ推薦」などで検索してたどり着くページ（2026-12-30）。
+   書くのは、ほかのページに出典つきで書いてあることだけ。数字や規則を直したときは、ここも直す ---------- */
+const stP=(...L)=>L.map(t=>`<p class="body">${t}</p>`).join("");
+const stSp=()=>["男子","女子","男女"].map(x=>`<h3>${x}</h3><p class="body st-sp">${SP4.filter(s=>s.x===x).map(s=>`<button class="lnk0" data-go="sp-${s.k}">${s.ja}</button>`).join("、")}</p>`).join("");
+VIEWS["g-start"]=()=>{const c=fqMid(),R=Object.fromEntries(JSUM.route.map(x=>[x[0],x[1]])),all=JSUM.route.reduce((t,x)=>t+x[1],0);return `${gHead("進学ガイド｜はじめての方へ","アメリカのスポーツ留学とは？","アメリカの大学に入り、大学のチームで競技を続けながら、学位の取得をめざす留学のことです。どんな人が行けるのか、費用、奨学金、いつから準備するかを、はじめて調べる中学生・高校生と保護者の方に向けて、短くまとめました。")}
+<h2 class="ab-h">アメリカの大学スポーツのしくみ</h2>
+${stP(`アメリカの大学スポーツには、大学の集まりがいくつかあります。いちばん大きいのがNCAA（全米大学体育協会）で、D1・D2・D3の3つの区分に分かれています。2024-25年度の選手は、3つを合わせて約55万7千人。そのうち約2万3千人が留学生です。`,`ほかに、4年制大学のNAIAと、短大のNJCAAがあります。強さだけでなく、奨学金があるか、学業の基準、出場できる期間がちがいます。`)}
+${fqR(["g-div","D1・D2・D3の違い"])}
+<h2 class="ab-h">行くために必要なこと</h2>
+<table class="stack st-t"><thead><tr><th>必要なこと</th><th>中身</th><th>くわしく</th></tr></thead><tbody>
+<tr><th scope="row">学校の成績</th><td>NCAAのD1はGPA 2.3以上、D2は2.2以上。日本の評定に直すと、コア科目（主要な教科）の平均で3.3以上と3.2以上です。中学3年生の成績から見られます。</td><td><button class="lnk0" data-go="g-elig">出場資格</button></td></tr>
+<tr><th scope="row">英語</th><td>NCAAの出場資格に英語の試験はありません。大学に入学するときに、TOEFLなどの点数を大学から求められます。必要な点数は大学ごとにちがいます。</td><td><button class="lnk0" data-go="g-road">道のり</button></td></tr>
+<tr><th scope="row">競技の力</th><td>コーチが最初に見るのは、映像と記録です。必要なレベルは、大学と種目で大きくちがいます。</td><td><button class="lnk0" data-go="sp">種目一覧</button></td></tr>
+<tr><th scope="row">学生ビザ</th><td>大学が出す書類（I-20）をもとに、F-1という学生ビザを申請します。</td><td><button class="lnk0" data-go="g-visa">ビザ・お金</button></td></tr></tbody></table>
+<h2 class="ab-h">スポーツ推薦で入れる？</h2>
+${stP("アメリカでは、大学のコーチが選手を探し、連絡を取り合って、奨学金のオファーを書面で出します。選手のほうから、映像と記録をコーチに送ることもできます。選手からの連絡は、いつでもかまいません。","ただし、コーチに選ばれるだけでは決まりません。入学を許可するのは大学、試合に出る資格を認めるのはNCAAなどの団体で、別々に審査があります。")}
+${fqR(["g-cal","コーチと連絡できる日"],["g-elig","出場資格"])}
+<h2 class="ab-h">費用と奨学金</h2>
+${stP(`このサイトで調べた${c.n}校では、学費・寮と食事・教科書・生活費を合わせた1年間の費用の真ん中の額は、約${(Math.round(c.m/100)*100).toLocaleString("en-US")}ドルです（2024-25年度の公表価格。奨学金をもらう前の額で、渡航費と保険は入っていません）。`,"運動部の奨学金は、D1・D2・NAIAと、短大の1部・2部にあります。D3にはありません。全額もらえる選手もいますが、多くは一部です。")}
+${fqR(["m-calc","自分で払う額を計算する"],["m-aid","奨学金"],["m-cost","大学ごとの学費"])}
+<h2 class="ab-h">中学生・高校生は、いつ何をする？</h2>
+<table class="stack st-t"><thead><tr><th>学年</th><th>すること</th></tr></thead><tbody>
+<tr><th scope="row">中学生</th><td>主要5教科の評定を落とさない。中学3年生からの4年分の成績が見られます。</td></tr>
+<tr><th scope="row">高校1年生</th><td>英語の勉強を続け、試合の映像と記録をためる。</td></tr>
+<tr><th scope="row">高校2年生</th><td>大学のコーチに連絡する。6月15日から、D1の多くの種目で、コーチからメールや電話が来るようになります。</td></tr>
+<tr><th scope="row">高校3年生</th><td>奨学金のオファーを書面で受け取り、大学に出願する。大学から書類（I-20）が届いたら学生ビザを申請し、多くは8月に入学します。</td></tr></tbody></table>
+${fqR(["g-road","進学までの道のり"],["me","自分の予定を出す"])}
+<h2 class="ab-h">日本から行った先輩の道</h2>
+${stP(`このサイトの名鑑には、NCAAでプレーする日本出身の選手が${all}人います。日本から直接入った人が${R["直接"]}人、アメリカの短大を経た人が${R["短大経由"]}人、アメリカのほかの大学から移った人が${R["他大学から"]}人、日本の大学から移った人が${R["日本の大学から"]}人でした（2026年12月、各大学の公式の名簿で調査）。`)}
+${fqR(["j-people","選手名鑑"],["j-track","進学のルート"],["g-transfer","日本の大学から行く"])}
+<h2 class="ab-h">業者に頼まないと、行けない？</h2>
+${stP("いいえ。NCAAへの登録は、本人と家族が公式サイトで行うものです。大学探しやコーチへの連絡を手伝う有料のサービスもありますが、頼むかどうかは自由です。奨学金を出すか、いくら出すかを決めるのは、大学です。このサイトは、特定の大学やエージェントを勧めていません。")}
+${fqR(["m-aid","有料のサービスを使う前に"],["g-faq","よくある質問"])}
+<h2 class="ab-h">種目からさがす</h2>
+${stP("種目ごとに、留学生の割合と、日本出身の選手がいる大学を見られます。")}
+${stSp()}
+${cite("demo")}${gcite("cbsa","japan","saf","naia","lsdbi")}${gNext()}`};
+
+/* ---------- SNSで共有する（ページの下）。
+   外部のスクリプトは読み込まない（押したときに、各SNSの共有画面を開くだけ。押すまで何も送らない）。
+   共有するURL：SITE_CFG.url（公開先の正式なURL）＋いまのページの #。未設定なら、いま開いているURL。
+   Instagram・TikTok には、ウェブから投稿画面を開く仕組みがないため、スマホの共有メニュー（なければリンクのコピー）を使う。
+   運営者の公式アカウント（SITE_CFG.social）を入れると、「フォローする」の欄が出る。 ---------- */
+const SH_NET=[
+ {k:"x",t:"X",c:"#000",g:"𝕏",u:(url,tx)=>`https://x.com/intent/tweet?text=${encodeURIComponent(tx)}&url=${encodeURIComponent(url)}`},
+ {k:"facebook",t:"Facebook",c:"#0866ff",g:"f",u:url=>`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`},
+ {k:"line",t:"LINE",c:"#06c755",g:'<b class="ln">LINE</b>',u:url=>`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}`},
+ {k:"threads",t:"Threads",c:"#000",g:"@",u:(url,tx)=>`https://www.threads.net/intent/post?text=${encodeURIComponent(tx+" "+url)}`},
+ {k:"instagram",t:"Instagram",c:"linear-gradient(45deg,#f9a03f,#e1306c 45%,#833ab4)",g:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.9" cy="7.1" r=".9" class="f"/></svg>',native:1},
+ {k:"tiktok",t:"TikTok",c:"#000",g:"♪",native:1}];
+function shUrl(){const h=cur&&cur!=="home"?"#"+cur:"";
+ // 自前のサーバー（GitHub Pages など）に置いたときは、そのURL。claude.ai の中（表示用の別ドメイン）では、公開先の正式なURL
+ const own=/^https?:/.test(location.href)&&!/claude|anthropic/.test(location.hostname);
+ if(own)return location.href.replace(/[?#].*$/,"")+h;
+ const base=(SITE_CFG&&SITE_CFG.url)||"";return base?base.replace(/#.*$/,"")+h:location.href}
+function shText(){const t=(RT[cur]&&RT[cur].jp)||"";return cur&&cur!=="home"&&t?`${t}｜${SITE_NAME}`:SITE_NAME}
+function shBlock(){const soc=(SITE_CFG&&SITE_CFG.social)||{};const F=[["x","X"],["instagram","Instagram"],["tiktok","TikTok"],["facebook","Facebook"],["line","LINE"],["youtube","YouTube"]].filter(([k])=>soc[k]);
+ return`<section class="sh" aria-labelledby="sh-h"><h2 id="sh-h">このページをシェアする</h2><p class="sh-p">部活の仲間や、保護者の方にも。押すと、それぞれのアプリの投稿画面が開きます。</p>
+ <ul class="sh-l">${SH_NET.map(n=>n.u?`<li><a class="sh-b" data-sh="${n.k}" href="${acEsc(n.u(shUrl(),shText()))}" target="_blank" rel="noopener" aria-label="${n.t}でシェアする（新しいタブで開く）"><i style="background:${n.c}" aria-hidden="true">${n.g}</i>${n.t}</a></li>`:`<li><button type="button" class="sh-b" data-sh="${n.k}" aria-label="${n.t}でシェアする"><i style="background:${n.c}" aria-hidden="true">${n.g}</i>${n.t}</button></li>`).join("")}<li><button type="button" class="sh-b" data-sh="copy"><i class="cp" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></i>リンクをコピー</button></li></ul>
+ <p class="sh-msg" id="sh-msg" role="status" aria-live="polite"></p>
+ ${F.length?`<h2 class="sh-h2">運営者の公式アカウント</h2><ul class="sh-l">${F.map(([k,t])=>`<li><a class="sh-b" href="${acEsc(soc[k])}" target="_blank" rel="noopener">${t}をフォロー</a></li>`).join("")}</ul>`:""}</section>`}
+async function shCopy(url){try{await navigator.clipboard.writeText(url);return true}catch(e){}
+ try{const t=document.createElement("textarea");t.value=url;t.setAttribute("readonly","");t.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.append(t);t.select();const ok=document.execCommand("copy");t.remove();return ok}catch(e){return false}}
+const shMsg=h=>{const m=document.getElementById("sh-msg");if(m)m.innerHTML=h};
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-sh]");if(!b)return;const k=b.dataset.sh,url=shUrl(),tx=shText(),n=SH_NET.find(x=>x.k===k);
+ if(n&&n.u){b.href=n.u(url,tx);shMsg("");return}
+ if(n&&n.native&&navigator.share){try{await navigator.share({title:tx,text:tx,url});shMsg("");return}catch(err){if(err&&err.name==="AbortError")return}}
+ const ok=await shCopy(url);
+ shMsg(ok?(n?`リンクをコピーしました。${n.t}のアプリを開いて、投稿やストーリー、メッセージに貼り付けてください。`:"リンクをコピーしました。"):`コピーできませんでした。次のリンクを長押しして、コピーしてください：<br><span class="sh-url">${acEsc(url)}</span>`)});
+
+/* ===== アカウント（v9）：ログイン・登録・パスワードの再設定・2段階認証・マイページ・お気に入り・同期・閲覧の記録 =====
+ 仕組み：Supabase Auth（パスワードは Supabase が bcrypt で保存。このサイトは受け取らない・保存しない）＋ Supabase のデータベース（行ごとのアクセス制御 RLS）。
+ 設定：about.js の SITE_CFG.sb に、Supabase のプロジェクトURLと「公開してよい鍵（anon / publishable key）」を入れると有効になる。
+       空のときは、アカウントの画面も入口も出さない（いままでどおり端末の中だけに保存）。
+ 守っていること（account/SECURITY.md に詳しく）：
+  ・ログイン・再設定で「そのメールが登録されているか」を画面で漏らさない（同じ文面を返す）
+  ・パスワードは15文字以上（NIST SP 800-63B-4）。漏えいしたパスワードは、k-匿名性の方式（ハッシュの先頭5文字だけを送る）で調べて断る
+  ・再設定はメールの1回限りのリンク（PKCE）。秘密の質問は使わない
+  ・2段階認証（認証アプリ）。設定した人は、2段階目を通るまでデータを読めない（データベース側でも確かめる）
+  ・利用者が入れた文字は、すべてエスケープして表示する
+  ・閲覧の記録は、本人が同意している間だけ送る（データベース側でも、同意のない書き込みを断る） */
+const AC_TV="2026-12-05",AC_PV="2026-12-05",AC_MINPW=15;
+const ACC_ON=()=>!!(typeof SITE_CFG!=="undefined"&&SITE_CFG.sb&&SITE_CFG.sb.url&&SITE_CFG.sb.key&&window.SBJS);
+const acEsc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const AC={sb:null,user:null,ready:false,needMfa:false,profile:null,consent:null,favs:[],msg:"",err:"",busy:false,tab:"in",mfaEnroll:null,factors:[]};
+const AC_ROUTES=["a-acc","a-reset","a-newpw"];
+const acRole={ms:"中学生",hs:"高校生",univ:"大学生・社会人",parent:"保護者",coach:"指導者・学校の先生",other:"その他"};
+
+/* ---------- お気に入り：ログインしていなくても、この端末に保存する。ログインすると同期する ---------- */
+const FAV_KEY="beyond_fav";
+const favLocal=()=>{try{return JSON.parse(localStorage.getItem(FAV_KEY)||"[]")||[]}catch(e){return[]}};
+const favSaveLocal=L=>{try{localStorage.setItem(FAV_KEY,JSON.stringify(L.slice(0,500)))}catch(e){}};
+const favHas=(k,r)=>favLocal().some(f=>f.kind===k&&f.ref===String(r));
+function favBtn(kind,ref,label){const on=favHas(kind,ref);return`<button type="button" class="fav${on?" on":""}" data-fav="${kind}" data-ref="${acEsc(ref)}" data-lab="${acEsc(label)}" aria-pressed="${on}" aria-label="${on?"お気に入りから外す":"お気に入りに入れる"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><span>${on?"お気に入り":"お気に入りに入れる"}</span></button>`}
+async function favToggle(kind,ref,label){ref=String(ref);let L=favLocal();const i=L.findIndex(f=>f.kind===kind&&f.ref===ref),add=i<0;
+ if(add)L.unshift({kind,ref,label:String(label||"").slice(0,120),at:new Date().toISOString()});else L.splice(i,1);favSaveLocal(L);
+ document.querySelectorAll(`[data-fav="${kind}"][data-ref="${CSS.escape(ref)}"]`).forEach(b=>{b.classList.toggle("on",add);b.setAttribute("aria-pressed",add);b.setAttribute("aria-label",add?"お気に入りから外す":"お気に入りに入れる");const s=b.querySelector("span");if(s)s.textContent=add?"お気に入り":"お気に入りに入れる"});
+ if(AC.user&&!AC.needMfa){try{if(add)await AC.sb.db.from("favorites").upsert({user_id:AC.user.id,kind,ref,label:String(label||"").slice(0,120)},{onConflict:"user_id,kind,ref"});else await AC.sb.db.from("favorites").delete().eq("user_id",AC.user.id).eq("kind",kind).eq("ref",ref)}catch(e){}}
+ if(cur==="a-acc")paint()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-fav]");if(!b)return;e.preventDefault();e.stopPropagation();favToggle(b.dataset.fav,b.dataset.ref,b.dataset.lab)},true);
+
+/* ---------- 起動 ---------- */
+function acInit(){if(!ACC_ON())return;
+ try{AC.sb=SBJS.create(SITE_CFG.sb.url,SITE_CFG.sb.key)}catch(e){AC.err="アカウントの仕組みを読み込めませんでした。";AC.ready=true;return}
+ AC.sb.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>acOnAuth(ev,session),0)});
+ AC.sb.auth.getSession().then(({data})=>acOnAuth("INIT",data&&data.session)).catch(()=>{AC.ready=true;acPaint()});
+ // メールのリンクから戻ったときの ?code= を、アドレス欄から消す（共有や履歴に残さない）
+ if(/[?&]code=/.test(location.search))setTimeout(()=>history.replaceState(null,"",location.pathname+location.hash),1500)}
+async function acOnAuth(ev,session){
+ if(ev==="PASSWORD_RECOVERY"){AC.user=session&&session.user||null;AC.ready=true;if(cur!=="a-newpw")go("a-newpw");else acPaint();return}
+ const prev=AC.user&&AC.user.id;AC.user=session&&session.user||null;AC.ready=true;
+ if(!AC.user){AC.profile=AC.consent=null;AC.needMfa=false;acHdr();acPaint();return}
+ try{const{data}=await AC.sb.auth.mfa.getAuthenticatorAssuranceLevel();AC.needMfa=!!(data&&data.nextLevel==="aal2"&&data.currentLevel!=="aal2")}catch(e){AC.needMfa=false}
+ if(!AC.needMfa&&(prev!==AC.user.id||ev==="SIGNED_IN"||ev==="INIT"||ev==="MFA_CHALLENGE_VERIFIED"))await acLoad();
+ acHdr();acPaint();if(ev==="SIGNED_IN"&&prev!==AC.user.id||ev==="MFA_CHALLENGE_VERIFIED")acTop()}
+async function acLoad(){const db=AC.sb.db,id=AC.user.id;
+ try{const[p,c,f,fa]=await Promise.all([db.from("profiles").select("*").eq("id",id).maybeSingle(),db.from("consents").select("*").eq("user_id",id).maybeSingle(),db.from("favorites").select("kind,ref,label,created_at").eq("user_id",id).order("created_at",{ascending:false}),AC.sb.auth.mfa.listFactors()]);
+  AC.profile=p.data||{};AC.consent=c.data||{};AC.factors=(fa.data&&fa.data.totp||[]).filter(x=>x.status==="verified");
+  // お気に入り：端末とサーバーを合わせる（どちらかにあれば残す）
+  const srv=(f.data||[]).map(x=>({kind:x.kind,ref:x.ref,label:x.label,at:x.created_at})),loc=favLocal(),key=x=>x.kind+"|"+x.ref,S=new Set(srv.map(key));
+  const up=loc.filter(x=>!S.has(key(x)));if(up.length)await db.from("favorites").upsert(up.map(x=>({user_id:id,kind:x.kind,ref:x.ref,label:x.label})),{onConflict:"user_id,kind,ref"});
+  const all=[...srv];up.forEach(x=>all.push(x));favSaveLocal(all);
+  await acPull()}catch(e){AC.err="データを読み込めませんでした。時間をおいて、もう一度開いてください。"}}
+
+/* ---------- 端末の入力（マイプラン・成績・費用など）の同期 ---------- */
+const AC_SYNC=["beyond_gy","beyond_grades","beyond_money","beyond_prof","beyond_board"];
+const acLocalData=()=>{const o={};AC_SYNC.forEach(k=>{const v=localStorage.getItem(k);if(v!=null)o[k]=v});return o};
+let AC_PUSH_T=0,AC_SYNC_AT=+localStorage.getItem("beyond_sync_at")||0;
+async function acPull(){const{data}=await AC.sb.db.from("plan_data").select("data,updated_at").eq("user_id",AC.user.id).maybeSingle();
+ const srvT=data?Date.parse(data.updated_at):0,loc=acLocalData();
+ if(data&&data.data&&srvT>AC_SYNC_AT&&Object.keys(data.data).length){ // サーバーのほうが新しい：端末に入れる
+  AC_SYNC.forEach(k=>{if(typeof data.data[k]==="string")acRawSet(k,data.data[k])});AC_SYNC_AT=srvT;localStorage.setItem("beyond_sync_at",String(srvT));
+  if(Object.keys(loc).length&&JSON.stringify(loc)!==JSON.stringify(data.data))AC.msg="ほかの端末で保存した内容を読み込みました。";
+  setTimeout(()=>location.reload(),400)}
+ else if(Object.keys(loc).length&&!(data&&JSON.stringify(data.data)===JSON.stringify(loc)))acPush()}
+async function acPush(){if(!AC.user||AC.needMfa)return;const d=acLocalData();
+ const{data,error}=await AC.sb.db.from("plan_data").upsert({user_id:AC.user.id,data:d},{onConflict:"user_id"}).select("updated_at").maybeSingle();
+ if(!error&&data){AC_SYNC_AT=Date.parse(data.updated_at);localStorage.setItem("beyond_sync_at",String(AC_SYNC_AT))}}
+const AC_SETITEM=Storage.prototype.setItem,acRawSet=(k,v)=>AC_SETITEM.call(localStorage,k,v);
+// 端末に保存されるたびに、少し待ってからサーバーにも保存する（localStorage にプロパティを足すと項目として保存されてしまうので、prototype を包む）
+Storage.prototype.setItem=function(k,v){AC_SETITEM.call(this,k,v);if(this===localStorage&&AC_SYNC.includes(k)&&AC.user&&!AC.needMfa){clearTimeout(AC_PUSH_T);AC_PUSH_T=setTimeout(acPush,2000)}};
+
+/* ---------- 閲覧の記録（同意した人だけ） ---------- */
+const AC_SID=(crypto.randomUUID&&crypto.randomUUID())||String(Date.now());let AC_EV=null,AC_Q=[],AC_QT=0;
+const acDev=()=>innerWidth<700?"mobile":innerWidth<1100?"tablet":"desktop";
+function acRoute(id){const now=Date.now();
+ if(AC_EV){AC_EV.dwell_ms=Math.min(21600000,now-AC_EV.t);AC_Q.push(AC_EV)}
+ AC_EV={route:id,prev_route:AC_EV?AC_EV.route:null,t:now};acFlushSoon()}
+const acCanLog=()=>!!(AC.user&&!AC.needMfa&&AC.consent&&AC.consent.analytics);
+function acFlushSoon(){clearTimeout(AC_QT);AC_QT=setTimeout(acFlush,8000)}
+async function acFlush(){if(!AC_Q.length)return;const L=AC_Q.splice(0);if(!acCanLog())return;
+ try{await AC.sb.db.from("events").insert(L.map(e=>({user_id:AC.user.id,session_id:AC_SID,route:e.route,prev_route:e.prev_route,entered_at:new Date(e.t).toISOString(),dwell_ms:e.dwell_ms,device:acDev()})))}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&AC_EV){AC_EV.dwell_ms=Date.now()-AC_EV.t;AC_Q.push(AC_EV);AC_EV={route:AC_EV.route,prev_route:AC_EV.route,t:Date.now()};acFlush()}else if(document.visibilityState==="visible"&&AC_EV)AC_EV.t=Date.now()});
+
+/* ---------- 画面 ---------- */
+function acPaint(){if(typeof cur!=="undefined"&&AC_ROUTES.includes(cur))paint()}
+// ヘッダーの入口：ログアウト中は「ログイン」「アカウント作成（無料）」の2つ、ログイン中は「マイページ」
+const AC_ICON=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>`;
+function acHdr(){const b=document.getElementById("hacc");if(!b)return;const inn=AC.user&&!AC.needMfa;
+ b.innerHTML=inn?`<button type="button" class="hacc-me" data-acgo="me">${AC_ICON}<span>マイページ</span></button>`
+  :`<button type="button" class="hacc-in" data-acgo="in">ログイン</button><button type="button" class="hacc-up" data-acgo="up">アカウント作成<small>無料</small></button>`}
+document.addEventListener("click",e=>{const b=e.target.closest("#hacc [data-acgo]");if(!b)return;const k=b.dataset.acgo;if(k!=="me"){AC.tab=k;AC.err=AC.msg=""}if(cur==="a-acc")acPaint();else go("a-acc");
+ setTimeout(()=>{const f=document.querySelector(k==="up"?"#ac-up":"#ac-in");if(f){f.scrollIntoView({block:"start",behavior:"smooth"})}},80)});
+const acNote=()=>AC.mrt&&AC.mrt!==cur?"":AC.err?`<p class="ac-err" role="alert">${acEsc(AC.err)}</p>`:AC.msg?`<p class="ac-ok" role="status">${acEsc(AC.msg)}</p>`:"";
+const acPw=(id,lab,auto)=>`<label class="ac-f"><span>${lab}</span><span class="ac-pw"><input type="password" id="${id}" autocomplete="${auto}" required minlength="${auto==="current-password"?1:AC_MINPW}" maxlength="128" spellcheck="false"><button type="button" class="ac-eye" data-acpeek="${id}" aria-label="パスワードを表示する">表示</button></span></label>`;
+const acMail=(v="")=>`<label class="ac-f"><span>メールアドレス</span><input type="email" id="ac-mail" autocomplete="username" inputmode="email" required maxlength="254" value="${acEsc(v)}"></label>`;
+const acPwRule=`<p class="ac-hint">15文字以上。記号や数字の決まりはありません。<b>覚えやすい言葉を3〜4つ、つなげる</b>のがおすすめです（例：好きな言葉を4つと数字）。ほかのサイトと同じパスワードは使わないでください。</p>`;
+
+VIEWS["a-acc"]=()=>{
+ if(!ACC_ON())return`${gHead("マイプラン｜アカウント","アカウント","アカウントの機能は、準備中です。いまは、入力した内容をこの端末の中だけに保存しています。")}${gNext()}`;
+ if(!AC.ready)return`${gHead("マイプラン｜アカウント","アカウント","読み込んでいます…")}`;
+ if(AC.user&&AC.needMfa)return acMfaView();
+ if(AC.user)return acMyPage();
+ return acAuthView()};
+
+// アカウントでできること（ログイン・作成の画面の上に出す）
+const acPerks=()=>[["進学プランを保存","マイプランの入力・評定・費用の計算を保存して、スマホとパソコンで同じものを使えます。"],["お気に入り","気になる選手・大学・プロの先輩を保存して、あとから一覧で見られます。"],...(typeof AB_MAIL==="function"&&AB_MAIL()?[["ニュースをメールで","選んだ種目・区分・大学のニュースだけを、メールで受け取れます（希望した方だけ）。"]]:[]),["無料・広告なし","料金はかかりません。いつでも、マイページから削除できます。"]];
+// 作る人の立場：学生（本人）／保護者／そのほか
+const AC_KIND={student:{t:"学生（本人）",d:"中学生・高校生・大学生の方",roles:["ms","hs","univ"]},parent:{t:"保護者",d:"お子さんの進学を考えている方",roles:["parent"]},other:{t:"指導者・そのほか",d:"部活動の指導者・学校の先生など",roles:["coach","other"]}};
+const acKindOf=r=>Object.keys(AC_KIND).find(k=>AC_KIND[k].roles.includes(r))||"";
+function acKindFields(k){if(!k)return`<p class="ac-hint">上で、どちらで作るかを選んでください。</p>`;const K=AC_KIND[k];
+ const sel=K.roles.length>1?`<label class="ac-f"><span>${k==="student"?"いまの学年":"立場"}</span><select id="ac-role" required><option value="">選んでください</option>${K.roles.map(r=>`<option value="${r}"${AC.upRole===r?" selected":""}>${acRole[r]}</option>`).join("")}</select></label>`:`<input type="hidden" id="ac-role" value="${K.roles[0]}">`;
+ const gd=k==="student"?`<label class="ac-c" id="ac-gdw"><input type="checkbox" id="ac-gd"><span>中学生・高校生など18歳未満の方：<b>保護者の方の同意</b>を得ています（18歳未満の方は必須）</span></label>`:`<input type="checkbox" id="ac-gd" hidden>`;
+ const note=k==="parent"?`<p class="ac-hint">保護者の方のアカウントです。お子さんも使うときは、<b>お子さんは別のメールアドレスで、学生（本人）のアカウント</b>を作ってください（1人1つ）。</p>`:"";
+ return sel+note+gd}
+function acAuthView(){const t=AC.tab,k=AC.upKind||"";return`${gHead("マイプラン｜アカウント",t==="up"?"アカウントを作る（無料）":"ログイン",t==="up"?"アカウントを作ると、進学プランやお気に入りを保存して、スマホとパソコンで同じものを使えます。作らなくても、このサイトはすべて使えます。":"アカウントを作った方は、登録したメールアドレスとパスワードでログインしてください。")}
+ <div class="ac-wrap">${t==="up"?`<ul class="ac-perks">${acPerks().map(([h,p])=>`<li><b>${h}</b><span>${p}</span></li>`).join("")}</ul>`:""}
+ <div class="ac-tabs" role="tablist"><button role="tab" aria-selected="${t==="in"}" data-actab="in">ログイン</button><button role="tab" aria-selected="${t==="up"}" data-actab="up">アカウントを作る</button></div>
+ ${acNote()}
+ ${t==="in"?`<form class="ac-form" id="ac-in" novalidate>${acMail()}${acPw("ac-pw","パスワード","current-password")}
+  <button class="ac-btn" type="submit"${AC.busy?" disabled":""}>ログイン</button>
+  <p class="ac-links"><button type="button" class="lnk0" data-go="a-reset">パスワードを忘れた</button><button type="button" class="lnk0" data-acforgot>登録したメールアドレスを忘れた</button></p>
+  <div class="ac-forgot" id="ac-forgot" hidden><p class="body">登録に使ったメールアドレスは、安全のため、このサイトから調べてお知らせすることはできません。登録したときに届いた<b>「メールアドレスの確認」</b>のメールを、使っているメールの受信箱で探してください。見つからないときは、思い当たるメールアドレスで「パスワードを忘れた」を試すと、登録されているアドレスにだけ、再設定のメールが届きます。</p></div>
+  <p class="ac-hint">まだアカウントがない方は、<button type="button" class="lnk0" data-actab="up">アカウントを作る（無料）</button>から。</p>
+ </form>`:`<form class="ac-form" id="ac-up" novalidate>
+  <fieldset class="ac-kind"><legend>どちらで作りますか</legend><div class="ac-kinds">${Object.entries(AC_KIND).map(([v,K])=>`<label class="ac-kc"><input type="radio" name="ac-kind" value="${v}"${k===v?" checked":""}><span><b>${K.t}</b><small>${K.d}</small></span></label>`).join("")}</div></fieldset>
+  <div id="ac-kindf">${acKindFields(k)}</div>
+  ${acMail()}${acPw("ac-pw","パスワード（15文字以上）","new-password")}${acPwRule}${acPw("ac-pw2","パスワード（確認のため、もう一度）","new-password")}
+  <label class="ac-c"><input type="checkbox" id="ac-agree" required><span><button type="button" class="lnk0" data-go="c-terms">利用規約</button>と<button type="button" class="lnk0" data-go="c-privacy">プライバシーポリシー</button>を読み、同意します（必須）</span></label>
+  <label class="ac-c"><input type="checkbox" id="ac-an"><span>見たページ・順番・時間の記録を、このサイトの改善と、個人が分からない形の統計に使うことに同意します（任意。あとから、いつでもやめられます）</span></label>
+  <button class="ac-btn" type="submit"${AC.busy?" disabled":""}>確認のメールを送る</button>
+  <p class="ac-hint">送ったメールのリンクを、<b>この端末のこのブラウザで</b>開くと、登録が終わります。次からは「ログイン」で、メールアドレスとパスワードを入れてください。メールアドレスは、ログインと、パスワードの再設定と、大切なお知らせにだけ使います。</p>
+  <p class="ac-hint">すでにアカウントがある方は、<button type="button" class="lnk0" data-actab="in">ログイン</button>から。</p>
+ </form>`}</div>${gNext()}`}
+// 立場を選んだら、その下の欄だけを入れ替える（入力中のメールやパスワードは消さない）
+document.addEventListener("change",e=>{const r=e.target;if(r.name==="ac-kind"){AC.upKind=r.value;AC.upRole="";const f=document.getElementById("ac-kindf");if(f)f.innerHTML=acKindFields(r.value)}else if(r.id==="ac-role"&&document.getElementById("ac-up"))AC.upRole=r.value});
+
+function acMfaView(){return`${gHead("マイプラン｜アカウント","2段階認証","認証アプリに表示されている6けたの数字を入れてください。")}
+ <div class="ac-wrap">${acNote()}<form class="ac-form" id="ac-mfa" novalidate><label class="ac-f"><span>6けたの数字</span><input id="ac-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+ <button class="ac-btn" type="submit"${AC.busy?" disabled":""}>確かめる</button><p class="ac-links"><button type="button" class="lnk0" data-acout="local">ログアウト</button></p>
+ <p class="ac-hint">認証アプリをなくしたときは、<button type="button" class="lnk0" data-go="c-remove">お問い合わせ</button>からご連絡ください。ご本人の確認ができたら、2段階認証を解除します。</p></form></div>`}
+
+VIEWS["a-reset"]=()=>`${gHead("マイプラン｜アカウント","パスワードの再設定","登録したメールアドレスに、パスワードを決め直すためのリンクを送ります。リンクは1回だけ、1時間だけ使えます。")}
+ <div class="ac-wrap">${acNote()}${ACC_ON()?`<form class="ac-form" id="ac-rs" novalidate>${acMail()}<button class="ac-btn" type="submit"${AC.busy?" disabled":""}>再設定のメールを送る</button>
+ <p class="ac-hint">届いたリンクは、<b>このページを開いているのと同じブラウザで</b>開いてください。届かないときは、迷惑メールのフォルダも確かめてください。</p>
+ <p class="ac-links"><button type="button" class="lnk0" data-go="a-acc">ログインに戻る</button></p></form>`:`<p class="body">アカウントの機能は、準備中です。</p>`}</div>${gNext()}`;
+
+VIEWS["a-newpw"]=()=>`${gHead("マイプラン｜アカウント","新しいパスワードを決める",AC.user?"新しいパスワードを入れてください。決めると、ほかの端末ではログアウトします。":"リンクの期限が切れているか、別のブラウザで開いた可能性があります。もう一度、再設定のメールを送ってください。")}
+ <div class="ac-wrap">${acNote()}${AC.user?`<form class="ac-form" id="ac-np" novalidate>${acPw("ac-pw","新しいパスワード（15文字以上）","new-password")}${acPwRule}${acPw("ac-pw2","新しいパスワード（もう一度）","new-password")}<button class="ac-btn" type="submit"${AC.busy?" disabled":""}>このパスワードにする</button></form>`:`<p><button type="button" class="ac-btn" data-go="a-reset">再設定のメールを送り直す</button></p>`}</div>`;
+
+function acMyPage(){const p=AC.profile||{},c=AC.consent||{},F=favLocal(),u=AC.user;
+ const fa=F.filter(f=>f.kind==="athlete"),fs=F.filter(f=>f.kind==="school"),fp=F.filter(f=>f.kind==="pro");
+ const favList=(L,go)=>L.length?`<ul class="ac-fl">${L.map(f=>`<li><button type="button" class="lnk0" ${go(f)}>${acEsc(f.label||f.ref)}</button>${favBtn(f.kind,f.ref,f.label)}</li>`).join("")}</ul>`:`<p class="ac-hint">まだありません。選手・大学・プロや日本代表になった先輩の詳しい画面にある「☆お気に入りに入れる」を押すと、ここに入ります。</p>`;
+ return`${gHead("マイプラン｜マイページ","マイページ",`${acEsc(u.email)} でログインしています。`)}
+ <div class="ac-wrap wide">${acNote()}
+ <section class="ac-card"><h2>あなたについて</h2><form class="ac-form" id="ac-prof" novalidate>
+  <label class="ac-f"><span>表示名（任意・このページにだけ出ます）</span><input id="ac-nick" maxlength="40" value="${acEsc(p.nickname||"")}" autocomplete="nickname"></label>
+  <label class="ac-f"><span>あなたは</span><select id="ac-role">${Object.entries(acRole).map(([k,v])=>`<option value="${k}"${p.role===k?" selected":""}>${v}</option>`).join("")}</select></label>
+  <label class="ac-f"><span>${p.role==="parent"?"お子さんが高校を卒業する（した）年":p.role==="coach"||p.role==="other"?"高校を卒業する（した）年（選手のことなら、その年）":"高校を卒業する（した）年"}</span><input id="ac-gy" type="number" inputmode="numeric" min="2000" max="2045" value="${acEsc(p.grad_year||"")}"></label>
+  <label class="ac-f"><span>都道府県（任意）</span><input id="ac-pref" maxlength="10" value="${acEsc(p.prefecture||"")}"></label>
+  <p class="ac-hint">種目・目指す区分・卒業年などの進学プランは、<button type="button" class="lnk0" data-go="me">マイプラン</button>で入れた内容が自動で保存されます。</p>
+  <button class="ac-btn sm" type="submit">保存する</button></form></section>
+ <section class="ac-card"><h2>お気に入り</h2><p class="ac-hint">分類ごとの整理・志望校の進み具合・次にやることは<button type="button" class="lnk0" data-go="me-board">「わたしの進捗」</button>にまとめています。</p><h3>選手</h3>${favList(fa,f=>`data-ath="${acEsc(f.ref)}"`)}<h3>大学</h3>${favList(fs,f=>`data-uni="${acEsc(f.ref)}"`)}${fp.length?`<h3>プロ・日本代表になった先輩</h3>${favList(fp,f=>`data-pro="${acEsc(f.ref)}"`)}`:""}</section>
+ ${typeof mlCard==="function"?mlCard():""}
+ <section class="ac-card"><h2>閲覧の記録</h2><p class="body">見たページ・順番・時間の記録を、このサイトの改善と、個人が分からない形の統計に使うことに、<b>${c.analytics?"同意しています":"同意していません"}</b>。</p>
+  <button type="button" class="ac-btn sm ${c.analytics?"ghost":""}" data-acan="${c.analytics?0:1}">${c.analytics?"同意をやめる（記録を止める）":"同意する"}</button>
+  <p class="ac-hint">同意をやめると、その時点から記録しません。それまでの記録を消したいときは、アカウントを削除するか、お問い合わせください。</p></section>
+ <section class="ac-card"><h2>安全のための設定</h2>
+  <h3>2段階認証</h3><p class="ac-hint">設定しなくても使えます。ログインのときに、パスワードに加えてスマホの認証アプリの6けたの数字も入れるようにして、ほかの人に入られにくくする仕組みです。</p>${AC.factors.length?`<p class="body">認証アプリで<b>設定ずみ</b>です。</p><button type="button" class="ac-btn sm ghost" data-acmfaoff="${acEsc(AC.factors[0].id)}">2段階認証を解除する</button>`:AC.mfaEnroll?`<p class="body">認証アプリ（Google Authenticator、Microsoft Authenticator、iPhoneのパスワードなど）で、このQRコードを読み取り、表示された6けたの数字を入れてください。</p><div class="ac-qr">${/^data:image\/svg\+xml/.test(AC.mfaEnroll.qr)?`<img src="${acEsc(AC.mfaEnroll.qr)}" alt="2段階認証の設定用QRコード" width="180" height="180">`:""}</div><p class="ac-hint">読み取れないときは、この文字を入れてください：<code>${acEsc(AC.mfaEnroll.secret)}</code></p><form class="ac-form" id="ac-mfaon" novalidate><label class="ac-f"><span>6けたの数字</span><input id="ac-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label><button class="ac-btn sm" type="submit">設定を終える</button></form>`:`<p class="body">パスワードに加えて、スマホの認証アプリの数字でログインします。乗っ取りを防ぐため、設定をおすすめします。</p><button type="button" class="ac-btn sm" data-acmfa>2段階認証を設定する</button>`}
+  <h3>パスワードを変える</h3><form class="ac-form" id="ac-chpw" novalidate>${acPw("ac-pw","新しいパスワード（15文字以上）","new-password")}${acPw("ac-pw2","新しいパスワード（もう一度）","new-password")}<button class="ac-btn sm" type="submit">変更する</button></form>
+  <h3>ログアウト</h3><p class="ac-row"><button type="button" class="ac-btn sm ghost" data-acout="local">この端末でログアウト</button><button type="button" class="ac-btn sm ghost" data-acout="global">すべての端末でログアウト</button></p></section>
+ <section class="ac-card"><h2>あなたのデータ</h2><p class="body">このアカウントに保存しているデータ（プロフィール、同意、進学プラン、お気に入り、閲覧の記録、メールの設定）を、ファイルでダウンロードできます。</p><button type="button" class="ac-btn sm ghost" data-acexp>データをダウンロードする</button>
+  <h3>アカウントの削除</h3><p class="body">アカウントと、保存したデータをすべて消します。元に戻せません。この端末の中の入力は残ります。</p><button type="button" class="ac-btn sm danger" data-acdel>アカウントを削除する</button></section>
+ </div>`}
+
+/* ---------- 操作 ---------- */
+const acVal=id=>{const e=document.getElementById(id);return e?e.value:""};
+// 画面を描き直しても、入力中の値（メール・パスワード・チェック）は消さない
+function acSet(msg,err,fids){AC.msg=msg||"";AC.err=err||"";AC.mrt=cur;AC.busy=false;
+ const kp=[...document.querySelectorAll(".ac-form input[id],.ac-form select[id]")].filter(e=>e.type!=="hidden").map(e=>[e.id,e.type==="checkbox"?e.checked:e.value]);
+ acPaint();
+ kp.forEach(([id,v])=>{const e=document.getElementById(id);if(!e||e.type==="hidden")return;if(e.type==="checkbox")e.checked=v;else if(e.tagName!=="SELECT"||[...e.options].some(o=>o.value===v))e.value=v});(fids||[]).forEach(f=>{const e=document.getElementById(f)||document.querySelector(`[name="${f}"]`);if(e){const L=(e.type==="radio"?e.closest("fieldset"):e.closest("label,fieldset"))||e;L.classList.add("ac-bad");if(e.matches("input,select")&&e.type!=="radio")e.setAttribute("aria-invalid","true")}});
+ const n=document.querySelector(".ac-err,.ac-ok");if(n)n.scrollIntoView({block:"center",behavior:"smooth"});
+ const f0=fids&&fids[0]&&(document.getElementById(fids[0])||document.querySelector(`[name="${fids[0]}"]`));if(f0)setTimeout(()=>f0.focus({preventScroll:true}),350)}
+function acPwCheck(pw,pw2,email){if(pw.length<AC_MINPW)return`パスワードは${AC_MINPW}文字以上にしてください。`;if(pw.length>128)return"パスワードは128文字までにしてください。";if(pw!==pw2)return"確認のパスワードが一致しません。";
+ const lo=pw.toLowerCase(),em=(email||"").toLowerCase().split("@")[0];if(em&&em.length>=4&&lo.includes(em))return"メールアドレスの一部を、パスワードに使わないでください。";
+ if(/^(.)\1+$/.test(pw)||/^(0123456789|1234567890|abcdefghij|qwertyuiop)/i.test(pw))return"かんたんに推測されるパスワードです。別のものにしてください。";return""}
+// 漏えいしたパスワードの確認（Have I Been Pwned、k-匿名性：SHA-1の先頭5文字だけを送る。パスワードそのものは送らない）
+async function acPwned(pw){try{const h=[...new Uint8Array(await crypto.subtle.digest("SHA-1",new TextEncoder().encode(pw)))].map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();
+ const r=await fetch("https://api.pwnedpasswords.com/range/"+h.slice(0,5),{headers:{"Add-Padding":"true"}});if(!r.ok)return false;const t=await r.text();return t.split("\n").some(l=>{const[s,n]=l.trim().split(":");return s===h.slice(5)&&+n>0})}catch(e){return false}}
+const acRedirect=r=>location.origin+location.pathname+"#"+r;
+/* 結果のお知らせが見えるように、画面のいちばん上に戻してお知らせに読み上げを移す */
+function acTop(){requestAnimationFrame(()=>requestAnimationFrame(()=>{if(typeof cur==="undefined"||!AC_ROUTES.includes(cur))return;scrollTo(0,0);const n=document.querySelector("#main .ac-ok,#main .ac-err,#main h1");if(n){if(!n.hasAttribute("tabindex"))n.setAttribute("tabindex","-1");n.focus({preventScroll:true})}}))}
+const acGenericErr="うまくいきませんでした。時間をおいて、もう一度試してください。";
+
+document.addEventListener("submit",async e=>{const f=e.target;if(!f.classList||!f.classList.contains("ac-form"))return;e.preventDefault();if(AC.busy||!AC.sb)return;
+ const id=f.id;AC.busy=true;AC.err=AC.msg="";
+ try{
+  if(id==="ac-in"){const email=acVal("ac-mail").trim(),pw=acVal("ac-pw");if(!email||!pw)return acSet("","メールアドレスとパスワードを入れてください。");
+   const{error}=await AC.sb.auth.signInWithPassword({email,password:pw});
+   if(error)return acSet("",/confirm/i.test(error.message)?"メールアドレスの確認が終わっていません。届いた確認のメールのリンクを開いてください。":/rate|too many/i.test(error.message)?"何度も失敗したため、しばらくログインできません。時間をおいてください。":"メールアドレスかパスワードが違います。");
+   AC.busy=false;AC.msg="";return}
+  if(id==="ac-up"){const email=acVal("ac-mail").trim(),pw=acVal("ac-pw"),pw2=acVal("ac-pw2"),role=acVal("ac-role"),ag=document.getElementById("ac-agree").checked,gd=!!(document.getElementById("ac-gd")||{}).checked,an=document.getElementById("ac-an").checked;
+   // 足りないところを、まとめて1回で伝える（入れる欄に印をつけて、最初の欄へ移る）
+   const E=[];if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))E.push(["ac-mail","メールアドレスを正しく入れてください。"]);
+   const pe=acPwCheck(pw,pw2,email);if(pe)E.push([pe.includes("確認の")?"ac-pw2":"ac-pw",pe]);
+   if(!AC.upKind)E.push(["ac-kind","「学生（本人）」「保護者」「指導者・そのほか」のどれで作るかを選んでください。"]);
+   else if(!role)E.push(["ac-role",AC.upKind==="student"?"いまの学年を選んでください。":"立場を選んでください。"]);
+   if(!ag)E.push(["ac-agree","利用規約とプライバシーポリシーへの同意が必要です。"]);
+   if((role==="ms"||role==="hs")&&!gd)E.push(["ac-gd","18歳未満の方は、保護者の方の同意を得てから登録してください。"]);
+   if(E.length)return acSet("",E.map(x=>x[1]).join("\n"),E.map(x=>x[0]));
+   if(await acPwned(pw))return acSet("","このパスワードは、過去にほかのサービスから漏れたパスワードの一覧に入っています。別のパスワードにしてください。");
+   const{error}=await AC.sb.auth.signUp({email,password:pw,options:{emailRedirectTo:acRedirect("a-acc"),data:{tv:AC_TV,pv:AC_PV,gd:!!gd,an:!!an,role}}});
+   if(error&&/password/i.test(error.message))return acSet("","このパスワードは使えません。別のパスワードにしてください。");
+   if(error&&/rate|too many/i.test(error.message))return acSet("","送信が多すぎます。時間をおいてください。");
+   // 登録ずみのアドレスかどうかは、画面で知らせない（同じ文面）
+   AC.tab="in";return acSet(`${email} に確認のメールを送りました。メールのリンクを開くと、登録が終わります（届くまで数分かかることがあります）。`)}
+  if(id==="ac-rs"){const email=acVal("ac-mail").trim();if(!email)return acSet("","メールアドレスを入れてください。");
+   await AC.sb.auth.resetPasswordForEmail(email,{redirectTo:acRedirect("a-newpw")});
+   return acSet("そのメールアドレスが登録されていれば、再設定のメールを送りました。リンクは1時間だけ使えます。")}
+  if(id==="ac-np"||id==="ac-chpw"){const pw=acVal("ac-pw"),pw2=acVal("ac-pw2"),pe=acPwCheck(pw,pw2,AC.user&&AC.user.email);if(pe)return acSet("",pe);
+   if(await acPwned(pw))return acSet("","このパスワードは、過去に漏れたパスワードの一覧に入っています。別のパスワードにしてください。");
+   const{error}=await AC.sb.auth.updateUser({password:pw});
+   if(error)return acSet("",/reauth|recent/i.test(error.message)?"安全のため、いったんログアウトして、もう一度ログインしてから変更してください。":/same|different/i.test(error.message)?"いまと同じパスワードです。別のパスワードにしてください。":acGenericErr);
+   await AC.sb.auth.signOut({scope:"others"}).catch(()=>{});
+   if(id==="ac-np"){AC.msg="パスワードを変更しました。";AC.mrt="a-acc";go("a-acc");acTop();AC.busy=false;return}
+   return acSet("パスワードを変更しました。ほかの端末ではログアウトしました。")}
+  if(id==="ac-mfa"){const code=acVal("ac-code").trim();if(!/^\d{6}$/.test(code))return acSet("","6けたの数字を入れてください。");
+   const{data:fl}=await AC.sb.auth.mfa.listFactors();const fac=(fl&&fl.totp||[]).find(x=>x.status==="verified");if(!fac)return acSet("",acGenericErr);
+   const{error}=await AC.sb.auth.mfa.challengeAndVerify({factorId:fac.id,code});if(error)return acSet("","数字が違うか、時間が過ぎました。新しい数字を入れてください。");
+   AC.busy=false;return}
+  if(id==="ac-mfaon"){const code=acVal("ac-code").trim();if(!/^\d{6}$/.test(code)||!AC.mfaEnroll)return acSet("","6けたの数字を入れてください。");
+   const{error}=await AC.sb.auth.mfa.challengeAndVerify({factorId:AC.mfaEnroll.id,code});if(error)return acSet("","数字が違うか、時間が過ぎました。新しい数字を入れてください。");
+   AC.mfaEnroll=null;const{data}=await AC.sb.auth.mfa.listFactors();AC.factors=(data&&data.totp||[]).filter(x=>x.status==="verified");return acSet("2段階認証を設定しました。次からのログインで、6けたの数字も聞かれます。")}
+  if(id==="ac-prof"){const gy=acVal("ac-gy").trim();const row={nickname:acVal("ac-nick").trim().slice(0,40)||null,role:acVal("ac-role")||null,grad_year:gy?+gy:null,prefecture:acVal("ac-pref").trim().slice(0,10)||null};
+   if(row.grad_year&&(row.grad_year<2000||row.grad_year>2045))return acSet("","卒業年を正しく入れてください。");
+   const{error}=await AC.sb.db.from("profiles").update(row).eq("id",AC.user.id);if(error)return acSet("",acGenericErr);AC.profile=Object.assign(AC.profile||{},row);return acSet("保存しました。")}
+ }catch(err){return acSet("",acGenericErr)}
+ AC.busy=false});
+
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-actab],[data-acpeek],[data-acforgot],[data-acout],[data-acan],[data-acmfa],[data-acmfaoff],[data-acexp],[data-acdel],[data-pro]");if(!t)return;
+ if(t.dataset.actab){AC.tab=t.dataset.actab;AC.err=AC.msg="";paint();return}
+ if(t.dataset.acpeek){const i=document.getElementById(t.dataset.acpeek);if(!i)return;const show=i.type==="password";i.type=show?"text":"password";t.textContent=show?"隠す":"表示";t.setAttribute("aria-label",show?"パスワードを隠す":"パスワードを表示する");return}
+ if(t.hasAttribute("data-acforgot")){const b=document.getElementById("ac-forgot");if(b)b.hidden=!b.hidden;return}
+ if(t.dataset.pro){if(typeof proOpen==="function")proOpen(t.dataset.pro);return}
+ if(!AC.sb||!AC.user)return;
+ try{
+  if(t.dataset.acout){await acFlush();await AC.sb.auth.signOut({scope:t.dataset.acout});AC.msg=t.dataset.acout==="global"?"すべての端末でログアウトしました。":"ログアウトしました。";AC.mrt=cur;AC.tab="in";paint();acTop();return}
+  if(t.dataset.acan){const v=t.dataset.acan==="1";const{error}=await AC.sb.db.from("consents").update({analytics:v,analytics_changed_at:new Date().toISOString()}).eq("user_id",AC.user.id);if(error)return acSet("",acGenericErr);AC.consent.analytics=v;if(!v)AC_Q=[];return acSet(v?"同意しました。これから見たページを記録します。":"同意をやめました。これからは記録しません。")}
+  if(t.hasAttribute("data-acmfa")){const{data,error}=await AC.sb.auth.mfa.enroll({factorType:"totp",friendlyName:"認証アプリ "+new Date().toISOString().slice(0,10)});if(error)return acSet("",acGenericErr);AC.mfaEnroll={id:data.id,qr:data.totp.qr_code,secret:data.totp.secret};paint();return}
+  if(t.dataset.acmfaoff){if(!confirm("2段階認証を解除します。よろしいですか？"))return;const{error}=await AC.sb.auth.mfa.unenroll({factorId:t.dataset.acmfaoff});if(error)return acSet("","安全のため、いったんログアウトして、ログインし直してから解除してください。");AC.factors=[];return acSet("2段階認証を解除しました。")}
+  if(t.hasAttribute("data-acexp")){const db=AC.sb.db,id=AC.user.id;const[p,c,d,f,ev]=await Promise.all([db.from("profiles").select("*").eq("id",id).maybeSingle(),db.from("consents").select("*").eq("user_id",id).maybeSingle(),db.from("plan_data").select("*").eq("user_id",id).maybeSingle(),db.from("favorites").select("*").eq("user_id",id),db.from("events").select("*").eq("user_id",id).order("entered_at").limit(10000)]);const ml=await db.from("mail_prefs").select("*").eq("user_id",id).maybeSingle();
+   const out={exported_at:new Date().toISOString(),email:AC.user.email,account_created_at:AC.user.created_at,profile:p.data,consent:c.data,plan:d.data,favorites:f.data,page_views:ev.data,mail_settings:ml.data};
+   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:"application/json"}));a.download="my-data.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return}
+  if(t.hasAttribute("data-acdel")){const w=prompt("アカウントと保存したデータをすべて削除します。元に戻せません。\n続けるときは「削除」と入力してください。");if(w===null)return;if(w.trim()!=="削除")return acSet("","「削除」と入力されなかったため、削除しませんでした。");
+   const{error}=await AC.sb.db.rpc("delete_my_account");if(error)return acSet("",acGenericErr);await AC.sb.auth.signOut({scope:"local"}).catch(()=>{});localStorage.removeItem("beyond_sync_at");AC.user=null;AC.msg="アカウントを削除しました。";AC.mrt=cur;AC.tab="in";acHdr();paint();acTop();return}
+ }catch(err){acSet("",acGenericErr)}});
+
+/* ヘッダーの入口（アカウントが有効なときだけ） */
+function acMount(){if(!ACC_ON()||document.getElementById("hacc"))return;const c=document.querySelector("#hdr .hcta");if(!c)return;c.insertAdjacentHTML("beforebegin",`<div class="hacc" id="hacc" role="group" aria-label="アカウント"></div>`);document.body.classList.add("has-acc");acHdr()}
+
+setTimeout(()=>{acMount();acInit()},0);
+
+/* ---------- メールでのお知らせ（アカウントのある人だけ）。
+   どのニュースを届けるかは、本人が選ぶ（分野・種目・区分・大学・カンファレンス）。
+   選び方の判定 newsMatch は、送信の処理（account/functions/send-news/index.ts）と同じ。どちらかを変えたら両方を変える。 ---------- */
+const ML_CONSENT="2026-12-05";
+const ML_TOPICS=[["rule-adopted","決まった規則"],["rule-proposed","審議中の案"],["eligibility","出場資格"],["recruiting","リクルート（解禁日など）"],["visa-nil","ビザ・NIL"],["legislation","法案・議会（20%法案など）"],["roster-money","ロスター・お金"],["other","そのほか"]];
+const ML_DIVS=["D1","D2","D3","NAIA","NJCAA"];
+const ML={p:null,loaded:false,busy:false,msg:"",err:"",q:""};
+const mlBlank=()=>({opted_in:false,freq:"daily",topics:[],sports:[],divisions:[],schools:[],conferences:[]});
+// 1件のニュースが、その人の設定に当てはまるか
+function newsMatch(n,p){const has=(a,b)=>(a||[]).some(x=>(b||[]).includes(x));
+ const sch=n.sch||[],conf=n.conf||[],sp=n.sp||[],dv=n.div||[];
+ const bySch=has(sch,p.schools),byConf=has(conf,p.conferences);
+ if(bySch||byConf)return true; // 選んだ大学・カンファレンスのニュースは、ほかの条件に関係なく届ける
+ if(p.divisions.length&&dv.length&&!has(dv,p.divisions))return false; // 区分：選んだ区分にかかわらないニュースは届けない
+ if(p.sports.length&&sp.length&&!has(sp,p.sports))return false;       // 種目：ほかの種目だけのニュースは届けない
+ if(!p.topics.length)return true;                                      // 分野を選ばなければ、すべての分野
+ return p.topics.includes(n.cat)||has(sp,p.sports)}                    // 選んだ種目のニュースは、分野に関係なく届ける
+// 大学のキー → 大学名・カンファレンス
+const mlUni=k=>typeof UNIX!=="undefined"&&UNIX[k]?UNIX[k]:null;
+function mlConfOpts(p){const S=new Set(p.conferences);(typeof favLocal==="function"?favLocal():[]).filter(f=>f.kind==="school").forEach(f=>{const u=mlUni(f.ref);if(u&&u.cf)S.add(u.cf)});return[...S].sort()}
+function mlSchOpts(p){const S=new Set(p.schools);(typeof favLocal==="function"?favLocal():[]).filter(f=>f.kind==="school").forEach(f=>S.add(f.ref));return[...S].filter(mlUni)}
+const mlChip=(g,v,t,on)=>`<button type="button" class="ml-c" data-mlg="${g}" data-mlv="${acEsc(v)}" aria-pressed="${on?"true":"false"}">${t}</button>`;
+function mlPreview(p){const L=[...NEWS.items].sort((a,b)=>b.date.localeCompare(a.date)).filter(n=>newsMatch(n,p));
+ return`<div class="ml-pv"><p class="ml-pvh">いまの設定で届くニュース：<b>${NEWS.items.length}件のうち${L.length}件</b><span>（このサイトのいまのニュースで試したもの）</span></p>${L.length?`<ul>${L.slice(0,5).map(n=>`<li><time>${jd(n.date)}</time>${n.title}</li>`).join("")}${L.length>5?`<li class="more">ほか${L.length-5}件</li>`:""}</ul>`:`<p class="ac-hint">当てはまるニュースがありません。条件をへらしてみてください。</p>`}</div>`}
+function mlCard(){if(!AC.user||!(typeof AB_MAIL==="function"&&AB_MAIL()))return"";if(ML.uid!==AC.user.id){Object.assign(ML,{p:null,loaded:false,busy:false,msg:"",err:"",uid:AC.user.id})}if(!ML.loaded){mlLoad();return`<section class="ac-card" id="ml-card"><h2>メールでのお知らせ</h2><p class="ac-hint">読み込んでいます…</p></section>`}
+ const p=ML.p,on=p.opted_in,favS=mlSchOpts(p),favC=mlConfOpts(p);
+ return`<section class="ac-card" id="ml-card"><h2>メールでのお知らせ</h2>
+ <p class="body">このサイトのニュースのうち、<b>あなたが選んだ分野・種目・区分・大学・カンファレンス</b>に当てはまるものだけを、メールで届けます。広告や、ほかの会社のお知らせは送りません。</p>
+ ${ML.err?`<p class="ac-err" role="alert">${ML.err}</p>`:ML.msg?`<p class="ac-ok" role="status">${ML.msg}</p>`:""}
+ <div class="ml-st ${on?"on":""}"><b>${on?"受け取っています":"受け取っていません"}</b><span>${acEsc(AC.user.email)} あて</span></div>
+ <form class="ml-f" id="ml-f" novalidate>
+ <fieldset><legend>NCAA全体の、どの分野のニュースがほしいですか</legend><p class="ac-hint">選ばなければ、すべての分野が届きます。</p><div class="ml-cs">${ML_TOPICS.map(([k,t])=>mlChip("topics",k,t,p.topics.includes(k))).join("")}</div></fieldset>
+ <fieldset><legend>種目</legend><p class="ac-hint">選ぶと、ほかの種目だけにかかわるニュースは届きません。全種目にかかわるニュースは届きます。選んだ種目のニュースは、上の分野に関係なく届きます。</p><div class="ml-cs">${SP4.map(s=>mlChip("sports",s.k,s.ja,p.sports.includes(s.k))).join("")}</div></fieldset>
+ <fieldset><legend>区分</legend><p class="ac-hint">選ぶと、ほかの区分だけにかかわるニュースは届きません。</p><div class="ml-cs">${ML_DIVS.map(d=>mlChip("divisions",d,d,p.divisions.includes(d))).join("")}</div></fieldset>
+ <fieldset><legend>気になる大学</legend><p class="ac-hint">選んだ大学のニュースは、上の条件に関係なく届きます。大学は、名鑑や大学の画面の「お気に入りに入れる」で、ここに増やせます。</p>${favS.length?`<div class="ml-cs">${favS.map(k=>mlChip("schools",k,mlUni(k).n,p.schools.includes(k))).join("")}</div>`:`<p class="ac-hint"><b>お気に入りの大学がまだありません。</b></p>`}</fieldset>
+ <fieldset><legend>気になる大学のカンファレンス</legend><p class="ac-hint">お気に入りの大学が入っているカンファレンスです。選んだカンファレンスのニュースは、上の条件に関係なく届きます。</p>${favC.length?`<div class="ml-cs">${favC.map(c=>mlChip("conferences",c,c,p.conferences.includes(c))).join("")}</div>`:`<p class="ac-hint">お気に入りの大学を入れると、ここに出ます。</p>`}</fieldset>
+ <fieldset><legend>届く回数</legend><div class="ml-cs">${[["daily","新しいニュースがあった日だけ（1日1通まで）"],["weekly","週に1回まとめて（月曜日）"]].map(([k,t])=>`<button type="button" class="ml-c" data-mlg="freq" data-mlv="${k}" aria-pressed="${p.freq===k}">${t}</button>`).join("")}</div></fieldset>
+ ${mlPreview(p)}
+ ${on?"":`<label class="ac-c"><input type="checkbox" id="ml-ok"><span>「${SITE_NAME}」から、上の設定に合ったニュースのメールを受け取ることに同意します。メールの最後のリンクから、いつでも止められます。</span></label>`}
+ <p class="ac-row"><button class="ac-btn sm" type="submit"${ML.busy?" disabled":""}>${on?"設定を保存する":"この設定で受け取る"}</button>${on?`<button type="button" class="ac-btn sm ghost" data-mloff>メールを止める</button>`:""}</p>
+ </form>
+ <p class="ac-hint">メールには、送り主（運営者）の名前と連絡先、配信を止めるリンクが入ります。止めた記録と、同意した日時は、法律（特定電子メール法）にしたがって保存します。</p></section>`}
+async function mlLoad(){if(ML.busy||!AC.sb||!AC.user)return;ML.busy=true;
+ try{const{data,error}=await AC.sb.db.from("mail_prefs").select("opted_in,freq,topics,sports,divisions,schools,conferences").eq("user_id",AC.user.id).maybeSingle();
+  ML.p=Object.assign(mlBlank(),error?{}:data||{});if(error)ML.err="メールの設定を読み込めませんでした。";
+  // はじめての人：マイプランで選んだ種目を最初から入れておく（保存はしない）
+  if(!data){try{const pr=JSON.parse(localStorage.getItem("beyond_prof")||"{}");if(pr.sp&&SP4.some(s=>s.k===pr.sp))ML.p.sports=[pr.sp]}catch(e){}}
+ }catch(e){ML.p=mlBlank();ML.err="メールの設定を読み込めませんでした。"}
+ ML.loaded=true;ML.busy=false;if(typeof acPaint==="function")acPaint()}
+function mlRepaint(){const c=document.getElementById("ml-card");if(c){const y=scrollY;c.outerHTML=mlCard();scrollTo(0,y)}}
+async function mlSave(opt){if(ML.busy)return;ML.busy=true;ML.err=ML.msg="";const p=ML.p,was=p.opted_in,now=new Date().toISOString();
+ const row={user_id:AC.user.id,opted_in:opt,freq:p.freq,topics:p.topics,sports:p.sports,divisions:p.divisions,schools:p.schools,conferences:p.conferences};
+ if(opt&&!was){row.opted_in_at=now;row.consent_text=ML_CONSENT}if(!opt&&was)row.opted_out_at=now;
+ try{const{error}=await AC.sb.db.from("mail_prefs").upsert(row,{onConflict:"user_id"});if(error)throw error;
+  ML.p.opted_in=opt;ML.msg=opt?(was?"設定を保存しました。":"受け取りを始めました。次に当てはまるニュースが出たら届きます。"):"メールを止めました。"}
+ catch(e){ML.err="保存できませんでした。時間をおいて、もう一度試してください。"}
+ ML.busy=false;mlRepaint()}
+document.addEventListener("click",e=>{const c=e.target.closest("#ml-card [data-mlg]");if(c){const g=c.dataset.mlg,v=c.dataset.mlv;
+  if(g==="freq")ML.p.freq=v;else{const a=ML.p[g];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1)}ML.msg=ML.err="";mlRepaint();return}
+ if(e.target.closest("#ml-card [data-mloff]"))mlSave(false)});
+document.addEventListener("submit",e=>{if(e.target.id!=="ml-f")return;e.preventDefault();e.stopImmediatePropagation();
+ if(!ML.p.opted_in&&!(document.getElementById("ml-ok")||{}).checked){ML.err="受け取るには、同意のチェックを入れてください。";mlRepaint();return}mlSave(true)},true);
+
+/* ---------- 配信を止める画面（メールの最後のリンクから。ログインはいらない） ----------
+   リンク：サイトのURL?unsub=トークン#a-unsub。トークンは読んだらすぐ URL から消す（履歴やほかの画面に残さない）。 */
+const MLU={t:"",st:"",busy:false};
+(()=>{try{const q=new URLSearchParams(location.search),t=q.get("unsub");if(t){MLU.t=/^[0-9a-f-]{36}$/i.test(t)?t:"bad";q.delete("unsub");history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:"")+location.hash)}}catch(e){}})();
+VIEWS["a-unsub"]=()=>{const sbOk=SITE_CFG.sb&&SITE_CFG.sb.url;
+ const msg=MLU.st==="done"?`<p class="ac-ok" role="status"><b>メールの配信を止めました。</b>これからは、このサイトからお知らせのメールは届きません。もう一度受け取るときは、ログインして「マイプラン｜アカウント」の「メールでのお知らせ」から始められます。</p>`
+  :MLU.st==="err"?`<p class="ac-err" role="alert">止められませんでした。時間をおいてもう一度試すか、ログインして「メールでのお知らせ」の「メールを止める」を押してください。</p>`:"";
+ const body=!sbOk?`<p class="body">いまは、メールの配信を行っていません。</p>`
+  :MLU.t&&MLU.t!=="bad"&&MLU.st!=="done"?`<p class="body">下のボタンを押すと、このサイトからのお知らせメールが止まります。ログインはいりません。</p><p class="ac-row"><button class="ac-btn" type="button" data-unsub${MLU.busy?" disabled":""}>メールの配信を止める</button></p>`
+  :MLU.st==="done"?"":`<p class="body">リンクが正しくないようです。メールの最後にある「配信を止める」のリンクから開くか、ログインして「マイプラン｜アカウント」の「メールでのお知らせ」で止めてください。</p><p class="ac-row"><a class="ac-btn sm ghost" href="#a-acc">アカウントの画面へ</a></p>`;
+ return`${gHead("マイプラン｜アカウント","メールの配信を止める","このサイトの「メールでのお知らせ」を止める画面です。")}<div class="ac-wrap"><section class="ac-card">${msg}${body}</section></div>`};
+document.addEventListener("click",async e=>{if(!e.target.closest("[data-unsub]")||MLU.busy)return;MLU.busy=true;paint();
+ try{const r=await fetch(SITE_CFG.sb.url.replace(/\/$/,"")+"/functions/v1/unsubscribe",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({t:MLU.t})});const j=await r.json();MLU.st=r.ok&&j.ok?"done":"err";if(MLU.st==="done")MLU.t=""}
+ catch(err){MLU.st="err"}MLU.busy=false;paint()});
+
+/* ===== アクセス解析（Google Analytics 4 ＋ Microsoft Clarity）— 法務レビュー research/legal/review.md の4章に合わせた設定
+ - 公開先（GitHub Pages など）で、IDを入れたときだけ動く。IDが空、または AN_CFG.hosts にない場所（Claudeのアーティファクトなど）では何も送らない。
+ - 日本など：既定で有効。ページ下の「解析の設定」（プライバシーのページ）から、いつでも止められる（電気通信事業法の外部送信規律は「公表」で足りる）。
+ - 欧州経済領域・英国・スイス（端末のタイムゾーンで判断）：「同意する」を押すまで、外部のスクリプトを読み込まない（Cookie も作らない）。
+ - ブラウザの Global Privacy Control（GPC）がオンなら止める。
+ - 送らないもの：入力欄の中身、生年月日・評定・GPA・出場期間・お金の計算の入力と結果、開いた選手の名前、URLのクエリ。広告の機能は使わない。
+ - Clarity の管理画面では、マスクを「Strict」にし、「Mask by element」に .pf, .gc, .gc-dlg, [data-gyr], #mcalc, .me-grid を登録する（MAINTENANCE.md「アクセス解析」）。 ===== */
+const AN_CFG={
+ ga4:"",          /* 例："G-XXXXXXXXXX"（GA4 の測定ID） */
+ clarity:"",      /* 運営の方針により使わない（2026年12月6日） */      /* 例："abcd1234ef"（Clarity のプロジェクトID） */
+ hosts:["github.io"] /* 解析を動かす公開先のドメイン（末尾一致）。独自ドメインを使うときは足す */
+};
+const AN_KEY="beyond_consent",AN_VER=1;
+const anOnHost=()=>location.protocol==="https:"&&AN_CFG.hosts.some(h=>location.hostname===h||location.hostname.endsWith("."+h));
+const anActive=()=>!!(AN_CFG.ga4||AN_CFG.clarity)&&anOnHost();
+const anGet=()=>{try{const d=JSON.parse(localStorage.getItem(AN_KEY)||"null");return d&&d.v===AN_VER?d:null}catch(e){return null}};
+/* 欧州経済領域・英国・スイスからの閲覧か（端末のタイムゾーンで判断。確実ではないので、迷う場合は同意を求める側に倒す） */
+const anEEA=()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||"";return /^Europe\//.test(z)||/^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)$/.test(z)||/^Arctic\//.test(z)}catch(e){return true}};
+const anGPC=()=>{try{return navigator.globalPrivacyControl===true}catch(e){return false}};
+/* いま解析を動かしてよいか：利用者の選択 ＞ GPC ＞ 地域の既定 */
+const anAllowed=()=>{const d=anGet();if(d)return d.a==="granted";if(anGPC())return false;return !anEEA()};
+const anSet=a=>{try{localStorage.setItem(AN_KEY,JSON.stringify({v:AN_VER,a,t:new Date().toISOString().slice(0,10)}))}catch(e){}};
+let AN_ON=false;
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+function anLoad(){if(AN_ON||!anActive())return;AN_ON=true;
+ if(AN_CFG.ga4){
+  gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500,region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]});
+  gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"});
+  if(anGet()&&anGet().a==="granted")gtag("consent","update",{analytics_storage:"granted"});
+  gtag("set","ads_data_redaction",true);
+  const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(AN_CFG.ga4);document.head.appendChild(s);
+  gtag("js",new Date());gtag("config",AN_CFG.ga4,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_flags:"SameSite=Lax;Secure"})}
+ if(AN_CFG.clarity){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script",AN_CFG.clarity);
+  window.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:"granted"})}
+ anMask();anPage()}
+/* 入力欄・評定・プロフィールは、Clarity の録画でも伏せる */
+function anMask(){document.querySelectorAll("input,select,textarea,.gc,.gc-dlg,form.pf,.pf,.me-grid,[data-gyr],#gpv,#bmv,#cnv,#mcalc,.mq-out,[data-anmask]").forEach(e=>e.setAttribute("data-clarity-mask","True"))}
+function anEv(n,p){if(!AN_ON)return;try{if(AN_CFG.ga4)gtag("event",n,Object.assign({route:typeof cur==="string"?cur:""},p||{}))}catch(e){}}
+/* ページの表示（ハッシュで切り替わるので、切り替わるたびに送る） */
+let AN_LAST="",AN_SD={};
+function anPage(){if(!AN_ON||typeof cur!=="string"||cur===AN_LAST)return;AN_LAST=cur;AN_SD={};
+ const loc=location.origin+location.pathname+"#"+cur;
+ if(AN_CFG.ga4)gtag("event","page_view",{page_location:loc,page_path:location.pathname+"#"+cur,page_title:document.title,route:cur,route_group:(typeof RT!=="undefined"&&RT[cur]?RT[cur].g:"")});
+ if(AN_CFG.clarity&&window.clarity){window.clarity("set","route",cur);window.clarity("set","group",(typeof RT!=="undefined"&&RT[cur]?RT[cur].g:""))}
+ setTimeout(anMask,600)}
+new MutationObserver(()=>anPage()).observe(document.body,{attributes:true,attributeFilter:["data-route"]});
+/* どこを押したか（文字は60字まで。入力の中身は送らない） */
+const anTxt=el=>(el.getAttribute("aria-label")||el.textContent||"").replace(/[⁠\s]+/g," ").trim().slice(0,60);
+document.addEventListener("click",e=>{if(!AN_ON)return;
+ const el=e.target.closest("a,button,summary,[data-go],[data-uni],[data-confv],[role=tab],[role=radio]");if(!el||el.closest("#an-bar"))return;
+ if(el.closest(".gc,.pf,.me-grid,#mcalc"))return anEv("form_interact",{area:el.closest(".gc")?"grades":el.closest("#mcalc")?"money":"profile"});
+ if(el.closest("[data-ath]")||el.closest("#pdlg .pdh"))return anEv("ui_click",{el_type:"athlete_card",area:el.closest("#pdlg")?"dialog":"main"});
+ const r=el.getBoundingClientRect(),vw=innerWidth||1,vh=innerHeight||1;
+ const p={el_type:el.tagName.toLowerCase(),el_text:anTxt(el),el_target:el.dataset.go||el.dataset.uni||el.dataset.confv||el.dataset.t||"",
+  area:(el.closest("#hdr")?"header":el.closest("#bnav")?"bottom_nav":el.closest("#pdlg")?"dialog":el.closest("#ft")?"footer":"main"),
+  x_pct:Math.round((r.left+r.width/2)/vw*100),y_pct:Math.round((r.top+r.height/2)/vh*100),page_y_pct:Math.round((scrollY+r.top)/Math.max(1,document.documentElement.scrollHeight)*100)};
+ if(el.tagName==="A"&&el.href){try{const u=new URL(el.href);if(u.host!==location.host){p.link_domain=u.hostname;p.link_url=u.origin+u.pathname;p.outbound=true}}catch(_){}}
+ if(el.tagName==="SUMMARY")p.open=!el.parentElement.open;
+ anEv(p.outbound?"click":"ui_click",p)},true);
+/* どこまで読んだか（25・50・75・90%） */
+addEventListener("scroll",()=>{if(!AN_ON)return;const h=document.documentElement.scrollHeight-innerHeight;if(h<200)return;const k=(scrollY/h)*100;
+ [25,50,75,90].forEach(t=>{if(k>=t&&!AN_SD[t]){AN_SD[t]=1;anEv("scroll_depth",{percent:t})}})},{passive:true});
+/* ダイアログ（選手・大学・用語など）を開いたとき */
+{const d=document.getElementById("pdlg");if(d)new MutationObserver(()=>{if(d.open){const h=d.querySelector("#pdn,h2");anEv("dialog_open",{title:(h?h.textContent:"").replace(/⁠/g,"").trim().slice(0,60)});anMask()}}).observe(d,{attributes:true,attributeFilter:["open"]})}
+/* 計算ツールを使ったとき（値は送らない） */
+document.addEventListener("change",e=>{const t=e.target.closest("[data-calc]");if(t)anEv("calc_use",{tool:t.closest("[data-calc]").dataset.calc})},true);
+/* 同意のバナー（欧州経済領域・英国・スイスからの閲覧で、まだ選んでいない場合だけ） */
+function anBar(){if(!anActive()||anGet()||!anEEA()||anGPC()||document.getElementById("an-bar"))return;
+ const b=document.createElement("div");b.id="an-bar";b.setAttribute("role","region");b.setAttribute("aria-label","Cookie と解析の同意");
+ b.innerHTML=`<p>This site would like to use Google Analytics and Microsoft Clarity (cookies) to understand how pages are used. Nothing is sent unless you agree. このサイトは、閲覧の状況を調べるために Google Analytics と Microsoft Clarity（Cookie）を使いたいと考えています。同意した場合だけ送ります。<button type="button" class="an-more" data-go="c-privacy">くわしく／Details</button></p><div class="an-b"><button type="button" data-an="0">同意しない／Reject</button><button type="button" data-an="1">同意する／Accept</button></div>`;
+ document.body.appendChild(b)}
+function anDecide(ok){anSet(ok?"granted":"denied");const b=document.getElementById("an-bar");if(b)b.remove();if(ok)anLoad();else anOff();anPrivRe()}
+function anOff(){if(AN_ON){if(AN_CFG.ga4)gtag("consent","update",{analytics_storage:"denied"});if(window.clarity)window.clarity("consent",false)}
+ document.cookie.split(";").map(c=>c.split("=")[0].trim()).filter(n=>/^(_ga|_gid|_gat|_clck|_clsk|CLID|MUID)/.test(n)).forEach(n=>{const dm=location.hostname;["",";domain="+dm,";domain=."+dm.split(".").slice(-2).join(".")].forEach(x=>document.cookie=n+"=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/"+x)});
+ if(AN_ON)location.reload()}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-an]");if(a){anDecide(a.dataset.an==="1");return}
+ const c=e.target.closest("[data-anset]");if(c){const v=c.dataset.anset;if(v==="reset"){try{localStorage.removeItem(AN_KEY)}catch(_){}anPrivRe();anBar()}else anDecide(v==="1")}});
+/* プライバシーのページに出す、いまの設定 */
+function anState(){if(!anActive())return `<p class="an-st">いま見ている場所では、アクセス解析は動いていません（Google Analytics・Microsoft Clarity への送信はありません）。</p>`;
+ const d=anGet(),on=anAllowed();return `<p class="an-st">この端末での設定：<b>${on?"解析を使う":"解析を止めている"}</b>${d?`（${d.t}に選択）`:anGPC()?"（ブラウザの GPC の設定による）":anEEA()?"（まだ同意していません）":"（最初の設定）"}</p><div class="an-b"><button type="button" data-anset="0"${on?"":" disabled"}>解析を止める</button><button type="button" data-anset="1"${on?" disabled":""}>解析を使う</button></div>`}
+function anPrivRe(){const s=document.getElementById("an-state");if(s)s.innerHTML=anState()}
+if(anActive()){if(anAllowed())anLoad();else (document.readyState==="loading"?document.addEventListener("DOMContentLoaded",anBar):anBar())}
+
+/* ---------- 改行（文節単位で折り返す） ---------- */
+const SEG=typeof Intl!=="undefined"&&Intl.Segmenter?new Intl.Segmenter("ja",{granularity:"word"}):null;
+const KEEP=["公式サイト","選手名鑑","出身校","向き合","見落とし","見据え","積み重ね","突っ走","思い出","組み立て","持ち込","付き合","話し合","助け合","乗り越え","取り組","見つけ","見上げ","申し込","打ち明け","受け入れ","繋が","繋い","寄り添","振り返","引っ越","落ち着","気づ","気付","届け","出会","立ち向か","追い込"];
+const KATA_CUT=/(?<=[ァ-ヶー])(?=コンサルタント|ディレクター|ディレクション|ビューティ|カレッジ|クリエイション|ブランディング|フットボール|バスケットボール|スクール|プログラム|マネジメント|リーダーシップ)/g;
+const JA=/[぀-ヿ㐀-鿿]/,HIRA=/^[぀-ゟー]+$/,OPEN=/^[「『（(〈《【“\[]+$/,KAN1=/^[㐀-鿿]$/;
+const PH_CACHE=new Map();
+/* 複合動詞(聞き合う・読み解く・積み上がる など)と「〜なくなる」は途中で折り返さない */
+const CMPV=(p,x)=>/[いきしちひみりぎじびえけせねへめれげべ]$/.test(p)&&(/^(合|解|返|上が|上げ|込|直|続|終わ|終え|始|切|抜|替|換|付|取|出|入|回|通|過|分)/.test(x)||/^な[くいかけ]/.test(x));
+/* 数字と単位、日付（2026年11月28日・5人・30%など）は、本文でも途中で折り返さない。出典欄なども含めてすべての文字に */
+const NUMG1=/([0-9０-９])(?=[年人か%％月日章位種倍割回歳校])/g,NUMG2=/([年月])(?=[0-9０-９])/g;const NUMG3=/([0-9])([-–])(?=[0-9])/g;const NUMG4=/([0-9０-９])(対)(?=[0-9０-９])/g;/* 票数「218対205」を離さない（2026-12-17） */
+function glueNum(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;return p&&!p.closest("svg,script,style,textarea")?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});let prev=null;
+ while(w.nextNode()){const t=w.currentNode;let v=t.nodeValue;
+  if(/[0-9０-９]/.test(v))v=v.replace(NUMG1,"$1\u2060").replace(NUMG2,"$1\u2060").replace(NUMG3,"$1\u2060$2\u2060").replace(NUMG4,"$1\u2060$2\u2060");
+  // タグをまたぐ場合（<b>2026</b>年 など）：前の文字が数字で、この文字が単位で始まるとき
+  if(prev&&/[0-9０-９]$/.test(prev.nodeValue)&&/^[年人か%％月日章位種倍割回歳校]/.test(v))v="\u2060"+v;
+  if(v!==t.nodeValue)t.nodeValue=v;if(v.trim())prev=t}}
+function phrases(root){
+ if(!SEG)return;glueNum(root);
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest("svg,script,style,.nokp,.nwr,.nw,.v"))return NodeFilter.FILTER_REJECT;return JA.test(n.nodeValue)&&n.nodeValue.length>4?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+ const list=[];while(w.nextNode())list.push(w.currentNode);
+ list.forEach(t=>{const key0=t.nodeValue,hit=PH_CACHE.get(key0);if(hit){if(!hit.includes(null))return;const f=document.createDocumentFragment();hit.forEach(x=>f.appendChild(x===null?document.createElement("wbr"):document.createTextNode(x)));t.replaceWith(f);return}
+  if(/〜[0-9]{1,2}[^0-9]/.test(t.nodeValue))t.nodeValue=t.nodeValue.replace(/〜(?=[0-9]{1,2}[^0-9])/g,"〜\u2060");const v0=t.nodeValue,cut=new Set();for(const m of v0.matchAll(KATA_CUT))cut.add(m.index);const nb=new Set();for(const m of v0.matchAll(/「[^「」]{1,12}」|『[^『』]{1,12}』|（[^（）]{1,12}）|\([^()]{1,12}\)/g))for(let k=m.index+1;k<m.index+m[0].length;k++)nb.add(k);const segs=[];let q=0;for(const s of SEG.segment(v0)){let st=s.index,str=s.segment;for(let k=1;k<str.length;k++)if(cut.has(st+k)){segs.push({segment:str.slice(0,k),isWordLike:true,index:st});str=str.slice(k);st+=k;k=0}segs.push({segment:str,isWordLike:s.isWordLike,index:st})}const out=[];let prev=null;
+  segs.forEach((s,si)=>{const x=s.segment,nx=segs[si+1]?segs[si+1].segment:"",pre=/^[おご]$/.test(x)&&/^[\u3400-\u9fff]/.test(nx);const opn=/^[「『（(〈《【“]/.test(x)&&prev&&!/^\s*$/.test(prev)&&!OPEN.test(prev);const glue=/\u2060$/.test(prev||"")||/^\u2060/.test(x)||/^[。、，．」』）)！？!?…・ー]/.test(x)||/[ァ-ヶー]$/.test(prev||"")&&/^[校州市郡島湖川山]$/.test(x)||!opn&&(OPEN.test(prev||"")||nb.has(s.index)||/月$/.test(prev||"")&&/^[0-9]{1,2}$/.test(x)||/[0-9]$/.test(prev||"")&&/^[年人か%％月日章位種倍割回歳校]/.test(x)||/[翌各全同両]$/.test(prev||"")&&/^[ァ-ヴ]/.test(x)||/^[おご]$/.test(prev||"")&&/^[\u3400-\u9fff]/.test(x)||!pre&&(!cut.has(s.index)&&(!prev||CMPV(prev,x)||/[\u30a0-\u30fa\u30fc-\u30ff]$/.test(prev)&&/^[\u30a0-\u30fa\u30fc-\u30ff]/.test(x)||/[\u3400-\u9fff々]$/.test(prev)&&/^[\u3400-\u9fff々]/.test(x)||/[A-Za-z0-9]$/.test(prev)&&/^[A-Za-z0-9]/.test(x)||!s.isWordLike||HIRA.test(x)&&x.length<=3||OPEN.test(prev)||KAN1.test(x)&&/[0-9０-９]$/.test(prev)||/^[0-9]/.test(x)&&/[0-9.,:\/]$/.test(prev)||/^\s/.test(x)||/\s$/.test(prev||""))));
+   if(!glue)out.push(null);out.push(x);prev=x});
+  const full=out.filter(x=>x!==null).join("");let pos=0;
+  for(let i=0;i<out.length;i++){if(out[i]===null){if(KEEP.some(k=>{let j=full.indexOf(k);while(j>=0){if(j<pos&&pos<j+k.length)return true;j=full.indexOf(k,j+1)}return false}))out[i]="";}else pos+=out[i].length}
+  PH_CACHE.set(key0,out.slice());if(!out.includes(null))return;const f=document.createDocumentFragment();out.forEach(x=>f.appendChild(x===null?document.createElement("wbr"):document.createTextNode(x)));t.replaceWith(f)});
+ /* 最後の行が1〜2文字にならないよう、行のまとまりの終わり2文字の中では折り返さない */
+ const disp=new Map(),blk=e=>{while(e&&e!==root){let d=disp.get(e);if(d===undefined){d=getComputedStyle(e).display.startsWith("inline");disp.set(e,d)}if(!d)return e;e=e.parentElement}return root};
+ const runs=[];let cur=null,key=null;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:n=>n.nodeType===3||n.tagName==="WBR"||n.tagName==="BR"?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP});
+ while(tw.nextNode()){const n=tw.currentNode;if(n.nodeType===3&&(n.parentElement.closest("svg,script,style,.nokp")||/^\s*(https?:\/\/|[\w.+-]+@[\w-]+\.)\S*\s*$/.test(n.nodeValue)))continue; // URL・メールアドレスには見えない文字を入れない（コピーしたときに壊れるため）
+ const k=blk(n.parentElement);if(n.tagName==="BR"||k!==key){cur=[];runs.push(cur);key=k}if(n.tagName!=="BR")cur.push(n)}
+ runs.forEach(run=>{if(!run.some(n=>n.nodeType===3&&/[\u3040-\u30ff\u3400-\u9fff\uff00-\uffef]/.test(n.nodeValue)))return; // 英語だけのまとまり（名前・大学名）は、空白で自然に折り返すので何もしない
+  let acc=0;
+  for(let i=run.length-1;i>=0;i--){const n=run[i];if(n.nodeType===3){if(acc<3&&n.nodeValue.trim()){const v=n.nodeValue;let k=v.length,c=0;while(k>0&&c<3-acc){k--;if(!/[\s。、」』）)！!？?…・]/.test(v[k]))c++}if(k>0){const head=v.slice(0,k-1),tail=v.slice(k-1);n.nodeValue=head+tail.split("").join("\u2060")}}if(acc<3&&/ /.test(n.nodeValue)){const v=n.nodeValue,k=v.lastIndexOf(" ");if(k>0&&v.slice(0,k).trim()&&v.slice(k+1).trim()&&v.slice(k+1).replace(/[。、」』）)]/g,"").length+acc<4)n.nodeValue=v.slice(0,k)+"\u00a0"+v.slice(k+1)}acc+=n.nodeValue.replace(/[\s\u00a0。、」』）)！!？?…・]/g,"").length}
+   else{if(acc<3)n.replaceWith(document.createTextNode("\u2060"));else break}}});
+ root.classList.add("kp");if(typeof uxGlue==="function")uxGlue(root);if(typeof hdRefit==="function")hdRefit(root);
+}
+
+/* ページを開いた直後は、最初の画面に見える部分だけ改行を整え、残りは手が空いたときに少しずつ（ページの切り替えを軽くするため） */
+let PHQ=[],PHT=0;
+function phrasesLazy(m){if(!SEG)return;m.classList.add("kp");PHQ=[];
+ // 大きなまとまりは、ひとつ下の要素に分ける
+ const parts=[],own=c=>[...c.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim()),cut=c=>{if(c.childElementCount>1&&!own(c)&&c.getElementsByTagName("*").length>60)[...c.children].forEach(cut);else parts.push(c)};[...m.children].forEach(cut);
+ const H=innerHeight*1.2;let i=0;
+ for(;i<parts.length;i++){const r=parts[i].getBoundingClientRect();if(r.top>H)break;phrases(parts[i])}
+ PHQ=parts.slice(i);if(PHQ.length&&!PHT){PHT=1;const run=d=>{PHT=0;while(PHQ.length&&(!d||d.timeRemaining()>6||d.didTimeout)){const e=PHQ.shift();if(e.isConnected)phrases(e);if(!d||d.didTimeout)break}if(PHQ.length){PHT=1;(window.requestIdleCallback||(f=>setTimeout(f,40)))(run,{timeout:600})}};(window.requestIdleCallback||(f=>setTimeout(f,40)))(run,{timeout:600})}}
+
+
+/* ---------- 動き：まとまり単位で静かに ---------- */
+let IO=null;
+function motion(root){
+ if(RM||window.__nomotion||!("IntersectionObserver" in window)||!Element.prototype.animate)return;
+ if(IO)IO.disconnect();
+ const vh=innerHeight;
+ const run=el=>{
+  if(el.classList.contains("fill")){el.style.transformOrigin="0 50%";el.animate([{transform:"scaleX(0)"},{transform:"none"}],{duration:1200,delay:(+el.dataset.i||0)*90,easing:EASE,fill:"backwards"})}
+  else if(el.classList.contains("v"))countUp(el);
+  else el.animate([{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}],{duration:1100,delay:(+el.dataset.i||0)*70,easing:EASE,fill:"backwards"});
+ };
+ IO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){IO.unobserve(e.target);run(e.target)}}),{threshold:.12});
+ root.querySelectorAll(".fill").forEach((el,i)=>{el.dataset.i=i;IO.observe(el)});
+ root.querySelectorAll(".stat .v").forEach(el=>IO.observe(el));
+ root.querySelectorAll(".tl>li:not([style]),.fr,.sc,.watch>li,.srcl>li,.grid>.card,.tbl,.fig2,.cap,.ch>h2,.ch>.body").forEach(el=>{if(el.getBoundingClientRect().top<vh*.9)return;el.dataset.i=[...el.parentNode.children].indexOf(el)%6;IO.observe(el)});
+ const tl=root.querySelector(".tl");if(tl){const a=tl.animate([{clipPath:"inset(0 0 100% 0)"},{clipPath:"inset(0 0 0 0)"}],{duration:900,easing:EASE});a.onfinish=()=>tl.style.clipPath=""}
+}
+function countUp(el){const t=el.firstChild;if(!t||t.nodeType!==3)return;const m=t.nodeValue.replace(/\u2060/g,"").match(/^(\D*)([\d,.]+)(.*)$/);if(!m)return;const end=parseFloat(m[2].replace(/,/g,"")),dec=(m[2].split(".")[1]||"").length,cm=m[2].includes(","),fmt=x=>cm?Math.round(x).toLocaleString("en-US"):x.toFixed(dec),t0=performance.now(),D=1100;const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);t.nodeValue=m[1]+fmt(end*e)+m[3];if(k<1)requestAnimationFrame(step)};t.nodeValue=m[1]+fmt(0)+m[3];requestAnimationFrame(step)}
+
+/* ---------- ルート（2層のタブ） ---------- */
+const GROUPS=[
+ {id:"home",jp:"ホーム",subs:[["home","ホーム"]]},
+ {id:"me",jp:"マイプラン",sj:"プラン",subs:[["me","進学プラン"],["me-board","わたしの進捗"],["me-years","残りの出場期間"],...(typeof ACC_ON==="function"&&ACC_ON()?[["a-acc","アカウント"]]:[])]},
+ {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-road","道のり"],["g-elig","出場資格"],["g-cal","解禁日"],["g-div","D1・D2・D3"],["g-transfer","編入・単位"],["g-visa","ビザ・お金"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-faq","よくある質問"],["g-terms","用語集"]]},
+ {id:"money",jp:"お金",sj:"お金",subs:[["m-aid","奨学金"],["m-pay","収益分配・NIL"],["m-calc","費用の計算"],["m-cost","大学ごとの学費"]]},
+ {id:"sports",jp:"種目",sj:"種目",subs:[["sp","種目一覧"],...SPORD.map(s=>["sp-"+s.k,s.ja])]},
+ {id:"people",jp:"先輩",sj:"先輩",subs:[["j-people","現役の先輩"],["j-pros","プロ・日本代表"],["j-careers","競技以外の道"],["j-staff","大学で働くスタッフ"],["j-map","出身校マップ"],["j-orgs","高校・クラブ"],["j-track","進学のルート"],["j-schools","受け入れ大学"],["j-japan","日本出身の人数"],["j-asia","アジア出身の人数"]]},
+ {id:"learn",jp:"留学生活",sj:"生活",subs:[["l-top","適応の壁"],["l-model","慣れる過程"],["l-cope","備え・対処"],["l-papers","論文一覧"],["l-time","日本との時差"]]},
+ {id:"news",jp:"ニュース",subs:[["u-news","最新ニュース"],["u-rules","規則の改正"],["u-log","更新履歴"]]},
+ {id:"data",jp:"データ",subs:CHAPS.map((c,i)=>[c[0],c[1],i+1])},
+ {id:"bill",jp:"20%法案",sj:"法案",subs:[["b-now","現状"],["b-timeline","経緯"],["b-outlook","見通し"]]},
+ {id:"check",jp:"このサイト",sj:"このサイト",subs:[["c-about","Nスポ留学とは"],["c-index","索引"],["c-team","監修者・運営者"],["c-method","調べ方"],["s-list","出典一覧"],["c-terms","免責・規約"],["c-privacy","プライバシー"],["c-rights","権利表記"],["c-remove","削除・訂正"]]}];
+const RT={},ORDER=[];GROUPS.forEach(g=>g.subs.forEach(s=>{RT[s[0]]={g:g.id,jp:s[1],n:s[2]};ORDER.push(s[0])}));
+/* アカウントの画面（タブには出さない画面も、URLで開けるようにする） */
+["a-acc","a-reset","a-newpw","a-unsub"].forEach(id=>{if(!RT[id])RT[id]={g:"me",jp:{"a-acc":"アカウント","a-reset":"パスワードの再設定","a-newpw":"新しいパスワード","a-unsub":"メールの配信を止める"}[id]}});
+const LEGACY={summary:"home",story:"d-growth",timeline:"b-timeline",factcheck:"c-method","c-facts":"c-method",outlook:"b-outlook",sources:"s-list"};
+const LAST={};let cur=null,busy=0;
+const MOT=()=>!(RM||window.__nomotion);
+// 公開版のページごとの URL（g-elig.html など）では、# がないとき、そのページを開く（ROUTE0 は export_public.py が入れる）
+function parse(){const h=decodeURIComponent(location.hash.slice(1));return RT[h]?h:LEGACY[h]||(!h&&typeof ROUTE0!=="undefined"&&RT[ROUTE0]?ROUTE0:"home")}
+
+/* 下線（選択中の印）を、選んだ項目まで滑らせる */
+function slideInd(box,instant){if(!box)return;const ind=box.querySelector(":scope>.ind,:scope>.segi,:scope>.layi"),b=box.querySelector('[aria-selected=true],[aria-current=page],[aria-pressed=true]');if(!ind)return;if(!b){ind.style.opacity=0;return}
+ if(instant||!MOT())ind.style.transition="none";ind.style.opacity=1;ind.style.width=b.offsetWidth+"px";ind.style.transform=`translateX(${b.offsetLeft}px)`;if(ind.dataset.h)ind.style.height=b.offsetHeight+"px",ind.style.top=b.offsetTop+"px";
+ if(instant||!MOT()){ind.getBoundingClientRect();ind.style.transition=""}}
+function selTab(b){b.parentNode.querySelectorAll("[role=tab]").forEach(x=>{x.setAttribute("aria-selected",x===b);x.tabIndex=x===b?0:-1});slideInd(b.parentNode)}
+function centerIn(nav,b,instant){if(!nav||!b)return;const L=b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2;nav.scrollTo({left:Math.max(0,L),behavior:instant||!MOT()?"auto":"smooth"})}
+
+function nav(instant){const g=RT[cur].g,G=GROUPS.find(x=>x.id===g);LAST[g]=cur;
+ const l1=$("#tabs");if(!l1.querySelector("button")){l1.innerHTML=GROUPS.map(x=>`<button role="tab" id="tab-${x.id}" aria-controls="main" data-t="${x.id}"><span class="lg">${x.jp}</span><span class="sh">${x.sj||x.jp}</span></button>`).join("")+`<span class="ind" aria-hidden="true"></span>`}
+ l1.querySelectorAll("button").forEach(b=>{const on=b.dataset.t===g;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+ slideInd(l1,instant);
+ const l2=$("#sub"),hdr=$("#hdr"),many=G.subs.length>1;hdr.classList.toggle("has-l2",many);
+ if(l2.dataset.g!==g){l2.dataset.g=g;l2.setAttribute("aria-label",G.jp+"のページ");l2.innerHTML=many?G.subs.map(s=>`<button data-go="${s[0]}">${s[2]?`<i>${s[2]}</i>`:""}${s[1]}</button>`).join("")+`<span class="ind" aria-hidden="true"></span>`:"";
+  if(many&&MOT()&&!instant)l2.animate([{opacity:0,transform:"translateY(-6px)"},{opacity:1,transform:"none"}],{duration:380,easing:EASE});instant=true}
+ l2.querySelectorAll("button").forEach(b=>b.dataset.go===cur?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+ slideInd(l2,instant);centerIn(l2,l2.querySelector("[aria-current]"),instant);centerIn(l1,l1.querySelector("[aria-selected=true]"),instant);
+ document.title=(cur==="home"?`${SITE_NAME}｜${SEO_HOME}`:`${typeof seoTitle==="function"?seoTitle(cur):RT[cur].jp}｜${SITE_NAME}`);
+ document.body.dataset.route=cur;document.body.dataset.group=g;document.querySelectorAll("#bnav [data-bn]").forEach(b=>b.dataset.bn===g?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"))}
+
+/* 公開版は、上の写真と見出しが HTML に最初から入っている（.pre0）。そのときは、同じものをもう一度動かして見せない */
+let PRE0=false;
+function paint(){const m=$("#main");PRE0=!!m.querySelector(".pre0")&&!document.documentElement.classList.contains("hs");document.documentElement.classList.remove("hs");stopFlow&&stopFlow();FX.stop();megaHide();
+ m.innerHTML=`<section class="panel" role="tabpanel" aria-labelledby="tab-${RT[cur].g}">${VIEWS[cur]()}</section>`;
+ m.querySelectorAll("table.stack").forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]))});
+ pheroWrap(m);m.querySelectorAll(".nw").forEach(n=>{const t=n.previousSibling;if(t&&t.nodeType===3&&/[぀-ヿ㐀-鿿]$/.test(t.nodeValue))n.before(document.createElement("wbr"))});phrasesLazy(m);drawCharts(m);if($("#wmap"))worldMap();if($("#umap"))usMap();m.querySelectorAll(".seg,.lay").forEach(x=>slideInd(x,true));motion(m);
+ if($("#pgrid"))jSetup();
+ if(cur==="home")homeSetup();if(cur.startsWith("sp-"))spSetup();trSetup();if(cur==="j-track")trTrackSetup();if(cur==="j-schools")schSetup();if(cur==="j-careers"&&typeof carSetup==="function")carSetup();if(cur==="j-staff"&&typeof stfSetup==="function")stfSetup();if(cur==="me-board"&&typeof mbSetup==="function")mbSetup();if(cur==="j-orgs"&&typeof orgDirSetup==="function")orgDirSetup();if(cur==="l-time"&&typeof tzSetup==="function")tzSetup();if(cur==="j-pros"&&typeof proSetup==="function")proSetup();if(cur==="g-terms")glSetup();if(typeof pageSetup==="function")pageSetup(cur)}
+/* 各ページの見出し（区分名・題・前書き）を、画面の端まで届く黒い帯にまとめる */
+function pheroWrap(m){const p=m.querySelector(".panel");if(!p||cur==="home")return;typeof nameApply==="function"&&nameApply(p);const kids=[...p.children],take=[];
+ for(const el of kids){if(el.matches(".chhead,.chn,.ch1,h1,.ans,.lead,.kpis4.sp-k")||(take.length&&take[take.length-1].matches(".ch1,h1")&&el.matches("p.body")&&!el.nextElementSibling?.matches("p.body")&&take.length<4)){take.push(el)}else break}
+ if(!take.length)return;const h=document.createElement("header");h.className="phero";take[0].before(h);take.forEach(x=>h.appendChild(x));typeof phApply==="function"&&phApply(h);if(cur.startsWith("sp-")&&typeof pict==="function"){h.classList.add("sp-hero");h.insertAdjacentHTML("afterbegin",`<span class="sp-wm" aria-hidden="true">${pict(cur.slice(3))}</span>`)}}
+/* 種目メニュー：大きな画面で「種目別」のタブに重ねたときに開く */
+function megaHTML(){const g=x=>SP4.filter(s=>s.x===x).sort((a,b)=>(spIntl(b)||-1)-(spIntl(a)||-1));
+ return `<div class="mg-in">${[["男子","MEN"],["女子","WOMEN"],["男女","CO-ED"]].map(([x,e])=>`<div class="mg-c"><h3>${e}</h3><ul>${g(x).map(s=>`<li><button data-go="sp-${s.k}">${s.ja}<span>${s.jp?s.jp[5]:"—"}</span></button></li>`).join("")}</ul></div>`).join("")}<div class="mg-f"><b>種目一覧</b><p>右の数字は日本出身の選手（2021-22年度、D1・D2）。種目を選ぶと、世界地図とアメリカ地図が開きます。</p><button data-go="sp">${SP4.length}種目を比べる</button></div></div>`}
+let MGT=0;function megaShow(){if(innerWidth<900)return;clearTimeout(MGT);const m=$("#mega");if(!m.hidden)return;m.innerHTML=megaHTML();m.hidden=false}
+function megaHide(){clearTimeout(MGT);const m=$("#mega");if(m)m.hidden=true}
+document.addEventListener("pointerover",e=>{if(e.pointerType==="touch")return;const t=e.target.closest&&e.target.closest("#tab-sports"),inM=e.target.closest&&e.target.closest("#mega");if(t||inM){megaShow()}else if(!$("#mega").hidden){clearTimeout(MGT);MGT=setTimeout(megaHide,220)}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")megaHide()});
+
+/* 画面の切り替え：今の画面を進む向きに少し流して消し、新しい画面を反対側から滑り込ませる */
+const SCRL={};/* 戻るで前の画面にもどったときは、もとの位置まで戻す */
+function show(dir,focus,y){const m=$("#main"),tok=++busy;nav();
+ if(!MOT()||dir===0){scrollTo(0,0);paint();if(y)requestAnimationFrame(()=>scrollTo(0,y));if(focus)m.focus({preventScroll:true});return}
+ m.getAnimations().forEach(a=>a.cancel());
+ const out=m.animate([{opacity:1,transform:"none"},{opacity:0,transform:`translateX(${-dir*24}px)`}],{duration:160,easing:"cubic-bezier(.4,0,1,1)",fill:"forwards"});
+ out.onfinish=()=>{if(tok!==busy)return;scrollTo(0,0);paint();if(y)requestAnimationFrame(()=>scrollTo(0,y));out.cancel();m.animate([{opacity:0,transform:`translateX(${dir*40}px)`},{opacity:1,transform:"none"}],{duration:520,easing:"cubic-bezier(.16,1,.3,1)"});if(focus)m.focus({preventScroll:true})}}
+function go(id,focus){if(!RT[id])return;if(id===cur){scrollTo({top:0,behavior:MOT()?"smooth":"auto"});return}
+ const dir=Math.sign(ORDER.indexOf(id)-ORDER.indexOf(cur));SCRL[cur]=scrollY;history.pushState(null,"","#"+id);cur=id;show(dir,focus)}
+function onPop(){const id=parse();if(id===cur)return;const dir=Math.sign(ORDER.indexOf(id)-ORDER.indexOf(cur));SCRL[cur]=scrollY;cur=id;show(dir,0,SCRL[id])}
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+/* 指やマウスで押したあとは、フォーカスの太い枠を出さない（キーボードのときだけ出す） */
+document.addEventListener("pointerdown",()=>document.documentElement.classList.add("usr-ptr"),true);document.addEventListener("keydown",e=>{if(e.key==="Tab")document.documentElement.classList.remove("usr-ptr")},true);
+addEventListener("popstate",onPop);addEventListener("hashchange",onPop);
+
+/* 表紙：見出しを一行ずつ立ち上げ、数字を数え上げる */
+function cover(){const c=$(".cover");if(!c)return;
+ const img=c.querySelector(".cimg"),start=()=>c.classList.add("on");
+ if(!MOT()){c.classList.add("on","still");return}
+ if(img.complete)requestAnimationFrame(start);else{img.addEventListener("load",start,{once:true});setTimeout(start,900)}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);countUp(e.target)}}),{threshold:.6});
+ document.querySelectorAll(".kpi .mo-num").forEach(x=>io.observe(x))}
+
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-t]"),g=e.target.closest("[data-go]"),f=e.target.closest("[data-f]");
+ if(t){const G=GROUPS.find(x=>x.id===t.dataset.t);go(LAST[G.id]&&G.id!==RT[cur].g?LAST[G.id]:G.subs[0][0])}
+ else if(g){const s=g.dataset.sec;if(s&&typeof srWait==="function"){const hit=()=>{const h=[...document.querySelectorAll("#main .panel h2")].find(x=>x.textContent.replace(/\u2060/g,"").includes(s));if(h){srOpenUp(h);h.scrollIntoView({behavior:"auto"});const dy=h.getBoundingClientRect().top-$("#hdr").getBoundingClientRect().bottom-16;if(dy<0)scrollBy({top:dy,behavior:"auto"});h.classList.add("sr-flash")}},old=$("#main .panel");if(cur===g.dataset.go)hit();else{go(g.dataset.go,true);srWait(old,hit)}}else go(g.dataset.go,!g.closest("#hdr"))}
+ else if(f){f.parentNode.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===f));document.querySelectorAll(".fr").forEach(r=>{const on=!f.dataset.f||r.dataset.v===f.dataset.f;if(on&&r.hidden){r.hidden=false;if(MOT())r.animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:420,easing:EASE})}else if(!on)r.hidden=true})}
+});
+document.addEventListener("keydown",e=>{const list=e.target.closest("[role=tablist]");if(!list||!["ArrowRight","ArrowLeft","Home","End"].includes(e.key))return;const bs=[...list.querySelectorAll("button")],i=bs.indexOf(e.target),j=e.key==="ArrowRight"?(i+1)%bs.length:e.key==="ArrowLeft"?(i-1+bs.length)%bs.length:e.key==="Home"?0:bs.length-1;e.preventDefault();bs[j].click();setTimeout(()=>{const s=list.querySelector("[aria-selected=true]");s&&s.focus()},0)});
+/* 読んだ量のバーと、先頭へ戻るボタン */
+let tick=0;addEventListener("scroll",()=>{if(tick)return;tick=requestAnimationFrame(()=>{tick=0;const h=document.documentElement.scrollHeight-innerHeight;$("#prog").style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`;$("#totop").classList.toggle("on",scrollY>500);$("#hdr").classList.toggle("scrolled",scrollY>8)})},{passive:true});
+$("#totop").onclick=()=>scrollTo({top:0,behavior:MOT()?"smooth":"auto"});
+addEventListener("resize",()=>{slideInd($("#tabs"),true);slideInd($("#sub"),true);document.querySelectorAll(".seg,.lay").forEach(x=>slideInd(x,true))});
+if(APP_ON())document.querySelector("#hdr .hcta").insertAdjacentHTML("afterend",`<a class="happ" href="${SITE_CFG.app}"><span>登録・</span>ログイン</a>`);
+$("#ft").innerHTML=FOOT+(typeof shBlock==="function"?shBlock():"")+`<nav class="ft-l" aria-label="このサイトについて">${[["c-about","Nスポ留学とは"],["c-index","索引"],["c-team","監修者・運営者"],["c-terms","免責事項・利用規約"],["c-privacy","プライバシー・解析の設定"],["c-rights","権利表記"],["c-remove","削除・訂正のご依頼"]].map(([r,t])=>`<a href="#${r}">${t}</a>`).join("")}${APP_ON()?`<a href="${SITE_CFG.app}">登録・ログイン</a>`:""}</nav><p class="disc">このサイトは、「Nスポ留学」運営事務局が運営する情報サイトです。NCAA（全米大学体育協会）、NCSA、米国の各大学とは関係がなく、筑波大学の公式見解を示すものでもありません。規則は毎年変わります。出願・契約の前には、必ずNCAAの公式サイトと志望校の担当者に最新の情報を確かめてください。</p>${typeof AB_OP==="function"&&AB_OP()?`<p class="disc">運営：<a href="#c-team">${acEsc(AB_OP())}</a>　運営代表：山田晋三（筑波大学 体育スポーツ局 次長・准教授）　監修：松尾博一（筑波大学 体育系 助教）　制作・調査：菊地康介</p>`:""}`;
+$("#pdlg").addEventListener("click",e=>{if(e.target.closest("[data-close]")||e.target.id==="pdlg")jClose()});
+/* 画面（ダイアログ）の「閉じる」は、どの種類でも右上の同じ場所に、大きく出す（スクロールしても右上に残る） */
+(()=>{const d=$("#pdlg");if(!d)return;const X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+ const fix=()=>{const xs=[...d.querySelectorAll(".pdx,.jd-x")];if(!xs.length)return;const x=xs[0];xs.slice(1).forEach(y=>y.remove());
+  if(!x.classList.contains("dlgx")){x.classList.add("dlgx");x.innerHTML=X;x.setAttribute("aria-label","この画面を閉じる");x.title="閉じる";if(!x.hasAttribute("data-close"))x.setAttribute("data-close","")}
+  if(d.firstElementChild!==x)d.prepend(x)};
+ new MutationObserver(fix).observe(d,{childList:true})})();
+$("#pdlg").addEventListener("cancel",e=>{if(MOT()){e.preventDefault();jClose()}});
+cur=parse();if(location.hash&&location.hash.slice(1)!==cur)history.replaceState(null,"","#"+cur);
+nav(true);paint();
+document.fonts&&document.fonts.ready.then(()=>{slideInd($("#tabs"),true);slideInd($("#sub"),true);document.querySelectorAll(".seg,.lay").forEach(x=>slideInd(x,true))});
+

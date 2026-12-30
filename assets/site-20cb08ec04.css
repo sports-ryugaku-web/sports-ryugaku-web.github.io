@@ -1919,8 +1919,6 @@ body *{font-style:normal!important}
 .kv7-ph img{width:100%;height:100%;object-fit:cover;object-position:46% 58%;display:block;transform:scale(1.06);transition:transform 2.6s cubic-bezier(.16,1,.3,1),opacity 1.2s ease;opacity:.0}
 .kv7.on .kv7-ph img{transform:scale(1);opacity:1}
 .kv7::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,12,24,.92) 0%,rgba(5,12,24,.72) 34%,rgba(5,12,24,.18) 62%,rgba(5,12,24,.05) 100%),linear-gradient(0deg,rgba(5,12,24,.95) 0%,rgba(5,12,24,0) 38%)}
-.kv7-lane{position:absolute;left:0;right:0;top:calc(100% - 196px);height:1px;background:rgba(255,255,255,.55);transform-origin:left;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.65,0,.35,1) .5s;z-index:0}
-.kv7.on .kv7-lane{transform:scaleX(1)}
 .kv7-in{align-self:center;width:min(1200px,100%);margin:0 auto;padding:120px 40px 40px;box-sizing:border-box}
 .kv7-eb{display:flex;gap:14px;align-items:center;margin:0 0 26px;font-size:13px;font-weight:700;letter-spacing:.14em;color:rgba(255,255,255,.82)}
 .kv7-eb span+span::before{content:"";display:inline-block;width:28px;height:1px;background:currentColor;vertical-align:middle;margin-right:14px;opacity:.6}
@@ -1959,7 +1957,6 @@ body *{font-style:normal!important}
  .kv7-st{grid-template-columns:1fr 1fr 1fr;padding:22px 20px 12px;gap:10px}
  .kv7-st>div{display:block}.kv7-st dd b{font-size:32px}.kv7-st dt{font-size:11px;margin-top:6px}.kv7-st small{display:none}
  .kv7-st dd{display:block}
- .kv7-lane{display:none}
  .kv7-cred{padding:0 20px 14px;font-size:10px}
 }
 @media (prefers-reduced-motion:reduce){.kv7 *{transition:none!important}}
@@ -2043,7 +2040,7 @@ body *{font-style:normal!important}
 .td-done .td-w{color:#b3261e!important}
 .td-done b::after{content:"まだなら、いますぐ";display:inline-block;margin-left:8px;font-size:11.5px;font-weight:700;color:#b3261e;border:1px solid #e9b4ae;border-radius:999px;padding:0 8px;vertical-align:2px}
 /* 印刷 */
-@media print{#hdr,#bnav,.ftr nav,.kv7-ph,.kv7-lane,.totop,button.pdx,.hs7,.gc-tabs,.gc-add,.gc-x,input[type=range]{display:none!important}
+@media print{#hdr,#bnav,.ftr nav,.kv7-ph,.totop,button.pdx,.hs7,.gc-tabs,.gc-add,.gc-x,input[type=range]{display:none!important}
  body{background:#fff!important;color:#000!important;font-size:11pt}#main{padding:0!important}
  .kv7{min-height:0!important;color:#000!important;background:#fff!important}.kv7::before{display:none}.kv7 *{color:#000!important;opacity:1!important;transform:none!important}
  .h-pac,.dark,[class*="bleed"]{background:#fff!important;color:#000!important}.sec-h{color:#000!important}
@@ -3670,6 +3667,14 @@ button[data-bn][aria-current=page]{background:#f1f3f6!important}
 .gysel button[aria-pressed=true] small{color:#fff!important}
 .calc .gysel button[aria-pressed=true] small,.clk .gysel button[aria-pressed=true] small{color:var(--tkb)!important}
 #sprec>h2:first-child{margin-top:44px!important}
+
+/* 会員の仕組みへの入口（SITE_CFG.app を入れたときだけ出る） */
+#hdr .happ{display:inline-flex;align-items:center;flex:none;min-height:44px;padding:0 14px;border:1px solid var(--nv);border-radius:2px;color:var(--nv);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+@media (min-width:761px){#hdr .happ{order:1;align-self:center;margin-top:10px;min-height:40px}}
+@media (max-width:760px){#hdr .happ{position:absolute;top:8px;right:62px;min-height:36px;padding:0 10px;font-size:12.5px;background:#fff}#hdr .happ span{display:none}}
+.app-in{border-top:2px solid var(--nv);border-bottom:1px solid var(--line);padding:18px 0 14px;margin:0 0 26px}
+.app-in h3{margin:0 0 10px}
+.app-in ul{margin:0 0 16px;padding-left:1.3em;line-height:1.9}
 /* HTML に最初から入っている本文（検索エンジンと、JS が動かないとき用）。ふつうはすぐ app.js が描き直すので、ちらつかないように3秒たっても残っているときだけ見せる */
 .pre1{animation:pre1 1ms linear 3s both}@keyframes pre1{from{visibility:hidden}to{visibility:visible}}
 /* よくある質問 */
