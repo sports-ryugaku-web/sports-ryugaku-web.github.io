@@ -276,6 +276,7 @@ log:[
  {date:"2026-12-30",route:"b-now",find:"いまどうなっている",what:"署名の見込みを、ホワイトハウスが明らかにした1月4日（米国時間）の署名式の予定（12月29日、AP通信）に直しました。長かった「いま」の段落を、「いま」と「議会が終わったあとでも署名できるか」に分けました。大統領の署名がまだであることを、ホワイトハウスの発表の一覧（12月29日分まで）と議会の公式データ（12月29日午後、日本時間の更新分）で確かめました。ホーム・データの表紙の確認日も12月30日にしました。"},
  {date:"2026-12-30",route:"b-timeline",find:"どんな経緯で",what:"これからの予定の「大統領の署名」の日付を、「未定」から「1月4日（予定）」に直しました。"},
  {date:"2026-12-30",route:"me-years",find:"あと何年、プレーできる",what:"D3・NAIAの残りのシーズンが、多く出ることがあったのを直しました。前の学校で在籍した学期を、始まった学期ごとに1回と数えるようにしました（例：2026年4月に入学し、2027年8月にアメリカの大学へ移ると3学期）。"},
+ {date:"2026-12-30",route:"m-calc",find:"自分で払うのは",what:"「学外に住む」を選んだときに、1年間の費用が、大学の公表している合計より少なく出ていたのを直しました（「そのほかの生活費」が入っていませんでした）。"},
  {date:"2026-12-30",route:"b-outlook",find:"これから、どうなる",what:"「大統領の署名」に、1月4日の署名式の予定を足しました。在留期間の規則の最終判決に政府が控訴したという報道は、12月30日の時点でも見当たりません。"},
  {date:"2026-12-29",route:"g-elig",find:"試合に出るための条件",what:"5年の時計の説明に、大学スポーツ法案が成立したあとも、いま在籍している選手は、これまでの規則の資格を使い切るまで出場できること（12月28日、NCAAのD1理事会）を足しました。"},
  {date:"2026-12-29",route:"g-transfer",find:"時計は進んでいる",what:"大学スポーツ法案が成立したときの転校の数え方（これまでの転校は数えず、2026-27年度の途中の転校は1回に数える、という12月28日のESPNの報道）を足しました。単位の図の「≒」が読みにくかったのも直しました。"},
@@ -4045,7 +4046,10 @@ function mcPickU(k){const u=MU()[k];if(!u)return;MC.u=k;MC.man=null;const d=MDV(
 function mcCost(){const u=MU()[MC.u],m=MC.man;
  if(m)return{tu:+m.tu||0,rb:+m.rb||0,bk:+m.bk||0,ot:+m.ot||0,src:"man"};
  if(!u)return null;
- const on=MC.res==="on"&&u[8];return{tu:u[4]||0,rb:on?u[5]||0:Math.max(0,(u[9]||0)-(u[4]||0)-(u[6]||0)-(u[7]||0)),bk:u[6]||0,ot:on?u[7]||0:0,src:on?"on":"off",coaPub:on?u[8]:u[9]}}
+ const on=MC.res==="on"&&u[8];
+ /* 学外：大学が公表しているのは合計（u[9]）だけ。そのほかの生活費は学内と同じ額とみて、残りを住まいと食事にする。内訳を足すと、必ず公表の合計になる（2026-12-30 まで、そのほかの生活費を引いたまま足していなかった） */
+ const rest=Math.max(0,(u[9]||0)-(u[4]||0)-(u[6]||0)),oo=Math.min(u[7]||0,rest);
+ return{tu:u[4]||0,rb:on?u[5]||0:rest-oo,bk:u[6]||0,ot:on?u[7]||0:oo,src:on?"on":"off",coaPub:on?u[8]:u[9]}}
 /* アイビーリーグ8校は、運動部の奨学金を出さない（Ivy League「Prospective Athlete Information」） */
 const IVY=new Set(["Brown University","Columbia University in the City of New York","Cornell University","Dartmouth College","Harvard University","University of Pennsylvania","Princeton University","Yale University"]);
 const mcIvy=()=>{const u=MU()[MC.u];return !!(u&&IVY.has(u[0]))};
