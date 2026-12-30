@@ -3672,4 +3672,6 @@ button[data-bn][aria-current=page]{background:#f1f3f6!important}
 #sprec>h2:first-child{margin-top:44px!important}
 /* HTML に最初から入っている本文（検索エンジンと、JS が動かないとき用）。ふつうはすぐ app.js が描き直すので、ちらつかないように3秒たっても残っているときだけ見せる */
 .pre1{animation:pre1 1ms linear 3s both}@keyframes pre1{from{visibility:hidden}to{visibility:visible}}
+/* よくある質問 */
+.ab-s h3{font-size:17px;margin:0 0 6px}.fq-r{margin:6px 0 0;font-size:14px;line-height:1.9}
 
