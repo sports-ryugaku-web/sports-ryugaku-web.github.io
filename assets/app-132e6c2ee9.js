@@ -4333,7 +4333,7 @@ function mqChart(V){if(!V.length)return"";const Q=mqStat(),A=mvAxis(Q.max),P=x=>
  SITE_CFG.repo に、GitHub のリポジトリのURLを入れる（Issues の案内に使う）。空のときは、その案内を出さない。 */
 /* SITE_CFG.sb：アカウント機能。Supabase の Project URL と、公開してよい鍵（anon / publishable key）。service_role の鍵は絶対に入れない。
    SITE_CFG.operator：運営者の氏名（または屋号）と、連絡先。アカウント機能を公開する前に必ず入れる（個人情報保護法 第32条） */
-const SITE_CFG={url:"https://sports-ryugaku-web.github.io/",social:{x:"",instagram:"",tiktok:"",facebook:"",line:"",youtube:""},form:"",repo:"",enacted:"2026年12月5日",sb:{url:"",key:""},mail:false,operator:{name:"「Nスポ留学」運営事務局",rep:"",addr:"",contact:"matsuo.lab.tsukuba@gmail.com",url:"",about:"米国の大学（NCAA）でのスポーツ留学を考える中高生と保護者の方に向けて、公開されている情報を日本語でまとめています。監修者・制作者のプロフィールは「監修者・運営者」のページにあります。"}};
+const SITE_CFG={url:"https://nsporyugaku.com/",social:{x:"",instagram:"",tiktok:"",facebook:"",line:"",youtube:""},form:"",repo:"",enacted:"2026年12月5日",sb:{url:"",key:""},mail:false,operator:{name:"「Nスポ留学」運営事務局",rep:"",addr:"",contact:"matsuo.lab.tsukuba@gmail.com",url:"",about:"米国の大学（NCAA）でのスポーツ留学を考える中高生と保護者の方に向けて、公開されている情報を日本語でまとめています。監修者・制作者のプロフィールは「監修者・運営者」のページにあります。"}};
 const SITE_NAME="Nスポ留学",SITE_TAG="NCAAでスポーツ留学をしたいと思ったら、最初にみるウェブサイト";
 const abSec=(h,body)=>`<section class="ab-s"><h2>${h}</h2>${body}</section>`;
 const abP=(...L)=>L.map(x=>`<p class="body">${x}</p>`).join("");
