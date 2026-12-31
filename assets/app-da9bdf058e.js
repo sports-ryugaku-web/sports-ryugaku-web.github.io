@@ -285,6 +285,7 @@ rules:[
  {sec:"tbd",what:"転校は、4年制大学どうしで1回目だけ出場資格を失わない（大学スポーツ法案）",note:"2回目は、転校した次の1年、試合に出られません。ヘッドコーチの退任、競技の廃止、大学院への進学などは例外です（第112条）。いまのD1は、学業などの条件を満たせば、前に転校したことがあっても、すぐ試合に出られます。NCAAは、署名のあとの最初の転校を1回目に数えると説明しています。これまでの転校は数えませんが、2026-27年度の途中に転校する人は1回使ったと数えられると報じられています（12月28日、ESPN）。大統領の署名待ちで、まだ成立していません。",div:["D1","D2","D3"],eff:"法案が成立したとき",status:"verified-primary",src:"S. 4668 確定版の本文／ESPN（12月28日）",url:"https://www.govinfo.gov/content/pkg/BILLS-119s4668enr/html/BILLS-119s4668enr.htm",date:"2026-12-23",pages:["g-transfer"]}
 ],
 log:[
+ {date:"2026-12-31",route:"g-care",what:"「けがと保険」のページを作りました。留学生の保険と部活動のけが、大学とNCAAが払う分、日本の健康保険、大学に聞く英語のメールをのせています。"},
  {date:"2026-12-31",route:"g-video",what:"「コーチに送る動画は、どう作る？」のページを作りました。動画の長さと入れる順番、YouTubeの公開のしかた、コピーして使える英語のプロフィールの見本をのせています。"},
  {date:"2026-12-31",route:"g-week",what:"「選手の1週間」のページを作りました。NCAAの調査から、競技と勉強の時間を区分と種目ごとにまとめ、練習時間の決まりとシーズンの時期を説明しています。"},
  {date:"2026-12-31",route:"g-reg",what:"「NCAAへの登録のしかた」のページを作りました。アカウントの選び方、学校に頼む書類、英語の訳の決まりを、NCAAの2026-27年度のガイドで確かめました。"},
@@ -441,6 +442,7 @@ const SEO_T={
 "g-cal":"NCAAのリクルート解禁日：コーチと連絡できるのはいつから（種目別）",
 "g-div":"NCAAとは？D1・D2・D3の違いと、NAIA・短大との比べ方",
 "g-transfer":"日本の大学からアメリカの大学（NCAA）へ：編入の単位と出場できる年数",
+"g-care":"スポーツ留学のけがと医療保険：治療費はだれが払う？（アメリカの大学）",
 "g-video":"コーチに送るプレー動画と英語のプロフィールの作り方（スポーツ留学）",
 "g-week":"アメリカの大学の選手の1週間：練習時間・授業・シーズン（NCAA）",
 "g-reg":"NCAAへの登録のしかた：Eligibility Centerのアカウント・料金・成績証明書の送り方",
@@ -501,6 +503,7 @@ const SEO_D={
 "g-cal":"アメリカの大学（NCAA）のコーチから、いつ連絡が来る？メール・電話、対面、公式訪問、奨学金のオファーの解禁日を種目ごとに一覧にしました。卒業する年を選ぶと、実際の日付で出ます。",
 "g-div":"NCAAのD1・D2・D3は、強さだけのちがいではありません。運動部の奨学金があるか、学業の基準、出場できる期間、コーチと話せる時期、留学生の割合を、NAIA・短大とも比べて日本語で説明します。",
 "g-transfer":"日本の大学や短大から、アメリカの大学（NCAA）に編入してプレーできる？5年の出場期間がいつ始まるか、何年残るか、日本の単位がどう移るか、移ってすぐ試合に出るための条件を説明します。",
+"g-care":"アメリカの大学でけがをしたら、治療費はだれが払う？留学生の保険で部活動のけがが対象外になる例、大学とNCAAが払う分、日本の健康保険の海外療養費、大学に保険を聞く英語のメールをまとめました。",
 "g-video":"アメリカの大学のコーチに送るプレー動画は、何分で、何を入れる？長さの目安、入れる順番、YouTubeの限定公開での送り方、音楽の注意と、コピーして使える英語のプロフィールの見本をのせました。",
 "g-week":"アメリカの大学（NCAA）の選手は、1週間に何時間練習して、何時間勉強する？D1・D2・D3と種目ごとの時間、1日4時間・週20時間の決まり、秋・冬・春のシーズン、学生ビザで取る授業の数を説明します。",
 "g-reg":"NCAA Eligibility Centerへの登録を、日本の高校生に合わせて日本語で説明します。3種類のアカウントの選び方と料金、中学3年からの成績証明書と英訳、学校からの送り方、先生に渡せるお願いの文、最後の審査の申しこみまで。",
@@ -2633,7 +2636,7 @@ const PHK=Object.fromEntries(PH.map(p=>[p.key,p]));
 // ページの群ごとの見出し写真（候補を順に試す）
 const PH_GRP={me:["library"],guide:["stadium1"],sports:["hero1"],people:["hero1","campus2"],learn:["graduation","library"],news:["stadium2"],data:["stadium2"],bill:["stadium1"],check:["campus2"]};
 // 同じ群の中で写真を変えたいページ
-const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-eng":["library"],"g-parent":["campus2"],"g-suisen":["stadium2"],"g-juco":["campus2"],"g-naia":["library"],"g-mail":["campus2"],"g-reg":["library"],"g-week":["campus2"],"g-video":["stadium2"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
+const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-eng":["library"],"g-parent":["campus2"],"g-suisen":["stadium2"],"g-juco":["campus2"],"g-naia":["library"],"g-mail":["campus2"],"g-reg":["library"],"g-week":["campus2"],"g-video":["stadium2"],"g-care":["campus2"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
 // 種目のキーに写真がないときの代わり
 const PH_ALIAS={"m-xc":["m-track","m-xc2"],"w-xc":["w-track"],"m-track":["m-xc"],"w-track":["w-xc"]};
 // 男女の写真は入れ替えない（男子の種目に女子の写真を出さない）
@@ -3184,6 +3187,7 @@ const QS={
  me:"わたしは、いつ何をすればいい？",
  "me-years":"あと何年、プレーできる？",
  "g-start":"アメリカのスポーツ留学とは？",
+ "g-care":"けがをしたら、治療費はだれが払う？",
  "g-video":"コーチに送る動画は、どう作る？",
  "g-week":"大学の選手は、どんな1週間を送る？",
  "g-reg":"NCAAへの登録は、どうやってする？",
@@ -4718,7 +4722,7 @@ const stSp=()=>["男子","女子","男女"].map(x=>`<h3>${x}</h3><p class="body 
 VIEWS["g-start"]=()=>{const c=fqMid(),R=Object.fromEntries(JSUM.route.map(x=>[x[0],x[1]])),all=JSUM.route.reduce((t,x)=>t+x[1],0);return `${gHead("進学ガイド｜はじめての方へ","アメリカのスポーツ留学とは？","アメリカの大学に入り、大学のチームで競技を続けながら、学位の取得をめざす留学のことです。どんな人が行けるのか、費用、奨学金、いつから準備するかを、はじめて調べる中学生・高校生と保護者の方に向けて、短くまとめました。")}
 <h2 class="ab-h">アメリカの大学スポーツのしくみ</h2>
 ${stP(`アメリカの大学スポーツには、大学の集まりがいくつかあります。いちばん大きいのがNCAA（全米大学体育協会）で、D1・D2・D3の3つの区分に分かれています。${NCY}年度の選手は、3つを合わせて約${ncMan(TOT.all[TOT.all.length-1][1])}人。そのうち約${ncMan(TOT.all[TOT.all.length-1][0])}人が留学生です（種目ごとに数えた、延べの人数）。`,`ほかに、4年制大学のNAIAと、短大のNJCAAがあります。強さだけでなく、奨学金があるか、学業の基準、出場できる期間がちがいます。`)}
-${fqR(["g-div","D1・D2・D3の違い"],["g-naia","NAIAとは"],["g-mail","コーチへの英語のメール"],["g-video","プレー動画の作り方"],["g-reg","NCAAへの登録"],["g-week","選手の1週間"])}
+${fqR(["g-div","D1・D2・D3の違い"],["g-naia","NAIAとは"],["g-mail","コーチへの英語のメール"],["g-video","プレー動画の作り方"],["g-reg","NCAAへの登録"],["g-week","選手の1週間"],["g-care","けがと保険"])}
 <h2 class="ab-h">行くために必要なこと</h2>
 <table class="stack st-t"><thead><tr><th>必要なこと</th><th>中身</th><th>くわしく</th></tr></thead><tbody>
 <tr><th scope="row">学校の成績</th><td>NCAAのD1はGPA 2.3以上、D2は2.2以上。日本の評定に直すと、コア科目（主要な教科）の平均で3.3以上と3.2以上です。中学3年生の成績から見られます。</td><td><button class="lnk0" data-go="g-elig">出場資格</button></td></tr>
@@ -4806,7 +4810,7 @@ ${fqR(["g-road","いつ何をするか"],["g-elig","出場資格（成績）"],[
 /* ---------- 保護者の方へ（g-parent）
    子どもに「アメリカで競技を続けたい」と言われた保護者が、はじめに確かめることのページ（2026-12-31）。
    新しく調べた事実は、下の PA_SRC の一次資料で確かめたもの。ほかは、ほかのページに出典つきで書いてあることだけ ---------- */
-const PA_SRC=[["NCAA「New NIL, health and academic benefits take effect」（2024年8月1日）","https://ncaa.org/news/2024/8/1/media-center-new-nil-health-and-academic-benefits-take-effect-for-ncaa-student-athletes-aug-1.aspx"],["NCAA「Post-Eligibility Insurance Program」","https://www.ncaa.org/student-athletes/insurance-and-medical-coverage/post-eligibility-insurance-program/"],["米国教育省「What is FERPA?」","https://studentprivacy.ed.gov/faq/what-ferpa"],["連邦規則 34 CFR 99.31","https://www.law.cornell.edu/cfr/text/34/99.31"],["米国国土安全保障省「Financial Ability」","https://studyinthestates.dhs.gov/students/prepare/financial-ability"],["外務省「オンライン在留届」","https://www.ezairyu.mofa.go.jp/RRnet/index.html"]];
+const PA_SRC=[["NCAA「New NIL, health and academic benefits take effect」（2024年8月1日）","https://www.ncaa.org/media-center-new-nil-health-and-academic-benefits-take-effect-for-ncaa-student-athletes-aug-1/"],["NCAA「Post-Eligibility Insurance Program」","https://www.ncaa.org/student-athletes/insurance-and-medical-coverage/post-eligibility-insurance-program/"],["米国教育省「What is FERPA?」","https://studentprivacy.ed.gov/faq/what-ferpa"],["連邦規則 34 CFR 99.31","https://www.law.cornell.edu/cfr/text/34/99.31"],["米国国土安全保障省「Financial Ability」","https://studyinthestates.dhs.gov/students/prepare/financial-ability"],["外務省「オンライン在留届」","https://www.ezairyu.mofa.go.jp/RRnet/index.html"]];
 VIEWS["g-parent"]=()=>{const c=fqMid();return `${gHead("進学ガイド｜保護者の方へ","保護者の方へ：はじめに確かめること","お子さんに「アメリカの大学で競技を続けたい」と言われたら、何から確かめればよいか。お金、けが、成績、連絡、業者との契約の順にまとめました。")}
 <h2 class="ab-h">お金は、いくら用意する？</h2>
 ${stP(`このサイトで調べた${c.n}校では、1年間の費用の真ん中の額は、約${(Math.round(c.m/100)*100).toLocaleString("en-US")}ドルです（2024-25年度の公表価格。奨学金をもらう前の額で、渡航費と保険は入っていません）。スポーツの奨学金は、全額とはかぎらず、多くは一部です。`,"学生ビザの申請に使う書類（I-20）を出す前に、大学は、学費と生活費を払えることの証拠を集めます。家族の銀行の明細や、奨学金の通知などです。何が認められるかは大学でちがうので、早めに留学生の担当に聞いてください。","アメリカ政府の学生への援助は、留学生は受けられません。")}
@@ -4815,6 +4819,7 @@ ${fqR(["m-calc","自分で払う額を計算する"],["m-aid","奨学金"],["m-c
 ${stP("D1の大学には、競技でのけがについて、次の2つが決められています（2024年8月1日から。D1の種目を持つD2・D3の大学も同じ）。")}
 <ul class="ab-u"><li>選手でいるあいだ、保険でまかなえない自己負担の分を大学が払う</li><li>卒業してから少なくとも2年間、そのけがの医療を保障する</li></ul>
 ${stP("このほかにNCAAには、D1・D2・D3のすべての選手が入る保険があります。大学の競技から離れたあと、最長2年間、ほかの保険で足りない分を、1つのけがにつき9万ドルまで補うものです。大学に届け出て、記録されたけがだけが対象です。","競技と関係のない病気やけがは、この決まりに入りません。ふだんの医療の保険は、別に確かめてください。")}
+${fqR(["g-care","けがと医療保険のしくみ"])}
 <h2 class="ab-h">成績や学校での様子は、親に知らせてもらえる？</h2>
 ${stP("自動では届かない、と考えておくのが安全です。アメリカでは、大学に入ると、年齢に関係なく、成績などの記録を見る権利が親から本人に移ります（FERPAという法律）。大学が本人の同意なしに親に見せてよいのは、健康や安全の緊急のときなど、かぎられた場合です。","渡米の前に、成績をどう共有するか、親が大学に問い合わせてよいかを、お子さんと決めておきましょう。")}
 <h2 class="ab-h">本人が、自分ですること</h2>
@@ -5185,6 +5190,67 @@ ${cmBox("英語のプロフィールの見本",VD_PF,"en")}
 <ul class="ab-u"><li>数字は、うそを書かない。わからないものは空けておかずに、行ごと消す</li><li>身長と体重は、アメリカの単位（フィート・ポンド）もそえると伝わりやすい</li><li>日本の大会の名前は、「大阪の高校の大会でベスト8」のように、規模がわかる言い方にする</li><li>コーチの連絡先は、本人に聞いてから書く</li><li>連絡先や成績が入っているので、SNSなど、だれでも見られる所にはのせない</li></ul>
 ${fqR(["g-mail","コーチへの英語のメール"],["g-cal","コーチと話せる日"],["g-reg","NCAAへの登録"])}
 <p class="cite nokp">出典：${VD_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2026年12月31日に確認）。NCAAが動画の作り方を決めているわけではありません。「3分くらい」の目安、プロフィールの見本、「上げる前に、確かめること」、種目ごとの説明は、このサイトが考えたものです。</p>${gNext()}`;
+
+/* ---------- けがと医療保険（g-care）
+   「アメリカ 大学 留学 保険 けが」「スポーツ留学 治療費」で検索した中高生と保護者のページ（2026-12-31）。
+   決まりは CR_SRC の公式の説明を読んで書いたもの。大学の例は、しくみのちがいを見せるためで、勧めるものではない（ページにもそう書く）。
+   けがをしたときの順番と、大学に聞く英文は、このサイトが作ったもの。cmBox は coachmail.js ---------- */
+const CR_SRC=[["NCAA「Insurance Certification」","https://www.ncaa.org/governance/legislation-policy/insurance-certification/"],["NCAA「Catastrophic Injury Insurance Program」","https://www.ncaa.org/student-athletes/insurance-and-medical-coverage/catastrophic-injury-insurance-program/"],["NCAA「Post-Eligibility Insurance Program」","https://www.ncaa.org/student-athletes/insurance-and-medical-coverage/post-eligibility-insurance-program/"],["NCAA「New NIL, health and academic benefits take effect」（2024年8月1日）","https://www.ncaa.org/media-center-new-nil-health-and-academic-benefits-take-effect-for-ncaa-student-athletes-aug-1/"],["NCAA「2026-27 Guide for the College-Bound Student-Athlete」","http://fs.ncaa.org/Docs/eligibility_center/Student_Resources/CBSA.pdf"],["セントラルアーカンソー大学の留学生の選手の保険（2026-27年度）","https://uca.edu/global/lewermark-student-insurance-international-athletes/"],["コー大学の留学生の保険","https://www.coe.edu/student-life/student-life-resources/international-student-affairs/health-insurance-international-students"],["ハワイ大学ヒロ校の留学生の保険（2026-27年度）","https://hilo.hawaii.edu/international/insurance.php"],["ネバダ大学ラスベガス校の留学生の保険","https://www.unlv.edu/international-students-scholars/resources/health-insurance"],["HealthCare.gov「Deductible」","https://www.healthcare.gov/glossary/deductible/"],["HealthCare.gov「Network」","https://www.healthcare.gov/glossary/network/"],["協会けんぽ「海外療養費」","https://www.kyoukaikenpo.or.jp/benefit/overseas_medical_expenses/"]];
+const CR_ASK=`Subject: Question about insurance – [Taro Yamada], Class of [2028]
+
+Dear Coach [Smith],
+
+My parents and I have some questions about health insurance for international student-athletes.
+
+1. Do I have to buy the university's health insurance plan? How much is it per year?
+2. Does that plan cover injuries from varsity practice and games?
+3. If not, does the athletic department have another policy that covers them?
+4. What costs would my family have to pay if I am injured?
+5. Who should we contact about insurance?
+
+Thank you for your help.
+
+Sincerely,
+[Taro Yamada]`;
+VIEWS["g-care"]=()=>`${gHead("進学ガイド｜けがと保険","けがをしたら、治療費はだれが払う？","アメリカの大学の選手は、いくつかの保険を重ねて、けがに備えます。留学生が入る保険のしくみ、大学とNCAAが払う分、日本の健康保険が使える場合をまとめました。")}
+<h2 class="ab-h">保険は、いくつある？</h2>
+${stP("大きく分けて3つあります。上から順に使い、足りない分を次の保険や大学が受け持つのが、よくある形です。")}
+<table class="stack st-t"><thead><tr><th>保険</th><th>だれが用意する</th><th>何に使う</th></tr></thead><tbody>
+<tr><th scope="row">1 自分の医療保険</th><td>自分と家族。留学生は、大学が決めた保険に入ることが多い</td><td>ふだんの病気やけが。部活動のけがが入らないものもある</td></tr>
+<tr><th scope="row">2 大学の保険や負担</th><td>大学の運動部</td><td>競技でのけが。どこまで払うかは、大学と区分でちがう</td></tr>
+<tr><th scope="row">3 NCAAの保険</th><td>NCAA。選手の負担はない</td><td>競技での大きなけがと、競技から離れたあとの治療</td></tr></tbody></table>
+<h2 class="ab-h">留学生の保険だけで、足りる？</h2>
+${stP("足りないことがあります。留学生向けの保険には、大学の部活動でのけがが入っていないものがあるからです。大学によって、こんなにちがいます。")}
+<table class="stack st-t"><thead><tr><th>大学の例</th><th>留学生の選手の決まり</th></tr></thead><tbody>
+<tr><th scope="row">セントラル<wbr>アーカンソー大学（D1）</th><td>選手は大学の保険に自動で入り、自分の保険には代えられません。部活動のけがは1万ドルまで。秋と春の2学期で2,365.20ドル（2026-27年度）</td></tr>
+<tr><th scope="row">ハワイ大学<wbr>ヒロ校（D2）</th><td>学生ビザ（F-1）の留学生は、大学が決めた保険に入ります。1学期852.75ドル（2026-27年度）。部活動のけがの扱いは、このページには書かれていません</td></tr>
+<tr><th scope="row">コー大学（D3）</th><td>留学生は大学の保険に入ります。ただし、部活動のけがは対象外です。選手は、NCAAに認められた保険にも入ります</td></tr></tbody></table>
+${stP("日本で入る海外旅行保険を、認めない大学もあります。ネバダ大学ラスベガス校は、旅行保険では決まりを満たせないと書いています。日本で保険を買う前に、大学に確かめてください。")}
+<h2 class="ab-h">練習に出る前に、大学が確かめることは？</h2>
+${stP("NCAAの大学は、選手が練習や試合に出る前に、競技でのけがを補う保険があることを確かめます。D1・D2・D3のどれも同じです。本人の保険、保護者の保険、大学の保険のどれでもかまいませんが、9万ドルまでの治療費に備えるものでなければなりません。","保険証の写しや、いくらまで払われるか、大学の部活動でも使えるかがわかる書類を求められることがあります。渡米の前に、英語で用意しておきましょう。")}
+<h2 class="ab-h">大学とNCAAは、どこまで払う？</h2>
+<table class="stack st-t"><thead><tr><th>いつ</th><th>だれが</th><th>どこまで</th></tr></thead><tbody>
+<tr><th scope="row">選手でいるあいだ</th><td>D1の大学</td><td>競技でのけがについて、保険でまかなえない自己負担の分を払う</td></tr>
+<tr><th scope="row">治療費が9万ドルを超えたとき</th><td>NCAAの保険</td><td>ほかの保険を使ったあとで、足りない分を補う</td></tr>
+<tr><th scope="row">卒業したあと</th><td>D1の大学</td><td>少なくとも2年間、競技でのけがの医療を保障する</td></tr>
+<tr><th scope="row">競技から離れたあと</th><td>NCAAの保険（D1・D2・D3）</td><td>最長2年間、1つのけがにつき9万ドルまで</td></tr></tbody></table>
+${stP("D1の大学の決まりは、2024年8月1日に始まりました。D2とD3の大学が、在学中の自己負担をどこまで払うかは、大学に聞く必要があります。競技と関係のない病気やけがは、この表に入りません。")}
+${fqR(["g-parent","保護者の方へ"],["m-aid","けがをしたときの奨学金"])}
+<h2 class="ab-h">日本の健康保険は、使える？</h2>
+${stP("海外で急な病気やけがの治療を受けたとき、あとから一部が戻る「海外療養費」というしくみがあります。協会けんぽの説明では、日本で同じ治療をした場合の金額をもとに計算し、自己負担の分を引いた額です。アメリカで払った額が、そのまま戻るわけではありません。","日本の保険で認められていない治療と、治療を受けるために渡航した場合は、対象になりません。払った日の翌日から2年を過ぎると、申しこめなくなります。留学中も日本の健康保険に入っていられるかは、家族の働き方や住民票によって変わるので、保護者の勤め先か、市区町村に聞いてください。")}
+<h2 class="ab-h">保険の書類に出てくる英語</h2>
+<table class="stack st-t"><thead><tr><th>英語</th><th>意味</th></tr></thead><tbody>
+<tr><th scope="row" lang="en">Deductible</th><td>保険が払い始める前に、自分で払う金額</td></tr>
+<tr><th scope="row" lang="en">Copayment（Copay）</th><td>治療のたびに、自分で払う決まった金額</td></tr>
+<tr><th scope="row" lang="en">Network</th><td>保険会社と契約している病院や医師。それ以外の病院では、自分で払う額がふえることがある</td></tr></tbody></table>
+<h2 class="ab-h">けがをしたら、どうする？</h2>
+<ul class="ab-u"><li>命にかかわるときは、すぐに911に電話する</li><li>それ以外は、まずチームのアスレティックトレーナーに伝える。軽いけがでも、記録に残してもらう</li><li>病院に行く前に、どの病院なら保険が使えるかを聞く</li><li>請求書と領収書、診断の書類を、すべてとっておく</li><li>日本の家族と、大学の留学生担当にも知らせる</li></ul>
+${stP("競技から離れたあとの保険は、大学に届け出て、記録されたけがだけが対象です。試合に出たいからと、痛みをかくすと、あとで困ることになります。")}
+<h2 class="ab-h">大学に、英語で聞くには？</h2>
+${stP("コーチから誘いがあったら、入学を決める前に聞いておきましょう。大学の保険に入るか、部活動のけがも入るか、入らないなら運動部の保険があるか、家族が払う額、担当の人をたずねる文です。角かっこの中を書きかえてください。")}
+${cmBox("保険について聞くメール",CR_ASK,"en")}
+${fqR(["g-mail","コーチへの英語のメール"],["m-calc","費用の計算"],["g-visa","ビザ・お金"])}
+<p class="cite nokp">出典：${CR_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2026年12月31日に確認）。大学の名前は、決まりのちがいを見せるための例で、勧めるものではありません。金額と決まりは毎年変わるので、必ず大学に確かめてください。「けがをしたら、どうする？」と英語のメールは、このサイトが考えたものです。</p>${gNext()}`;
 
 /* ---------- SNSで共有する（ページの下）。
    外部のスクリプトは読み込まない（押したときに、各SNSの共有画面を開くだけ。押すまで何も送らない）。
@@ -5715,7 +5781,7 @@ function countUp(el){const t=el.firstChild;if(!t||t.nodeType!==3)return;const m=
 const GROUPS=[
  {id:"home",jp:"ホーム",subs:[["home","ホーム"]]},
  {id:"me",jp:"マイプラン",sj:"プラン",subs:[["me","進学プラン"],["me-board","わたしの進捗"],["me-years","残りの出場期間"],...(typeof ACC_ON==="function"&&ACC_ON()?[["a-acc","アカウント"]]:[])]},
- {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-parent","保護者の方へ"],["g-suisen","スポーツ推薦"],["g-road","道のり"],["g-elig","出場資格"],["g-eng","英語"],["g-cal","解禁日"],["g-mail","コーチへのメール"],["g-video","動画とプロフィール"],["g-reg","NCAAへの登録"],["g-div","D1・D2・D3"],["g-transfer","編入・単位"],["g-juco","短大から"],["g-naia","NAIA"],["g-week","選手の1週間"],["g-visa","ビザ・お金"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-faq","よくある質問"],["g-terms","用語集"]]},
+ {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-parent","保護者の方へ"],["g-suisen","スポーツ推薦"],["g-road","道のり"],["g-elig","出場資格"],["g-eng","英語"],["g-cal","解禁日"],["g-mail","コーチへのメール"],["g-video","動画とプロフィール"],["g-reg","NCAAへの登録"],["g-div","D1・D2・D3"],["g-transfer","編入・単位"],["g-juco","短大から"],["g-naia","NAIA"],["g-week","選手の1週間"],["g-care","けがと保険"],["g-visa","ビザ・お金"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-faq","よくある質問"],["g-terms","用語集"]]},
  {id:"money",jp:"お金",sj:"お金",subs:[["m-aid","奨学金"],["m-pay","収益分配・NIL"],["m-calc","費用の計算"],["m-cost","大学ごとの学費"]]},
  {id:"sports",jp:"種目",sj:"種目",subs:[["sp","種目一覧"],...SPORD.map(s=>["sp-"+s.k,s.ja])]},
  {id:"people",jp:"先輩",sj:"先輩",subs:[["j-people","現役の先輩"],["j-pros","プロ・日本代表"],["j-careers","競技以外の道"],["j-staff","大学で働くスタッフ"],["j-map","出身校マップ"],["j-orgs","高校・クラブ"],["j-track","進学のルート"],["j-schools","受け入れ大学"],["j-japan","日本出身の人数"],["j-asia","アジア出身の人数"]]},
