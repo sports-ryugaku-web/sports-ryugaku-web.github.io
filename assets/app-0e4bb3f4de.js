@@ -285,6 +285,7 @@ rules:[
  {sec:"tbd",what:"転校は、4年制大学どうしで1回目だけ出場資格を失わない（大学スポーツ法案）",note:"2回目は、転校した次の1年、試合に出られません。ヘッドコーチの退任、競技の廃止、大学院への進学などは例外です（第112条）。いまのD1は、学業などの条件を満たせば、前に転校したことがあっても、すぐ試合に出られます。NCAAは、署名のあとの最初の転校を1回目に数えると説明しています。これまでの転校は数えませんが、2026-27年度の途中に転校する人は1回使ったと数えられると報じられています（12月28日、ESPN）。大統領の署名待ちで、まだ成立していません。",div:["D1","D2","D3"],eff:"法案が成立したとき",status:"verified-primary",src:"S. 4668 確定版の本文／ESPN（12月28日）",url:"https://www.govinfo.gov/content/pkg/BILLS-119s4668enr/html/BILLS-119s4668enr.htm",date:"2026-12-23",pages:["g-transfer"]}
 ],
 log:[
+ {date:"2026-12-31",route:"g-video",what:"「コーチに送る動画は、どう作る？」のページを作りました。動画の長さと入れる順番、YouTubeの公開のしかた、コピーして使える英語のプロフィールの見本をのせています。"},
  {date:"2026-12-31",route:"g-week",what:"「選手の1週間」のページを作りました。NCAAの調査から、競技と勉強の時間を区分と種目ごとにまとめ、練習時間の決まりとシーズンの時期を説明しています。"},
  {date:"2026-12-31",route:"g-reg",what:"「NCAAへの登録のしかた」のページを作りました。アカウントの選び方、学校に頼む書類、英語の訳の決まりを、NCAAの2026-27年度のガイドで確かめました。"},
  {date:"2026-12-31",route:"g-mail",what:"「コーチへの英語のメール」のページを作りました。NCAAのガイドにある書くことと、英語の例文を3つのせています。"},
@@ -440,6 +441,7 @@ const SEO_T={
 "g-cal":"NCAAのリクルート解禁日：コーチと連絡できるのはいつから（種目別）",
 "g-div":"NCAAとは？D1・D2・D3の違いと、NAIA・短大との比べ方",
 "g-transfer":"日本の大学からアメリカの大学（NCAA）へ：編入の単位と出場できる年数",
+"g-video":"コーチに送るプレー動画と英語のプロフィールの作り方（スポーツ留学）",
 "g-week":"アメリカの大学の選手の1週間：練習時間・授業・シーズン（NCAA）",
 "g-reg":"NCAAへの登録のしかた：Eligibility Centerのアカウント・料金・成績証明書の送り方",
 "g-mail":"アメリカの大学のコーチへの英語のメールの書き方と例文（スポーツ留学）",
@@ -499,6 +501,7 @@ const SEO_D={
 "g-cal":"アメリカの大学（NCAA）のコーチから、いつ連絡が来る？メール・電話、対面、公式訪問、奨学金のオファーの解禁日を種目ごとに一覧にしました。卒業する年を選ぶと、実際の日付で出ます。",
 "g-div":"NCAAのD1・D2・D3は、強さだけのちがいではありません。運動部の奨学金があるか、学業の基準、出場できる期間、コーチと話せる時期、留学生の割合を、NAIA・短大とも比べて日本語で説明します。",
 "g-transfer":"日本の大学や短大から、アメリカの大学（NCAA）に編入してプレーできる？5年の出場期間がいつ始まるか、何年残るか、日本の単位がどう移るか、移ってすぐ試合に出るための条件を説明します。",
+"g-video":"アメリカの大学のコーチに送るプレー動画は、何分で、何を入れる？長さの目安、入れる順番、YouTubeの限定公開での送り方、音楽の注意と、コピーして使える英語のプロフィールの見本をのせました。",
 "g-week":"アメリカの大学（NCAA）の選手は、1週間に何時間練習して、何時間勉強する？D1・D2・D3と種目ごとの時間、1日4時間・週20時間の決まり、秋・冬・春のシーズン、学生ビザで取る授業の数を説明します。",
 "g-reg":"NCAA Eligibility Centerへの登録を、日本の高校生に合わせて日本語で説明します。3種類のアカウントの選び方と料金、中学3年からの成績証明書と英訳、学校からの送り方、先生に渡せるお願いの文、最後の審査の申しこみまで。",
 "g-mail":"アメリカの大学のコーチに、高校生から送る英語のメールの例文です。はじめて送るとき、返事がないとき、返事をもらったときの3つ。NCAAが書くようすすめていること、返事が来ない理由、送る前に確かめることも説明します。",
@@ -2308,7 +2311,7 @@ function cTodoList(){const g=PROF.gy,s=pfSport(),L=[];const add=(d,t,n,go)=>L.pu
   add(new Date(g-4,2,1),"NCAA Eligibility Center に無料のプロフィールを作る","NCAAは、中3（Year 9）になる前の作成を勧めています。あとで有料の登録に切り替えます。","g-reg");
   add(new Date(g-4,3,1),"コア科目の評定を保つ（中3から）","NCAAは中3から高3までの成績を見ます。D1はコア16単位でGPA 2.3（コア科目の評定の平均で約3.3）、D2は2.2（約3.2）。","g-elig");
   add(new Date(g-2,3,1),"英語の試験の準備を始める","NCAAの資格には英語の点数はいりませんが、大学の入学で求められます。","g-elig");
-  add(new Date(g-2,3,1),"プレー動画と英語のプロフィールを作り、コーチにメールを送る","選手からの連絡はいつでもできます。コーチが返事をできるのは解禁日からです。",s?"sp-"+s.k:"g-cal");
+  add(new Date(g-2,3,1),"プレー動画と英語のプロフィールを作り、コーチにメールを送る","選手からの連絡はいつでもできます。コーチが返事をできるのは解禁日からです。","g-video");
   if(pfHas("I")&&s){const r=recOf(s.k,g);const d=r.mail&&typeof r.mail[0]!=="string"?recDate(r.mail,g):null;if(d)add(d,`${s.ja}：D1のコーチから連絡が来はじめる`,"メール・電話・資料の解禁日です。","sp-"+s.k)}
   add(new Date(g-1,7,1),"書面の奨学金オファーを受け取れる（D1・アメフト以外）","米国の高校最終学年の8月1日から。署名は決められた期間だけです。","g-cal");
   add(new Date(g-1,3,1),"Eligibility Center の有料登録（留学生は170ドル）と書類の提出","成績証明・卒業証明（日本語の原本と、一語ずつの英訳）を学校などから送ります。","g-reg");
@@ -2630,7 +2633,7 @@ const PHK=Object.fromEntries(PH.map(p=>[p.key,p]));
 // ページの群ごとの見出し写真（候補を順に試す）
 const PH_GRP={me:["library"],guide:["stadium1"],sports:["hero1"],people:["hero1","campus2"],learn:["graduation","library"],news:["stadium2"],data:["stadium2"],bill:["stadium1"],check:["campus2"]};
 // 同じ群の中で写真を変えたいページ
-const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-eng":["library"],"g-parent":["campus2"],"g-suisen":["stadium2"],"g-juco":["campus2"],"g-naia":["library"],"g-mail":["campus2"],"g-reg":["library"],"g-week":["campus2"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
+const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-eng":["library"],"g-parent":["campus2"],"g-suisen":["stadium2"],"g-juco":["campus2"],"g-naia":["library"],"g-mail":["campus2"],"g-reg":["library"],"g-week":["campus2"],"g-video":["stadium2"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
 // 種目のキーに写真がないときの代わり
 const PH_ALIAS={"m-xc":["m-track","m-xc2"],"w-xc":["w-track"],"m-track":["m-xc"],"w-track":["w-xc"]};
 // 男女の写真は入れ替えない（男子の種目に女子の写真を出さない）
@@ -3181,6 +3184,7 @@ const QS={
  me:"わたしは、いつ何をすればいい？",
  "me-years":"あと何年、プレーできる？",
  "g-start":"アメリカのスポーツ留学とは？",
+ "g-video":"コーチに送る動画は、どう作る？",
  "g-week":"大学の選手は、どんな1週間を送る？",
  "g-reg":"NCAAへの登録は、どうやってする？",
  "g-mail":"コーチへの英語のメール、どう書く？",
@@ -4714,7 +4718,7 @@ const stSp=()=>["男子","女子","男女"].map(x=>`<h3>${x}</h3><p class="body 
 VIEWS["g-start"]=()=>{const c=fqMid(),R=Object.fromEntries(JSUM.route.map(x=>[x[0],x[1]])),all=JSUM.route.reduce((t,x)=>t+x[1],0);return `${gHead("進学ガイド｜はじめての方へ","アメリカのスポーツ留学とは？","アメリカの大学に入り、大学のチームで競技を続けながら、学位の取得をめざす留学のことです。どんな人が行けるのか、費用、奨学金、いつから準備するかを、はじめて調べる中学生・高校生と保護者の方に向けて、短くまとめました。")}
 <h2 class="ab-h">アメリカの大学スポーツのしくみ</h2>
 ${stP(`アメリカの大学スポーツには、大学の集まりがいくつかあります。いちばん大きいのがNCAA（全米大学体育協会）で、D1・D2・D3の3つの区分に分かれています。${NCY}年度の選手は、3つを合わせて約${ncMan(TOT.all[TOT.all.length-1][1])}人。そのうち約${ncMan(TOT.all[TOT.all.length-1][0])}人が留学生です（種目ごとに数えた、延べの人数）。`,`ほかに、4年制大学のNAIAと、短大のNJCAAがあります。強さだけでなく、奨学金があるか、学業の基準、出場できる期間がちがいます。`)}
-${fqR(["g-div","D1・D2・D3の違い"],["g-naia","NAIAとは"],["g-mail","コーチへの英語のメール"],["g-reg","NCAAへの登録"],["g-week","選手の1週間"])}
+${fqR(["g-div","D1・D2・D3の違い"],["g-naia","NAIAとは"],["g-mail","コーチへの英語のメール"],["g-video","プレー動画の作り方"],["g-reg","NCAAへの登録"],["g-week","選手の1週間"])}
 <h2 class="ab-h">行くために必要なこと</h2>
 <table class="stack st-t"><thead><tr><th>必要なこと</th><th>中身</th><th>くわしく</th></tr></thead><tbody>
 <tr><th scope="row">学校の成績</th><td>NCAAのD1はGPA 2.3以上、D2は2.2以上。日本の評定に直すと、コア科目（主要な教科）の平均で3.3以上と3.2以上です。中学3年生の成績から見られます。</td><td><button class="lnk0" data-go="g-elig">出場資格</button></td></tr>
@@ -4861,7 +4865,7 @@ ${fqR(["m-calc","自分で払う額を計算する"],["g-elig","出場資格"])}
 ${stP("待つだけでなく、自分から連絡できます。選手からコーチへのメールは、いつ送ってもかまいません。NCAAは、メールに次のことを書くようすすめています。")}
 <ul class="ab-u"><li>名前、ポジション、高校を卒業する年</li><li>NCAA ID（NCAAに登録するともらえる10けたの番号）</li><li>これまでの成績や記録と、その大学に関心があること</li></ul>
 ${stP("映像と、学校の成績もすぐ見せられるようにしておきましょう。コーチから返事が来ないうちに、大学に出願する準備も進めておくと安心です。")}
-${fqR(["g-mail","英語のメールの例文"],["g-road","高1から渡米まで"],["sp","種目ごとの大学と選手"],["j-people","日本出身の選手"],["g-start","はじめての方へ"])}
+${fqR(["g-mail","英語のメールの例文"],["g-video","プレー動画の作り方"],["g-road","高1から渡米まで"],["sp","種目ごとの大学と選手"],["j-people","日本出身の選手"],["g-start","はじめての方へ"])}
 <p class="cite nokp">出典：${SU_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2026年12月31日に確認）。コーチの連絡とオファーの日付は、<button type="button" class="lnk0" data-go="g-cal">コーチと連絡できる日</button>のページの出典によります。「コーチに見つけてもらうには？」の最後の段落は、このサイトの提案です。</p>${gNext()}`;
 
 /* ---------- アメリカの短大から行く（g-juco）
@@ -5009,7 +5013,7 @@ ${stP("はい。選手からコーチへのメールは、いつ送ってもか�
 ${stP("NCAAが、入れるように書いているのは、次のことです。")}
 <ul class="ab-u"><li>名前</li><li>ポジション（個人の種目なら、専門の種目）</li><li>高校を卒業する年</li><li>NCAA ID（NCAAに登録するともらえる番号）</li><li>これまでの実績と、映像</li><li>その大学に関心があること</li></ul>
 ${stP("このサイトでは、学校の成績と英語の試験の点も書くことをすすめます。出場資格と入学の両方に関わるので、コーチが先に進めるかを考えやすくなります。陸上や水泳のように記録が出る種目は、記録と、出した日と大会の名前を書きます。")}
-${fqR(["g-reg","NCAA IDのもらい方"],["g-elig","成績の条件"],["g-eng","英語の点数"])}
+${fqR(["g-video","動画とプロフィールの作り方"],["g-reg","NCAA IDのもらい方"],["g-elig","成績の条件"],["g-eng","英語の点数"])}
 <h2 class="ab-h">そのまま使える、英語の例文</h2>
 ${stP("[ ] の中を、自分のことに書きかえてください。例に出てくる人・学校・成績は、すべて架空のものです。NCAA IDや英語の点数がまだないときは、その行を消します。")}
 ${cmEx("first")}${cmEx("again")}${cmEx("reply")}
@@ -5114,6 +5118,73 @@ ${fqR(["g-work","学生ビザで働く"],["l-cope","渡る前からできる準�
 ${stP("コーチには、What does a typical week look like during the season? と聞けます。「シーズン中の、ふつうの1週間はどんな様子ですか」という意味です。")}
 ${fqR(["g-mail","コーチへの英語のメール"],["l-top","留学生の選手が感じる壁"])}
 <p class="cite nokp">出典：${WK_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2026年12月31日に確認）。時間の数字は、選手が自分で答えた2019年の調査の中央値で、留学生だけの数字ではありません。「今からできること」は、このサイトが考えたものです。</p>${gNext()}`;
+
+/* ---------- プレー動画と英語のプロフィール（g-video）
+   「アメリカの大学 コーチ 動画 作り方」「ハイライト動画 スポーツ留学」で検索した中高生と保護者のページ（2026-12-31）。
+   動画の長さ・入れるもの・編集は、VD_SRC の競技団体の説明を読んで書いたもの。公開設定と音楽は YouTube の公式の説明による。
+   プロフィールの見本は、このサイトが作ったもの（人・学校は架空）。[ ] は自分のことに書きかえる所。cmBox は coachmail.js ---------- */
+const VD_SRC=[["全米ジュニアゴルフ協会（AJGA）「Getting started with your recruiting video」（2020年6月）","https://www.ajga.org/news/getting-started-with-your-recruiting-video"],["米国陸上競技連盟（USATF）「Recruiting and Education」","https://usatf.org/programs/youth/recruiting-and-education"],["USA Football「12 tips for making a recruiting video for your athlete」（2017年2月、保護者による記事）","https://blogs.usafootball.com/blog/2782/12-tips-for-making-a-recruiting-video-for-your-athlete"],["YouTube ヘルプ「動画の公開設定」","https://support.google.com/youtube/answer/157177"],["YouTube ヘルプ「著作権のよくある質問」","https://support.google.com/youtube/answer/2797449"]];
+const VD_PF=`[Taro Yamada]
+Class of [2028] | [Midfielder] | [Osaka], Japan
+
+CONTACT
+Email: [email address]
+Parent's email: [email address]
+
+ATHLETICS
+Sport / position: [Soccer / Midfielder]
+Height / weight: [175 cm (5'9") / 66 kg (146 lb)]
+Dominant foot or hand: [Right]
+School team: [Sample High School], [2026 – present]
+Club team: [Sample FC U-18], [2025 – present]
+Results: [Top 8, Osaka high school tournament, 2026]
+Video: [link]
+Full match: [link]
+
+ACADEMICS
+High school: [Sample High School], graduating March [2028]
+Grades: [4.2 on a 5-point scale]
+English test: [TOEFL iBT 65, June 2026]
+Intended major: [Biology]
+NCAA ID: [1234567890]
+
+COACH
+Name: [Coach's name], [Sample High School]
+Email: [email address]`;
+VIEWS["g-video"]=()=>`${gHead("進学ガイド｜動画とプロフィール","コーチに送る動画は、どう作る？","日本にいる選手のプレーを、アメリカの大学のコーチが見る手がかりになるのが動画です。長さ、最初に入れるもの、送り方と、いっしょに送る英語のプロフィールの見本をまとめました。")}
+<h2 class="ab-h">長さは、どのくらい？</h2>
+${stP("3分くらいを目安にして、長くても5分までにおさめます。アメリカの競技団体の説明は、次のとおりです。")}
+<table class="st-t vd-n"><thead><tr><th>競技団体の説明</th><th>長さの目安</th></tr></thead><tbody>
+<tr><th scope="row">ゴルフ（AJGA）</th><td>3分以内</td></tr>
+<tr><th scope="row">陸上（USATF）</th><td>長くても3〜5分</td></tr>
+<tr><th scope="row">アメフト（USA Football）</th><td>7分未満</td></tr></tbody></table>
+<h2 class="ab-h">何を、どの順に入れる？</h2>
+<table class="stack st-t"><thead><tr><th>順番</th><th>入れるもの</th><th>気をつけること</th></tr></thead><tbody>
+<tr><th scope="row">1 自己紹介</th><td>名前、出身地、卒業する年、ポジション、背番号、連絡先</td><td>15〜30秒。英語の文字を画面に出すだけでも伝わります</td></tr>
+<tr><th scope="row">2 いちばん良いプレー</th><td>自分の強みがわかる場面</td><td>良いものを後に取っておかず、先に見せます</td></tr>
+<tr><th scope="row">3 ほかのプレー</th><td>種目に必要な技術が、ひととおりわかる場面</td><td>自分がどの選手か、矢印や丸で示します</td></tr>
+<tr><th scope="row">4 試合全体の動画</th><td>1試合をまるごと写した、別の動画のリンク</td><td>「見たければあります」と伝えます。失敗した場面も、消さなくてかまいません</td></tr></tbody></table>
+<h2 class="ab-h">撮るときと、編集するときのコツは？</h2>
+<ul class="ab-u"><li>カメラを固定して、ぶれないようにする</li><li>自分だけでなく、まわりの動きも入るように写す</li><li>ゴルフのように道具を使う種目は、道具の全体が画面に入るようにする</li><li>移動や待ち時間、円陣、観客の場面は切る</li><li>音楽や、派手な場面の切りかえは入れない</li></ul>
+${stP("特別なカメラや、有料の編集を頼む必要はありません。スマートフォンを三脚にのせて撮れば、始められます。")}
+<h2 class="ab-h">種目によって、ちがう？</h2>
+${stP("タイムや距離、スコアで決まる種目では、公式の記録も大切です。陸上や水泳、ゴルフの人は、大会の名前・日付・記録がわかるページのリンクも、動画といっしょに送りましょう。チームで戦う種目では、試合の中でどう動いているかがわかる動画が役に立ちます。","どんな動画がほしいかは、コーチによってちがいます。大学の公式ページに書かれていることがあるので、送る前に確かめてください。")}
+${fqR(["sp","種目ごとのページ"],["g-suisen","スポーツ推薦"])}
+<h2 class="ab-h">動画は、どうやって送る？</h2>
+${stP("動画のファイルは重いので、メールにつけません。YouTubeなどに上げて、リンクをメールに書きます。YouTubeの公開のしかたは3つあります。")}
+<table class="stack st-t"><thead><tr><th>設定</th><th>見られる人</th><th>検索</th></tr></thead><tbody>
+<tr><th scope="row">公開</th><td>だれでも</td><td>出る</td></tr>
+<tr><th scope="row">限定公開</th><td>リンクを知っている人。Googleのアカウントがなくても見られます</td><td>出ない</td></tr>
+<tr><th scope="row">非公開</th><td>自分と、自分が選んだ人だけ</td><td>出ない</td></tr></tbody></table>
+${stP("コーチに送るなら、限定公開が使いやすい設定です。13〜17歳の人は、はじめは「非公開」になっているので、そのままリンクを送ると、コーチは見られません。送る前に、ログインしていない別の端末で開いて確かめましょう。","限定公開でも、リンクを知っている人は、ほかの人にも送れます。住所、電話番号、学校の時間割など、知らない人に見られて困るものは、動画に入れないでください。")}
+<h2 class="ab-h">上げる前に、確かめること</h2>
+<ul class="ab-u"><li>保護者に、動画を見せて了解をもらう</li><li>試合や学校で撮った動画は、使ってよいかを学校やチームに聞く</li><li>ほかの選手の名前や顔が、必要以上に大きく写っていないかを見る</li><li>好きな曲を入れない。他人の曲は、数秒でも、許可がなければ著作権の問題になることがあります。会場で流れていた曲も同じです</li></ul>
+<h2 class="ab-h">英語のプロフィールは、何を書く？</h2>
+${stP("動画といっしょに、1枚にまとめた英語のプロフィールを送ります。コーチは、動画のほかに成績もよく見ます。名前、卒業する年、ポジション、体のサイズ、記録、成績を、短く書きます。角かっこの中を、自分のことに書きかえてください。関係のない行は消します。")}
+${cmBox("英語のプロフィールの見本",VD_PF,"en")}
+<ul class="ab-u"><li>数字は、うそを書かない。わからないものは空けておかずに、行ごと消す</li><li>身長と体重は、アメリカの単位（フィート・ポンド）もそえると伝わりやすい</li><li>日本の大会の名前は、「大阪の高校の大会でベスト8」のように、規模がわかる言い方にする</li><li>コーチの連絡先は、本人に聞いてから書く</li><li>連絡先や成績が入っているので、SNSなど、だれでも見られる所にはのせない</li></ul>
+${fqR(["g-mail","コーチへの英語のメール"],["g-cal","コーチと話せる日"],["g-reg","NCAAへの登録"])}
+<p class="cite nokp">出典：${VD_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2026年12月31日に確認）。NCAAが動画の作り方を決めているわけではありません。「3分くらい」の目安、プロフィールの見本、「上げる前に、確かめること」、種目ごとの説明は、このサイトが考えたものです。</p>${gNext()}`;
 
 /* ---------- SNSで共有する（ページの下）。
    外部のスクリプトは読み込まない（押したときに、各SNSの共有画面を開くだけ。押すまで何も送らない）。
@@ -5644,7 +5715,7 @@ function countUp(el){const t=el.firstChild;if(!t||t.nodeType!==3)return;const m=
 const GROUPS=[
  {id:"home",jp:"ホーム",subs:[["home","ホーム"]]},
  {id:"me",jp:"マイプラン",sj:"プラン",subs:[["me","進学プラン"],["me-board","わたしの進捗"],["me-years","残りの出場期間"],...(typeof ACC_ON==="function"&&ACC_ON()?[["a-acc","アカウント"]]:[])]},
- {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-parent","保護者の方へ"],["g-suisen","スポーツ推薦"],["g-road","道のり"],["g-elig","出場資格"],["g-eng","英語"],["g-cal","解禁日"],["g-mail","コーチへのメール"],["g-reg","NCAAへの登録"],["g-div","D1・D2・D3"],["g-transfer","編入・単位"],["g-juco","短大から"],["g-naia","NAIA"],["g-week","選手の1週間"],["g-visa","ビザ・お金"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-faq","よくある質問"],["g-terms","用語集"]]},
+ {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-parent","保護者の方へ"],["g-suisen","スポーツ推薦"],["g-road","道のり"],["g-elig","出場資格"],["g-eng","英語"],["g-cal","解禁日"],["g-mail","コーチへのメール"],["g-video","動画とプロフィール"],["g-reg","NCAAへの登録"],["g-div","D1・D2・D3"],["g-transfer","編入・単位"],["g-juco","短大から"],["g-naia","NAIA"],["g-week","選手の1週間"],["g-visa","ビザ・お金"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-faq","よくある質問"],["g-terms","用語集"]]},
  {id:"money",jp:"お金",sj:"お金",subs:[["m-aid","奨学金"],["m-pay","収益分配・NIL"],["m-calc","費用の計算"],["m-cost","大学ごとの学費"]]},
  {id:"sports",jp:"種目",sj:"種目",subs:[["sp","種目一覧"],...SPORD.map(s=>["sp-"+s.k,s.ja])]},
  {id:"people",jp:"先輩",sj:"先輩",subs:[["j-people","現役の先輩"],["j-pros","プロ・日本代表"],["j-careers","競技以外の道"],["j-staff","大学で働くスタッフ"],["j-map","出身校マップ"],["j-orgs","高校・クラブ"],["j-track","進学のルート"],["j-schools","受け入れ大学"],["j-japan","日本出身の人数"],["j-asia","アジア出身の人数"]]},

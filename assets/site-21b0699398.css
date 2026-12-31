@@ -3707,6 +3707,6 @@ button[data-bn][aria-current=page]{background:#f1f3f6!important}
 .cm-b{min-height:44px;min-width:120px;padding:0 20px;border:1px solid #1f3a63;border-radius:2px;background:#fff;color:#1f3a63;font:inherit;font-size:15px;font-weight:700;cursor:pointer}@media(hover:hover){.cm-b:hover{background:#1f3a63;color:#fff}}
 
 /* ---------- 選手の1週間（g-week）：数字の表は、スマホでも横に並べる ---------- */
-.wk-n td{white-space:nowrap}
-@media(max-width:600px){.wk-n{width:100%;table-layout:auto}.wk-n th,.wk-n td{padding:10px 8px;font-size:14px}.wk-n tbody th{min-width:0}}
+.wk-n td,.vd-n td{white-space:nowrap}
+@media(max-width:600px){.wk-n,.vd-n{width:100%;table-layout:auto}.wk-n th,.wk-n td,.vd-n th,.vd-n td{padding:10px 8px;font-size:14px}.wk-n tbody th{min-width:0}}
 
