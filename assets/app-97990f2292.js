@@ -1,5 +1,5 @@
 /* 大きなデータは別のファイル。split_data.js を見る */
-var __D=window.__D||{},__DF={"GEO":"d-geo-8ab9abe668.js","ATH":"d-ath-9e38e59e97.js","JGEO":"d-jgeo-9ac4e41888.js","JO":"d-jo-8530230304.js","TRK":"d-trk-7f5fe9c60a.js","TMX":"d-tmx-c80653d472.js","SCHX":"d-schx-44551fda98.js","ORGX":"d-orgx-6c44fcb58f.js","SP4":"d-sp4-947672c51a.js","GW":"d-gw-201e10c6fa.js","GU":"d-gu-84d59830df.js","SCH":"d-sch-1e89b0690f.js","UNIX":"d-unix-513ddb9030.js","UNIM":"d-unim-5c2d1db37e.js","UNIC":"d-unic-a2092784d1.js","MONEY_U":"d-money_u-8fb45b9b98.js","ENG":"d-eng-4fc1f76ec6.js","PROS":"d-pros-c7e433e17c.js","CARS":"d-cars-b84576668d.js","STF":"d-stf-015d5e25b3.js","UTZ":"d-utz-d37cdc3f72.js","GST":"d-gst-70072d315b.js"},__DB=document.currentScript.src.replace(/[^/]*$/,"");
+var __D=window.__D||{},__DF={"GEO":"d-geo-8ab9abe668.js","ATH":"d-ath-9e38e59e97.js","JGEO":"d-jgeo-9ac4e41888.js","JO":"d-jo-8530230304.js","TRK":"d-trk-7f5fe9c60a.js","TMX":"d-tmx-c80653d472.js","SCHX":"d-schx-44551fda98.js","ORGX":"d-orgx-6c44fcb58f.js","SP4":"d-sp4-947672c51a.js","GW":"d-gw-201e10c6fa.js","GU":"d-gu-84d59830df.js","SCH":"d-sch-1e89b0690f.js","UNIX":"d-unix-98e0e5eca0.js","UNIM":"d-unim-5c2d1db37e.js","UNIC":"d-unic-a2092784d1.js","MONEY_U":"d-money_u-8fb45b9b98.js","ENG":"d-eng-4fc1f76ec6.js","PROS":"d-pros-c7e433e17c.js","CARS":"d-cars-b84576668d.js","STF":"d-stf-015d5e25b3.js","UTZ":"d-utz-d37cdc3f72.js","GST":"d-gst-70072d315b.js"},__DB=document.currentScript.src.replace(/[^/]*$/,"");
 function __lz(n){Object.defineProperty(window,n,{get(){if(!(n in __D)){const x=new XMLHttpRequest();x.open("GET",__DB+__DF[n],false);try{x.send()}catch(e){}
  if(x.status===200)(0,eval)(x.responseText);else{let r;try{r=sessionStorage.getItem("__dr");sessionStorage.setItem("__dr","1")}catch(e){r=1}if(!r)location.reload();throw new Error("データを読めませんでした："+n)}}return __D[n]}})}
 addEventListener("load",()=>setTimeout(()=>{try{sessionStorage.removeItem("__dr")}catch(e){}const q=Object.keys(__DF).filter(n=>!(n in __D));(function nx(){const n=q.shift();if(!n)return;if(n in __D)return nx();const s=document.createElement("script");s.src=__DB+__DF[n];s.onload=s.onerror=nx;document.head.appendChild(s)})()},300));
@@ -427,6 +427,7 @@ const SEO_T={
 "g-cal":"NCAAのリクルート解禁日：コーチと連絡できるのはいつから（種目別）",
 "g-div":"NCAAとは？D1・D2・D3の違いと、NAIA・短大との比べ方",
 "g-transfer":"日本の大学からアメリカの大学（NCAA）へ：編入の単位と出場できる年数",
+"g-parent":"子どものスポーツ留学：保護者が確かめる費用・けが・契約（アメリカの大学）",
 "g-eng":"スポーツ留学に必要な英語力：アメリカの大学のTOEFL・IELTSは何点？",
 "g-visa":"学生ビザ（F-1）でスポーツ留学：できること・できないこと",
 "g-work":"学生ビザで働けるのはどんな仕事？CPT・OPTの決まり",
@@ -479,6 +480,7 @@ const SEO_D={
 "g-cal":"アメリカの大学（NCAA）のコーチから、いつ連絡が来る？メール・電話、対面、公式訪問、奨学金のオファーの解禁日を種目ごとに一覧にしました。卒業する年を選ぶと、実際の日付で出ます。",
 "g-div":"NCAAのD1・D2・D3は、強さだけのちがいではありません。運動部の奨学金があるか、学業の基準、出場できる期間、コーチと話せる時期、留学生の割合を、NAIA・短大とも比べて日本語で説明します。",
 "g-transfer":"日本の大学や短大から、アメリカの大学（NCAA）に編入してプレーできる？5年の出場期間がいつ始まるか、何年残るか、日本の単位がどう移るか、移ってすぐ試合に出るための条件を説明します。",
+"g-parent":"子どもに「アメリカの大学でスポーツを続けたい」と言われたら。用意するお金、けがの治療費をだれが払うか、成績を親が見られるか、業者と契約する前の注意、大学に聞くことを、保護者の方に向けてまとめました。",
 "g-eng":"アメリカの大学へのスポーツ留学に、英語はどのくらい必要？大学の公式ページで確かめたTOEFL iBT・IELTS・Duolingoの最低点を、D1・D2・D3・NAIA・短大の区分ごとにまとめ、自分の点で届く大学を探せます。",
 "g-visa":"学生ビザ（F-1）でアメリカにスポーツ留学すると、何ができる？奨学金、学内の仕事、CPT・OPTの実習、NIL、大学からの収益分配について、できることと注意がいることを分けて説明します。",
 "g-work":"アメリカ留学中に学生ビザ（F-1）で働けるのは、決まった形だけです。学内の仕事、CPT、OPTなど、それぞれの条件と手続き、NCAAの選手が気をつけることを、一次資料をもとに説明します。",
@@ -2597,7 +2599,7 @@ const PHK=Object.fromEntries(PH.map(p=>[p.key,p]));
 // ページの群ごとの見出し写真（候補を順に試す）
 const PH_GRP={me:["library"],guide:["stadium1"],sports:["hero1"],people:["hero1","campus2"],learn:["graduation","library"],news:["stadium2"],data:["stadium2"],bill:["stadium1"],check:["campus2"]};
 // 同じ群の中で写真を変えたいページ
-const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-eng":["library"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
+const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-eng":["library"],"g-parent":["campus2"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
 // 種目のキーに写真がないときの代わり
 const PH_ALIAS={"m-xc":["m-track","m-xc2"],"w-xc":["w-track"],"m-track":["m-xc"],"w-track":["w-xc"]};
 // 男女の写真は入れ替えない（男子の種目に女子の写真を出さない）
@@ -2840,7 +2842,7 @@ document.addEventListener("close",e=>{if(e.target&&e.target.id==="pdlg"){DST.len
 const SF={q:"",d:"",sp:"",o:"n"};
 function schList(){const q=SF.q.trim().toLowerCase();return Object.keys(SCHX).filter(sk=>{const s=SCHX[sk];if(SF.d&&s.dv!==SF.d)return false;
  if(SF.sp&&!s.tm.some(k=>SF.sp==="他"?!JTOP.includes(TMX[k].spj):TMX[k].spj===SF.sp))return false;
- if(!q)return true;return[s.nm,s.an,s.cf,s.ci,s.st,...s.tm.map(k=>tmName(TMX[k])),...s.tm.map(k=>TMX[k].co?TMX[k].co.nm:"")].join(" ").toLowerCase().includes(q)})
+ if(!q)return true;return[s.nm,s.an,s.cf,s.ci,s.st,...s.tm.map(k=>tmName(TMX[k])),...s.tm.map(k=>TMX[k].co?TMX[k].co.nm:"")].join(" ").toLowerCase().includes(q)||uniHit(q,s.nm,[s.ci,s.st].filter(Boolean).join(", "))})
  .sort((a,b)=>SF.o==="a"?SCHX[a].nm.localeCompare(SCHX[b].nm):schIds(b).length-schIds(a).length||SCHX[a].nm.localeCompare(SCHX[b].nm))}
 function schCard(sk){const s=SCHX[sk],n=schIds(sk).length;
  return`<button class="scc" data-sch="${sk}"><span class="scc-n"><b>${n}</b>人</span><span class="scc-t"><b>${s.nm}</b><small>${DIVJ[s.dv]}・${s.cf||"未加盟"}・${schLoc(s)||(SCH[sk]?SCH[sk][3]:"")}</small></span><span class="scc-s">${s.tm.map(k=>{const t=TMX[k];return`<span class="scc-tm" title="${tmName(t)}">${pict(t.sp)}<em>${tmName(t)}</em>${t.co&&t.co.ph?coachPh(t.co,"cph sm"):""}</span>`}).join("")}</span></button>`}
@@ -3148,6 +3150,7 @@ const QS={
  me:"わたしは、いつ何をすればいい？",
  "me-years":"あと何年、プレーできる？",
  "g-start":"アメリカのスポーツ留学とは？",
+ "g-parent":"保護者が、はじめに確かめること",
  "g-eng":"英語は、どのくらい必要？",
  "g-road":"進学までに、いつ何をする？",
  "g-elig":"試合に出るための条件は？",
@@ -3219,9 +3222,10 @@ const jNorm=s=>String(s||"").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/
 const JKEY=new Map();
 function jKey(a){let k=JKEY.get(a);if(k)return k;const t=typeof TRK!=="undefined"?TRK[ATH.indexOf(a)]:null;const x=[a.n,a.ja,a.s,a.c,a.sp,a.h,a.js,a.ps];
  if(t){(t.o||[]).forEach(i=>{const o=JO[i];if(o)x.push(o[0],o[1],o[3],o[4])});(t.p||[]).forEach(i=>{const o=PSI[i];if(o)x.push(o[0],o[1])});if(t.h)x.push(t.h[0],t.h[4])}
- if(typeof SCHX!=="undefined"&&typeof ASCH!=="undefined"){const s=SCHX[ASCH[a.i]];if(s)x.push(s.nm,s.ja,s.st)}
+ if(typeof SCHX!=="undefined"&&typeof ASCH!=="undefined"){const s=SCHX[ASCH[a.i]];if(s)x.push(s.nm,s.ja,s.st,uniText(s.nm,[s.ci,s.st].filter(Boolean).join(", ")))}
  k=jNorm(x.filter(Boolean).join(" "));JKEY.set(a,k);return k}
-if(typeof jFilter==="function"){jFilter=function(){const q=jNorm(JF.q.trim());return ATHS.filter(a=>(!JF.d||a.d===JF.d)&&(!JF.x||a.x===JF.x)&&(!JF.sp||(JF.sp==="他"?!JTOP.includes(a.sp):a.sp===JF.sp))&&(!JF.cur||a.st==="cur")&&(!q||q.split(/\s+/).every(w=>jKey(a).includes(w))))}}
+if(typeof jFilter==="function"){jFilter=function(){const q=jNorm(JF.q.trim());const F=W=>ATHS.filter(a=>(!JF.d||a.d===JF.d)&&(!JF.x||a.x===JF.x)&&(!JF.sp||(JF.sp==="他"?!JTOP.includes(a.sp):a.sp===JF.sp))&&(!JF.cur||a.st==="cur")&&W.every(w=>jKey(a).includes(w)));const L=F(q?q.split(/\s+/):[]);if(L.length||!q)return L;
+ /* 0人のときは「大学」「州立」を外して、もう一度（例：テネシー大学） */const N=uniNorm(q).map(jNorm);return N.length?F(N):L}}
 
 /* 2. 窓（選手・大学・用語）を開いたら履歴を1つ積む。「戻る」で窓だけを閉じ、ページを移ったら窓と用語の説明を閉じる */
 (()=>{const d=document.getElementById("pdlg");if(!d)return;let pushed=false;
@@ -3254,6 +3258,22 @@ function glueCodes(root){if(!root||!root.querySelectorAll)return;const RE=/(?<![
  L.forEach(t=>{const s=t.data,f=document.createDocumentFragment();let last=0,m;RE.lastIndex=0;while((m=RE.exec(s))){if(m.index>last)f.append(s.slice(last,m.index));const sp=document.createElement("span");sp.className="nw nokp";sp.textContent=m[0];f.append(sp);last=m.index+m[0].length}if(last<s.length)f.append(s.slice(last));t.replaceWith(f)})}
 if(typeof phrases==="function"){const _ph2=phrases;phrases=function(r){try{glueCodes(r)}catch(e){}_ph2(r)}}
 if(typeof glAnnotate==="function"){const _ga2=glAnnotate;glAnnotate=function(r){try{glueCodes(r)}catch(e){}_ga2(r)}}
+
+/* ---------- 大学の英語名を、カタカナ・州の名前でも探せるようにする（2026-12-31）
+   大学ごとの正式な日本語名ではなく、名前と場所に使われる言葉の読み。画面には出さず、検索のときだけ使う。
+   uniText(名前, 場所)：検索でくらべる文字（英語＋カタカナ）。uniHit(入れた言葉, 名前, 場所)：当てはまるか ---------- */
+const UK_ST="AL|Alabama|アラバマ,AK|Alaska|アラスカ,AZ|Arizona|アリゾナ,AR|Arkansas|アーカンソー,CA|California|カリフォルニア,CO|Colorado|コロラド,CT|Connecticut|コネチカット,DE|Delaware|デラウェア,FL|Florida|フロリダ,GA|Georgia|ジョージア,HI|Hawaii|ハワイ,ID|Idaho|アイダホ,IL|Illinois|イリノイ,IN|Indiana|インディアナ,IA|Iowa|アイオワ,KS|Kansas|カンザス,KY|Kentucky|ケンタッキー,LA|Louisiana|ルイジアナ,ME|Maine|メイン,MD|Maryland|メリーランド,MA|Massachusetts|マサチューセッツ,MI|Michigan|ミシガン,MN|Minnesota|ミネソタ,MS|Mississippi|ミシシッピ,MO|Missouri|ミズーリ,MT|Montana|モンタナ,NE|Nebraska|ネブラスカ,NV|Nevada|ネバダ,NH|New Hampshire|ニューハンプシャー,NJ|New Jersey|ニュージャージー,NM|New Mexico|ニューメキシコ,NY|New York|ニューヨーク,NC|North Carolina|ノースカロライナ カロライナ,ND|North Dakota|ノースダコタ ダコタ,OH|Ohio|オハイオ,OK|Oklahoma|オクラホマ,OR|Oregon|オレゴン,PA|Pennsylvania|ペンシルベニア,RI|Rhode Island|ロードアイランド,SC|South Carolina|サウスカロライナ カロライナ,SD|South Dakota|サウスダコタ ダコタ,TN|Tennessee|テネシー,TX|Texas|テキサス,UT|Utah|ユタ,VT|Vermont|バーモント,VA|Virginia|バージニア,WA|Washington|ワシントン,WV|West Virginia|ウェストバージニア,WI|Wisconsin|ウィスコンシン,WY|Wyoming|ワイオミング".split(",").map(x=>x.split("|"));
+const UK_W="Southern California|南カリフォルニア サザンカリフォルニア,Los Angeles|ロサンゼルス,San Diego|サンディエゴ,San Francisco|サンフランシスコ,San Jose|サンノゼ,Las Vegas|ラスベガス,New Orleans|ニューオーリンズ,New England|ニューイングランド,Long Beach|ロングビーチ,Long Island|ロングアイランド,Santa Barbara|サンタバーバラ,Santa Clara|サンタクララ,Santa Cruz|サンタクルーズ,Santa Monica|サンタモニカ,Holy Cross|ホーリークロス,Notre Dame|ノートルダム,Wake Forest|ウェイクフォレスト,Boston|ボストン,Chicago|シカゴ,Dallas|ダラス,Houston|ヒューストン,Austin|オースティン,Miami|マイアミ,Denver|デンバー,Seattle|シアトル,Portland|ポートランド,Buffalo|バッファロー,Cincinnati|シンシナティ,Cleveland|クリーブランド,Columbus|コロンバス,Memphis|メンフィス,Milwaukee|ミルウォーキー,Pittsburgh|ピッツバーグ,Philadelphia|フィラデルフィア,Phoenix|フェニックス,Sacramento|サクラメント,Fresno|フレズノ,Irvine|アーバイン,Davis|デービス,Berkeley|バークレー,Riverside|リバーサイド,Fullerton|フラトン,Northridge|ノースリッジ,Monterey|モントレー,Bakersfield|ベーカーズフィールド,Honolulu|ホノルル,Hilo|ヒロ,Manoa|マノア,Tampa|タンパ,Orlando|オーランド,Jacksonville|ジャクソンビル,Charlotte|シャーロット,Greensboro|グリーンズボロ,Wilmington|ウィルミントン,Charleston|チャールストン,Richmond|リッチモンド,Louisville|ルイビル,Knoxville|ノックスビル,Nashville|ナッシュビル,Birmingham|バーミングハム,Tulsa|タルサ,Omaha|オマハ,Lincoln|リンカーン,Madison|マディソン,Rochester|ロチェスター,Syracuse|シラキュース,Albany|オールバニー,Brooklyn|ブルックリン,Akron|アクロン,Dayton|デイトン,Toledo|トレド,Boise|ボイシ,Spokane|スポケーン,Tacoma|タコマ,Atlanta|アトランタ,Baltimore|ボルティモア,Salem|セーラム,Springfield|スプリングフィールド,Stanford|スタンフォード,Harvard|ハーバード,Yale|イェール エール,Princeton|プリンストン,Columbia|コロンビア,Cornell|コーネル,Dartmouth|ダートマス,Brown|ブラウン,Duke|デューク,Rice|ライス,Vanderbilt|バンダービルト,Emory|エモリー,Tulane|テュレーン,Baylor|ベイラー,Purdue|パデュー,Clemson|クレムソン,Auburn|オーバーン,Gonzaga|ゴンザガ,Pepperdine|ペパーダイン,Creighton|クレイトン,Marquette|マーケット,Butler|バトラー,Villanova|ビラノバ,Georgetown|ジョージタウン,George Washington|ジョージワシントン,George Mason|ジョージメイソン,Northwestern|ノースウェスタン,Northeastern|ノースイースタン,Rutgers|ラトガース,Drexel|ドレクセル,Temple|テンプル,Fordham|フォーダム,Hofstra|ホフストラ,Seton Hall|シートンホール,Xavier|ゼイビア,Loyola|ロヨラ,Bucknell|バックネル,Colgate|コルゲート,Lehigh|リーハイ,Lafayette|ラファイエット,Davidson|デビッドソン,Wofford|ウォフォード,Furman|ファーマン,Elon|イーロン,Samford|サムフォード,Mercer|マーサー,Stetson|ステットソン,Troy|トロイ,Drake|ドレイク,Bradley|ブラッドリー,Valparaiso|バルパライソ,Concordia|コンコーディア,Wellesley|ウェルズリー,Smith|スミス,Mount Holyoke|マウントホリヨーク,Vassar|バッサー,Amherst|アマースト,Williams|ウィリアムズ,Middlebury|ミドルベリー,Wesleyan|ウェズリアン,Swarthmore|スワースモア,Haverford|ハバフォード,Pomona|ポモナ,Oberlin|オーバリン,Grinnell|グリネル,Wheaton|ウィートン,Babson|バブソン,Brandeis|ブランダイス,Tufts|タフツ,Emerson|エマーソン,Lindenwood|リンデンウッド,Keiser|カイザー,Barry|バリー,Lynn|リン,Rollins|ロリンズ,Queens|クイーンズ,Monroe|モンロー,Jefferson|ジェファーソン,Franklin|フランクリン,Jackson|ジャクソン,Liberty|リバティ,Radford|ラドフォード,Hampton|ハンプトン,Howard|ハワード,Marshall|マーシャル,Idaho State|アイダホステート,Utah Valley|ユタバレー,Pacific|パシフィック,Christian|クリスチャン,Baptist|バプテスト,Oxford|オックスフォード,Cambridge|ケンブリッジ".split(",").map(x=>x.split("|"));
+const UK_A=[["california.{1,4}los angeles","UCLA"],["university of southern california","USC"],["massachusetts institute of technology","MIT"],["louisiana state","LSU"],["brigham young","BYU ブリガムヤング"],["texas christian","TCU"],["southern methodist","SMU サザンメソジスト"],["florida international","FIU"],["florida atlantic","FAU"],["virginia commonwealth","VCU"],["central florida","UCF"],["california.{1,4}san diego","UCSD"],["california.{1,4}santa barbara","UCSB"],["california.{1,4}irvine","UCI"],["california.{1,4}berkeley","UCB"]];
+/* 略称は、場所を混ぜずに名前だけで見る（USC の場所はロサンゼルスなので、混ぜると UCLA に当たる） */
+const UK_R=[...UK_ST.map(([a,e,k])=>[new RegExp(`\\b${e}\\b`,"i"),k,new RegExp(`(^|,\\s*)${a}$`)]),...UK_W.map(([e,k])=>[new RegExp(`\\b${e}\\b`,"i"),k])];const UK_N=UK_A.map(([e,k])=>[new RegExp(e,"i"),k]);
+const UK_C=new Map();
+function uniText(n,loc=""){const id=n+"|"+loc;let t=UK_C.get(id);if(t)return t;const s=n+" "+loc;
+ // 「West Virginia」は「バージニア」、「Arkansas」は「カンザス」に当てない
+ const K=UK_R.filter(([r,k,a])=>(r.test(k==="バージニア"?s.replace(/West Virginia/gi,""):s)||(a&&a.test(loc.trim())))).map(x=>x[1]).concat(UK_N.filter(([r])=>r.test(n)).map(x=>x[1]));
+ t=(" "+s+" "+K.join(" ")).toLowerCase();UK_C.set(id,t);return t}
+const uniNorm=q=>q.normalize("NFKC").trim().toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/ヴァ/g,"バ").replace(/[・･]/g,"").replace(/(州立)?(大学|カレッジ)/g," ").split(/\s+/).map(t=>t.replace(/(州立|州|校)$/,"")).filter(Boolean);
+const uniHit=(q,n,loc="")=>{const x=uniText(n,loc);return uniNorm(q).every(t=>x.includes(/^([ァ-ヶー]+|[a-z]{1,4})$/.test(t)?" "+t:t))}; // カタカナと短い英字は、言葉の頭から（バージニアでウェストバージニアを、USC で Tuscaloosa を出さない）
 
 /* ===== 大学・カンファレンスの概要（v8）=====
    サイトに出てくる大学名・カンファレンス名を押すと、概要が出る。
@@ -3877,12 +3897,12 @@ function srEnts(){if(SR.ents)return SR.ents;const E=[];
  if(typeof SPORD!=="undefined")SPORD.forEach(s=>E.push({k:"種目",n:s.ja,s:"種目のページ",x:s.ja+" "+(s.en||""),go:{r:"sp-"+s.k}}));
  if(typeof ATH!=="undefined")ATH.forEach(a=>E.push({k:"選手",n:a.n,s:[a.s,a.sp].filter(Boolean).join("・"),x:[a.ja,a.n,a.s,a.sp].join(" "),go:{d:"a",id:a.i}}));
  if(typeof PROS!=="undefined")PROS.p.forEach(p=>E.push({k:"プロ・代表",n:typeof proNm==="function"?proNm(p):(p.ja||p.en),s:p.en&&p.ja?p.en:"",x:[p.ja,p.en].join(" "),go:{d:"p",id:p.i}}));
- if(typeof UNIX!=="undefined")for(const k in UNIX)E.push({k:"大学",n:UNIX[k].n,s:UNIX[k].st||"",x:[UNIX[k].n,UNIX[k].ja||""].join(" "),go:{d:"u",id:k}});
+ if(typeof UNIX!=="undefined")for(const k in UNIX)E.push({k:"大学",n:UNIX[k].n,s:UNIX[k].st||"",x:[UNIX[k].n,UNIX[k].ja||""].join(" "),u:[UNIX[k].n,UNIX[k].loc||""],go:{d:"u",id:k}});
  SR.ents=E;return E}
 
 /* ---------- 検索 ---------- */
 function srFind(q){const T=srTokens(q);if(!T.length)return{ents:[],secs:[]};const R=T.map(t=>new RegExp(srPat(t),"i"));
- const ents=srEnts().map(e=>{if(!R.every(r=>r.test(e.x)))return null;const m=R[0].exec(e.n);return{e,sc:(m?(m.index===0?30:15):0)+(e.k==="用語"?12:e.k==="種目"?10:0)-e.n.length/40}}).filter(Boolean).sort((a,b)=>b.sc-a.sc);
+ const UQ=uniNorm(q).length;const ents=srEnts().map(e=>{if(!R.every(r=>r.test(e.x))&&!(e.u&&UQ&&uniHit(q,...e.u)))return null;const m=R[0].exec(e.n);const uh=e.u&&UQ&&uniHit(q,e.u[0]),us=uh&&/State/.test(e.n);return{e,sc:(uh&&!m?20+(/州立/.test(q)?(us?5:0):(us?-5:0)):0)+(m?(m.index===0?30:15):0)+(e.k==="用語"?12:e.k==="種目"?10:0)-e.n.length/40}}).filter(Boolean).sort((a,b)=>b.sc-a.sc);
  const RG=T.map(t=>new RegExp(srPat(t),"gi"));
  const secs=srBuild().map(s=>{const all=s.h+" "+s.t;if(!R.every(r=>r.test(all)))return null;let sc=0;
   T.forEach((t,i)=>{if(R[i].test(s.h))sc+=12;if(R[i].test(RT[s.r].jp))sc+=8;const c=(s.t.match(RG[i])||[]).length;sc+=Math.min(c,8)});if(s.n===0)sc+=1;if(s.r==="s-list"||s.r==="c-method")sc-=6;return{s,sc}}).filter(Boolean).sort((a,b)=>b.sc-a.sc);
@@ -3915,7 +3935,7 @@ function srRender(q){SR.q=q;const b=$("#srr"),inp=$("#srq");
  const {ents,secs,T}=srFind(q);const by={};ents.forEach(x=>(by[x.e.k]=by[x.e.k]||[]).push(x.e));let i=0;
  const ent=k=>by[k]?`<section class="sr-g"><h3>${k}<span>${by[k].length}</span></h3>${by[k].slice(0,k==="用語"||k==="種目"?6:5).map(e=>`<button type="button" class="sr-it sr-e" role="option" id="sri${i++}" data-go='${JSON.stringify(e.go)}'><span class="sr-k sr-k-${{"用語":"g","種目":"s","選手":"a","プロ・代表":"p","大学":"u"}[k]}">${k}</span><b>${srMark(e.n,T)}</b>${e.s?`<small>${srEsc(e.s)}</small>`:""}</button>`).join("")}${by[k].length>5&&k!=="用語"&&k!=="種目"?`<p class="sr-more">ほか${by[k].length-5}件。言葉を足すと、しぼりこめます。</p>`:""}</section>`:"";
  const pg=secs.length?`<section class="sr-g"><h3>ページの中<span>${secs.length}</span></h3>${secs.slice(0,40).map(({s})=>`<button type="button" class="sr-it" role="option" id="sri${i++}" data-go='${JSON.stringify({r:s.r,n:s.n})}'><span class="sr-p">${srEsc(srPage(s.r))}</span><b>${srMark(s.h,T)}</b><small>${srSnip(s.t,T)}</small></button>`).join("")}${secs.length>40?`<p class="sr-more">ほか${secs.length-40}件。言葉を足すと、しぼりこめます。</p>`:""}</section>`:"";
- const r0=new RegExp("^"+srPat(T[0]),"i"),P=["選手","プロ・代表","大学"],strong=P.filter(k=>by[k]&&r0.test(by[k][0].n.replace(/^[^\w぀-鿿]+/,""))),weak=P.filter(k=>!strong.includes(k));
+ const r0=new RegExp("^"+srPat(T[0]),"i"),P=["選手","プロ・代表","大学"],strong=P.filter(k=>by[k]&&(k==="大学"&&uniNorm(q).length&&uniHit(q,by[k][0].u[0])||r0.test(by[k][0].n.replace(/^[^\w぀-鿿]+/,"")))),weak=P.filter(k=>!strong.includes(k));
  const top=["用語","種目",...strong].map(ent).join("");
  b.innerHTML=(top+pg+weak.map(ent).join(""))||`<p class="sr-none">「${srEsc(q)}」は見つかりませんでした。<br>言葉を短くするか、ちがう書き方（カタカナ・英語・略語）でためしてください。<button type="button" data-go="c-index" data-srclose>索引から探す ›</button></p>`;
  SR.items=[...b.querySelectorAll(".sr-it")];inp.setAttribute("aria-expanded",SR.items.length?"true":"false");if(SR.items.length)srSel(0);b.scrollTop=0}
@@ -4006,7 +4026,7 @@ function uxToc(id){const m=$("#main"),p=m&&m.querySelector(".panel");if(!p||TOC_
  const nm=h=>{const c=h.cloneNode(true);c.querySelectorAll(".h2n,.cf,sup,small").forEach(x=>x.remove());const t=c.textContent.replace(/\s+/g," ").trim().replace(/^\d+[.．]\s*/,"");return [...t].length>20?t.replace(/（[^（）]*）$/,""):t};
  hs.forEach((h,i)=>{if(!h.id)h.id="sec-"+(i+1)});
  const nav=document.createElement("nav");nav.className="ptoc";nav.setAttribute("aria-label","このページの内容");
- nav.innerHTML=`<p class="ptoc-h">このページの内容<span>${hs.length}</span></p><ol>${hs.map((h,i)=>`<li${i>=6?' class="ptoc-x"':""}><a href="#${cur}" data-toc="${h.id}"><span class="ptoc-n">${String(i+1).padStart(2,"0")}</span><span class="ptoc-t">${nm(h)}</span></a></li>`).join("")}</ol>`;
+ nav.innerHTML=`<p class="ptoc-h">このページの内容<span>${hs.length}</span></p><ol>${hs.map((h,i)=>`<li${i>=6?' class="ptoc-x"':""}><a href="#${cur}" data-toc="${h.id}"><span class="ptoc-n">${String(i+1).padStart(2,"0")}</span><span class="ptoc-t">${nm(h)}</span></a></li>`).join("")}</ol>${hs.length>6?`<button type="button" class="ptoc-all" data-tocall>すべて見る（あと${hs.length-6}）</button>`:""}`;
  const hero=p.querySelector(".phero");if(hero)hero.after(nav);else p.prepend(nav);if(typeof phrases==="function")phrases(nav);else if(typeof glueNum==="function")glueNum(nav)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tocall]");if(b){b.closest(".ptoc").classList.add("all");b.remove();return}const a=e.target.closest("[data-toc]");if(!a)return;e.preventDefault();const h=document.getElementById(a.dataset.toc);if(h){h.scrollIntoView({behavior:MOT()?"smooth":"auto"});h.classList.remove("sr-flash");void h.offsetWidth;h.classList.add("sr-flash")}});
 function uxSetup(id){uxToc(id);uxChk()}
@@ -4087,7 +4107,7 @@ let _MU1=null;const MU1=()=>{if(_MU1)return _MU1;const R={high:3,medium:2,low:1}
 const mDivTxt=u=>MDVJ[MDV(u[1])]||u[1]||(u[15]==="2-year"?"短大（区分の情報なし）":"区分の情報なし");
 const MFD=[["","すべて"],["D1","D1"],["D2","D2"],["D3","D3"],["NAIA","NAIA"],["JC","短大（NJCAAなど）"]];
 const mFit=(u,f)=>!f||(f==="JC"?(u[15]==="2-year"&&!/NCAA D|NAIA/.test(u[1]))||/NJCAA|JC|CCCAA|NWAC/.test(MDV(u[1])+u[1]):MDV(u[1])===f);
-function mcList(){const q=MC.q.trim().toLowerCase(),L=Object.entries(MU1()).filter(([k,u])=>mFit(u,MC.fd)&&(!q||u[0].toLowerCase().includes(q)||u[2].toLowerCase()===q));
+function mcList(){const q=MC.q.trim().toLowerCase(),L=Object.entries(MU1()).filter(([k,u])=>mFit(u,MC.fd)&&(!q||u[2].toLowerCase()===q||uniHit(q,u[0],u[2])));
  const S={coa:(a,b)=>(muCoa(b[1])||0)-(muCoa(a[1])||0),coaa:(a,b)=>(muCoa(a[1])||9e9)-(muCoa(b[1])||9e9),tu:(a,b)=>(b[1][4]||0)-(a[1][4]||0),nm:(a,b)=>a[1][0].localeCompare(b[1][0])}[MC.so]||(()=>0);L.sort(S);return L}
 function mcRows(){const L=mcList(),V=L.slice(0,MC.lim);
  return `<p class="mq-n" aria-live="polite">${L.length}校${L.length>V.length?`（うち${V.length}校を表示）`:""}</p>${L.length?"":`<p class="mq-hint">見つかりませんでした。大学名は英語（例：Stanford）、州は略称（例：FL）で入れてください。</p>`}
@@ -4095,7 +4115,7 @@ function mcRows(){const L=mcList(),V=L.slice(0,MC.lim);
  <details class="mv-tbl"><summary>表で見る（同じ大学）</summary><div class="tw"><table class="mq-t"><thead><tr><th>大学</th><th>区分</th><th>学費と諸費用<small>州外の学生</small></th><th>寮と食事<small>学内</small></th><th>年間の費用<small>合計の目安</small></th><th>大学独自の奨学金<small>米国の学生を含む1年生で受けた割合・平均</small></th><th></th></tr></thead><tbody>
  ${V.map(([k,u])=>`<tr><td data-l="大学"><button type="button" class="mq-u" data-uni="${k}">${u[0]}</button><small>${u[2]}・${{pub:"州立など（公立）",np:"私立",fp:"私立（営利）"}[u[3]]||""}</small></td><td data-l="区分">${mDivTxt(u)}</td><td data-l="学費と諸費用">${usd(u[4])}</td><td data-l="寮と食事">${u[5]?usd(u[5]):"学内寮なし"}</td><td data-l="年間の費用"><b>${usd(muCoa(u))}</b>${!u[8]&&u[9]?`<small>学外に住む場合</small>`:""}</td><td data-l="独自の奨学金">${u[10]!=null?`${u[10]}%・${usd(u[11])}`:"—"}</td><td><button type="button" class="mq-go" data-mcuse="${k}">計算に使う</button></td></tr>`).join("")}</tbody></table></div></details>
  ${L.length>V.length?`<button type="button" class="mq-more" data-mcmore>もっと見る（あと${L.length-V.length}校）</button>`:""}`}
-function mcCostView(){return `<div class="mq-f"><label class="mq-s"><span>大学名で探す</span><input type="search" id="mcq" value="${MC.q.replace(/"/g,"&quot;")}" placeholder="英語の大学名か州の略称（例：Hawaii、CA）" autocomplete="off"></label>
+function mcCostView(){return `<div class="mq-f"><label class="mq-s"><span>大学名で探す</span><input type="search" id="mcq" value="${MC.q.replace(/"/g,"&quot;")}" placeholder="例：ハワイ、テネシー、UCLA、CA" autocomplete="off"></label>
  <label class="sel mq-so"><span>並べ方</span><select id="mcso">${[["coa","年間の費用が高い順"],["coaa","年間の費用が安い順"],["tu","学費が高い順"],["nm","名前の順（A→Z）"]].map(([v,t])=>`<option value="${v}"${MC.so===v?" selected":""}>${t}</option>`).join("")}</select></label></div>
  <div class="chips mq-fd" role="group" aria-label="区分で絞る">${MFD.map(([v,t])=>`<button type="button" data-mcfd="${v}" aria-pressed="${MC.fd===v}">${t}</button>`).join("")}</div>
  <div id="mcl">${mcRows()}</div>`}
@@ -4704,7 +4724,7 @@ function egBars(){const V=egVals(1),B=[["60点以下",0,60],["61〜69点",61,69]
  return `<div class="eg-b" role="img" aria-label="TOEFL iBTの最低点ごとの大学の数：${B.map(b=>`${b[0]} ${b[1]}校`).join("、")}">${B.map(([t,n])=>`<div aria-hidden="true"><span>${t}</span><i><em style="width:${(n/m*100).toFixed(1)}%"></em></i><b>${n}<small>校</small></b></div>`).join("")}</div>`}
 function egTbl(){return `<div class="tw"><table class="eg-t"><thead><tr><th>区分</th>${EGT.map(t=>`<th>${t[1]}</th>`).join("")}</tr></thead><tbody>${EGD.slice(1).map(([d,t])=>`<tr><th scope="row">${t}</th>${EGT.map(([, ,i])=>{const v=egVals(i,d);return `<td>${v.length<5?"—":`<b>${egN(egQ(v,.5),i)}</b>点<small>${v.length}校</small>`}</td>`}).join("")}</tr>`).join("")}</tbody></table></div>`}
 function egList(){const t=EGT.find(x=>x[0]===EG.t),i=t[2],p=EG.v===""?null:+EG.v,q=EG.q.trim().toLowerCase();
- const A=egAll().filter(x=>(!EG.d||x.d===EG.d)&&(!q||(x.u.n+" "+(x.u.loc||"")).toLowerCase().includes(q)));
+ const A=egAll().filter(x=>(!EG.d||x.d===EG.d)&&(!q||uniHit(q,x.u.n,x.u.loc||"")));
  const S=A.filter(x=>x.e[0]==="f"&&x.e[i]!=null),ok=p==null?S:S.filter(x=>x.e[i]<=p);
  const L=[...ok].sort((a,b)=>p==null?a.e[i]-b.e[i]||a.u.n.localeCompare(b.u.n):b.e[i]-a.e[i]||a.u.n.localeCompare(b.u.n)),V=L.slice(0,EG.lim);
  return `<p class="mq-n" aria-live="polite">${p==null?`${t[1]}の最低点を確かめられた大学は、${S.length}校です。点の低い順に並べています。`:`${t[1]}の最低点を確かめられた${S.length}校のうち、<b>${ok.length}校</b>が${p}点以下です。最低点の高い順に並べています。`}</p>
@@ -4727,7 +4747,7 @@ ${egTbl()}
 <h2 class="ab-h">自分の点で、最低点に届く大学は？</h2>
 <div class="mq-f eg-f"><label class="sel mq-so"><span>試験</span><select id="egt">${EGT.map(x=>`<option value="${x[0]}"${EG.t===x[0]?" selected":""}>${x[1]}</option>`).join("")}</select></label>
 <label class="mq-s"><span>自分の点（目標の点でも）</span><input type="number" inputmode="decimal" id="egv" min="0" step="${EG.t==="ie"?.5:1}" value="${EG.v}" placeholder="例：${t[4]}"></label>
-<label class="mq-s"><span>大学名で探す</span><input type="search" id="egq" value="${EG.q.replace(/"/g,"&quot;")}" placeholder="例：Hawaii" autocomplete="off"></label></div>
+<label class="mq-s"><span>大学名で探す</span><input type="search" id="egq" value="${EG.q.replace(/"/g,"&quot;")}" placeholder="例：ハワイ、テネシー、UCLA" autocomplete="off"></label></div>
 <div class="chips mq-fd" role="group" aria-label="区分で絞る">${EGD.map(([v,x])=>`<button type="button" data-egd="${v}" aria-pressed="${EG.d===v}">${x}</button>`).join("")}</div>
 <div id="egl">${egList()}</div>
 <p class="mq-hint">最低点に届いても、合格が決まるわけではありません。入れた点は、どこにも送りません。</p>
@@ -4741,6 +4761,38 @@ ${egTbl()}
 <li><b>期限</b>：TOEFLの成績は、受けた日から2年間です。早く受けすぎると、出願のときに使えません。</li></ul>
 ${fqR(["g-road","いつ何をするか"],["g-elig","出場資格（成績）"],["g-start","はじめての方へ"])}
 <p class="cite nokp">出典：各大学の公式ページ（${A.length}校を調べ、最低点があったのは${F.length}校、見つからなかったのは${n("x")}校。2026年12月5日に確認。「目安」としている点もふくむ）／<a href="https://www.ets.org/toefl/test-takers/ibt/scores/understand-scores.html" target="_blank" rel="noopener">ETS「Understanding Your TOEFL iBT Scores」</a>（2026年12月31日に確認）。調べたのは、このサイトに出てくる大学で、アメリカのすべての大学ではありません。点は年によって変わります。出願の前に、必ず大学の公式ページで確かめてください。</p>${gNext()}`};
+
+/* ---------- 保護者の方へ（g-parent）
+   子どもに「アメリカで競技を続けたい」と言われた保護者が、はじめに確かめることのページ（2026-12-31）。
+   新しく調べた事実は、下の PA_SRC の一次資料で確かめたもの。ほかは、ほかのページに出典つきで書いてあることだけ ---------- */
+const PA_SRC=[["NCAA「New NIL, health and academic benefits take effect」（2024年8月1日）","https://ncaa.org/news/2024/8/1/media-center-new-nil-health-and-academic-benefits-take-effect-for-ncaa-student-athletes-aug-1.aspx"],["NCAA「Post-Eligibility Insurance Program」","https://www.ncaa.org/student-athletes/insurance-and-medical-coverage/post-eligibility-insurance-program/"],["米国教育省「What is FERPA?」","https://studentprivacy.ed.gov/faq/what-ferpa"],["連邦規則 34 CFR 99.31","https://www.law.cornell.edu/cfr/text/34/99.31"],["米国国土安全保障省「Financial Ability」","https://studyinthestates.dhs.gov/students/prepare/financial-ability"],["外務省「オンライン在留届」","https://www.ezairyu.mofa.go.jp/RRnet/index.html"]];
+VIEWS["g-parent"]=()=>{const c=fqMid();return `${gHead("進学ガイド｜保護者の方へ","保護者の方へ：はじめに確かめること","お子さんに「アメリカの大学で競技を続けたい」と言われたら、何から確かめればよいか。お金、けが、成績、連絡、業者との契約の順にまとめました。")}
+<h2 class="ab-h">お金は、いくら用意する？</h2>
+${stP(`このサイトで調べた${c.n}校では、1年間の費用の真ん中の額は、約${(Math.round(c.m/100)*100).toLocaleString("en-US")}ドルです（2024-25年度の公表価格。奨学金をもらう前の額で、渡航費と保険は入っていません）。スポーツの奨学金は、全額とはかぎらず、多くは一部です。`,"学生ビザの申請に使う書類（I-20）を出す前に、大学は、学費と生活費を払えることの証拠を集めます。家族の銀行の明細や、奨学金の通知などです。何が認められるかは大学でちがうので、早めに留学生の担当に聞いてください。","アメリカ政府の学生への援助は、留学生は受けられません。")}
+${fqR(["m-calc","自分で払う額を計算する"],["m-aid","奨学金"],["m-cost","大学ごとの学費"])}
+<h2 class="ab-h">けがをしたら、治療費はだれが払う？</h2>
+${stP("D1の大学には、競技でのけがについて、次の2つが決められています（2024年8月1日から。D1の種目を持つD2・D3の大学も同じ）。")}
+<ul class="ab-u"><li>選手でいるあいだ、保険でまかなえない自己負担の分を大学が払う</li><li>卒業してから少なくとも2年間、そのけがの医療を保障する</li></ul>
+${stP("このほかにNCAAには、D1・D2・D3のすべての選手が入る保険があります。大学の競技から離れたあと、最長2年間、ほかの保険で足りない分を、1つのけがにつき9万ドルまで補うものです。大学に届け出て、記録されたけがだけが対象です。","競技と関係のない病気やけがは、この決まりに入りません。ふだんの医療の保険は、別に確かめてください。")}
+<h2 class="ab-h">成績や学校での様子は、親に知らせてもらえる？</h2>
+${stP("自動では届かない、と考えておくのが安全です。アメリカでは、大学に入ると、年齢に関係なく、成績などの記録を見る権利が親から本人に移ります（FERPAという法律）。大学が本人の同意なしに親に見せてよいのは、健康や安全の緊急のときなど、かぎられた場合です。","渡米の前に、成績をどう共有するか、親が大学に問い合わせてよいかを、お子さんと決めておきましょう。")}
+<h2 class="ab-h">本人が、自分ですること</h2>
+<ul class="ab-u"><li><b>在留届</b>：日本国籍の人が海外に3か月以上住むときは、出す義務があります。現地に着く90日前から、オンラインで出せます。大きな事件や災害のとき、大使館や総領事館からの連絡や支援に使われます。</li>
+<li><b>コーチや大学との連絡</b>：親が代わりに書くより、本人が書いた文を一緒に見直すほうが、入学のあとにも役立ちます。</li></ul>
+${fqR(["g-visa","学生ビザ"],["g-cal","コーチと連絡できる日"])}
+<h2 class="ab-h">業者と契約する前に</h2>
+${stP("大学探しやコーチへの連絡を手伝う、有料のサービスがあります。頼むかどうかは自由です。奨学金を出すか、いくら出すかを決めるのは大学なので、「奨学金を保証する」という約束は、だれにもできません。","料金の総額、返金の条件、何をしてくれるかを、書面で受け取ってください。約束とちがう、おかしいと感じたら、消費生活センター（消費者ホットライン188）に相談できます。")}
+${fqR(["m-aid","有料のサービスを使うときに確かめること"])}
+<h2 class="ab-h">オファーが来たら、大学に聞くこと</h2>
+<ul class="ab-u"><li>奨学金の額と、何年分か。続けるための条件はあるか</li><li>奨学金に入っていない費用は、1年でいくらか</li><li>医療の保険は、だれが入り、だれが払うか</li><li>けがで競技ができなくなったとき、奨学金はどうなるか</li><li>留学生の担当と、勉強を手伝う担当は、だれか</li><li>休みの間、寮に住めるか</li></ul>
+${stP("答えは、メールなど、あとに残る形で受け取ってください。")}
+<h2 class="ab-h">家からできること</h2>
+${stP("ニュージーランドに渡った日本からの留学生35人を、1年間追った研究では、慣れることの難しさは、着いた直後がいちばん大きいという結果でした。はじめの数か月は、連絡を多めにとれるようにしておくと安心です。日本との時差も、先に確かめておきましょう。")}
+${fqR(["l-cope","備えと対処（研究）"],["l-time","時差"])}
+<h2 class="ab-h">いつまでに、何を？</h2>
+${stP("出場の資格には、中学3年生からの成績が関わります。高校3年生で気づいても、直せないことがあります。早めに一度、成績の条件だけでも見ておいてください。")}
+${fqR(["g-road","高1から渡米まで"],["g-elig","出場資格（成績）"],["g-eng","英語の点数"],["g-faq","よくある質問"])}
+<p class="cite nokp">出典：${PA_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2026年12月31日に確認）。留学生35人の研究は、<button type="button" class="lnk0" data-go="l-papers">論文の一覧</button>のWardほか（1998）。「オファーが来たら、大学に聞くこと」と、連絡のしかたの提案は、このサイトが考えたものです。</p>${gNext()}`};
 
 /* ---------- SNSで共有する（ページの下）。
    外部のスクリプトは読み込まない（押したときに、各SNSの共有画面を開くだけ。押すまで何も送らない）。
@@ -5271,7 +5323,7 @@ function countUp(el){const t=el.firstChild;if(!t||t.nodeType!==3)return;const m=
 const GROUPS=[
  {id:"home",jp:"ホーム",subs:[["home","ホーム"]]},
  {id:"me",jp:"マイプラン",sj:"プラン",subs:[["me","進学プラン"],["me-board","わたしの進捗"],["me-years","残りの出場期間"],...(typeof ACC_ON==="function"&&ACC_ON()?[["a-acc","アカウント"]]:[])]},
- {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-road","道のり"],["g-elig","出場資格"],["g-eng","英語"],["g-cal","解禁日"],["g-div","D1・D2・D3"],["g-transfer","編入・単位"],["g-visa","ビザ・お金"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-faq","よくある質問"],["g-terms","用語集"]]},
+ {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-parent","保護者の方へ"],["g-road","道のり"],["g-elig","出場資格"],["g-eng","英語"],["g-cal","解禁日"],["g-div","D1・D2・D3"],["g-transfer","編入・単位"],["g-visa","ビザ・お金"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-faq","よくある質問"],["g-terms","用語集"]]},
  {id:"money",jp:"お金",sj:"お金",subs:[["m-aid","奨学金"],["m-pay","収益分配・NIL"],["m-calc","費用の計算"],["m-cost","大学ごとの学費"]]},
  {id:"sports",jp:"種目",sj:"種目",subs:[["sp","種目一覧"],...SPORD.map(s=>["sp-"+s.k,s.ja])]},
  {id:"people",jp:"先輩",sj:"先輩",subs:[["j-people","現役の先輩"],["j-pros","プロ・日本代表"],["j-careers","競技以外の道"],["j-staff","大学で働くスタッフ"],["j-map","出身校マップ"],["j-orgs","高校・クラブ"],["j-track","進学のルート"],["j-schools","受け入れ大学"],["j-japan","日本出身の人数"],["j-asia","アジア出身の人数"]]},
