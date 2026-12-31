@@ -3696,3 +3696,6 @@ button[data-bn][aria-current=page]{background:#f1f3f6!important}
 #egl .mq-u{white-space:normal;overflow-wrap:anywhere}
 @media (max-width:760px){.mq-f.eg-f{grid-template-columns:1fr}.eg-t{width:100%;min-width:0}.eg-t th,.eg-t td{padding-left:8px;padding-right:4px}.eg-t td small{display:block;margin:0}}
 
+/* はじめての方へ・スポーツ推薦：表のすぐ下の文との間をあける（2026-12-31） */
+.st-t+p{margin-top:16px}
+
