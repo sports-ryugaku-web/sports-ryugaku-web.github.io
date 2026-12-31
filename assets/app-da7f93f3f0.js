@@ -427,6 +427,7 @@ const SEO_T={
 "g-cal":"NCAAのリクルート解禁日：コーチと連絡できるのはいつから（種目別）",
 "g-div":"NCAAとは？D1・D2・D3の違いと、NAIA・短大との比べ方",
 "g-transfer":"日本の大学からアメリカの大学（NCAA）へ：編入の単位と出場できる年数",
+"g-eng":"スポーツ留学に必要な英語力：アメリカの大学のTOEFL・IELTSは何点？",
 "g-visa":"学生ビザ（F-1）でスポーツ留学：できること・できないこと",
 "g-work":"学生ビザで働けるのはどんな仕事？CPT・OPTの決まり",
 "g-nil":"留学生のNIL：学生ビザで気をつけること",
@@ -464,9 +465,9 @@ const SEO_T={
 "b-now":"留学生20%上限の法案は、いまどうなっている？（米議会）",
 "b-timeline":"留学生20%上限の法案の経緯",
 "b-outlook":"留学生20%上限の法案の見通し"};
-/* 種目のページ（sp-…）：「アメリカの大学の男子サッカー（NCAA）：留学生の割合と日本出身の選手」。国別のデータがない種目は「留学生の割合」を入れない */
+/* 種目のページ（sp-…）：「男子サッカーでアメリカ留学：大学（NCAA）の留学生の割合と日本出身の選手」。検索で「サッカー　アメリカ　留学」と入れる人に合わせた（2026-12-30）。国別のデータがない種目は「留学生の割合」を入れない */
 function seoTitle(r){if(SEO_T[r])return SEO_T[r];
- if(r.startsWith("sp-")&&typeof SP4!=="undefined"){const s=SP4.find(x=>"sp-"+x.k===r);if(s)return `アメリカの大学の${s.ja}（NCAA）：${s.iy?"留学生の割合と":""}日本出身の選手`}
+ if(r.startsWith("sp-")&&typeof SP4!=="undefined"){const s=SP4.find(x=>"sp-"+x.k===r);if(s)return `${s.ja}でアメリカ留学：大学（NCAA）の${s.iy?"留学生の割合と":""}日本出身の選手`}
  return RT[r]?RT[r].jp:""}
 /* 検索結果に出る説明文。種目のページは、本文の書き出しがどれも同じなので、その種目の数字で作る（数字は 2021-22年度、D1・D2。ページの表と同じ SP4）。ほかのページは空を返し、page_meta.js が本文から作る */
 /* 主なページの説明文。検索する人の質問から始め、120字までにする。そのページの本文にあることだけを書く。数字や日付を変えたときは、ここも直す（2026-12-30） */
@@ -478,6 +479,7 @@ const SEO_D={
 "g-cal":"アメリカの大学（NCAA）のコーチから、いつ連絡が来る？メール・電話、対面、公式訪問、奨学金のオファーの解禁日を種目ごとに一覧にしました。卒業する年を選ぶと、実際の日付で出ます。",
 "g-div":"NCAAのD1・D2・D3は、強さだけのちがいではありません。運動部の奨学金があるか、学業の基準、出場できる期間、コーチと話せる時期、留学生の割合を、NAIA・短大とも比べて日本語で説明します。",
 "g-transfer":"日本の大学や短大から、アメリカの大学（NCAA）に編入してプレーできる？5年の出場期間がいつ始まるか、何年残るか、日本の単位がどう移るか、移ってすぐ試合に出るための条件を説明します。",
+"g-eng":"アメリカの大学へのスポーツ留学に、英語はどのくらい必要？大学の公式ページで確かめたTOEFL iBT・IELTS・Duolingoの最低点を、D1・D2・D3・NAIA・短大の区分ごとにまとめ、自分の点で届く大学を探せます。",
 "g-visa":"学生ビザ（F-1）でアメリカにスポーツ留学すると、何ができる？奨学金、学内の仕事、CPT・OPTの実習、NIL、大学からの収益分配について、できることと注意がいることを分けて説明します。",
 "g-work":"アメリカ留学中に学生ビザ（F-1）で働けるのは、決まった形だけです。学内の仕事、CPT、OPTなど、それぞれの条件と手続き、NCAAの選手が気をつけることを、一次資料をもとに説明します。",
 "g-nil":"留学生の選手は、NIL（名前・肖像の利用）で収入を得てよい？NCAAの規則では認められていますが、学生ビザでの扱いは別の問題です。2026年12月時点の状況と、始める前に確かめることをまとめました。",
@@ -1168,6 +1170,14 @@ function spView(k){const s=SPK[k],sh=spShare(s),i=SPORD.indexOf(s),dir=spDir(s),
  <h2 class="dh">名鑑に載っている日本出身選手<span class="h2n">${dir.length}人</span>${DBG.now}</h2>
  ${dir.length?`<p class="body">名鑑（公式ロスターに日本の学校・クラブでの競技歴の記載があり、12月5日に最新ロスターで確認できた人）のうち、${s.ja}の選手です。名前を押すと所属チームの情報が、右の「公式」を押すと大学公式のプロフィールが開きます。</p><div class="pgrid sm">${[...dir].sort((a,b)=>(a.st!=="cur")-(b.st!=="cur")||a.d.localeCompare(b.d)).map(jCard).join("")}</div>`:`<p class="body">名鑑には、${s.ja}の日本出身選手は載っていません。</p>`}
  ${s.iy?`<div class="note">上の地図とグラフの人数（NCAA集計、2021-22年度、D1・D2）と、この名鑑の人数（2026年12月、D1〜D3）は、数え方も年度もちがいます。名鑑の人数を、NCAA集計からの「増減」として読まないでください。</div>`:""}
+ <h2 class="dh">${s.ja}で留学する前に、確かめること</h2>
+ <ul class="ab-u sp-next">
+  <li><button type="button" class="lnk sm" data-go="g-start">アメリカのスポーツ留学とは</button><br>大学への入り方の全体</li>
+  <li><button type="button" class="lnk sm" data-go="g-elig">試合に出るための条件</button><br>高校の成績と、必要な科目</li>
+  <li><button type="button" class="lnk sm" data-go="g-road">高1から渡米まで</button><br>いつ何をするか</li>
+  <li><button type="button" class="lnk sm" data-go="m-aid">スポーツ奨学金</button><br>どこまで出るか、区分ごとのちがい</li>
+  <li><button type="button" class="lnk sm" data-go="m-calc">自分で払う費用</button><br>大学と奨学金の条件から計算</li>
+ </ul>
  <nav class="pn" aria-label="種目の移動">${prev?`<button class="pv" data-go="sp-${prev.k}"><small>前の種目</small>${prev.ja}</button>`:`<button class="pv" data-go="sp"><small>もどる</small>種目一覧</button>`}${next?`<button class="nx" data-go="sp-${next.k}"><small>次の種目</small>${next.ja}</button>`:`<button class="nx" data-go="j-people"><small>次へ</small>先輩たち：選手名鑑</button>`}</nav>`}
 SP4.forEach(s=>VIEWS["sp-"+s.k]=()=>spView(s.k));
 
@@ -2587,7 +2597,7 @@ const PHK=Object.fromEntries(PH.map(p=>[p.key,p]));
 // ページの群ごとの見出し写真（候補を順に試す）
 const PH_GRP={me:["library"],guide:["stadium1"],sports:["hero1"],people:["hero1","campus2"],learn:["graduation","library"],news:["stadium2"],data:["stadium2"],bill:["stadium1"],check:["campus2"]};
 // 同じ群の中で写真を変えたいページ
-const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
+const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-eng":["library"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
 // 種目のキーに写真がないときの代わり
 const PH_ALIAS={"m-xc":["m-track","m-xc2"],"w-xc":["w-track"],"m-track":["m-xc"],"w-track":["w-xc"]};
 // 男女の写真は入れ替えない（男子の種目に女子の写真を出さない）
@@ -3138,6 +3148,7 @@ const QS={
  me:"わたしは、いつ何をすればいい？",
  "me-years":"あと何年、プレーできる？",
  "g-start":"アメリカのスポーツ留学とは？",
+ "g-eng":"英語は、どのくらい必要？",
  "g-road":"進学までに、いつ何をする？",
  "g-elig":"試合に出るための条件は？",
  "g-cal":"コーチと話せるのは、いつから？",
@@ -4624,7 +4635,7 @@ VIEWS["g-faq"]=()=>{const c=fqMid(),R=JSUM.route,all=R.reduce((t,x)=>t+x[1],0),j
 <h2 class="ab-h">成績と英語</h2>
 ${fqS("成績は、どのくらい必要？","NCAAのD1はコア科目（英語・国語、数学、理科、社会など）16単位でGPA 2.3以上、D2は2.2以上です。日本の高校の評定に直すと、コア科目の評定の平均でD1は3.3以上、D2は3.2以上にあたります。調査書の評定平均値とは別の数字です。D3は、各大学が決めます。",["g-elig","出場資格"])}
 ${fqS("いつの成績から見られる？","D1とD2では、中学3年生から高校3年生までの4年分です。中学生のうちから、主要5教科の評定が関係します。",["g-elig","出場資格"],["g-road","道のり"])}
-${fqS("英語の試験の点数は必要？","NCAAの出場資格に、英語の試験はありません。ただし、大学に入学するときに、TOEFLなどの点数を大学から求められます。必要な点数は、大学ごとにちがいます。",["g-road","道のり"])}
+${fqS("英語の試験の点数は必要？","NCAAの出場資格に、英語の試験はありません。ただし、大学に入学するときに、TOEFLなどの点数を大学から求められます。必要な点数は、大学ごとにちがいます。",["g-eng","大学ごとの英語の点数"])}
 <h2 class="ab-h">お金</h2>
 ${fqS("1年間に、いくらかかる？",`このサイトで調べた${c.n}校では、学費・寮と食事・教科書・生活費を合わせた1年間の費用の真ん中の額は、約${(Math.round(c.m/100)*100).toLocaleString("en-US")}ドルです（2024-25年度の公表価格。奨学金をもらう前の額で、渡航費と保険は入っていません）。`,["m-calc","費用の計算"],["m-cost","大学ごとの学費"])}
 ${fqS("スポーツの奨学金で、全額まかなえる？","全額もらえる選手もいますが、多くは一部です。運動部の奨学金があるのはD1・D2・NAIAと、短大の1部・2部です。D3には運動部の奨学金がありません（成績などによる、ほかの奨学金はあります）。",["m-aid","奨学金"])}
@@ -4650,7 +4661,7 @@ ${fqR(["g-div","D1・D2・D3の違い"])}
 <h2 class="ab-h">行くために必要なこと</h2>
 <table class="stack st-t"><thead><tr><th>必要なこと</th><th>中身</th><th>くわしく</th></tr></thead><tbody>
 <tr><th scope="row">学校の成績</th><td>NCAAのD1はGPA 2.3以上、D2は2.2以上。日本の評定に直すと、コア科目（主要な教科）の平均で3.3以上と3.2以上です。中学3年生の成績から見られます。</td><td><button class="lnk0" data-go="g-elig">出場資格</button></td></tr>
-<tr><th scope="row">英語</th><td>NCAAの出場資格に英語の試験はありません。大学に入学するときに、TOEFLなどの点数を大学から求められます。必要な点数は大学ごとにちがいます。</td><td><button class="lnk0" data-go="g-road">道のり</button></td></tr>
+<tr><th scope="row">英語</th><td>NCAAの出場資格に英語の試験はありません。大学に入学するときに、TOEFLなどの点数を大学から求められます。必要な点数は大学ごとにちがいます。</td><td><button class="lnk0" data-go="g-eng">英語</button></td></tr>
 <tr><th scope="row">競技の力</th><td>コーチが最初に見るのは、映像と記録です。必要なレベルは、大学と種目で大きくちがいます。</td><td><button class="lnk0" data-go="sp">種目一覧</button></td></tr>
 <tr><th scope="row">学生ビザ</th><td>大学が出す書類（I-20）をもとに、F-1という学生ビザを申請します。</td><td><button class="lnk0" data-go="g-visa">ビザ・お金</button></td></tr></tbody></table>
 <h2 class="ab-h">スポーツ推薦で入れる？</h2>
@@ -4676,6 +4687,60 @@ ${fqR(["m-aid","有料のサービスを使う前に"],["g-faq","よくある質
 ${stP("種目ごとに、留学生の割合と、日本出身の選手がいる大学を見られます。")}
 ${stSp()}
 ${cite("demo")}${gcite("cbsa","japan","saf","naia","lsdbi")}${gNext()}`};
+
+/* ---------- 英語は、どのくらい必要？（g-eng）
+   「スポーツ留学 英語力」「アメリカ 大学 TOEFL 何点」などで調べる中高生のページ（2026-12-31）。
+   点数は eng_data.js（各大学の公式ページ。research/toefl）から数える。文の中に数字を直接書かない ---------- */
+const EGT=[["ibt","TOEFL iBT",1,"0〜120点",80],["ie","IELTS",3,"0〜9点",6],["de","Duolingo",4,"",105]];
+const EGD=[["","すべて"],["D1","D1"],["D2","D2"],["D3","D3"],["NAIA","NAIA"],["JC","短大"]];
+const EG={t:"ibt",v:"",d:"",q:"",lim:30};
+const egDiv=u=>{const a=u&&u.as||"";return/NCAA D([123])/.test(a)?"D"+RegExp.$1:/^NAIA/.test(a)?"NAIA":/短大/.test(a)?"JC":""};
+let EGA=null;
+const egAll=()=>EGA||(EGA=Object.entries(ENG).filter(([k])=>UNIX[k]).map(([k,e])=>({k,e,u:UNIX[k],d:egDiv(UNIX[k])})).sort((a,b)=>a.u.n.localeCompare(b.u.n)));
+const egQ=(a,p)=>{const s=[...a].sort((x,y)=>x-y),i=(s.length-1)*p,l=Math.floor(i);return s[l]+((s[l+1]??s[l])-s[l])*(i-l)};
+const egVals=(i,d)=>egAll().filter(x=>x.e[0]==="f"&&x.e[i]!=null&&(!d||x.d===d)).map(x=>x.e[i]);
+const egN=(v,i)=>i===3?(Math.round(v*2)/2).toFixed(1):Math.round(v);
+function egBars(){const V=egVals(1),B=[["60点以下",0,60],["61〜69点",61,69],["70〜79点",70,79],["80〜89点",80,89],["90〜99点",90,99],["100点以上",100,120]].map(([t,a,b])=>[t,V.filter(v=>v>=a&&v<=b).length]),m=Math.max(...B.map(b=>b[1]));
+ return `<div class="eg-b" role="img" aria-label="TOEFL iBTの最低点ごとの大学の数：${B.map(b=>`${b[0]} ${b[1]}校`).join("、")}">${B.map(([t,n])=>`<div aria-hidden="true"><span>${t}</span><i><em style="width:${(n/m*100).toFixed(1)}%"></em></i><b>${n}<small>校</small></b></div>`).join("")}</div>`}
+function egTbl(){return `<div class="tw"><table class="eg-t"><thead><tr><th>区分</th>${EGT.map(t=>`<th>${t[1]}</th>`).join("")}</tr></thead><tbody>${EGD.slice(1).map(([d,t])=>`<tr><th scope="row">${t}</th>${EGT.map(([, ,i])=>{const v=egVals(i,d);return `<td>${v.length<5?"—":`<b>${egN(egQ(v,.5),i)}</b>点<small>${v.length}校</small>`}</td>`}).join("")}</tr>`).join("")}</tbody></table></div>`}
+function egList(){const t=EGT.find(x=>x[0]===EG.t),i=t[2],p=EG.v===""?null:+EG.v,q=EG.q.trim().toLowerCase();
+ const A=egAll().filter(x=>(!EG.d||x.d===EG.d)&&(!q||(x.u.n+" "+(x.u.loc||"")).toLowerCase().includes(q)));
+ const S=A.filter(x=>x.e[0]==="f"&&x.e[i]!=null),ok=p==null?S:S.filter(x=>x.e[i]<=p);
+ const L=[...ok].sort((a,b)=>p==null?a.e[i]-b.e[i]||a.u.n.localeCompare(b.u.n):b.e[i]-a.e[i]||a.u.n.localeCompare(b.u.n)),V=L.slice(0,EG.lim);
+ return `<p class="mq-n" aria-live="polite">${p==null?`${t[1]}の最低点を確かめられた大学は、${S.length}校です。点の低い順に並べています。`:`${t[1]}の最低点を確かめられた${S.length}校のうち、<b>${ok.length}校</b>が${p}点以下です。最低点の高い順に並べています。`}</p>
+ ${V.length?`<table class="mq-t"><thead><tr><th>大学</th><th>区分</th><th>TOEFL iBT</th><th>IELTS</th><th>Duolingo</th><th>出典</th></tr></thead><tbody>${V.map(({k,e,u,d})=>`<tr><td data-l="大学"><button type="button" class="mq-u" data-uni="${k}">${u.n}</button>${u.loc?`<small>${u.loc}</small>`:""}</td><td data-l="区分">${d==="JC"?"短大":d||"—"}</td><td data-l="TOEFL iBT">${e[1]??"—"}</td><td data-l="IELTS">${e[3]!=null?(+e[3]).toFixed(1):"—"}</td><td data-l="Duolingo">${e[4]??"—"}</td><td><a href="${e[6]}" target="_blank" rel="noopener">大学の公式ページ</a></td></tr>`).join("")}</tbody></table>`:`<p class="mq-hint">見つかりませんでした。大学名は英語（例：Stanford）で入れてください。</p>`}
+ ${L.length>V.length?`<button type="button" class="mq-more" data-egmore>もっと見る（あと${L.length-V.length}校）</button>`:""}`}
+const egRe=()=>{const el=document.getElementById("egl");if(el)el.innerHTML=egList()};
+document.addEventListener("input",e=>{if(e.target.id==="egv"){EG.v=e.target.value;EG.lim=30;egRe()}else if(e.target.id==="egq"){EG.q=e.target.value;EG.lim=30;egRe()}});
+document.addEventListener("change",e=>{if(e.target.id!=="egt")return;EG.t=e.target.value;EG.v="";EG.lim=30;const n=document.getElementById("egv"),t=EGT.find(x=>x[0]===EG.t);n.value="";n.step=EG.t==="ie"?.5:1;n.placeholder="例："+t[4];egRe()});
+document.addEventListener("click",e=>{const d=e.target.closest("[data-egd]");if(d){EG.d=d.dataset.egd;EG.lim=30;d.parentElement.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===d));egRe();return}
+ if(e.target.closest("[data-egmore]")){EG.lim+=60;egRe()}});
+VIEWS["g-eng"]=()=>{const A=egAll(),F=A.filter(x=>x.e[0]==="f"),V=egVals(1),n=s=>A.filter(x=>x.e[0]===s).length,cd=A.filter(x=>x.e[5]).length,sb=F.filter(x=>x.e[7].includes("s")).length,ek=A.filter(x=>x.e[7].includes("e")).length,ns=F.filter(x=>x.e[2]!=null).length,t=EGT.find(x=>x[0]===EG.t);
+ return `${gHead("進学ガイド｜英語","英語は、どのくらい必要？","アメリカの大学に入るときに求められる英語の点数を、大学の公式ページで1校ずつ確かめて、まとめました。NCAAの出場資格に英語の試験はなく、点数を決めているのは大学です。")}
+<p class="ans7"><b>答え</b><span>点数を確かめられた${V.length}校では、TOEFL iBTの最低点は<b>真ん中が${egN(egQ(V,.5),1)}点</b>、半分の大学が${egN(egQ(V,.25),1)}〜${egN(egQ(V,.75),1)}点に入ります。</span></p>
+<h2 class="ab-h">何点を求める大学が多い？</h2>
+<p class="body">留学生が1年生で入学するときの、TOEFL iBT（120点満点）の最低点です。</p>
+${egBars()}
+<h2 class="ab-h">区分ごとの、真ん中の点</h2>
+<p class="body">点の低い順に並べたとき、ちょうど真ん中にくる大学の点です。同じ区分の中でも、大学によって大きくちがいます。</p>
+${egTbl()}
+<h2 class="ab-h">自分の点で、最低点に届く大学は？</h2>
+<div class="mq-f eg-f"><label class="sel mq-so"><span>試験</span><select id="egt">${EGT.map(x=>`<option value="${x[0]}"${EG.t===x[0]?" selected":""}>${x[1]}</option>`).join("")}</select></label>
+<label class="mq-s"><span>自分の点（目標の点でも）</span><input type="number" inputmode="decimal" id="egv" min="0" step="${EG.t==="ie"?.5:1}" value="${EG.v}" placeholder="例：${t[4]}"></label>
+<label class="mq-s"><span>大学名で探す</span><input type="search" id="egq" value="${EG.q.replace(/"/g,"&quot;")}" placeholder="例：Hawaii" autocomplete="off"></label></div>
+<div class="chips mq-fd" role="group" aria-label="区分で絞る">${EGD.map(([v,x])=>`<button type="button" data-egd="${v}" aria-pressed="${EG.d===v}">${x}</button>`).join("")}</div>
+<div id="egl">${egList()}</div>
+<p class="mq-hint">最低点に届いても、合格が決まるわけではありません。入れた点は、どこにも送りません。</p>
+<h2 class="ab-h">点数を見るときの注意</h2>
+<ul class="ab-u">
+<li><b>技能ごとの点</b>：合計点のほかに、読む・聞く・話す・書くの点にも条件がある大学が、${sb}校ありました。</li>
+<li><b>点が足りないとき</b>：大学の英語の授業を受けることなどを条件に入学できる制度が、${cd}校で見つかりました。その間に試合に出られるかは、大学と所属する団体に確かめてください。</li>
+<li><b>最低点を決めていない大学</b>：${n("n")}校は、ほかの書類と合わせて判断する、または試験を求めないと書いています。</li>
+<li><b>英検</b>：受け付けると書いている大学は${ek}校でした。多くはないので、出願の前に確かめてください。</li>
+<li><b>TOEFLの新しい点数</b>：2026年1月21日からの試験は、1〜6点の新しい形になりました。はじめの2年間は、0〜120点も成績表にのります。新しい形の最低点も出している大学は、${ns}校でした。</li>
+<li><b>期限</b>：TOEFLの成績は、受けた日から2年間です。早く受けすぎると、出願のときに使えません。</li></ul>
+${fqR(["g-road","いつ何をするか"],["g-elig","出場資格（成績）"],["g-start","はじめての方へ"])}
+<p class="cite nokp">出典：各大学の公式ページ（${A.length}校を調べ、最低点があったのは${F.length}校、見つからなかったのは${n("x")}校。2026年12月5日に確認。「目安」としている点もふくむ）／<a href="https://www.ets.org/toefl/test-takers/ibt/scores/understand-scores.html" target="_blank" rel="noopener">ETS「Understanding Your TOEFL iBT Scores」</a>（2026年12月31日に確認）。調べたのは、このサイトに出てくる大学で、アメリカのすべての大学ではありません。点は年によって変わります。出願の前に、必ず大学の公式ページで確かめてください。</p>${gNext()}`};
 
 /* ---------- SNSで共有する（ページの下）。
    外部のスクリプトは読み込まない（押したときに、各SNSの共有画面を開くだけ。押すまで何も送らない）。
@@ -5206,7 +5271,7 @@ function countUp(el){const t=el.firstChild;if(!t||t.nodeType!==3)return;const m=
 const GROUPS=[
  {id:"home",jp:"ホーム",subs:[["home","ホーム"]]},
  {id:"me",jp:"マイプラン",sj:"プラン",subs:[["me","進学プラン"],["me-board","わたしの進捗"],["me-years","残りの出場期間"],...(typeof ACC_ON==="function"&&ACC_ON()?[["a-acc","アカウント"]]:[])]},
- {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-road","道のり"],["g-elig","出場資格"],["g-cal","解禁日"],["g-div","D1・D2・D3"],["g-transfer","編入・単位"],["g-visa","ビザ・お金"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-faq","よくある質問"],["g-terms","用語集"]]},
+ {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-road","道のり"],["g-elig","出場資格"],["g-eng","英語"],["g-cal","解禁日"],["g-div","D1・D2・D3"],["g-transfer","編入・単位"],["g-visa","ビザ・お金"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-faq","よくある質問"],["g-terms","用語集"]]},
  {id:"money",jp:"お金",sj:"お金",subs:[["m-aid","奨学金"],["m-pay","収益分配・NIL"],["m-calc","費用の計算"],["m-cost","大学ごとの学費"]]},
  {id:"sports",jp:"種目",sj:"種目",subs:[["sp","種目一覧"],...SPORD.map(s=>["sp-"+s.k,s.ja])]},
  {id:"people",jp:"先輩",sj:"先輩",subs:[["j-people","現役の先輩"],["j-pros","プロ・日本代表"],["j-careers","競技以外の道"],["j-staff","大学で働くスタッフ"],["j-map","出身校マップ"],["j-orgs","高校・クラブ"],["j-track","進学のルート"],["j-schools","受け入れ大学"],["j-japan","日本出身の人数"],["j-asia","アジア出身の人数"]]},
