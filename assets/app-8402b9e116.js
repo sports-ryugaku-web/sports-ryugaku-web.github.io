@@ -4022,8 +4022,8 @@ VIEWS["c-index"]=()=>`<p class="chn">このサイト｜索引</p><h1 class="ch1"
  <p class="lead">このサイトに出てくる大事な言葉を、五十音とABCの順にならべました。言葉の下のページ名を押すと、そのページの、その言葉が出てくる場所へ移動します。</p>
  <div class="ix-ctl"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input id="ixq" type="search" placeholder="索引の言葉をしぼりこむ（例：ビザ）" aria-label="索引の言葉をしぼりこむ" autocomplete="off"></label>
  <button type="button" class="ix-full" data-srch="">サイト全体を検索する</button></div>
- <nav class="ix-az" aria-label="頭の文字で移動" id="ixaz"></nav>
- <div id="ixb" aria-live="polite"><p class="body">索引をつくっています…</p></div>
+ <nav class="ix-az" aria-label="頭の文字で移動" id="ixaz">${[...KROW,"A-Z","0-9"].map(k=>`<span aria-hidden="true">${k}</span>`).join("")}</nav>
+ <div id="ixb" aria-live="polite"><p class="body" style="min-height:100vh">索引をつくっています…</p></div>
  <p class="mut2" id="ixnone" hidden>この言葉は索引にありません。<button type="button" class="lnk0" data-srch="">サイト全体を検索する</button></p>
  ${nextBtn()}`;
 function idxRender(){const b=$("#ixb");if(!b)return;const L=idxTerms(),G={};L.forEach(t=>{const k=idxRow(t.rd);(G[k]=G[k]||[]).push(t)});
