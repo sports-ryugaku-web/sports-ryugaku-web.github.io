@@ -285,6 +285,7 @@ rules:[
  {sec:"tbd",what:"転校は、4年制大学どうしで1回目だけ出場資格を失わない（大学スポーツ法案）",note:"2回目は、転校した次の1年、試合に出られません。ヘッドコーチの退任、競技の廃止、大学院への進学などは例外です（第112条）。いまのD1は、学業などの条件を満たせば、前に転校したことがあっても、すぐ試合に出られます。NCAAは、署名のあとの最初の転校を1回目に数えると説明しています。これまでの転校は数えませんが、2026-27年度の途中に転校する人は1回使ったと数えられると報じられています（12月28日、ESPN）。大統領の署名待ちで、まだ成立していません。",div:["D1","D2","D3"],eff:"法案が成立したとき",status:"verified-primary",src:"S. 4668 確定版の本文／ESPN（12月28日）",url:"https://www.govinfo.gov/content/pkg/BILLS-119s4668enr/html/BILLS-119s4668enr.htm",date:"2026-12-23",pages:["g-transfer"]}
 ],
 log:[
+ {date:"2026-12-31",route:"g-week",what:"「選手の1週間」のページを作りました。NCAAの調査から、競技と勉強の時間を区分と種目ごとにまとめ、練習時間の決まりとシーズンの時期を説明しています。"},
  {date:"2026-12-31",route:"g-reg",what:"「NCAAへの登録のしかた」のページを作りました。アカウントの選び方、学校に頼む書類、英語の訳の決まりを、NCAAの2026-27年度のガイドで確かめました。"},
  {date:"2026-12-31",route:"g-mail",what:"「コーチへの英語のメール」のページを作りました。NCAAのガイドにある書くことと、英語の例文を3つのせています。"},
  {date:"2026-12-31",route:"g-naia",what:"「NAIAとは」のページを作りました。成績の条件・年数・登録のしかたを、NAIAの規則集と留学生向けの案内で確かめました。"},
@@ -439,6 +440,7 @@ const SEO_T={
 "g-cal":"NCAAのリクルート解禁日：コーチと連絡できるのはいつから（種目別）",
 "g-div":"NCAAとは？D1・D2・D3の違いと、NAIA・短大との比べ方",
 "g-transfer":"日本の大学からアメリカの大学（NCAA）へ：編入の単位と出場できる年数",
+"g-week":"アメリカの大学の選手の1週間：練習時間・授業・シーズン（NCAA）",
 "g-reg":"NCAAへの登録のしかた：Eligibility Centerのアカウント・料金・成績証明書の送り方",
 "g-mail":"アメリカの大学のコーチへの英語のメールの書き方と例文（スポーツ留学）",
 "g-naia":"NAIAとは：NCAAとのちがい、成績の条件、奨学金、日本からの行き方",
@@ -497,6 +499,7 @@ const SEO_D={
 "g-cal":"アメリカの大学（NCAA）のコーチから、いつ連絡が来る？メール・電話、対面、公式訪問、奨学金のオファーの解禁日を種目ごとに一覧にしました。卒業する年を選ぶと、実際の日付で出ます。",
 "g-div":"NCAAのD1・D2・D3は、強さだけのちがいではありません。運動部の奨学金があるか、学業の基準、出場できる期間、コーチと話せる時期、留学生の割合を、NAIA・短大とも比べて日本語で説明します。",
 "g-transfer":"日本の大学や短大から、アメリカの大学（NCAA）に編入してプレーできる？5年の出場期間がいつ始まるか、何年残るか、日本の単位がどう移るか、移ってすぐ試合に出るための条件を説明します。",
+"g-week":"アメリカの大学（NCAA）の選手は、1週間に何時間練習して、何時間勉強する？D1・D2・D3と種目ごとの時間、1日4時間・週20時間の決まり、秋・冬・春のシーズン、学生ビザで取る授業の数を説明します。",
 "g-reg":"NCAA Eligibility Centerへの登録を、日本の高校生に合わせて日本語で説明します。3種類のアカウントの選び方と料金、中学3年からの成績証明書と英訳、学校からの送り方、先生に渡せるお願いの文、最後の審査の申しこみまで。",
 "g-mail":"アメリカの大学のコーチに、高校生から送る英語のメールの例文です。はじめて送るとき、返事がないとき、返事をもらったときの3つ。NCAAが書くようすすめていること、返事が来ない理由、送る前に確かめることも説明します。",
 "g-naia":"NAIAは、NCAAとは別の、アメリカの大学スポーツの団体です。高校の成績の条件（GPA 2.3など）、運動部の奨学金と1年間の費用、出場できる年数、登録のしかたを、NCAAとくらべて説明します。",
@@ -2627,7 +2630,7 @@ const PHK=Object.fromEntries(PH.map(p=>[p.key,p]));
 // ページの群ごとの見出し写真（候補を順に試す）
 const PH_GRP={me:["library"],guide:["stadium1"],sports:["hero1"],people:["hero1","campus2"],learn:["graduation","library"],news:["stadium2"],data:["stadium2"],bill:["stadium1"],check:["campus2"]};
 // 同じ群の中で写真を変えたいページ
-const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-eng":["library"],"g-parent":["campus2"],"g-suisen":["stadium2"],"g-juco":["campus2"],"g-naia":["library"],"g-mail":["campus2"],"g-reg":["library"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
+const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-eng":["library"],"g-parent":["campus2"],"g-suisen":["stadium2"],"g-juco":["campus2"],"g-naia":["library"],"g-mail":["campus2"],"g-reg":["library"],"g-week":["campus2"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
 // 種目のキーに写真がないときの代わり
 const PH_ALIAS={"m-xc":["m-track","m-xc2"],"w-xc":["w-track"],"m-track":["m-xc"],"w-track":["w-xc"]};
 // 男女の写真は入れ替えない（男子の種目に女子の写真を出さない）
@@ -3178,6 +3181,7 @@ const QS={
  me:"わたしは、いつ何をすればいい？",
  "me-years":"あと何年、プレーできる？",
  "g-start":"アメリカのスポーツ留学とは？",
+ "g-week":"大学の選手は、どんな1週間を送る？",
  "g-reg":"NCAAへの登録は、どうやってする？",
  "g-mail":"コーチへの英語のメール、どう書く？",
  "g-naia":"NAIAとは？ NCAAと何がちがう？",
@@ -4710,7 +4714,7 @@ const stSp=()=>["男子","女子","男女"].map(x=>`<h3>${x}</h3><p class="body 
 VIEWS["g-start"]=()=>{const c=fqMid(),R=Object.fromEntries(JSUM.route.map(x=>[x[0],x[1]])),all=JSUM.route.reduce((t,x)=>t+x[1],0);return `${gHead("進学ガイド｜はじめての方へ","アメリカのスポーツ留学とは？","アメリカの大学に入り、大学のチームで競技を続けながら、学位の取得をめざす留学のことです。どんな人が行けるのか、費用、奨学金、いつから準備するかを、はじめて調べる中学生・高校生と保護者の方に向けて、短くまとめました。")}
 <h2 class="ab-h">アメリカの大学スポーツのしくみ</h2>
 ${stP(`アメリカの大学スポーツには、大学の集まりがいくつかあります。いちばん大きいのがNCAA（全米大学体育協会）で、D1・D2・D3の3つの区分に分かれています。${NCY}年度の選手は、3つを合わせて約${ncMan(TOT.all[TOT.all.length-1][1])}人。そのうち約${ncMan(TOT.all[TOT.all.length-1][0])}人が留学生です（種目ごとに数えた、延べの人数）。`,`ほかに、4年制大学のNAIAと、短大のNJCAAがあります。強さだけでなく、奨学金があるか、学業の基準、出場できる期間がちがいます。`)}
-${fqR(["g-div","D1・D2・D3の違い"],["g-naia","NAIAとは"],["g-mail","コーチへの英語のメール"],["g-reg","NCAAへの登録"])}
+${fqR(["g-div","D1・D2・D3の違い"],["g-naia","NAIAとは"],["g-mail","コーチへの英語のメール"],["g-reg","NCAAへの登録"],["g-week","選手の1週間"])}
 <h2 class="ab-h">行くために必要なこと</h2>
 <table class="stack st-t"><thead><tr><th>必要なこと</th><th>中身</th><th>くわしく</th></tr></thead><tbody>
 <tr><th scope="row">学校の成績</th><td>NCAAのD1はGPA 2.3以上、D2は2.2以上。日本の評定に直すと、コア科目（主要な教科）の平均で3.3以上と3.2以上です。中学3年生の成績から見られます。</td><td><button class="lnk0" data-go="g-elig">出場資格</button></td></tr>
@@ -4824,7 +4828,7 @@ ${stP("ニュージーランドに渡った日本からの留学生35人を、1�
 ${fqR(["l-cope","備えと対処（研究）"],["l-time","時差"])}
 <h2 class="ab-h">いつまでに、何を？</h2>
 ${stP("出場の資格には、中学3年生からの成績が関わります。高校3年生で気づいても、直せないことがあります。早めに一度、成績の条件だけでも見ておいてください。")}
-${fqR(["g-road","高1から渡米まで"],["g-elig","出場資格（成績）"],["g-eng","英語の点数"],["g-faq","よくある質問"])}
+${fqR(["g-week","選手の1週間"],["g-road","高1から渡米まで"],["g-elig","出場資格（成績）"],["g-eng","英語の点数"],["g-faq","よくある質問"])}
 <p class="cite nokp">出典：${PA_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2026年12月31日に確認）。留学生35人の研究は、<button type="button" class="lnk0" data-go="l-papers">論文の一覧</button>のWardほか（1998）。「オファーが来たら、大学に聞くこと」と、連絡のしかたの提案は、このサイトが考えたものです。</p>${gNext()}`};
 
 /* ---------- スポーツ推薦で入れる？（g-suisen）
@@ -5070,6 +5074,46 @@ ${fqR(["g-elig","成績とアマチュア資格の条件"],["g-road","高1から
 <ul class="ab-u"><li>アカウントを2つ作ってしまう。ログインできないときは、パスワードの再設定を使います</li><li>1つしかない原本を送ってしまう。送った書類は返ってきません</li><li>NCAAに登録しただけで、大学に合格したと思ってしまう。大学への出願は別です</li><li>コーチに誘われていない人（ウォークオン）は、登録しなくてよいと思ってしまう。D1・D2では必要です</li><li>NAIAの大学も、これで大丈夫だと思ってしまう。NAIAには別の登録があります</li></ul>
 ${fqR(["g-naia","NAIAの登録"],["g-suisen","合格までのしくみ"])}
 <p class="cite nokp">出典：${ER_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2026年12月31日に確認。75ドルは、2025-26年度のガイドによる）。「お願いの文」と「よくあるまちがい」の選び方は、このサイトが考えたものです。</p>${gNext()}`;
+
+/* ---------- 選手の1週間と1年（g-week）
+   「アメリカの大学 スポーツ 練習時間」「学生アスリート 生活」で検索した中高生と保護者のページ（2026-12-31）。
+   時間の数字は、NCAA の GOALS 調査（2019年、選手が自分で答えたもの）の中央値。種目ごとの数字は、D1 の速報の資料による。
+   1日4時間・週20時間の決まりは、規則のデータベースが開けなかったため、D1 の大学（LSU）の説明で確かめた ---------- */
+const WK_SRC=[["NCAA「Time Management」（2025年8月）","https://s3.amazonaws.com/fs.ncaa.org/Docs/eligibility_center/Student_Resources/Time_Management_DI_DII_DIII.pdf"],["NCAA「2019 GOALS Study」（2019年の調査の速報）","https://ncaaorg.s3.amazonaws.com/research/goals/2020D1RES_GOALS2020con.pdf"],["ルイジアナ州立大学「Countable Athletically Related Activities」","https://www.compliance.lsu.edu/countable-athletically-related-activities"],["NCAA「2026-27 Guide for the College-Bound Student-Athlete」","http://fs.ncaa.org/Docs/eligibility_center/Student_Resources/CBSA.pdf"],["米国国土安全保障省「Full Course of Study」","https://studyinthestates.dhs.gov/students/study/full-course-of-study"]];
+const WK_SP=[["野球・ソフトボール","42時間","38時間"],["アメリカンフットボール","FBS 40時間<br>FCS 37時間","—"],["ゴルフ","38時間","33時間"],["アイスホッケー","34時間","32時間"],["ラクロス","34時間","33時間"],["バスケットボール","32時間","35時間"],["テニス","31時間","32時間"],["レスリング","30時間","—"],["水泳・飛込","29時間","30時間"],["サッカー","27時間","30時間"],["陸上","27時間","27時間"],["バレーボール","—","34時間"],["フィールドホッケー","—","34時間"],["ボート","—","32時間"],["体操","—","28時間"]];
+VIEWS["g-week"]=()=>`${gHead("進学ガイド｜選手の1週間","大学の選手は、どんな1週間を送る？","アメリカの大学の選手は、競技と同じくらいの時間を、勉強にも使っています。1週間の時間の使い方、練習時間の決まり、秋・冬・春のシーズンをまとめました。")}
+<h2 class="ab-h">1週間の時間を、何に使っている？</h2>
+${stP("NCAAが2019年に、選手に聞いた結果です。1週間（168時間）の使い方で、ちょうど真ん中の人の時間です。")}
+<table class="st-t wk-n"><thead><tr><th>1週間の時間</th><th>D1</th><th>D2</th><th>D3</th></tr></thead><tbody>
+<tr><th scope="row">競技</th><td>33時間</td><td>31時間</td><td>28時間</td></tr>
+<tr><th scope="row">勉強</th><td>35.5時間</td><td>37時間</td><td>40時間</td></tr>
+<tr><th scope="row">友だち・休む</th><td>14.5時間</td><td>15.5時間</td><td>15.5時間</td></tr>
+<tr><th scope="row">そのほか（睡眠など）</th><td>85時間</td><td>84.5時間</td><td>84.5時間</td></tr></tbody></table>
+${stP("どの区分でも、勉強の時間のほうが、競技の時間より長くなっています。シーズンが終わっても、ひまになるわけではありません。D1の選手の67%は、シーズン外でも、シーズン中と同じかそれ以上の時間を競技に使っていると答えました。")}
+<h2 class="ab-h">種目によって、どのくらいちがう？</h2>
+${stP("D1の選手が、シーズン中の1週間に競技に使っている時間です。同じ種目でも、大学や時期によって変わります。")}
+<table class="st-t wk-n"><thead><tr><th>種目（D1）</th><th>男子</th><th>女子</th></tr></thead><tbody>${WK_SP.map(([t,m,w])=>`<tr><th scope="row">${t}</th><td>${m}</td><td>${w}</td></tr>`).join("")}</tbody></table>
+<h2 class="ab-h">練習時間に、決まりはある？</h2>
+${stP("あります。D1とD2では、チームの練習、試合、筋力トレーニング、映像を見る時間などを足した時間に、上限があります。D1の大学の説明では、次のとおりです。")}
+<table class="st-t wk-n"><thead><tr><th>時期</th><th>1日の上限</th><th>週の上限</th><th>休みの日</th></tr></thead><tbody>
+<tr><th scope="row">シーズン中</th><td>4時間</td><td>20時間</td><td>週1日以上</td></tr>
+<tr><th scope="row">シーズン外</th><td>4時間</td><td>8時間</td><td>週2日以上</td></tr></tbody></table>
+${stP("上限が20時間なのに、選手の答えが33時間なのは、数えない時間もあるためと考えられます。けがの治療や予防、取材、勉強の打ち合わせ、自分で選んでする練習は、上限に数えません。試合の日は、実際の長さに関係なく3時間と数えます。","授業が始まる前の合宿の時期や、授業のない休みの期間には、この上限はありません。D3は、決められたシーズンの間だけ、チームで活動できます。")}
+<h2 class="ab-h">シーズンは、いつ？</h2>
+${stP("NCAAの選手権は、種目ごとに秋・冬・春に分かれています。アメリカの大学は8月ごろに始まるので、秋の種目の人は、入学してすぐにシーズンが始まります。")}
+<table class="stack st-t"><thead><tr><th>時期</th><th>おもな種目</th></tr></thead><tbody>
+<tr><th scope="row">秋</th><td>サッカー、アメリカンフットボール、女子バレーボール、クロスカントリー、フィールドホッケー、男子水球、テニス（個人）</td></tr>
+<tr><th scope="row">冬</th><td>バスケットボール、水泳・飛込、レスリング、体操、アイスホッケー、室内陸上、フェンシング、スキー</td></tr>
+<tr><th scope="row">春</th><td>野球、ソフトボール、テニス（団体）、ゴルフ、屋外陸上、ラクロス、男子バレーボール、ビーチバレー、ボート、女子水球</td></tr></tbody></table>
+${fqR(["sp","種目ごとのページ"],["g-road","高1から渡米まで"])}
+<h2 class="ab-h">授業は、どのくらい取る？</h2>
+${stP("学生ビザ（F-1）の学部生は、1学期に12単位以上を取らなければなりません。これは最低の数です。オンラインの授業は、1学期に1科目か3単位までしか、この数に入れられません。練習が忙しくても、勝手に授業を減らすと、ビザの問題になります。減らしたいときは、先に大学の留学生担当に相談してください。","成績が決まりを下回ると、試合に出られなくなります。遠征で授業を休む日もあるので、早めに先生に伝えて、課題の出し方を相談しておくことが大切です。")}
+${fqR(["g-work","学生ビザで働く"],["l-cope","渡る前からできる準備"])}
+<h2 class="ab-h">今からできること</h2>
+<ul class="ab-u"><li>部活のある日の、勉強の時間を記録してみる</li><li>英語で授業を受ける練習を始める。同じ量の宿題でも、英語だと時間がかかります</li><li>行きたい大学の試合日程を見て、平日の遠征がどのくらいあるかを確かめる</li><li>コーチに「シーズン中の、ふつうの1週間」を聞く</li></ul>
+${stP("コーチには、What does a typical week look like during the season? と聞けます。「シーズン中の、ふつうの1週間はどんな様子ですか」という意味です。")}
+${fqR(["g-mail","コーチへの英語のメール"],["l-top","留学生の選手が感じる壁"])}
+<p class="cite nokp">出典：${WK_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2026年12月31日に確認）。時間の数字は、選手が自分で答えた2019年の調査の中央値で、留学生だけの数字ではありません。「今からできること」は、このサイトが考えたものです。</p>${gNext()}`;
 
 /* ---------- SNSで共有する（ページの下）。
    外部のスクリプトは読み込まない（押したときに、各SNSの共有画面を開くだけ。押すまで何も送らない）。
@@ -5600,7 +5644,7 @@ function countUp(el){const t=el.firstChild;if(!t||t.nodeType!==3)return;const m=
 const GROUPS=[
  {id:"home",jp:"ホーム",subs:[["home","ホーム"]]},
  {id:"me",jp:"マイプラン",sj:"プラン",subs:[["me","進学プラン"],["me-board","わたしの進捗"],["me-years","残りの出場期間"],...(typeof ACC_ON==="function"&&ACC_ON()?[["a-acc","アカウント"]]:[])]},
- {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-parent","保護者の方へ"],["g-suisen","スポーツ推薦"],["g-road","道のり"],["g-elig","出場資格"],["g-eng","英語"],["g-cal","解禁日"],["g-mail","コーチへのメール"],["g-reg","NCAAへの登録"],["g-div","D1・D2・D3"],["g-transfer","編入・単位"],["g-juco","短大から"],["g-naia","NAIA"],["g-visa","ビザ・お金"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-faq","よくある質問"],["g-terms","用語集"]]},
+ {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-parent","保護者の方へ"],["g-suisen","スポーツ推薦"],["g-road","道のり"],["g-elig","出場資格"],["g-eng","英語"],["g-cal","解禁日"],["g-mail","コーチへのメール"],["g-reg","NCAAへの登録"],["g-div","D1・D2・D3"],["g-transfer","編入・単位"],["g-juco","短大から"],["g-naia","NAIA"],["g-week","選手の1週間"],["g-visa","ビザ・お金"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-faq","よくある質問"],["g-terms","用語集"]]},
  {id:"money",jp:"お金",sj:"お金",subs:[["m-aid","奨学金"],["m-pay","収益分配・NIL"],["m-calc","費用の計算"],["m-cost","大学ごとの学費"]]},
  {id:"sports",jp:"種目",sj:"種目",subs:[["sp","種目一覧"],...SPORD.map(s=>["sp-"+s.k,s.ja])]},
  {id:"people",jp:"先輩",sj:"先輩",subs:[["j-people","現役の先輩"],["j-pros","プロ・日本代表"],["j-careers","競技以外の道"],["j-staff","大学で働くスタッフ"],["j-map","出身校マップ"],["j-orgs","高校・クラブ"],["j-track","進学のルート"],["j-schools","受け入れ大学"],["j-japan","日本出身の人数"],["j-asia","アジア出身の人数"]]},
