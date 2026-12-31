@@ -3699,3 +3699,10 @@ button[data-bn][aria-current=page]{background:#f1f3f6!important}
 /* はじめての方へ・スポーツ推薦：表のすぐ下の文との間をあける（2026-12-31） */
 .st-t+p{margin-top:16px}
 
+/* ---------- コーチへの英語のメール（g-mail） ---------- */
+.cm-h{font-size:17px;margin:32px 0 12px}
+.cm-m{max-width:720px;border:1px solid #c9d2dd;background:#f7f8fa;padding:18px 20px;font-size:15px;line-height:1.75;text-align:left;word-break:normal;overflow-wrap:break-word;line-break:auto}
+.cm-m p{margin:0 0 14px}.cm-m p:last-child{margin:0}
+.cm-c{max-width:720px;margin:12px 0 16px}
+.cm-b{min-height:44px;min-width:120px;padding:0 20px;border:1px solid #1f3a63;border-radius:2px;background:#fff;color:#1f3a63;font:inherit;font-size:15px;font-weight:700;cursor:pointer}@media(hover:hover){.cm-b:hover{background:#1f3a63;color:#fff}}
+
