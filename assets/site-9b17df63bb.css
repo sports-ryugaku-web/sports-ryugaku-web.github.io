@@ -1817,7 +1817,7 @@ button.tcj,button.tcp{font:inherit;cursor:pointer;text-decoration:underline;text
 @keyframes tmsh{to{background-position:-200% 0}}
 .pl-as{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--acc);border-radius:2px;padding:1px 8px;margin-right:6px}
 .lpc{margin-top:8px}
-.scc,.gterm,.tmc,#plist>li{content-visibility:auto;contain-intrinsic-size:auto 140px}
+.scc,.tmc,#plist>li{content-visibility:auto;contain-intrinsic-size:auto 140px}
 button,a,[role=button]{touch-action:manipulation}
 
 .glw{white-space:nowrap}
