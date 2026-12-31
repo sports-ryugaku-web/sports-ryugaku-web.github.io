@@ -285,6 +285,7 @@ rules:[
  {sec:"tbd",what:"転校は、4年制大学どうしで1回目だけ出場資格を失わない（大学スポーツ法案）",note:"2回目は、転校した次の1年、試合に出られません。ヘッドコーチの退任、競技の廃止、大学院への進学などは例外です（第112条）。いまのD1は、学業などの条件を満たせば、前に転校したことがあっても、すぐ試合に出られます。NCAAは、署名のあとの最初の転校を1回目に数えると説明しています。これまでの転校は数えませんが、2026-27年度の途中に転校する人は1回使ったと数えられると報じられています（12月28日、ESPN）。大統領の署名待ちで、まだ成立していません。",div:["D1","D2","D3"],eff:"法案が成立したとき",status:"verified-primary",src:"S. 4668 確定版の本文／ESPN（12月28日）",url:"https://www.govinfo.gov/content/pkg/BILLS-119s4668enr/html/BILLS-119s4668enr.htm",date:"2026-12-23",pages:["g-transfer"]}
 ],
 log:[
+ {date:"2026-12-31",route:"sp",what:"種目ごとのページに、その種目の奨学金の上限と、1人あたりの平均の目安をのせました。"},
  {date:"2026-12-31",route:"me",what:"マイプランの予定に、学校への書類の依頼、大学への出願、NCAAの最後の審査、保険の確認を足しました。"},
  {date:"2026-12-31",route:"g-start",what:"ホームと「はじめての方へ」に、進学ガイドのページを目的から選べる一覧をのせました。上のメニューも、準備の順に並べかえました。"},
  {date:"2026-12-31",route:"g-teach",what:"「先生・指導者の方へ」のページを作りました。成績と卒業の証明の送り方、英語の推薦状の見本、部活動で気をつけること、学年ごとに手伝えることをのせています。"},
@@ -487,7 +488,7 @@ const SEO_T={
 "b-outlook":"留学生20%上限の法案の見通し"};
  
 function seoTitle(r){if(SEO_T[r])return SEO_T[r];
- if(r.startsWith("sp-")&&typeof SP4!=="undefined"){const s=SP4.find(x=>"sp-"+x.k===r);if(s)return `${s.ja}でアメリカ留学：大学（NCAA）の${s.iy?"留学生の割合と":""}日本出身の選手`}
+ if(r.startsWith("sp-")&&typeof SP4!=="undefined"){const s=SP4.find(x=>"sp-"+x.k===r);if(s)return `${s.ja}でアメリカ留学：大学（NCAA）の${spHasAid(s.k)?"奨学金・":""}${s.iy?"留学生の割合と":""}日本出身の選手`}
  return RT[r]?RT[r].jp:""}
  
  
@@ -522,12 +523,14 @@ const SEO_D={
 "l-top":"スポーツ留学で、何が大変？言葉、孤独、文化のちがい、コーチとの関係について、査読つきの学術誌に載った留学生アスリートの研究から、わかっていることを図で説明します。",
 "l-cope":"スポーツ留学の前に、何を準備すればいい？渡る前から競技を終えたあとまでを4つの時期に分け、留学生アスリートの研究をもとに、このサイトが考えた行動をまとめました。",
 "sp":"アメリカの大学スポーツ（NCAA）40種目の一覧です。サッカー、テニス、野球、陸上、ゴルフなど、種目ごとに、留学生の割合と出身国、日本出身の選手がどこでプレーしているかを見られます。"};
+ 
+const spHasAid=k=>typeof MONEY_SP!=="undefined"&&MONEY_SP.some(x=>x.k===({"w-gymnastics":"w-gym"}[k]||k));
 function seoDesc(r){
  if(SEO_D[r])return SEO_D[r];
  if(r==="u-log")return `「${SITE_NAME}」の更新履歴です。NCAAの規則の改正、留学生に関わる法案、費用や奨学金の情報を、いつ、どのページで直したかを新しい順に並べています。`;
  const s=r.startsWith("sp-")&&typeof SP4!=="undefined"&&SP4.find(x=>"sp-"+x.k===r);if(!s)return "";
  const all=s.ay&&sum2(s.ay[5]),it=spIntl(s),jp=s.jp&&s.jp[5];
- return `アメリカの大学（NCAA）の${s.ja}でプレーしたい中高生へ。`+(all&&it!=null?`2021-22年度のD1・D2の選手${all.toLocaleString("en-US")}人のうち、留学生は${it.toLocaleString("en-US")}人（${(it/all*100).toFixed(1)}%）`+(jp?`、日本出身は${jp}人です。`:"です。"):"")+`${it!=null?"国別の人数と推移、":""}日本出身の選手について各大学の名簿で調べたことをまとめています。`}
+ return `アメリカの大学（NCAA）の${s.ja}でプレーしたい中高生へ。`+(all&&it!=null?`2021-22年度のD1・D2の選手${all.toLocaleString("en-US")}人のうち、留学生は${it.toLocaleString("en-US")}人（${(it/all*100).toFixed(1)}%）`+(jp?`、日本出身は${jp}人です。`:"です。"):"")+`${it!=null?"国別の人数と推移、":""}日本出身の選手${spHasAid(s.k)?"、奨学金の上限":""}についてまとめています。`}
 
  
 const $=s=>document.querySelector(s);
@@ -1172,6 +1175,20 @@ function spSort(k){const f={n:s=>spIntl(s)||-1,s:s=>spShare(s)||-1,j:s=>(s.jp?s.
 
  
 let SPST={k:null,view:"w",yr:"2021",div:"all",udiv:""};
+ 
+function spAid(s){const k=s.k,m=MSPK().find(x=>x.k===({"w-gymnastics":"w-gym"}[k]||k)),ro=ROSTER[k]||(m&&m.d1r),av=x=>x==null?"数字なし":x>=1?"ほぼ全額":"全額の"+mFr(x);
+ const R=[];
+ if(ro)R.push(["D1（和解に参加した大学）",`部員${ro}人まで、何人にでも出せる${k==="w-flag"?"（2027-28年度から）":""}`,"公表の数字なし"]);
+ if(m&&m.d1o!=null)R.push(["D1（参加していない大学）",m.d1t==="h"?`${m.d1o}人まで（1人ずつ数える）`:`チーム全体で、全額${m.d1o}人分`,av(m.d1f)]);
+ if(m&&m.d2!=null)R.push(["D2",`チーム全体で、全額${m.d2}人分`,av(m.d2f)]);
+ if(m&&m.na!=null)R.push(["NAIA",`チーム全体で、全額${m.na}人分`,"数字なし"]);
+ R.push(["D3","運動部の奨学金はない","成績や家計による奨学金はある"]);
+ return `<h2 class="dh">${s.ja}の奨学金は、どのくらい出る？</h2>
+ <p class="body">${m?"出せる量の上限は、区分ごとに決まっています。"+(m.d1t==="h"?(m.na!=null?"D2とNAIAでは、":"D2では、"):"")+"上限の分をチームの中で分けるので、多くの選手は、全額ではなく一部をもらいます。":ro?"D1の和解に参加した大学では、部員数の上限まで、何人にでも出せます"+(k==="w-flag"?"（女子フラッグフットボールは2027-28年度から）":"")+"。D2とNAIAの、この種目の上限の数字は、このサイトではまだ確かめていません。":"この種目の上限の数字は、このサイトではまだ確かめていません。志望する大学のコーチに、奨学金があるかを聞いてください。"}</p>
+ <table class="stack st-t"><thead><tr><th>区分</th><th>出せる上限</th><th>1人あたりの平均の目安</th></tr></thead><tbody>${R.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table>
+ <p class="mut2">${m?`平均は、上限を平均の部員数で割った計算です。実際にもらっている額ではありません${conf("","d","m_sport")}。${k==="football"?"D1の数字は、上の区分のFBSのものです。":""}`:""}「和解」は、2025年に決まったNCAAの裁判の和解のことです。参加した大学では、奨学金の人数の上限がなくなり、部員数の上限に変わりました。</p>
+ ${fqR(["m-aid","奨学金のしくみと、税金の注意"],["m-calc","自分で払う額を計算する"])}
+ ${m?mcite("roster","d2sch",...(m.na!=null?["naiah"]:[]),"sport"):mcite("roster")}`}
 function spView(k){const s=SPK[k],sh=spShare(s),i=SPORD.indexOf(s),dir=spDir(s),cur=dir.filter(a=>a.st==="cur").length;
  const jp=s.jp?s.jp[5]:null,ch=s.iy?Math.round((spIntl(s)/spIntl(s,0)-1)*100):null;
  const prev=SPORD[i-1],next=SPORD[i+1];
@@ -1195,6 +1212,7 @@ function spView(k){const s=SPK[k],sh=spShare(s),i=SPORD.indexOf(s),dir=spDir(s),
  <div class="card"><h3>選手全体に占める留学生の割合</h3><div class="cv" data-c="spsh" data-k="${k}" role="img" aria-label="${s.ja}の選手に占める留学生の割合：${s.iy.map((_,i)=>`${YRS4[i]}年度 ${f1(spShare(s,i))}%`).join("、")}"></div></div></div>
  <p class="cite nokp">出典：NCAA「Country of Origin Spreadsheet」（2016-17〜2021-22年度、D1・D2。<a href="${STORY_SRC.coo[1]}" target="_blank" rel="noopener">Internet Archive 保存版</a>）。出身国（home country）で数えた人数で、D3は含みません。</p>`:""}
  <div id="sprec"></div>
+ ${spAid(s)}
  ${/tennis|golf/.test(k)?`<section class="amt7"><h2 class="dh">大会の賞金を受け取っても、大丈夫？</h2>
  <p class="ans7"><b>答え</b><span>D1では、<b class="nw nokp">2026年8月以降に入学する人</b>は入学前の大会の賞金を<b>金額の上限なく</b>受け取れます（以前は実費まで、テニスは年1万ドルまで）。入学前にプロの代理人と契約しても、出場資格に影響しなくなりました。プロのチームから実費を超える報酬を受け取る場合は、いまは認められません（この制限もなくす案が、2027年1月に採決される予定です）。D2の入学前の規則は、2022-23年版の資料しか確認できていません。</span></p>
  <p class="body">出場した大会と、受け取った賞金・旅費の記録（日付・金額・大会名）を残しておくと、Eligibility Centerのアマチュア資格の確認のときに役立ちます。<button type="button" class="lnk sm" data-go="g-elig">出場資格のページで詳しく</button><button type="button" class="lnk sm" data-go="u-rules">これから変わる規則</button></p></section>`:""}
@@ -1209,6 +1227,7 @@ function spView(k){const s=SPK[k],sh=spShare(s),i=SPORD.indexOf(s),dir=spDir(s),
   <li><button type="button" class="lnk sm" data-go="g-road">高1から渡米まで</button><br>いつ何をするか</li>
   <li><button type="button" class="lnk sm" data-go="m-aid">スポーツ奨学金</button><br>どこまで出るか、区分ごとのちがい</li>
   <li><button type="button" class="lnk sm" data-go="m-calc">自分で払う費用</button><br>大学と奨学金の条件から計算</li>
+  <li><button type="button" class="lnk sm" data-go="g-video">コーチに送る動画</button><br>長さ、入れるもの、英語のプロフィール</li>
  </ul>
  <nav class="pn" aria-label="種目の移動">${prev?`<button class="pv" data-go="sp-${prev.k}"><small>前の種目</small>${prev.ja}</button>`:`<button class="pv" data-go="sp"><small>もどる</small>種目一覧</button>`}${next?`<button class="nx" data-go="sp-${next.k}"><small>次の種目</small>${next.ja}</button>`:`<button class="nx" data-go="j-people"><small>次へ</small>先輩たち：選手名鑑</button>`}</nav>`}
 SP4.forEach(s=>VIEWS["sp-"+s.k]=()=>spView(s.k));
