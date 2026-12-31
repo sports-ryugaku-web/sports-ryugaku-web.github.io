@@ -285,7 +285,7 @@ rules:[
  {sec:"tbd",what:"転校は、4年制大学どうしで1回目だけ出場資格を失わない（大学スポーツ法案）",note:"2回目は、転校した次の1年、試合に出られません。ヘッドコーチの退任、競技の廃止、大学院への進学などは例外です（第112条）。いまのD1は、学業などの条件を満たせば、前に転校したことがあっても、すぐ試合に出られます。NCAAは、署名のあとの最初の転校を1回目に数えると説明しています。これまでの転校は数えませんが、2026-27年度の途中に転校する人は1回使ったと数えられると報じられています（12月28日、ESPN）。大統領の署名待ちで、まだ成立していません。",div:["D1","D2","D3"],eff:"法案が成立したとき",status:"verified-primary",src:"S. 4668 確定版の本文／ESPN（12月28日）",url:"https://www.govinfo.gov/content/pkg/BILLS-119s4668enr/html/BILLS-119s4668enr.htm",date:"2026-12-23",pages:["g-transfer"]}
 ],
 log:[
- {date:"2026-12-31",route:"sp",what:"種目ごとのページに、その種目の奨学金の上限と、1人あたりの平均の目安をのせました。"},
+ {date:"2026-12-31",route:"sp",what:"種目ごとのページに、その種目の奨学金の上限と、1人あたりの平均の目安をのせました。40種目すべてです。"},
  {date:"2026-12-31",route:"me",what:"マイプランの予定に、学校への書類の依頼、大学への出願、NCAAの最後の審査、保険の確認を足しました。"},
  {date:"2026-12-31",route:"g-start",what:"ホームと「はじめての方へ」に、進学ガイドのページを目的から選べる一覧をのせました。上のメニューも、準備の順に並べかえました。"},
  {date:"2026-12-31",route:"g-teach",what:"「先生・指導者の方へ」のページを作りました。成績と卒業の証明の送り方、英語の推薦状の見本、部活動で気をつけること、学年ごとに手伝えることをのせています。"},
@@ -524,7 +524,7 @@ const SEO_D={
 "l-cope":"スポーツ留学の前に、何を準備すればいい？渡る前から競技を終えたあとまでを4つの時期に分け、留学生アスリートの研究をもとに、このサイトが考えた行動をまとめました。",
 "sp":"アメリカの大学スポーツ（NCAA）40種目の一覧です。サッカー、テニス、野球、陸上、ゴルフなど、種目ごとに、留学生の割合と出身国、日本出身の選手がどこでプレーしているかを見られます。"};
  
-const spHasAid=k=>typeof MONEY_SP!=="undefined"&&MONEY_SP.some(x=>x.k===({"w-gymnastics":"w-gym"}[k]||k));
+const spHasAid=k=>typeof MONEY_SP!=="undefined"&&(MONEY_SP.some(x=>x.k===({"w-gymnastics":"w-gym"}[k]||k))||SP15.some(x=>x.k===k));
 function seoDesc(r){
  if(SEO_D[r])return SEO_D[r];
  if(r==="u-log")return `「${SITE_NAME}」の更新履歴です。NCAAの規則の改正、留学生に関わる法案、費用や奨学金の情報を、いつ、どのページで直したかを新しい順に並べています。`;
@@ -1175,20 +1175,24 @@ function spSort(k){const f={n:s=>spIntl(s)||-1,s:s=>spShare(s)||-1,j:s=>(s.jp?s.
 
  
 let SPST={k:null,view:"w",yr:"2021",div:"all",udiv:""};
+
+
+const SP15=[{"k":"w-beach","d1t":"e","d1o":6,"d1f":0.32,"d2":5,"d2n":23,"d2f":0.27,"na":5},{"k":"m-xc","d1t":"e","d1o":12.6,"d2":12.6,"na":5},{"k":"w-xc","d1t":"e","d1o":18,"d2":12.6,"na":5},{"k":"m-fencing","d1t":"e","d1o":4.5,"d1f":0.24,"d2":4.5,"d2n":1},{"k":"w-fencing","d1t":"e","d1o":5,"d1f":0.28,"d2":4.5,"d2n":1},{"k":"m-gymnastics","d1t":"e","d1o":6.3,"d1f":0.3,"d2":5.4,"d2n":0},{"k":"m-waterpolo","d1t":"e","d1o":4.5,"d1f":0.18,"d2":4.5,"d2n":6,"d2f":0.2},{"k":"w-waterpolo","d1t":"e","d1o":8,"d1f":0.35,"d2":8,"d2n":8,"d2f":0.39},{"k":"m-skiing","d1t":"e","d1o":6.3,"d1f":0.47,"d2":6.3,"d2n":6,"d2f":0.61},{"k":"w-skiing","d1t":"e","d1o":7,"d1f":0.48,"d2":6.3,"d2n":6,"d2f":0.58},{"k":"rifle","d1t":"e","d1o":3.6,"d1f":0.36,"d2":3.6,"d2n":1},{"k":"w-bowling","d1t":"e","d1o":5,"d1f":0.53,"d2":5,"d2n":36,"d2f":0.5,"na":5},{"k":"w-wrestling","d1t":"e","d1o":10,"d1f":0.35,"d2":10,"d2n":35,"d2f":0.44,"na":10},{"k":"w-flag","d1t":"e","d2":10,"d2n":14,"d2f":0.64},{"k":"equestrian","d1t":"e","d1o":15,"d1f":0.38,"d2":15,"d2n":2}];
+const SP15F=()=>SP15.map(x=>({...x,ja:SPK[x.k].ja,d1r:ROSTER[x.k]}));
  
-function spAid(s){const k=s.k,m=MSPK().find(x=>x.k===({"w-gymnastics":"w-gym"}[k]||k)),ro=ROSTER[k]||(m&&m.d1r),av=x=>x==null?"数字なし":x>=1?"ほぼ全額":"全額の"+mFr(x);
+function spAid(s){const k=s.k,m=MSPK().find(x=>x.k===({"w-gymnastics":"w-gym"}[k]||k))||SP15.find(x=>x.k===k),xc=/-xc$/.test(k),all=xc?"陸上と合わせて、":/-track$/.test(k)?"クロスカントリーと合わせて、":"チーム全体で、",ro=ROSTER[k]||(m&&m.d1r),av=x=>x==null?(xc?"陸上と合わせた数なので、出していません":"数字なし"):x>=1?"ほぼ全額":"全額の"+mFr(x);
  const R=[];
  if(ro)R.push(["D1（和解に参加した大学）",`部員${ro}人まで、何人にでも出せる${k==="w-flag"?"（2027-28年度から）":""}`,"公表の数字なし"]);
- if(m&&m.d1o!=null)R.push(["D1（参加していない大学）",m.d1t==="h"?`${m.d1o}人まで（1人ずつ数える）`:`チーム全体で、全額${m.d1o}人分`,av(m.d1f)]);
- if(m&&m.d2!=null)R.push(["D2",`チーム全体で、全額${m.d2}人分`,av(m.d2f)]);
+ if(m&&m.d1o!=null)R.push(["D1（参加していない大学）",m.d1t==="h"?`${m.d1o}人まで（1人ずつ数える）`:`${all}全額${m.d1o}人分`,av(m.d1f)]);
+ if(m&&m.d2!=null)R.push(["D2",`${all}全額${m.d2}人分`,m.d2n===0?"部がある大学はありません（2025-26年度）":m.d2n<5?`部がある大学は${m.d2n}校だけです（2025-26年度）`:av(m.d2f)]);
  if(m&&m.na!=null)R.push(["NAIA",`チーム全体で、全額${m.na}人分`,"数字なし"]);
  R.push(["D3","運動部の奨学金はない","成績や家計による奨学金はある"]);
  return `<h2 class="dh">${s.ja}の奨学金は、どのくらい出る？</h2>
- <p class="body">${m?"出せる量の上限は、区分ごとに決まっています。"+(m.d1t==="h"?(m.na!=null?"D2とNAIAでは、":"D2では、"):"")+"上限の分をチームの中で分けるので、多くの選手は、全額ではなく一部をもらいます。":ro?"D1の和解に参加した大学では、部員数の上限まで、何人にでも出せます"+(k==="w-flag"?"（女子フラッグフットボールは2027-28年度から）":"")+"。D2とNAIAの、この種目の上限の数字は、このサイトではまだ確かめていません。":"この種目の上限の数字は、このサイトではまだ確かめていません。志望する大学のコーチに、奨学金があるかを聞いてください。"}</p>
+ <p class="body">${"出せる量の上限は、区分ごとに決まっています。"+(m.d1t==="h"?(m.na!=null?"D2とNAIAでは、":"D2では、"):"")+"上限の分をチームの中で分けるので、多くの選手は、全額ではなく一部をもらいます。"}</p>
  <table class="stack st-t"><thead><tr><th>区分</th><th>出せる上限</th><th>1人あたりの平均の目安</th></tr></thead><tbody>${R.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table>
- <p class="mut2">${m?`平均は、上限を平均の部員数で割った計算です。実際にもらっている額ではありません${conf("","d","m_sport")}。${k==="football"?"D1の数字は、上の区分のFBSのものです。":""}`:""}「和解」は、2025年に決まったNCAAの裁判の和解のことです。参加した大学では、奨学金の人数の上限がなくなり、部員数の上限に変わりました。</p>
+ <p class="mut2">${m.d1f!=null||m.d2f!=null?`平均は、上限を平均の部員数で割った計算です。実際にもらっている額ではありません${conf("","d","m_sport")}。${k==="football"?"D1の数字は、上の区分のFBSのものです。":""}`:""}「和解」は、2025年に決まったNCAAの裁判の和解のことです。参加した大学では、奨学金の人数の上限がなくなり、部員数の上限に変わりました。${m.na==null?"NAIAの規則集の表には、この種目の上限はありません。":""}</p>
  ${fqR(["m-aid","奨学金のしくみと、税金の注意"],["m-calc","自分で払う額を計算する"])}
- ${m?mcite("roster","d2sch",...(m.na!=null?["naiah"]:[]),"sport"):mcite("roster")}`}
+ ${mcite("roster","d2sch","naiah","sport")}`}
 function spView(k){const s=SPK[k],sh=spShare(s),i=SPORD.indexOf(s),dir=spDir(s),cur=dir.filter(a=>a.st==="cur").length;
  const jp=s.jp?s.jp[5]:null,ch=s.iy?Math.round((spIntl(s)/spIntl(s,0)-1)*100):null;
  const prev=SPORD[i-1],next=SPORD[i+1];
@@ -4345,7 +4349,7 @@ VIEWS["m-aid"]=()=>{const S=MSPK();
  <h2>競技ごとの上限と、1人あたりの平均</h2>
  <p class="body">「全額換算」は、チーム全体で全額何人分まで出せるかです。たとえば上限9人分を30人で分けると、平均は1人30%になります。下の「1人あたりの平均」は、上限を平均の部員数で割った計算で、実際にもらっている額ではありません${conf("","d","m_sport")}。和解に参加したD1の大学では、旧上限がなくなり、部員数の上限の範囲で出せるようになりました（2025-26年度から）。</p>
  ${mvBox("aid","cap")}
- <details class="mv-tbl"><summary>表で見る</summary><div class="tbl"><table class="stack mq-sp"><thead><tr><th>競技</th><th>D1 旧上限（2024-25まで）</th><th>D1 部員数の上限（和解参加校）</th><th>D1 1人あたりの平均（旧上限）</th><th>D2 上限</th><th>D2 1人あたりの平均</th><th>NAIA 上限</th></tr></thead><tbody>${S.map(s=>`<tr><th scope="row">${s.ja}</th><td>${s.d1o==null?"—":s.d1o+(s.d1t==="h"?"人（人数）":"人分")}</td><td>${s.d1r==null?"—":s.d1r+"人"}</td><td>${mFr(s.d1f)}</td><td>${s.d2==null?"—":s.d2+"人分"}</td><td>${mFr(s.d2f)}</td><td>${s.na==null?"—":s.na+"人分"}</td></tr>`).join("")}</tbody></table></div></details>
+ <details class="mv-tbl"><summary>表で見る</summary><div class="tbl"><table class="stack mq-sp"><thead><tr><th>競技</th><th>D1 旧上限（2024-25まで）</th><th>D1 部員数の上限（和解参加校）</th><th>D1 1人あたりの平均（旧上限）</th><th>D2 上限</th><th>D2 1人あたりの平均</th><th>NAIA 上限</th></tr></thead><tbody>${S.concat(SP15F()).map(s=>`<tr><th scope="row">${s.ja}</th><td>${s.d1o==null?"—":s.d1o+(s.d1t==="h"?"人（人数）":"人分")}</td><td>${s.d1r==null?"—":s.d1r+"人"}</td><td>${mFr(s.d1f)}</td><td>${s.d2==null?"—":s.d2+"人分"}</td><td>${mFr(s.d2f)}</td><td>${s.na==null?"—":s.na+"人分"}</td></tr>`).join("")}</tbody></table></div><p class="mut2">陸上とクロスカントリーのD1・D2の上限は、2つを合わせた数です。女子フラッグフットボールのD1の部員数の上限は、2027-28年度からです。</p></details>
  <p class="body">「人数」の競技（バスケットボールなど）は、1人ごとに全額を出す数え方です。平均が100%を超える競技は、平均の部員数が上限より少ないためです。競技の実力やレベルごとに、いくら出るかを示した公式の表はありません${conf("","u")}。</p>
  <h2>留学生がもらえる、競技以外の奨学金</h2>
  <div class="grid g3"><div class="card"><h3>国の奨学金は対象外 ${conf("","p","m_fsa")}</h3><p class="mut2">F-1ビザの学生は、ペル奨学金や連邦ローンなど、アメリカ政府の学生支援を受けられません。</p></div>
