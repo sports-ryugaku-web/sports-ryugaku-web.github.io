@@ -3695,3 +3695,5 @@ button[data-bn][aria-current=page]{background:#f1f3f6!important}
 
 .td li>div b span,.td li>div span span{display:inline;font-size:inherit;color:inherit;line-height:inherit}
 
+@media(max-width:340px){.orgd-n b{font-size:14px}}
+
