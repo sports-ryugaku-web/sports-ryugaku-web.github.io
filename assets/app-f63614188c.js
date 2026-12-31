@@ -285,6 +285,7 @@ rules:[
  {sec:"tbd",what:"転校は、4年制大学どうしで1回目だけ出場資格を失わない（大学スポーツ法案）",note:"2回目は、転校した次の1年、試合に出られません。ヘッドコーチの退任、競技の廃止、大学院への進学などは例外です（第112条）。いまのD1は、学業などの条件を満たせば、前に転校したことがあっても、すぐ試合に出られます。NCAAは、署名のあとの最初の転校を1回目に数えると説明しています。これまでの転校は数えませんが、2026-27年度の途中に転校する人は1回使ったと数えられると報じられています（12月28日、ESPN）。大統領の署名待ちで、まだ成立していません。",div:["D1","D2","D3"],eff:"法案が成立したとき",status:"verified-primary",src:"S. 4668 確定版の本文／ESPN（12月28日）",url:"https://www.govinfo.gov/content/pkg/BILLS-119s4668enr/html/BILLS-119s4668enr.htm",date:"2026-12-23",pages:["g-transfer"]}
 ],
 log:[
+ {date:"2026-12-31",route:"g-start",what:"ホームと「はじめての方へ」に、進学ガイドのページを目的から選べる一覧をのせました。上のメニューも、準備の順に並べかえました。"},
  {date:"2026-12-31",route:"g-teach",what:"「先生・指導者の方へ」のページを作りました。成績と卒業の証明の送り方、英語の推薦状の見本、部活動で気をつけること、学年ごとに手伝えることをのせています。"},
  {date:"2026-12-31",route:"g-apply",what:"「大学への出願」のページを作りました。勧誘・出願・NCAAへの登録のちがい、用意する書類、締め切りの種類と4つの大学の例、コーチに聞く英語のメールをのせています。"},
  {date:"2026-12-31",route:"g-care",what:"「けがと保険」のページを作りました。留学生の保険と部活動のけが、大学とNCAAが払う分、日本の健康保険、大学に聞く英語のメールをのせています。"},
@@ -1381,15 +1382,7 @@ VIEWS.home=()=>{const S=JSUM,jp22=JPC[1][AY],jp17=JPC[1][0],tenis=jpGet(ASIA.jp2
 </section>
 <section class="h-road bleed-l">
  <p class="sec-over dk">進学ガイド</p><h2 class="sec-h dk">進学までに、何を知っておく？</h2>
- <div class="rd-grid">${[
-  ["g-road","01","道のり","高1から渡米まで、いつ何をするか。日本の学年に合わせた年表。"],
-  ["g-elig","02","出場資格","NCAAで試合に出るための成績・科目・アマチュア資格。"],
-  ["g-cal","03","解禁日","コーチと話せるのはいつからか。種目ごとの解禁日。"],
-  ["g-div","04","D1・D2・D3","強さ、奨学金、学業の重み。NAIAや短大との比べ方。"],
-  ["g-transfer","05","編入・単位","日本の大学を経てから行く場合の、単位と出場年数。"],
-  ["g-visa","06","ビザ","留学生ビザでできること、できないこと。"],
-  ["m-aid","07","奨学金・NIL","奨学金はどこまで出るか。収益分配とNILの実際。"],
-  ["m-calc","08","費用","大学ごとの学費と、自分で払う額の計算。"]].map((r,i)=>`<button class="rd" data-go="${r[0]}" style="--i:${i}"><span class="rd-n">${r[1]}</span><b>${r[2]}</b><span>${r[3]}</span><i class="rd-a" aria-hidden="true">→</i></button>`).join("")}</div>
+ ${gMap()}
 </section>
 <section class="h-sports bleed">
  <div class="hs-in"><p class="sec-over dk">種目</p><h2 class="sec-h dk">種目ごとに、留学生はどれくらい？</h2>
@@ -1441,6 +1434,20 @@ function pacMap(){const box=$("#pacbox"),w=$("#pacw");if(!box)return;const G=GW,
 document.addEventListener("click",e=>{const s=e.target.closest("[data-scroll]");if(s){const t=$(s.dataset.scroll);t&&t.scrollIntoView({behavior:MOT()?"smooth":"auto"})}});
 /* キービジュアルの「あなたの条件で調べる」：下の入力へ */
 document.addEventListener("click",e=>{if(!e.target.closest("[data-kvs]"))return;const s=$("#hsearch");if(!s)return;const hd=$("#hdr"),y=s.getBoundingClientRect().top+scrollY-(hd?hd.offsetHeight:0);scrollTo({top:y,behavior:MOT()?"smooth":"auto"});setTimeout(()=>{const f=s.querySelector("select");if(f)f.focus({preventScroll:true})},MOT()?600:0)});
+
+/* ---------- 目的から選ぶ、進学ガイドの一覧（2026-12-31）
+   ホームの「進学までに、何を知っておく？」と、はじめての方へ（g-start）で使う。
+   進学ガイドのページを足したら、ここと app.js の GROUPS の両方に足す。並びの順もそろえる ---------- */
+const GMAP=[
+ ["しくみを知る",[["g-suisen","スポーツ推薦"],["g-div","D1・D2・D3"],["g-naia","NAIA"],["g-juco","短大から行く"],["g-transfer","編入・単位"]]],
+ ["準備を始める",[["g-road","高1からの道のり"],["g-elig","成績と出場資格"],["g-eng","英語の点数"]]],
+ ["コーチに連絡する",[["g-cal","コーチと話せる日"],["g-mail","英語のメール"],["g-video","動画の作り方"]]],
+ ["手続きをする",[["g-reg","NCAAへの登録"],["g-apply","大学への出願"],["g-visa","ビザ・お金"]]],
+ ["お金を調べる",[["m-calc","費用の計算"],["m-cost","大学ごとの学費"],["m-aid","奨学金"]]],
+ ["入学後を知る",[["g-week","選手の1週間"],["g-care","けがと保険"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"]]],
+ ["立場から読む",[["g-parent","保護者の方へ"],["g-teach","先生・指導者へ"]]],
+ ["疑問を調べる",[["g-faq","よくある質問"],["g-terms","用語集"]]]];
+const gMap=()=>`<div class="gm">${GMAP.map(([t,L])=>`<div class="gm-r"><h3>${t}</h3><ul>${L.map(([r,n])=>`<li><button type="button" data-go="${r}">${n}</button></li>`).join("")}</ul></div>`).join("")}</div>`;
 
 /* ===== 進学ガイド（g-*）と、種目ページのリクルート規則（spRecruit） =====
  根拠：research/v4/ の4つの調査メモ（2026-12-05）。NCAA規則データベース（LSDBi）、2026-27年版ガイド、2026-27リクルートカレンダーPDF、ncaa.org の発表 */
@@ -4730,7 +4737,7 @@ const stSp=()=>["男子","女子","男女"].map(x=>`<h3>${x}</h3><p class="body 
 VIEWS["g-start"]=()=>{const c=fqMid(),R=Object.fromEntries(JSUM.route.map(x=>[x[0],x[1]])),all=JSUM.route.reduce((t,x)=>t+x[1],0);return `${gHead("進学ガイド｜はじめての方へ","アメリカのスポーツ留学とは？","アメリカの大学に入り、大学のチームで競技を続けながら、学位の取得をめざす留学のことです。どんな人が行けるのか、費用、奨学金、いつから準備するかを、はじめて調べる中学生・高校生と保護者の方に向けて、短くまとめました。")}
 <h2 class="ab-h">アメリカの大学スポーツのしくみ</h2>
 ${stP(`アメリカの大学スポーツには、大学の集まりがいくつかあります。いちばん大きいのがNCAA（全米大学体育協会）で、D1・D2・D3の3つの区分に分かれています。${NCY}年度の選手は、3つを合わせて約${ncMan(TOT.all[TOT.all.length-1][1])}人。そのうち約${ncMan(TOT.all[TOT.all.length-1][0])}人が留学生です（種目ごとに数えた、延べの人数）。`,`ほかに、4年制大学のNAIAと、短大のNJCAAがあります。強さだけでなく、奨学金があるか、学業の基準、出場できる期間がちがいます。`)}
-${fqR(["g-div","D1・D2・D3の違い"],["g-naia","NAIAとは"],["g-mail","コーチへの英語のメール"],["g-video","プレー動画の作り方"],["g-reg","NCAAへの登録"],["g-apply","大学への出願"],["g-teach","先生・指導者の方へ"],["g-week","選手の1週間"],["g-care","けがと保険"])}
+${fqR(["g-div","D1・D2・D3の違い"],["g-naia","NAIAとは"])}
 <h2 class="ab-h">行くために必要なこと</h2>
 <table class="stack st-t"><thead><tr><th>必要なこと</th><th>中身</th><th>くわしく</th></tr></thead><tbody>
 <tr><th scope="row">学校の成績</th><td>NCAAのD1はGPA 2.3以上、D2は2.2以上。日本の評定に直すと、コア科目（主要な教科）の平均で3.3以上と3.2以上です。中学3年生の成績から見られます。</td><td><button class="lnk0" data-go="g-elig">出場資格</button></td></tr>
@@ -4756,6 +4763,8 @@ ${fqR(["j-people","選手名鑑"],["j-track","進学のルート"],["g-juco","�
 <h2 class="ab-h">業者に頼まないと、行けない？</h2>
 ${stP("いいえ。NCAAへの登録は、本人と家族が公式サイトで行うものです。大学探しやコーチへの連絡を手伝う有料のサービスもありますが、頼むかどうかは自由です。奨学金を出すか、いくら出すかを決めるのは、大学です。このサイトは、特定の大学やエージェントを勧めていません。")}
 ${fqR(["m-aid","有料のサービスを使う前に"],["g-faq","よくある質問"])}
+<h2 class="ab-h">次に読むページを、目的から選ぶ</h2>
+${gMap()}
 <h2 class="ab-h">種目からさがす</h2>
 ${stP("種目ごとに、留学生の割合と、日本出身の選手がいる大学を見られます。")}
 ${stSp()}
@@ -5919,7 +5928,7 @@ function countUp(el){const t=el.firstChild;if(!t||t.nodeType!==3)return;const m=
 const GROUPS=[
  {id:"home",jp:"ホーム",subs:[["home","ホーム"]]},
  {id:"me",jp:"マイプラン",sj:"プラン",subs:[["me","進学プラン"],["me-board","わたしの進捗"],["me-years","残りの出場期間"],...(typeof ACC_ON==="function"&&ACC_ON()?[["a-acc","アカウント"]]:[])]},
- {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-parent","保護者の方へ"],["g-teach","先生・指導者の方へ"],["g-suisen","スポーツ推薦"],["g-road","道のり"],["g-elig","出場資格"],["g-eng","英語"],["g-cal","解禁日"],["g-mail","コーチへのメール"],["g-video","動画とプロフィール"],["g-reg","NCAAへの登録"],["g-apply","大学への出願"],["g-div","D1・D2・D3"],["g-transfer","編入・単位"],["g-juco","短大から"],["g-naia","NAIA"],["g-week","選手の1週間"],["g-care","けがと保険"],["g-visa","ビザ・お金"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-faq","よくある質問"],["g-terms","用語集"]]},
+ {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-parent","保護者の方へ"],["g-teach","先生・指導者の方へ"],["g-suisen","スポーツ推薦"],["g-div","D1・D2・D3"],["g-naia","NAIA"],["g-juco","短大から"],["g-transfer","編入・単位"],["g-road","道のり"],["g-elig","出場資格"],["g-eng","英語"],["g-cal","解禁日"],["g-mail","コーチへのメール"],["g-video","動画とプロフィール"],["g-reg","NCAAへの登録"],["g-apply","大学への出願"],["g-visa","ビザ・お金"],["g-week","選手の1週間"],["g-care","けがと保険"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-faq","よくある質問"],["g-terms","用語集"]]},
  {id:"money",jp:"お金",sj:"お金",subs:[["m-aid","奨学金"],["m-pay","収益分配・NIL"],["m-calc","費用の計算"],["m-cost","大学ごとの学費"]]},
  {id:"sports",jp:"種目",sj:"種目",subs:[["sp","種目一覧"],...SPORD.map(s=>["sp-"+s.k,s.ja])]},
  {id:"people",jp:"先輩",sj:"先輩",subs:[["j-people","現役の先輩"],["j-pros","プロ・日本代表"],["j-careers","競技以外の道"],["j-staff","大学で働くスタッフ"],["j-map","出身校マップ"],["j-orgs","高校・クラブ"],["j-track","進学のルート"],["j-schools","受け入れ大学"],["j-japan","日本出身の人数"],["j-asia","アジア出身の人数"]]},
