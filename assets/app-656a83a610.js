@@ -285,6 +285,8 @@ rules:[
  {sec:"tbd",what:"転校は、4年制大学どうしで1回目だけ出場資格を失わない（大学スポーツ法案）",note:"2回目は、転校した次の1年、試合に出られません。ヘッドコーチの退任、競技の廃止、大学院への進学などは例外です（第112条）。いまのD1は、学業などの条件を満たせば、前に転校したことがあっても、すぐ試合に出られます。NCAAは、署名のあとの最初の転校を1回目に数えると説明しています。これまでの転校は数えませんが、2026-27年度の途中に転校する人は1回使ったと数えられると報じられています（12月28日、ESPN）。大統領の署名待ちで、まだ成立していません。",div:["D1","D2","D3"],eff:"法案が成立したとき",status:"verified-primary",src:"S. 4668 確定版の本文／ESPN（12月28日）",url:"https://www.govinfo.gov/content/pkg/BILLS-119s4668enr/html/BILLS-119s4668enr.htm",date:"2026-12-23",pages:["g-transfer"]}
 ],
 log:[
+ {date:"2026-12-31",route:"g-juco",what:"「アメリカの短大から行く」のページを作りました。NJCAAの2026-27年度の規則集で、奨学金・成績・出場できる年数を確かめました。"},
+ {date:"2026-12-31",route:"m-aid",what:"NJCAA（短大）の奨学金の出典を、NJCAAの2026-27年度の規則集（一次資料）に替えました。"},
  {date:"2026-12-31",route:"g-suisen",what:"「スポーツ推薦で入れる？」のページを作りました。コーチのスカウト・大学の合格・NCAAの出場資格のちがいと、ウォークオンの説明です。"},
  {date:"2026-12-31",route:"d-growth",find:"どれくらい増えた",what:"NCAAの統計の新しい版（2026年12月公表）に合わせ、2025-26年度の数字に更新しました。D1の留学生は13,395人（前の年度は13,458人）です。D2で減り、D3で増えていることも書き足しました。"},
  {date:"2026-12-31",route:"d-sports",find:"留学生が多い種目は",what:"種目ごとの割合を、2025-26年度に更新しました。20%を超えるのは、前の年度と同じ7種目です。ライフル射撃は、女子だけのチームが抜けていたので、過去の年度も含めて足しました。"},
@@ -434,6 +436,7 @@ const SEO_T={
 "g-cal":"NCAAのリクルート解禁日：コーチと連絡できるのはいつから（種目別）",
 "g-div":"NCAAとは？D1・D2・D3の違いと、NAIA・短大との比べ方",
 "g-transfer":"日本の大学からアメリカの大学（NCAA）へ：編入の単位と出場できる年数",
+"g-juco":"アメリカの短大（NJCAA・JUCO）へのスポーツ留学：費用・奨学金とNCAAへの編入",
 "g-suisen":"アメリカの大学にスポーツ推薦で入れる？コーチのスカウトと合格のしくみ（NCAA）",
 "g-parent":"子どものスポーツ留学：保護者が確かめる費用・けが・契約（アメリカの大学）",
 "g-eng":"スポーツ留学に必要な英語力：アメリカの大学のTOEFL・IELTSは何点？",
@@ -488,6 +491,7 @@ const SEO_D={
 "g-cal":"アメリカの大学（NCAA）のコーチから、いつ連絡が来る？メール・電話、対面、公式訪問、奨学金のオファーの解禁日を種目ごとに一覧にしました。卒業する年を選ぶと、実際の日付で出ます。",
 "g-div":"NCAAのD1・D2・D3は、強さだけのちがいではありません。運動部の奨学金があるか、学業の基準、出場できる期間、コーチと話せる時期、留学生の割合を、NAIA・短大とも比べて日本語で説明します。",
 "g-transfer":"日本の大学や短大から、アメリカの大学（NCAA）に編入してプレーできる？5年の出場期間がいつ始まるか、何年残るか、日本の単位がどう移るか、移ってすぐ試合に出るための条件を説明します。",
+"g-juco":"アメリカの短大（ジュニアカレッジ）でスポーツを続け、NCAAの4年制大学に移る道の説明です。NJCAAの1部・2部・3部のちがい、奨学金、1年間の費用、成績の条件、出場できる年数がわかります。",
 "g-suisen":"アメリカの大学に、日本のようなスポーツ推薦はある？コーチのスカウト（リクルート）、大学の合格、NCAAの出場資格のちがいと、声がかからなかったときの入り方（ウォークオン）を説明します。",
 "g-parent":"子どもに「アメリカの大学でスポーツを続けたい」と言われたら。用意するお金、けがの治療費をだれが払うか、成績を親が見られるか、業者と契約する前の注意、大学に聞くことを、保護者の方に向けてまとめました。",
 "g-eng":"アメリカの大学へのスポーツ留学に、英語はどのくらい必要？大学の公式ページで確かめたTOEFL iBT・IELTS・Duolingoの最低点を、D1・D2・D3・NAIA・短大の区分ごとにまとめ、自分の点で届く大学を探せます。",
@@ -1706,6 +1710,7 @@ VIEWS["g-div"]=()=>{const S=JSUM,t=k=>TOT[k][TOT[k].length-1];
  <h2>アメリカの短大（JUCO）を経る道</h2>
  <p class="body">名鑑の日本出身選手${S.records}人のうち、<b>${S.route[1][1]}人</b>がアメリカの短大を経てNCAAの大学に来ていました。高校から直接は${S.route[0][1]}人、ほかのNCAA校から移った人が${S.route[2][1]}人、日本の大学から移った人は${S.route[3][1]}人でした。D1では2026年6月に、米国の短大から移るときの基準が緩和され、GPA 2.0以上になりました（2026-27年度から）。ただし、<b>日本の短大はこの道に乗りません</b>。日本の短大・大学は、4年制大学からの転校として扱われます。</p>
  <div class="route" style="--cols:${S.route.map(r=>Math.max(r[1],80)+"fr").join(" ")}">${S.route.map((r,i)=>`<div style="--w:${(r[1]/S.records*100).toFixed(1)}%;--i:${i}" class="rt${i}"><b>${r[1]}人</b><span>${r[0]}</span></div>`).join("")}</div>
+ <button class="lnk" data-go="g-juco">アメリカの短大から行く場合</button>
  <button class="lnk" data-go="g-transfer">日本の大学・短大から行く場合</button>
  <h2>大学を選ぶときに</h2>
  <p class="body">D1の留学生は、大学を選ぶ理由として「奨学金の額」と「ヘッドコーチの人柄」を最も重く見ていました。米国の選手は「就職につながる学位」と「大学の評判」を上位に挙げていました（Popp ほか、2011年、D1の15校・355人の調査）。学業や卒業後の進路も、同じくらい比べてください。</p>
@@ -2327,7 +2332,7 @@ function cRoute(){const m={ms:["中学生のうちに","NCAAの資格は、中3�
  hs:["高校から直接アメリカへ","日本出身の先輩の多くは、高校から直接NCAAの大学に進んでいます。","g-road","道のり"],
  gap:["卒業後に準備する場合","19歳の誕生日のあとの年度から、入学していなくても5年の時計が動き出します。誕生日によっては、1年空けても失わない場合があります。","me-years","時計を計算する"],
  jpu:["日本の大学から移る場合","日本の大学に入った時点で時計は動いています。米国で使える年数は、そのぶん減ります。","g-transfer","編入・単位"],
- juco:["アメリカの短大から移る場合","名鑑の日本出身選手のうち"+JSUM.route[1][1]+"人が、短大を経てNCAAに来ています。","g-div","短大（JUCO）を経る道"],
+ juco:["アメリカの短大から移る場合","名鑑の日本出身選手のうち"+JSUM.route[1][1]+"人が、短大を経てNCAAに来ています。","g-juco","短大（JUCO）を経る道"],
  ncaa:["NCAAの大学で","転校や出場期間、NILのルールが毎年のように変わっています。ニュースのページで最新の変更を確かめてください。","u-news","ニュース"]}[PROF.st];
  return{k:"route",t:m[0],w:1,h:`<p class="me-p">${m[1]}</p>`,go:[m[2],m[3]]}}
 function cNews(){if(typeof NEWS==="undefined")return null;const s=pfSport();
@@ -2609,7 +2614,7 @@ const PHK=Object.fromEntries(PH.map(p=>[p.key,p]));
 // ページの群ごとの見出し写真（候補を順に試す）
 const PH_GRP={me:["library"],guide:["stadium1"],sports:["hero1"],people:["hero1","campus2"],learn:["graduation","library"],news:["stadium2"],data:["stadium2"],bill:["stadium1"],check:["campus2"]};
 // 同じ群の中で写真を変えたいページ
-const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-eng":["library"],"g-parent":["campus2"],"g-suisen":["stadium2"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
+const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-eng":["library"],"g-parent":["campus2"],"g-suisen":["stadium2"],"g-juco":["campus2"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
 // 種目のキーに写真がないときの代わり
 const PH_ALIAS={"m-xc":["m-track","m-xc2"],"w-xc":["w-track"],"m-track":["m-xc"],"w-track":["w-xc"]};
 // 男女の写真は入れ替えない（男子の種目に女子の写真を出さない）
@@ -3026,8 +3031,8 @@ const GLO=[
  ["d2","D2",["D2","DII"],"NCAA Division II","NCAAの2番目の区分。運動部の奨学金がありますが、チーム全体で分け合う「部分的な奨学金」が多い区分です。","saf","g-div",0],
  ["d3","D3",["D3","DIII"],"NCAA Division III","NCAAの3番目の区分。運動部としての奨学金（アスレティック・スカラシップ）はありません。学業成績や家計による大学の奨学金はあります。","saf","g-div",0],
  ["naia","NAIA",["NAIA"],"National Association of Intercollegiate Athletics","NCAAとは別の、大学スポーツの団体。小規模な大学が多く加盟しています。出場資格の審査はNAIA独自の仕組みです。","naia","g-div",0],
- ["njcaa","NJCAA",["NJCAA"],"National Junior College Athletic Association","2年制の短大（ジュニアカレッジ）の運動部の団体。短大で2年間プレーしてから、NCAAの4年制大学へ移る人もいます。",["NJCAA 公式サイト","https://www.njcaa.org/"],"j-track",0],
- ["juco","短大（JUCO）",["JUCO","短大","ジュニアカレッジ","コミュニティカレッジ"],"Junior College（ジュニアカレッジ）","米国の2年制の大学。地域の公立のコミュニティカレッジが多く、ここから4年制大学へ編入する道があります。運動部は主にNJCAA（カリフォルニア州はCCCAA、北西部はNWAC）に加盟しています。",["NJCAA 公式サイト","https://www.njcaa.org/"],"j-track",0],
+ ["njcaa","NJCAA",["NJCAA"],"National Junior College Athletic Association","2年制の短大（ジュニアカレッジ）の運動部の団体。短大で2年間プレーしてから、NCAAの4年制大学へ移る人もいます。",["NJCAA 公式サイト","https://www.njcaa.org/"],"g-juco",0],
+ ["juco","短大（JUCO）",["JUCO","短大","ジュニアカレッジ","コミュニティカレッジ"],"Junior College（ジュニアカレッジ）","米国の2年制の大学。地域の公立のコミュニティカレッジが多く、ここから4年制大学へ編入する道があります。運動部は主にNJCAA（カリフォルニア州はCCCAA、北西部はNWAC）に加盟しています。",["NJCAA 公式サイト","https://www.njcaa.org/"],"g-juco",0],
  ["conf","カンファレンス",["カンファレンス"],"Conference","大学どうしのリーグ。多くは地域ごとにまとまり、シーズン中はカンファレンス内で優勝を争います。カンファレンスの優勝校は、NCAAの全国大会に出られることが多いです。","saf","g-div",0],
  ["p4","パワー4",["パワー4","Power 4"],"Power Four","D1の中でも予算や注目度が特に大きい4つのカンファレンス（ACC、Big Ten、Big 12、SEC）をまとめた呼び方。",null,"g-div",0],
  ["ath","Athletics",["Athletics Department","アスレティック・デパートメント"],"Athletics Department（運動部局）","大学の中で、すべての運動部をまとめて運営する部署。チームの情報、ロスター、ニュース、スタッフの名簿は、各大学のAthleticsの公式サイトに載っています。",null,"j-schools",0],
@@ -3160,6 +3165,7 @@ const QS={
  me:"わたしは、いつ何をすればいい？",
  "me-years":"あと何年、プレーできる？",
  "g-start":"アメリカのスポーツ留学とは？",
+ "g-juco":"アメリカの短大から、NCAAの大学に進める？",
  "g-suisen":"アメリカの大学に、スポーツ推薦で入れる？",
  "g-parent":"保護者が、はじめに確かめること",
  "g-eng":"英語は、どのくらい必要？",
@@ -4273,7 +4279,7 @@ Object.assign(MSRC,{
  d3aid:["NCAA「Division III Financial Aid Reporting Program」","https://www.ncaa.org/division-iii/governance/membership-and-institutional-resources/financial-aid-reporting-program/"],
  naiah:["NAIA Official Handbook 2025-26（Policy XIII）","https://www.naia.org/wp-content/uploads/2026/05/2025_Official_Handbook.pdf"],
  naiaint:["NAIA「International Students」","https://www.naia.org/student-athletes/prospective/international-students/"],
- njcaa:["Keaau High School Counseling「NJCAA」（NJCAAの規定の紹介・二次情報）","https://sites.google.com/k12.hi.us/keaau-hs-counseling-updates/preparing-for-college-athletics/njcaa"],
+ njcaa:["NJCAA「Handbook：Bylaws 2026-27」","https://ardor-prod-media.s3.us-east-2.amazonaws.com/files/404933495157163011/6b815aea7cf842719e5deeefd7dc9310-NJCAA-Handbook---Bylaws---2026-27-9-9-26.pdf"],
  roster:["College Sports Commission「Roster Limits」","https://www.collegesportscommission.org/focus-areas/roster-limits/"],
  sport:["NCAA Sports Sponsorship and Participation（平均の部員数）","https://ncaaorg.s3.amazonaws.com/research/sportpart/RES_SportsSponsorshipParticipationRatesReport.xlsx"],
  iie:["IIE Open Doors「Primary Source of Funding」2025/26","https://opendoorsdata.org/wp-content/uploads/2026/11/Census_Primary-Source-of-Funding_OD26_Website.xlsx"],
@@ -4315,7 +4321,7 @@ VIEWS["m-aid"]=()=>{const S=MSPK();
  <h2>ディビジョンごとの違い</h2>
  <div class="tbl"><table class="stack dvt"><thead><tr>${D[0].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${D.slice(1).map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join("")}</tr>`).join("")}</tbody></table></div>
  <p class="body">D1でも、アイビーリーグの8校（Brown・Columbia・Cornell・Dartmouth・Harvard・Penn・Princeton・Yale）は、運動部の奨学金も学業の奨学金も出しません。家計にもとづく奨学金だけです${conf("","p","m_ivy")}。</p>
- <p class="body">割合は、NCAAの2026-27年度の資料の数字です${conf("","p","m_ff")}。NJCAAの区分は、NJCAAの規定を紹介した高校のページで確かめたもので、二次情報です${conf("","s","m_njcaa")}。</p>
+ <p class="body">割合は、NCAAの2026-27年度の資料の数字です${conf("","p","m_ff")}。NJCAAの区分は、NJCAAの2026-27年度の規則集で確かめました${conf("","p","m_njcaa")}。</p>
  <h2>「全額」とは、何をふくむか</h2>
  <div class="grid g2"><div class="card"><h3>全額奨学金の中身 ${conf("","p","m_d1man")}</h3><p class="mut2">NCAAの規則では、授業料と諸費、寮と食事、教科書、そのほかの修学にかかる費用で、大学が計算する「年間の費用（Cost of Attendance）」が上限です。NAIAの全額も、年間の費用全体です。</p></div>
  <div class="card"><h3>1年ごとの約束 ${conf("","p","m_ncaasch")}</h3><p class="mut2">NCAAは「奨学金はふつう1年ごと、更新は保証されない」と説明しています。ただしD1では、競技の成績・けが・病気など競技上の理由で、減らしたり更新しなかったりすることはできません（Bylaw 15.3.4.3）。</p></div></div>
@@ -4676,7 +4682,7 @@ ${fqS("自分から、大学のコーチに連絡していい？","はい。選�
 ${fqS("どの区分を選べばいい？","強さだけで決まるものではありません。奨学金があるか、学業の基準、出場できる期間、コーチと話せる時期がちがいます。D3は、学業と競技の両立を重んじる区分です。",["g-div","D1・D2・D3"])}
 <h2 class="ab-h">進む道</h2>
 ${fqS("日本の大学に入ってからでも、行ける？","道はあります。ただし、D1とD2では、日本の大学にフルタイムで入学した時から5年の出場期間が始まります。移るのが遅いほど、プレーできる年数は短くなります。",["g-transfer","編入・単位"],["me-years","残りの出場期間"])}
-${fqS("短大から4年制の大学に移る人もいる？",`います。このサイトの名鑑の日本出身の選手${all}人のうち、${jc}人が、アメリカの短大を経由していました（2026年12月、各大学の公式の名簿で調査）。`,["j-track","進学のルート"])}
+${fqS("短大から4年制の大学に移る人もいる？",`います。このサイトの名鑑の日本出身の選手${all}人のうち、${jc}人が、アメリカの短大を経由していました（2026年12月、各大学の公式の名簿で調査）。`,["g-juco","短大から行く"])}
 ${fqS("この道を通れば、必ず入学できる？","いいえ。入学を決めるのは大学、出場の資格を決めるのはNCAAなどの団体、ビザを決めるのは米国政府です。このサイトは、特定の大学やエージェントを勧めていません。",["c-about","Nスポ留学とは"],["c-terms","免責・規約"])}
 ${gcite("cbsa","japan","lsdbi")}${gNext()}`};
 
@@ -4710,7 +4716,7 @@ ${fqR(["m-calc","自分で払う額を計算する"],["m-aid","奨学金"],["m-c
 ${fqR(["g-road","進学までの道のり"],["me","自分の予定を出す"])}
 <h2 class="ab-h">日本から行った先輩の道</h2>
 ${stP(`このサイトの名鑑には、NCAAでプレーする日本出身の選手が${all}人います。日本から直接入った人が${R["直接"]}人、アメリカの短大を経た人が${R["短大経由"]}人、アメリカのほかの大学から移った人が${R["他大学から"]}人、日本の大学から移った人が${R["日本の大学から"]}人でした（2026年12月、各大学の公式の名簿で調査）。`)}
-${fqR(["j-people","選手名鑑"],["j-track","進学のルート"],["g-transfer","日本の大学から行く"])}
+${fqR(["j-people","選手名鑑"],["j-track","進学のルート"],["g-juco","アメリカの短大から行く"],["g-transfer","日本の大学から行く"])}
 <h2 class="ab-h">業者に頼まないと、行けない？</h2>
 ${stP("いいえ。NCAAへの登録は、本人と家族が公式サイトで行うものです。大学探しやコーチへの連絡を手伝う有料のサービスもありますが、頼むかどうかは自由です。奨学金を出すか、いくら出すかを決めるのは、大学です。このサイトは、特定の大学やエージェントを勧めていません。")}
 ${fqR(["m-aid","有料のサービスを使う前に"],["g-faq","よくある質問"])}
@@ -4837,6 +4843,44 @@ ${stP("待つだけでなく、自分から連絡できます。選手からコ�
 ${stP("映像と、学校の成績もすぐ見せられるようにしておきましょう。コーチから返事が来ないうちに、大学に出願する準備も進めておくと安心です。")}
 ${fqR(["g-road","高1から渡米まで"],["sp","種目ごとの大学と選手"],["j-people","日本出身の選手"],["g-start","はじめての方へ"])}
 <p class="cite nokp">出典：${SU_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2026年12月31日に確認）。コーチの連絡とオファーの日付は、<button type="button" class="lnk0" data-go="g-cal">コーチと連絡できる日</button>のページの出典によります。「コーチに見つけてもらうには？」の最後の段落は、このサイトの提案です。</p>${gNext()}`;
+
+/* ---------- アメリカの短大から行く（g-juco）
+   「アメリカ 短大 スポーツ留学」「NJCAA」で検索した中高生と保護者のページ（2026-12-31）。
+   NJCAA の事実は JU_SRC の規則集の原文、D1 に移る条件は research/v4/transfer.md の 2B（規則データベースの原文）で確かめたもの。
+   人数と費用は、名鑑（JSUM）と学費のデータ（MONEY_U）から出す ---------- */
+const JU_SRC=[["NJCAA「Handbook：Bylaws 2026-27」","https://ardor-prod-media.s3.us-east-2.amazonaws.com/files/404933495157163011/6b815aea7cf842719e5deeefd7dc9310-NJCAA-Handbook---Bylaws---2026-27-9-9-26.pdf"],["NCAA 改正案 2026-40（2026年6月24日採択）","https://web3.ncaa.org/lsdbi/search/proposalView?id=109325"],["NCAA「Two-Year College Transfers」","https://www.ncaa.org/eligibility-center/transfer-rules-and-eligibility/two-year-college-transfers/"]];
+const juMid=t=>{const v=Object.values(MU1()).filter(u=>(u[15]==="2-year")===t).map(muCoa).filter(Boolean).sort((a,b)=>a-b),n=v.length;return{n,m:Math.round((n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2)/100)*100}};
+VIEWS["g-juco"]=()=>{const a=juMid(true),b=juMid(false),d=x=>x.toLocaleString("en-US"),all=JSUM.route.reduce((t,x)=>t+x[1],0),jc=(JSUM.route.find(x=>x[0]==="短大経由")||[])[1];return `${gHead("進学ガイド｜短大から行く","アメリカの短大から、NCAAの大学に進める？","進めます。アメリカの短大（ジュニアカレッジ、JUCO）で競技と勉強をしてから、4年制の大学に移る道です。短大のスポーツのしくみ、費用、奨学金、移るときの条件をまとめました。")}
+<h2 class="ab-h">どのくらいの人が、この道で行った？</h2>
+${stP(`このサイトの名鑑には、NCAAでプレーする日本出身の選手が${all}人います。そのうち${jc}人が、アメリカの短大を経た人でした（2026年12月、各大学の公式の名簿で調査）。`,"この道が使えるのは、アメリカの短大に入った場合です。日本の短大からNCAAに移るときは、アメリカの短大ではなく、4年制大学からの転校と同じ扱いになります。")}
+${fqR(["j-track","進学のルート"],["g-transfer","日本の大学・短大から行く"])}
+<h2 class="ab-h">短大のスポーツは、どんなしくみ？</h2>
+${stP("短大の運動部の団体でいちばん大きいのが、NJCAA（全米短期大学体育協会）です。1部・2部・3部に分かれています。学校ごとではなく種目ごとに決まるので、同じ短大でも、サッカーは1部、野球は2部ということがあります。カリフォルニア州や北西部の短大には、別の団体があり、規則もちがいます。")}
+<table class="stack st-t"><thead><tr><th>NJCAAの区分</th><th>運動部の奨学金で出せるもの</th></tr></thead><tbody>
+<tr><th scope="row">1部</th><td>授業料、寮と食事、授業の教科書、必要な教材（年250ドルまで）、家との往復の交通費（年1回分）</td></tr>
+<tr><th scope="row">2部</th><td>授業料、授業の教科書、必要な教材（年250ドルまで）。寮と食事、交通費は出せない</td></tr>
+<tr><th scope="row">3部</th><td>運動部の奨学金はない</td></tr></tbody></table>
+${stP("上の表は、出してよい上限です。全員がこの額をもらえるわけではありません。奨学金は1つの学年度ごとで、次の年も続くかどうかは、6月15日までに書面で知らされます。")}
+${fqR(["m-aid","奨学金のしくみ"])}
+<h2 class="ab-h">入るときの、成績の条件は？</h2>
+${stP("NJCAAの規則では、高校を卒業したことの証明が必要です。留学生は、日本の成績や卒業の証明を英語に訳して出します。翻訳を用意するのは本人です。アメリカの高校卒業と同じだと認める、評価の会社の書類を出すことがすすめられています。","NCAAのD1やD2とちがい、高校のGPAが何点以上、という決まりは、この規則のなかにありません。ただし、短大に入学する条件は別です。英語の点数は、短大ごとに決まっています。","入学したあとは、成績が関わります。1学期を終えて次の学期に出るには、原則として、GPA 2.0以上と、決まった数の単位が必要です。")}
+${fqR(["g-eng","英語の点数（短大でしぼれます）"],["g-elig","NCAAの出場資格"])}
+<h2 class="ab-h">費用は、4年制の大学より安い？</h2>
+${stP(`このサイトで調べた短大${a.n}校では、学費・寮と食事・教科書・生活費を合わせた1年間の費用の真ん中の額は、約${d(a.m)}ドルでした。4年制の大学${b.n}校では、約${d(b.m)}ドルです（2024-25年度の公表価格。奨学金をもらう前の額で、渡航費と保険は入っていません）。`,"学校によって大きくちがいます。寮がない短大もあるので、住むところと、大学までの行き方も先に確かめてください。")}
+${fqR(["m-cost","学費の一覧（短大でしぼれます）"],["m-calc","自分で払う額を計算する"])}
+<h2 class="ab-h">何年プレーできる？</h2>
+${stP("NJCAAで試合に出られるのは、1つの種目につき2シーズンまでです。1試合に少し出ただけでも、1シーズンと数えます。日本の大学のリーグなどに出ていた人は、その分も1シーズンに数えられることがあります。","NCAAのD1とD2では、どこかの大学にフルタイムで入学すると、5年の出場期間が始まります。アメリカの短大への入学も、これに入ります。短大で2年プレーしてから移ると、残りは多くて3年です。19歳の誕生日のほうが先に数え始めになることもあります。")}
+${fqR(["me-years","残りの出場期間を計算する"])}
+<h2 class="ab-h">短大から、NCAAのD1に移る条件は？</h2>
+${stP("高校までの成績が、D1の条件を満たしているかどうかで変わります。2026年6月の改正で、短大で必要なGPAは、2.5から2.0に下がりました（2026-27年度から）。")}
+<table class="stack st-t"><thead><tr><th>高校までの成績</th><th>短大で必要なこと</th></tr></thead><tbody>
+<tr><th scope="row">D1の条件を満たしている</th><td>フルタイムで1学期以上在籍（夏の学期は入らない）し、GPA 2.0以上</td></tr>
+<tr><th scope="row">満たしていない</th><td>短大を卒業し、GPA 2.0以上。移った先で認められる英語6単位、数学3単位、自然科学3単位も必要</td></tr></tbody></table>
+${stP("これは、試合に出る資格の条件です。入学の許可は、移る先の大学が別に決めます。D2やNAIAには、それぞれの条件があります。高校の成績がD1の条件に足りなかった人にも、やり直す道がある、ということです。")}
+${fqR(["g-elig","高校の成績の条件"],["g-suisen","コーチのスカウトのしくみ"])}
+<h2 class="ab-h">短大を選ぶときに、聞いておくこと</h2>
+<ul class="ab-u"><li>自分の種目は、何部か。奨学金はあるか</li><li>この数年で、4年制の大学に移った選手は何人いるか。どこに移ったか</li><li>取る授業の単位は、行きたい大学で認められるか</li><li>寮はあるか。なければ、どこから通うか</li><li>留学生の担当は、だれか</li></ul>
+<p class="cite nokp">出典：${JU_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2026年12月31日に確認。改正案は12月5日に確認）。日本の短大の扱いと、出場期間の数え方は、<button type="button" class="lnk0" data-go="g-transfer">編入・単位</button>のページの出典によります。「聞いておくこと」は、このサイトが考えたものです。</p>${gNext()}`};
 
 /* ---------- SNSで共有する（ページの下）。
    外部のスクリプトは読み込まない（押したときに、各SNSの共有画面を開くだけ。押すまで何も送らない）。
@@ -5367,7 +5411,7 @@ function countUp(el){const t=el.firstChild;if(!t||t.nodeType!==3)return;const m=
 const GROUPS=[
  {id:"home",jp:"ホーム",subs:[["home","ホーム"]]},
  {id:"me",jp:"マイプラン",sj:"プラン",subs:[["me","進学プラン"],["me-board","わたしの進捗"],["me-years","残りの出場期間"],...(typeof ACC_ON==="function"&&ACC_ON()?[["a-acc","アカウント"]]:[])]},
- {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-parent","保護者の方へ"],["g-suisen","スポーツ推薦"],["g-road","道のり"],["g-elig","出場資格"],["g-eng","英語"],["g-cal","解禁日"],["g-div","D1・D2・D3"],["g-transfer","編入・単位"],["g-visa","ビザ・お金"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-faq","よくある質問"],["g-terms","用語集"]]},
+ {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-parent","保護者の方へ"],["g-suisen","スポーツ推薦"],["g-road","道のり"],["g-elig","出場資格"],["g-eng","英語"],["g-cal","解禁日"],["g-div","D1・D2・D3"],["g-transfer","編入・単位"],["g-juco","短大から"],["g-visa","ビザ・お金"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-faq","よくある質問"],["g-terms","用語集"]]},
  {id:"money",jp:"お金",sj:"お金",subs:[["m-aid","奨学金"],["m-pay","収益分配・NIL"],["m-calc","費用の計算"],["m-cost","大学ごとの学費"]]},
  {id:"sports",jp:"種目",sj:"種目",subs:[["sp","種目一覧"],...SPORD.map(s=>["sp-"+s.k,s.ja])]},
  {id:"people",jp:"先輩",sj:"先輩",subs:[["j-people","現役の先輩"],["j-pros","プロ・日本代表"],["j-careers","競技以外の道"],["j-staff","大学で働くスタッフ"],["j-map","出身校マップ"],["j-orgs","高校・クラブ"],["j-track","進学のルート"],["j-schools","受け入れ大学"],["j-japan","日本出身の人数"],["j-asia","アジア出身の人数"]]},
