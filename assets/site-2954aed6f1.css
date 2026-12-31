@@ -3316,7 +3316,7 @@ button.lnk,button.glgo,button.pcite,button.fav{text-align:inherit}
 b.cal-now,.cope button,.seg button,button.b1,div.clk,.lone .hot,.card .nd,.smap .sm-c,.road-ln i,.clk-tl i.clk-us,.spc-o i.jd,.cope-p,.stage,.bry,.lx-f{box-shadow:none!important;filter:none!important}
 .lx-f svg *,.cope-p svg *{filter:none!important}
 /* 要点・注記の箱：左の太線と色のぼかしをやめ、上下の細い線で区切る */
-p.take,div.note,p.bridge,p.mq-f1s{background:transparent!important;border-left:0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;padding-left:0!important;padding-right:0!important;border-radius:0!important}
+p.take,div.note,p.bridge,p.mq-f1s{background:transparent!important;border-left:0!important;border-right:0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;padding-left:0!important;padding-right:0!important;border-radius:0!important}
 p.take{border-top-color:var(--tkp)!important}
 .ucv .u-o,.three i.on svg{filter:none!important}
 /* 「和らげるもの」：水色→青のグラデーションをやめ、単色に */
