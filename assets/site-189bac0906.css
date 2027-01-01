@@ -3721,4 +3721,5 @@ button[data-bn][aria-current=page]{background:#f1f3f6!important}
 .mg-g .gm-r ul{grid-template-columns:repeat(6,minmax(0,1fr))}.mg-g .gm-r button{min-height:34px;padding:4px 0;font-size:13.5px}
 @media(max-width:1100px){.mg-g .gm-r ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .mut2+h3{margin-top:26px}
+.tk-l{margin:14px 0 0;border-top:1px solid var(--line)}.tk-l>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;padding:10px 0;border-bottom:1px solid var(--line)}.tk-l dt{font-weight:700;line-height:1.6;overflow-wrap:break-word}.tk-l dd{margin:0;line-height:1.6}.tk-l+h3{margin-top:30px}.tk-l+.p,.tk-l+p{margin-top:16px}@media(max-width:600px){.tk-l dt,.tk-l dd{font-size:15px}}
 

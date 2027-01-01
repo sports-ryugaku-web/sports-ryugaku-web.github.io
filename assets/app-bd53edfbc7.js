@@ -285,6 +285,7 @@ rules:[
  {sec:"tbd",what:"転校は、4年制大学どうしで1回目だけ出場資格を失わない（大学スポーツ法案）",note:"2回目は、転校した次の1年、試合に出られません。ヘッドコーチの退任、競技の廃止、大学院への進学などは例外です（第112条）。いまのD1は、学業などの条件を満たせば、前に転校したことがあっても、すぐ試合に出られます。NCAAは、署名のあとの最初の転校を1回目に数えると説明しています。これまでの転校は数えませんが、2026-27年度の途中に転校する人は1回使ったと数えられると報じられています（12月28日、ESPN）。大統領の署名待ちで、まだ成立していません。",div:["D1","D2","D3"],eff:"法案が成立したとき",status:"verified-primary",src:"S. 4668 確定版の本文／ESPN（12月28日）",url:"https://www.govinfo.gov/content/pkg/BILLS-119s4668enr/html/BILLS-119s4668enr.htm",date:"2026-12-23",pages:["g-transfer"]}
 ],
 log:[
+ {date:"2027-01-01",route:"g-talk",what:"「練習で使う英語」のページを作りました。予定表の言葉、練習中の指示、聞き返し方、痛みや頭を打ったときの伝え方をのせています。"},
  {date:"2027-01-01",route:"g-voice",what:"「選手2万人の声」のページを作りました。NCAAの2025年の調査から、入る前の予想とのちがい、コーチとの関係、大学を移った理由をのせています。「選手の1週間」の時間の数字も、2025年の調査に直しました。"},
  {date:"2027-01-01",route:"g-start",what:"進学ガイドのメニューを、目的ごとに分けました。「一覧」から、進学ガイドのすべてのページを見られます。"},
  {date:"2027-01-01",route:"g-natl",what:"「日本代表とNCAA」のページを作りました。代表の試合に出るときのNCAAの決まり、日本の選考の例、学生の世界大会、呼ばれたときの動き方をのせています。"},
@@ -511,6 +512,7 @@ const SEO_T={
 "g-food":"アメリカの大学の食堂と選手の食事：練習の前後・体重・持ちこみ（スポーツ留学）",
 "g-natl":"アメリカの大学にいながら日本代表になるには：選考・出場資格・お金（NCAA）",
 "g-voice":"アメリカの大学の選手2万人に聞いた調査：コーチ・転校の理由・睡眠（NCAA）",
+"g-talk":"アメリカの部活で使う英語：練習の指示・けがの伝え方・聞き返し方（スポーツ留学）",
 "g-ivy":"アイビーリーグにスポーツで入れる？奨学金と合格のしくみ（ハーバードなど難関大学）",
 "g-junior":"中学生からのスポーツ留学の準備：アメリカの大学をめざすなら、いつ何をする？",
 "g-women":"女子のスポーツ留学：アメリカの大学の種目・奨学金・安全と相談先",
@@ -613,6 +615,7 @@ const SEO_D={
 "g-food":"アメリカの大学で、選手が何を食べるかをまとめました。食堂での選び方、練習の前とあとの食べ物、たんぱく質のめやす、選手のための食事の例、体重の考え方、日本の食べ物の持ちこみ。",
 "g-natl":"アメリカの大学で競技をしながら、日本代表の大会に出られるかをまとめました。NCAAとNAIAの例外、日本の選考のしくみの例、学生の世界大会、お金、呼ばれたときの動き方。",
 "g-voice":"NCAAが全米の選手20,887人に聞いた2025年の調査をまとめました。入る前の予想とのちがい、コーチとの関係、大学を移った理由、ほしい時間、のびた力。大学に聞く質問の例ものせています。",
+"g-talk":"アメリカの大学の部活で使う英語をまとめました。予定表の言葉、練習中の指示、聞き取れないときの一言、痛みや脳しんとうの伝え方、チームへの連絡の例文、仲間との会話の始め方。",
 "g-ivy":"ハーバードなどアイビーリーグの大学に、スポーツで入れる？運動部の奨学金がないこと、家計にもとづく奨学金と留学生の審査、コーチの後押しと合格の関係、高校3年生の7月から3月までの時期をまとめました。",
 "g-junior":"アメリカの大学（NCAA）でスポーツをしたい中学生が、いまからできる準備。中学3年生の成績から審査されること、高校の選び方、英語、試合の記録の残し方、けがの予防、コーチへの連絡、無料の登録をまとめました。",
 "g-women":"女子選手がアメリカの大学（NCAA）にスポーツ留学するときに知っておきたいこと。サッカーやバレーボールなど種目ごとのチームの数、男子との奨学金のちがい、男女の平等の決まり、月経や体のこと、困ったときの相談先をまとめました。",
@@ -1582,7 +1585,7 @@ const GMAP=[
  ["コーチに連絡する",[["g-cal","コーチと話せる日"],["g-mail","英語のメール"],["g-call","コーチとの面談"],["g-visit","大学の見学"],["g-video","動画の作り方"],["g-sns","SNSとコーチ"],["g-tryout","トライアウト"],["g-camp","短期留学・キャンプ"]]],
  ["手続きをする",[["g-reg","NCAAへの登録"],["g-apply","大学への出願"],["g-essay","出願のエッセイ"],["g-docs","英文の書類"],["g-visa","ビザ・お金"],["g-depart","渡米の準備"]]],
  ["お金を調べる",[["m-calc","費用の計算"],["m-cost","大学ごとの学費"],["m-save","費用をおさえる"],["m-loan","ローンと送金"],["m-aid","運動部の奨学金"],["m-jpaid","日本の奨学金"]]],
- ["入学後を知る",[["g-week","選手の1週間"],["g-voice","選手2万人の声"],["g-watch","日本から試合を見る"],["g-family","家族が会いに行く"],["g-care","けがと保険"],["g-drug","薬とサプリ"],["g-food","食事と体づくり"],["g-life","寮と生活"],["g-trouble","うまくいかないとき"],["g-cut","部がなくなったら"],["g-return","日本の大学に戻る"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-natl","日本代表とNCAA"],["g-after","卒業したあと"]]],
+ ["入学後を知る",[["g-week","選手の1週間"],["g-voice","選手2万人の声"],["g-talk","練習で使う英語"],["g-watch","日本から試合を見る"],["g-family","家族が会いに行く"],["g-care","けがと保険"],["g-drug","薬とサプリ"],["g-food","食事と体づくり"],["g-life","寮と生活"],["g-trouble","うまくいかないとき"],["g-cut","部がなくなったら"],["g-return","日本の大学に戻る"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-natl","日本代表とNCAA"],["g-after","卒業したあと"]]],
  ["立場から読む",[["g-parent","保護者の方へ"],["g-teach","先生・指導者へ"],["g-women","女子選手の方へ"],["g-junior","中学生の方へ"]]],
  ["疑問を調べる",[["g-agent","エージェントは必要？"],["g-faq","よくある質問"],["g-terms","用語集"]]]];
  
@@ -2785,7 +2788,7 @@ const PHK=Object.fromEntries(PH.map(p=>[p.key,p]));
  
 const PH_GRP={me:["library"],guide:["stadium1"],sports:["hero1"],people:["hero1","campus2"],learn:["graduation","library"],news:["stadium2"],data:["stadium2"],bill:["stadium1"],check:["campus2"]};
  
-const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-eng":["library"],"g-parent":["campus2"],"g-suisen":["stadium2"],"g-juco":["campus2"],"g-naia":["library"],"g-mail":["campus2"],"g-reg":["library"],"g-week":["campus2"],"g-video":["stadium2"],"g-care":["campus2"],"g-apply":["library"],"g-teach":["campus2"],"g-choose":["campus2"],"g-hs":["travel"],"g-after":["graduation"],"g-agent":["library"],"g-depart":["travel"],"g-women":["campus2"],"g-junior":["library"],"g-ivy":["library"],"g-voice":["hero1"],"g-natl":["stadium1"],"g-food":["campus2"],"g-cut":["stadium2"],"g-family":["travel"],"g-watch":["stadium1"],"g-sns":["campus2"],"g-return":["library"],"g-tg":["campus2"],"g-conf":["stadium2"],"g-ama":["stadium2"],"g-marks":["stadium1"],"g-essay":["library"],"m-loan":["travel"],"g-sat":["library"],"g-visit":["campus2"],"g-area":["travel"],"g-engup":["library"],"g-docs":["library"],"g-call":["library"],"m-save":["campus2"],"g-drug":["travel"],"g-offer":["library"],"g-compare":["campus2"],"g-late":["travel"],"g-major":["travel"],"g-camp":["travel"],"g-life":["library"],"g-trouble":["travel"],"g-tryout":["stadium2"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
+const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-eng":["library"],"g-parent":["campus2"],"g-suisen":["stadium2"],"g-juco":["campus2"],"g-naia":["library"],"g-mail":["campus2"],"g-reg":["library"],"g-week":["campus2"],"g-video":["stadium2"],"g-care":["campus2"],"g-apply":["library"],"g-teach":["campus2"],"g-choose":["campus2"],"g-hs":["travel"],"g-after":["graduation"],"g-agent":["library"],"g-depart":["travel"],"g-women":["campus2"],"g-junior":["library"],"g-ivy":["library"],"g-talk":["stadium2"],"g-voice":["hero1"],"g-natl":["stadium1"],"g-food":["campus2"],"g-cut":["stadium2"],"g-family":["travel"],"g-watch":["stadium1"],"g-sns":["campus2"],"g-return":["library"],"g-tg":["campus2"],"g-conf":["stadium2"],"g-ama":["stadium2"],"g-marks":["stadium1"],"g-essay":["library"],"m-loan":["travel"],"g-sat":["library"],"g-visit":["campus2"],"g-area":["travel"],"g-engup":["library"],"g-docs":["library"],"g-call":["library"],"m-save":["campus2"],"g-drug":["travel"],"g-offer":["library"],"g-compare":["campus2"],"g-late":["travel"],"g-major":["travel"],"g-camp":["travel"],"g-life":["library"],"g-trouble":["travel"],"g-tryout":["stadium2"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
  
 const PH_ALIAS={"m-xc":["m-track","m-xc2"],"w-xc":["w-track"],"m-track":["m-xc"],"w-track":["w-xc"]};
  
@@ -3352,6 +3355,7 @@ const QS={
  "g-food":"アメリカで、食事はだいじょうぶ？",
  "g-natl":"アメリカの大学にいても、日本代表になれる？",
  "g-voice":"いまの選手は、大学生活をどう思っている？",
+ "g-talk":"部活の英語、まず何を覚える？",
  "g-ivy":"アイビーリーグなどの難関大学",
  "g-junior":"中学生のうちにできること",
  "g-women":"女子選手のスポーツ留学",
@@ -4894,6 +4898,7 @@ ${fqS("入った部が、なくなることはある？","あります。大学�
 ${fqS("アメリカで、食事はだいじょうぶ？","主食、主菜、副菜、牛乳・乳製品、果物は、大学の食堂でもそろえられます。早朝や休みの日は食堂が閉まることがあるので、その分を用意しておきましょう。",["g-food","食事と体づくり"])}
 ${fqS("アメリカの大学にいても、日本代表になれる？","なれます。国の代表の公式の選考会と試合は、NCAAの決まりの例外です。ただし、選ばれ方は競技団体ごとにちがい、出る前に大学の規則の担当に確かめます。",["g-natl","日本代表とNCAA"])}
 ${fqS("入る前の予想と、実際の大学生活はちがう？","NCAAが約2万人の選手に聞いた調査では、勉強の様子が予想どおりだった人は82%、競技の様子は男子78%・女子68%でした。コーチとの関係や、大学を移った理由の数字もあります。",["g-voice","選手2万人の声"])}
+${fqS("英語の指示が聞き取れなかったら、どうする？","「Sorry, one more time?」と聞き直し、わかったことを自分の言葉で言い返します。練習でよく出る言葉は、多くありません。行く前に、自分の種目の言葉から覚えましょう。",["g-talk","練習で使う英語"])}
 ${fqS("アイビーリーグの大学に、スポーツで入れる？","コーチに出願を後押ししてもらえることはあります。でも、合格を決めるのは入学の審査をする部署です。運動部の奨学金はなく、家計にもとづく奨学金だけです。",["g-ivy","難関大学とスポーツ"])}
 ${fqS("留学の費用を、安くする方法はある？","あります。費用の安い大学も候補に入れ、成績の奨学金と運動部の奨学金、日本の奨学金を組み合わせます。短大から始めて、4年制の大学に移る方法もあります。くらべるときは、公表の費用ではなく、奨学金を引いたあとに自分で払う額を見てください。",["m-save","費用をおさえる"],["m-cost","大学ごとの学費"])}
 ${fqS("留学のために、教育ローンは使える？","使えます。国の教育ローンは、海外留学なら子ども1人につき450万円までです。ただし、ビザのための残高証明を作る目的では借りられません。学生本人が借りるJASSOの奨学金は、入学したあとに振り込まれます。",["m-loan","ローンと送金"],["m-jpaid","日本の奨学金"])}
@@ -5434,7 +5439,7 @@ ${stP("競技から離れたあとの保険は、大学に届け出て、記録�
 <h2 class="ab-h">大学に、英語で聞くには？</h2>
 ${stP("コーチから誘いがあったら、入学を決める前に聞いておきましょう。大学の保険に入るか、部活動のけがも入るか、入らないなら運動部の保険があるか、家族が払う額、担当の人をたずねる文です。角かっこの中を書きかえてください。")}
 ${cmBox("保険について聞くメール",CR_ASK,"en")}
-${fqR(["g-women","女子選手の体のことと相談先"],["g-depart","渡米前の予防接種と健康診断"],["g-drug","薬とサプリ"],["g-mail","コーチへの英語のメール"],["m-calc","費用の計算"],["g-visa","ビザ・お金"])}
+${fqR(["g-talk","練習で使う英語"],["g-women","女子選手の体のことと相談先"],["g-depart","渡米前の予防接種と健康診断"],["g-drug","薬とサプリ"],["g-mail","コーチへの英語のメール"],["m-calc","費用の計算"],["g-visa","ビザ・お金"])}
 <p class="cite nokp">出典：${CR_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2026年12月31日に確認）。大学の名前は、決まりのちがいを見せるための例で、勧めるものではありません。金額と決まりは毎年変わるので、必ず大学に確かめてください。「けがをしたら、どうする？」と英語のメールは、このサイトが考えたものです。</p>${gNext()}`;
 
 
@@ -6643,7 +6648,7 @@ ${stP("その日か次の日に、お礼のメールを送ります。聞いた�
 ${cmBox("お礼と、聞いた内容を確かめるメール（英語）",CALL_T,"en")}
 <p class="mut2">日本語の意味：今日はお話しいただき、ありがとうございました。正しく理解できているか、確かめさせてください。私をミッドフィールダーとして考えている。奨学金は1年間の授業料。1月15日までにTOEFL iBTで70点が必要。次に、6月30日までに成績証明書を送る。ちがうところがあれば教えてください。</p>
 ${stP("面談でよい話が出ても、まだ決まりではありません。奨学金は、書面のオファーを受け取って、中身を確かめるまで、決まったと考えないでください。")}
-${fqR(["g-sns","SNSとコーチ"],["g-visit","大学の見学"],["g-offer","オファーと署名"],["me-board","進み具合を記録する"],["g-apply","大学への出願"])}
+${fqR(["g-talk","練習で使う英語"],["g-sns","SNSとコーチ"],["g-visit","大学の見学"],["g-offer","オファーと署名"],["me-board","進み具合を記録する"],["g-apply","大学への出願"])}
 <p class="cite nokp">出典：${CALL_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2027年1月1日に確認）。種目ごとの日付とD2の決まりは、解禁日のページの出典によります（2026年12月5日に確認）。準備すること、コーチが聞くこと、答えの例、英語の一言、メールは、このサイトが考えたものです。</p>${gNext()}`;
 
 
@@ -6788,7 +6793,7 @@ ${fqR(["g-late","卒業後・社会人から"],["g-juco","短大から始める"
 ${stP("点が足りないことは、かくさずに、早く伝えます。次に受ける日もいっしょに書くと、コーチは予定を立てやすくなります。")}
 ${cmBox("英語の点と、条件付きの入学について聞くメール（英語）",EUP_Q,"en")}
 <p class="mut2">日本語の意味：私の点は62点で、大学は72点を求めていると知っています。10月10日にもう一度受けます。1. 新しい点は、いつまでに送ればよいですか。2. 届かないとき、条件付きの入学はありますか。3. 英語コースから始めると、練習や遠征に参加できますか。試合に出られますか。4. その間に、NCAAの5年の期間は始まりますか。5. その間も、運動部の奨学金をもらえますか。もらえないとき、費用はいくらですか。入試と規則の担当者にも聞いてもらえますか。答えをメールでいただきたいです。</p>
-${fqR(["g-call","コーチとの面談"],["g-mail","コーチへの英語のメール"])}
+${fqR(["g-talk","練習で使う英語"],["g-call","コーチとの面談"],["g-mail","コーチへの英語のメール"])}
 <p class="cite nokp">出典：${EUP_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2027年1月1日に確認）。大学の一覧と数は、各大学の公式ページ（2026年12月5日に確認）からこのサイトが数えました。大学の名前は、ちがいを見せるための例で、勧めるものではありません。考える順番、受ける時期の目安、英語のメールは、このサイトが考えたものです。</p>${gNext()}`};
 
 
@@ -7615,6 +7620,49 @@ ${gNext()}`;
 
 
 
+const tkT=rows=>`<dl class="tk-l">${rows.map(r=>`<div><dt lang="en">${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>`;
+const TALK_E1=`Hi Coach, this is [Name].
+I am sorry, but I will be about [15] minutes late.
+My class ended late. I am on my way.`;
+const TALK_E2=`Hi [Name], I did not catch all of what Coach said today.
+What time is practice tomorrow, and what should I wear?
+Thank you!`;
+VIEWS["g-talk"]=()=>`${gHead("進学ガイド｜練習で使う英語","部活の英語、<br>まず何を覚える？","コーチの指示は短くて速いです。先に、よく出る言葉と、聞き返す一言を覚えておきましょう。体の不調を伝える英語は、とくに大切です。")}
+<h2 class="ab-h">予定表に出てくる言葉は？</h2>
+${tkT([["lift","筋力トレーニング"],["conditioning","走りこみなど、体力をつける練習"],["film","試合や練習の映像を見る時間"],["treatment","けがや体の手当てを受ける時間"],["walk-through","歩くくらいの速さで、動きを確かめる練習"],["scrimmage","試合の形の練習"],["report time","集まる時間。この時間に準備が終わっている、という意味のこともある"],["day off","休みの日"],["study hall","決められた場所で勉強する時間"]])}
+${stP("集まる時間が「3時」なら、3時に練習着で立っていればよいのか、3時に着けばよいのかは、チームでちがいます。最初の週に、先輩に聞いておきましょう。")}
+<h2 class="ab-h">練習中の指示は？</h2>
+${tkT([["Bring it in!","集まって"],["Partner up.","2人組を作って"],["Line up on the baseline.","ベースライン（端の線）にならんで"],["Take a knee.","片ひざをついて。話を聞くときの形"],["Water break.","水を飲む休み"],["Switch!","交代、入れかわって"],["Run it back.","もう一度、同じことをやって"],["Hustle!","急いで、全力で"],["Good look.","ねらいはよかった。失敗したときにも言う"],["My bad.","ごめん、自分のミス。仲間どうしの言い方"]])}
+${stP("同じ言葉でも、種目やチームで意味が変わります。大学の試合の動画で、コーチやベンチの声を聞いておくと、速さに慣れます。")}
+<h2 class="ab-h">聞き取れなかったときは？</h2>
+${tkT([["Sorry, one more time?","すみません、もう一度いいですか"],["Do you mean [like this]?","こういうことですか（動きを見せながら）"],["Can you show me?","見せてもらえますか"],["So I go left first, right?","まず左に行く、ですよね"],["What does “[word]” mean?","その言葉は、どういう意味ですか"]])}
+${stP("わからないまま「Yes」と言うと、わかったと思われます。聞いた内容を、自分の言葉で言い返すと、まちがいに早く気づけます。列の1番前ではなく、2番目か3番目に入って、前の人を見るのもよい方法です。")}
+<h2 class="ab-h">痛みや不調を、どう伝える？</h2>
+${stP("「どこが」「いつから」「どんな痛みか」の3つを言います。伝える相手は、アスレティックトレーナー（athletic trainer）です。")}
+${tkT([["My right knee hurts when I run.","走ると、右ひざが痛い"],["It started yesterday.","きのうから"],["It is a sharp pain.","するどい痛み"],["It is a dull ache.","にぶい痛み"],["It feels tight.","はっている"],["It is swollen.","はれている"],["I rolled my ankle.","足首をひねった"],["I heard a pop.","ポンと音がした"]])}
+<h3>頭を打ったときは、すぐに言う</h3>
+${stP("NCAAの選手向けの資料は、脳しんとうかもしれないと思ったら、競技をやめて、すぐにコーチ、トレーナー、チームの医師に話すように書いています。症状は、何時間かあと、次の日に出ることもあります。")}
+${tkT([["I hit my head.","頭を打ちました"],["I have a headache.","頭が痛いです"],["I feel dizzy.","めまいがします"],["I feel nauseous.","吐き気がします"],["My vision is blurry.","ぼやけて見えます"],["I am sensitive to light.","光がまぶしく感じます"],["I need to stop.","やめないといけません"]])}
+${stP("「少しだけだから」とがまんしないでください。うまく言えないときは、頭を指して「I need to stop.」と言い、その場でやめましょう。")}
+${fqR(["g-care","けがと保険"],["g-drug","薬とサプリ"]) }
+<h2 class="ab-h">チームの連絡は、文字でどう返す？</h2>
+${stP("連絡は、携帯電話のメッセージやアプリで届くことが多いです。読んだら、短くてもすぐに返事をします。")}
+${cmBox("おくれることを、コーチに伝える例",TALK_E1,"en")}
+<p class="mut2">日本語の意味：コーチ、［名前］です。すみませんが、15分ほどおくれます。授業が長引きました。いま向かっています。</p>
+${cmBox("聞き取れなかったことを、仲間に聞く例",TALK_E2,"en")}
+<p class="mut2">日本語の意味：［名前］さん、今日のコーチの話を、全部は聞き取れませんでした。あしたの練習は何時からで、何を着ればいいですか。ありがとう。</p>
+<h2 class="ab-h">仲間との会話は、何から始める？</h2>
+${tkT([["How was your day?","今日はどうだった？"],["Good job today.","今日、よかったね"],["Do you want to grab dinner?","夜ごはん、行かない？"],["What are you guys up to?","みんな、何してるの？"],["Can I join you?","いっしょに行ってもいい？"],["How do you say this in English?","これ、英語で何て言うの？"]])}
+${stP("冗談がわからなくて、つかれる日もあります。全部わかろうとしなくてもだいじょうぶです。まず、毎日話す人を1人作りましょう。","からかいの言葉で、いやな気持ちになったら、がまんしなくてかまいません。「That is not funny to me.（わたしには、おもしろくない）」と言い、続くときは、コーチや留学生の担当に話してください。")}
+${fqR(["l-top","留学生の選手が感じる壁"],["l-cope","備え・対処"],["g-trouble","うまくいかないとき"])}
+<h2 class="ab-h">行く前に、どう練習する？</h2>
+<ol class="ab-u"><li><b>自分の種目の言葉を30個</b>：ポジション、線や場所、基本の動きを、英語で言えるようにする</li><li><b>動画で耳を慣らす</b>：大学の公式の動画で、練習や円陣の声を聞く</li><li><b>体の場所を覚える</b>：ankle（足首）、calf（ふくらはぎ）、hamstring（太ももの裏）、groin（足のつけ根）、shin（すね）</li><li><b>声に出す</b>：日本の練習でも、合図を英語で言ってみる</li><li><b>数字と時間を聞く</b>：背番号、回数、集合の時間は、毎日使う</li></ol>
+${fqR(["g-eng","英語の点数"],["g-call","コーチとの面談"],["g-terms","用語集"],["g-week","選手の1週間"])}
+<p class="cite nokp">出典：脳しんとうの症状と、すぐに伝えること：<a href="https://ncaaorg.s3.amazonaws.com/ssi/concussion/SSI_ConcussionFactSheet_StudentAthletes.pdf" target="_blank" rel="noopener">NCAA「Concussion Safety」（選手向けの資料。英語）</a>（2027年1月1日に確認）。そのほかの言葉と例文、練習のしかたは、このサイトが作った例です。英語を母語とする人の確認は、まだ受けていません。</p>
+${gNext()}`;
+
+
+
 const SH_NET=[
  {k:"x",t:"X",c:"#000",g:"𝕏",u:(url,tx)=>`https://x.com/intent/tweet?text=${encodeURIComponent(tx)}&url=${encodeURIComponent(url)}`},
  {k:"facebook",t:"Facebook",c:"#0866ff",g:"f",u:url=>`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`},
@@ -8124,7 +8172,7 @@ function countUp(el){const t=el.firstChild;if(!t||t.nodeType!==3)return;const m=
 const GROUPS=[
  {id:"home",jp:"ホーム",subs:[["home","ホーム"]]},
  {id:"me",jp:"マイプラン",sj:"プラン",subs:[["me","進学プラン"],["me-board","わたしの進捗"],["me-years","残りの出場期間"],...(typeof ACC_ON==="function"&&ACC_ON()?[["a-acc","アカウント"]]:[])]},
- {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-parent","保護者の方へ"],["g-teach","先生・指導者の方へ"],["g-women","女子選手の方へ"],["g-junior","中学生の方へ"],["g-agent","エージェント"],["g-suisen","スポーツ推薦"],["g-offer","オファーと署名"],["g-compare","日本の大学とくらべる"],["g-div","D1・D2・D3"],["g-conf","カンファレンス"],["g-marks","記録の目安"],["g-tg","テニスとゴルフの目安"],["g-naia","NAIA"],["g-juco","短大から"],["g-transfer","編入・単位"],["g-late","卒業後・社会人から"],["g-hs","高校から行く"],["g-road","道のり"],["g-elig","出場資格"],["g-ama","賞金・スポンサー"],["g-eng","英語"],["g-engup","英語が足りないとき"],["g-sat","SAT・ACT"],["g-choose","大学の選び方"],["g-area","地域と気候"],["g-major","スポーツを学ぶ"],["g-ivy","難関大学"],["g-cal","解禁日"],["g-mail","コーチへのメール"],["g-call","コーチとの面談"],["g-visit","大学の見学"],["g-video","動画とプロフィール"],["g-sns","SNSとコーチ"],["g-tryout","トライアウト"],["g-camp","短期留学・キャンプ"],["g-reg","NCAAへの登録"],["g-apply","大学への出願"],["g-essay","出願のエッセイ"],["g-docs","英文の書類"],["g-visa","ビザ・お金"],["g-depart","渡米の準備"],["g-week","選手の1週間"],["g-voice","選手2万人の声"],["g-watch","日本から試合を見る"],["g-family","家族が会いに行く"],["g-care","けがと保険"],["g-drug","薬とサプリ"],["g-food","食事と体づくり"],["g-life","寮と生活"],["g-trouble","うまくいかないとき"],["g-cut","部がなくなったら"],["g-return","日本の大学に戻る"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-natl","日本代表とNCAA"],["g-after","卒業したあと"],["g-faq","よくある質問"],["g-terms","用語集"]]},
+ {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-parent","保護者の方へ"],["g-teach","先生・指導者の方へ"],["g-women","女子選手の方へ"],["g-junior","中学生の方へ"],["g-agent","エージェント"],["g-suisen","スポーツ推薦"],["g-offer","オファーと署名"],["g-compare","日本の大学とくらべる"],["g-div","D1・D2・D3"],["g-conf","カンファレンス"],["g-marks","記録の目安"],["g-tg","テニスとゴルフの目安"],["g-naia","NAIA"],["g-juco","短大から"],["g-transfer","編入・単位"],["g-late","卒業後・社会人から"],["g-hs","高校から行く"],["g-road","道のり"],["g-elig","出場資格"],["g-ama","賞金・スポンサー"],["g-eng","英語"],["g-engup","英語が足りないとき"],["g-sat","SAT・ACT"],["g-choose","大学の選び方"],["g-area","地域と気候"],["g-major","スポーツを学ぶ"],["g-ivy","難関大学"],["g-cal","解禁日"],["g-mail","コーチへのメール"],["g-call","コーチとの面談"],["g-visit","大学の見学"],["g-video","動画とプロフィール"],["g-sns","SNSとコーチ"],["g-tryout","トライアウト"],["g-camp","短期留学・キャンプ"],["g-reg","NCAAへの登録"],["g-apply","大学への出願"],["g-essay","出願のエッセイ"],["g-docs","英文の書類"],["g-visa","ビザ・お金"],["g-depart","渡米の準備"],["g-week","選手の1週間"],["g-voice","選手2万人の声"],["g-talk","練習で使う英語"],["g-watch","日本から試合を見る"],["g-family","家族が会いに行く"],["g-care","けがと保険"],["g-drug","薬とサプリ"],["g-food","食事と体づくり"],["g-life","寮と生活"],["g-trouble","うまくいかないとき"],["g-cut","部がなくなったら"],["g-return","日本の大学に戻る"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-natl","日本代表とNCAA"],["g-after","卒業したあと"],["g-faq","よくある質問"],["g-terms","用語集"]]},
  {id:"money",jp:"お金",sj:"お金",subs:[["m-aid","奨学金"],["m-jpaid","日本の奨学金"],["m-pay","収益分配・NIL"],["m-calc","費用の計算"],["m-cost","大学ごとの学費"],["m-save","費用をおさえる"],["m-loan","ローンと送金"]]},
  {id:"sports",jp:"種目",sj:"種目",subs:[["sp","種目一覧"],...SPORD.map(s=>["sp-"+s.k,s.ja])]},
  {id:"people",jp:"先輩",sj:"先輩",subs:[["j-people","現役の先輩"],["j-pros","プロ・日本代表"],["j-careers","競技以外の道"],["j-staff","大学で働くスタッフ"],["j-map","出身校マップ"],["j-orgs","高校・クラブ"],["j-track","進学のルート"],["j-schools","受け入れ大学"],["j-japan","日本出身の人数"],["j-asia","アジア出身の人数"]]},
