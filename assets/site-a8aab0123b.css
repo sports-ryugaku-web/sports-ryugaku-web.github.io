@@ -3708,3 +3708,6 @@ button[data-bn][aria-current=page]{background:#f1f3f6!important}
 
 @media (max-width:760px){.mrk-t{font-size:12.5px}.eg-t.mrk-t th,.eg-t.mrk-t td{padding-left:5px;padding-right:2px;letter-spacing:0}.mrk-t th[scope=row]{white-space:normal;width:5.6em}.mrk-t th[scope=row]{letter-spacing:0}}
 
+
+.cfn-a,.cfn-a *{white-space:normal;overflow-wrap:normal}
+
