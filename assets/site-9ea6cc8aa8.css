@@ -3703,3 +3703,8 @@ button[data-bn][aria-current=page]{background:#f1f3f6!important}
 .phero::after{-webkit-mask-image:none;mask-image:none}
 .eg-t th small{margin-left:6px;font-weight:400;color:var(--mut)}.tw+.mut2{margin-top:12px}
 
+
+.stack.st-t+h3,.tw+h3,.fq-r+h3{margin-top:26px}
+
+@media (max-width:760px){.mrk-t{font-size:12.5px}.eg-t.mrk-t th,.eg-t.mrk-t td{padding-left:5px;padding-right:2px;letter-spacing:0}.mrk-t th[scope=row]{white-space:normal;width:5.6em}.mrk-t th[scope=row]{letter-spacing:0}}
+
