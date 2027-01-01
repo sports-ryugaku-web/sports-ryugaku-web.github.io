@@ -285,6 +285,7 @@ rules:[
  {sec:"tbd",what:"転校は、4年制大学どうしで1回目だけ出場資格を失わない（大学スポーツ法案）",note:"2回目は、転校した次の1年、試合に出られません。ヘッドコーチの退任、競技の廃止、大学院への進学などは例外です（第112条）。いまのD1は、学業などの条件を満たせば、前に転校したことがあっても、すぐ試合に出られます。NCAAは、署名のあとの最初の転校を1回目に数えると説明しています。これまでの転校は数えませんが、2026-27年度の途中に転校する人は1回使ったと数えられると報じられています（12月28日、ESPN）。大統領の署名待ちで、まだ成立していません。",div:["D1","D2","D3"],eff:"法案が成立したとき",status:"verified-primary",src:"S. 4668 確定版の本文／ESPN（12月28日）",url:"https://www.govinfo.gov/content/pkg/BILLS-119s4668enr/html/BILLS-119s4668enr.htm",date:"2026-12-23",pages:["g-transfer"]}
 ],
 log:[
+ {date:"2027-01-01",route:"g-major",what:"「スポーツを学ぶ」のページを作りました。スポーツマネジメントや運動科学の専攻のちがい、アスレティックトレーナーの資格、専攻の番号で卒業後に働ける期間が変わることをまとめています。"},
  {date:"2027-01-01",route:"g-camp",what:"「短期留学・キャンプ」のページを作りました。大学のキャンプの費用の例、ESTAとビザ、高校生向けの奨学金「トビタテ！留学JAPAN」の2027年度の日程をまとめています。"},
  {date:"2027-01-01",route:"g-life",what:"「寮と生活」のページを作りました。寮、食事、銀行と電話、車、治安、日本とちがう法律と、行く前に大学に聞く英語の質問をまとめています。"},
  {date:"2027-01-01",route:"g-trouble",what:"「うまくいかないとき」のページを作りました。試合に出られない、奨学金が減る、授業や心がつらい、大学を移りたい、日本に戻りたいときの決まりと、相談する人をまとめています。"},
@@ -460,6 +461,7 @@ const SEO_T={
 "g-trouble":"スポーツ留学で失敗・後悔しないために｜奨学金・転校・帰国と相談先",
 "g-life":"アメリカの大学の寮と生活｜食事・お金・治安と、行く前に聞くこと",
 "g-camp":"短期のスポーツ留学・サマーキャンプ｜費用・ビザ・高校生の奨学金",
+"g-major":"アメリカの大学でスポーツを学ぶ｜スポーツマネジメント・トレーナー・運動科学",
 "g-ivy":"アイビーリーグにスポーツで入れる？奨学金と合格のしくみ（ハーバードなど難関大学）",
 "g-junior":"中学生からのスポーツ留学の準備：アメリカの大学をめざすなら、いつ何をする？",
 "g-women":"女子のスポーツ留学：アメリカの大学の種目・奨学金・安全と相談先",
@@ -536,6 +538,7 @@ const SEO_D={
 "g-trouble":"アメリカのスポーツ留学がうまくいかないときの決まりと相談先。試合に出られない、奨学金が減る、授業や心がつらい、大学を移りたい、日本に戻りたいときに、だれに、何を、どの順番で相談するかをまとめました。",
 "g-life":"アメリカの大学の寮、食事のプラン、銀行と電話、車、治安、お酒の年齢などの法律を、スポーツ留学をする高校生と保護者に向けてまとめました。休みの間に閉まる寮と、行く前に大学に聞く英語の質問ものせています。",
 "g-camp":"高校生が夏休みなどにアメリカへ行く、短期のスポーツ留学とサマーキャンプの説明です。大学のキャンプの費用の例、ESTAとビザ、返さなくてよい奨学金「トビタテ！留学JAPAN」の締め切り、主催者に聞く英語のメールをまとめました。",
+"g-major":"スポーツマネジメント留学や、アスレティックトレーナーを目指す人に向けて、アメリカの大学の専攻のちがい、資格に必要な学位、卒業後に働ける期間が変わるSTEMの一覧、大学に聞く英語のメールをまとめました。",
 "g-ivy":"ハーバードなどアイビーリーグの大学に、スポーツで入れる？運動部の奨学金がないこと、家計にもとづく奨学金と留学生の審査、コーチの後押しと合格の関係、高校3年生の7月から3月までの時期をまとめました。",
 "g-junior":"アメリカの大学（NCAA）でスポーツをしたい中学生が、いまからできる準備。中学3年生の成績から審査されること、高校の選び方、英語、試合の記録の残し方、けがの予防、コーチへの連絡、無料の登録をまとめました。",
 "g-women":"女子選手がアメリカの大学（NCAA）にスポーツ留学するときに知っておきたいこと。サッカーやバレーボールなど種目ごとのチームの数、男子との奨学金のちがい、男女の平等の決まり、月経や体のこと、困ったときの相談先をまとめました。",
@@ -1499,7 +1502,7 @@ document.addEventListener("click",e=>{if(!e.target.closest("[data-kvs]"))return;
 
 const GMAP=[
  ["しくみを知る",[["g-suisen","スポーツ推薦"],["g-div","D1・D2・D3"],["g-naia","NAIA"],["g-juco","短大から行く"],["g-transfer","編入・単位"],["g-hs","高校から行く"]]],
- ["準備を始める",[["g-road","高1からの道のり"],["g-elig","成績と出場資格"],["g-eng","英語の点数"],["g-choose","大学の選び方"],["g-ivy","難関大学とスポーツ"]]],
+ ["準備を始める",[["g-road","高1からの道のり"],["g-elig","成績と出場資格"],["g-eng","英語の点数"],["g-choose","大学の選び方"],["g-major","スポーツを学ぶ"],["g-ivy","難関大学とスポーツ"]]],
  ["コーチに連絡する",[["g-cal","コーチと話せる日"],["g-mail","英語のメール"],["g-video","動画の作り方"],["g-tryout","トライアウト"],["g-camp","短期留学・キャンプ"]]],
  ["手続きをする",[["g-reg","NCAAへの登録"],["g-apply","大学への出願"],["g-visa","ビザ・お金"],["g-depart","渡米の準備"]]],
  ["お金を調べる",[["m-calc","費用の計算"],["m-cost","大学ごとの学費"],["m-aid","運動部の奨学金"],["m-jpaid","日本の奨学金"]]],
@@ -2702,7 +2705,7 @@ const PHK=Object.fromEntries(PH.map(p=>[p.key,p]));
  
 const PH_GRP={me:["library"],guide:["stadium1"],sports:["hero1"],people:["hero1","campus2"],learn:["graduation","library"],news:["stadium2"],data:["stadium2"],bill:["stadium1"],check:["campus2"]};
  
-const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-eng":["library"],"g-parent":["campus2"],"g-suisen":["stadium2"],"g-juco":["campus2"],"g-naia":["library"],"g-mail":["campus2"],"g-reg":["library"],"g-week":["campus2"],"g-video":["stadium2"],"g-care":["campus2"],"g-apply":["library"],"g-teach":["campus2"],"g-choose":["campus2"],"g-hs":["travel"],"g-after":["graduation"],"g-agent":["library"],"g-depart":["travel"],"g-women":["campus2"],"g-junior":["library"],"g-ivy":["library"],"g-camp":["travel"],"g-life":["library"],"g-trouble":["travel"],"g-tryout":["stadium2"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
+const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-eng":["library"],"g-parent":["campus2"],"g-suisen":["stadium2"],"g-juco":["campus2"],"g-naia":["library"],"g-mail":["campus2"],"g-reg":["library"],"g-week":["campus2"],"g-video":["stadium2"],"g-care":["campus2"],"g-apply":["library"],"g-teach":["campus2"],"g-choose":["campus2"],"g-hs":["travel"],"g-after":["graduation"],"g-agent":["library"],"g-depart":["travel"],"g-women":["campus2"],"g-junior":["library"],"g-ivy":["library"],"g-major":["travel"],"g-camp":["travel"],"g-life":["library"],"g-trouble":["travel"],"g-tryout":["stadium2"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
  
 const PH_ALIAS={"m-xc":["m-track","m-xc2"],"w-xc":["w-track"],"m-track":["m-xc"],"w-track":["w-xc"]};
  
@@ -3245,6 +3248,7 @@ const QS={
  "g-trouble":"留学がうまくいかないとき",
  "g-life":"アメリカの大学で、どんな生活をする？",
  "g-camp":"短期のスポーツ留学は、どうやって行く？",
+ "g-major":"アメリカの大学で、スポーツを学ぶには？",
  "g-ivy":"アイビーリーグなどの難関大学",
  "g-junior":"中学生のうちにできること",
  "g-women":"女子選手のスポーツ留学",
@@ -4761,6 +4765,7 @@ ${fqS("女子のほうが、奨学金は多い？","種目によります。サ�
 ${fqS("留学がうまくいかなかったら、どうなる？","部をやめても、授業を続ければ学生として残れます。ほかの大学に移る道や、日本に戻る道もあります。やめる前、帰国する前に、大学の担当者に相談することが大事です。",["g-trouble","うまくいかないとき"])}
 ${fqS("寮には、必ず入る？","1年生に、寮に住むことを義務づけている大学があります。冬休みなどに閉まる寮もあるので、休みの間の過ごし方を、行く前に決めておきます。",["g-life","寮と生活"])}
 ${fqS("短期のスポーツ留学はできる？","できます。大学が開くキャンプは、参加費を払えば、だれでも申しこめます。14日以上の計画なら、返さなくてよい奨学金「トビタテ！留学JAPAN」に応募できることもあります。",["g-camp","短期留学・キャンプ"])}
+${fqS("アスレティックトレーナーの資格は、アメリカの大学の4年間でとれる？","いまは、とれません。認定された大学院の修士を修了して、試験に合格する必要があります。大学の4年間では、大学院が求める科目をとっておきます。",["g-major","スポーツを学ぶ"])}
 ${fqS("アイビーリーグの大学に、スポーツで入れる？","コーチに出願を後押ししてもらえることはあります。でも、合格を決めるのは入学の審査をする部署です。運動部の奨学金はなく、家計にもとづく奨学金だけです。",["g-ivy","難関大学とスポーツ"])}
 ${fqS("日本の奨学金は使える？","使えるものがあります。返さなくてよい奨学金と、借りるものがあり、大学に合格する前に締め切られるものが多くあります。運動部の奨学金といっしょに受けられるかは、団体ごとにちがいます。",["m-jpaid","日本の奨学金"])}
 ${fqS("留学中に、アルバイトはできる？","学生ビザ（F-1）では、学内の仕事ができます。授業期間は週20時間までです。許可なく学外で働くと、在留資格の違反になります。始める前に、必ず大学の留学生担当（DSO）に確かめてください。",["g-work","学生ビザで働く"])}
@@ -4934,7 +4939,7 @@ ${fqR(["g-tryout","トライアウト"],["m-calc","自分で払う額を計算�
 ${stP("待つだけでなく、自分から連絡できます。選手からコーチへのメールは、いつ送ってもかまいません。NCAAは、メールに次のことを書くようすすめています。")}
 <ul class="ab-u"><li>名前、ポジション、高校を卒業する年</li><li>NCAA ID（NCAAに登録するともらえる10けたの番号）</li><li>これまでの成績や記録と、その大学に関心があること</li></ul>
 ${stP("映像と、学校の成績もすぐ見せられるようにしておきましょう。コーチから返事が来ないうちに、大学に出願する準備も進めておくと安心です。")}
-${fqR(["g-ivy","アイビーリーグなどの難関大学"],["g-choose","大学の選び方"],["g-mail","英語のメールの例文"],["g-video","プレー動画の作り方"],["g-tryout","トライアウトとキャンプ"],["g-apply","大学への出願"],["g-road","高1から渡米まで"],["sp","種目ごとの大学と選手"],["j-people","日本出身の選手"],["g-start","はじめての方へ"])}
+${fqR(["g-major","スポーツを学ぶ"],["g-ivy","アイビーリーグなどの難関大学"],["g-choose","大学の選び方"],["g-mail","英語のメールの例文"],["g-video","プレー動画の作り方"],["g-tryout","トライアウトとキャンプ"],["g-apply","大学への出願"],["g-road","高1から渡米まで"],["sp","種目ごとの大学と選手"],["j-people","日本出身の選手"],["g-start","はじめての方へ"])}
 <p class="cite nokp">出典：${SU_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2026年12月31日に確認）。コーチの連絡とオファーの日付は、<button type="button" class="lnk0" data-go="g-cal">コーチと連絡できる日</button>のページの出典によります。「コーチに見つけてもらうには？」の最後の段落は、このサイトの提案です。</p>${gNext()}`;
 
 
@@ -5424,7 +5429,7 @@ ${fqR(["g-elig","アマチュア資格のくわしい説明"],["g-parent","保�
 ${fqR(["g-road","高1から渡米まで"],["g-video","動画とプロフィール"],["g-apply","大学への出願"])}
 <h2 class="ab-h">生徒を守るために</h2>
 <ul class="ab-u"><li>「必ず奨学金がとれる」とうたう業者の話は、その場で決めさせず、保護者といっしょに確かめる</li><li>試合の動画を生徒に渡すときは、ほかの選手や相手の学校の了解をどうとるかを、学校で決めておく</li><li>大学のコーチとのやりとりは、保護者も知っている形にする</li><li>成績や連絡先を、本人と保護者の了解なしに、ほかの人に渡さない</li></ul>
-${fqR(["g-camp","短期留学・キャンプ"],["g-agent","エージェントは必要？"],["g-start","はじめての方へ"])}
+${fqR(["g-major","スポーツを学ぶ"],["g-camp","短期留学・キャンプ"],["g-agent","エージェントは必要？"],["g-start","はじめての方へ"])}
 <p class="cite nokp">出典：${TE_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2026年12月31日に確認）。推薦状の見本、学年ごとの表、「生徒を守るために」は、このサイトが考えたものです。</p>${gNext()}`;
 
 
@@ -5489,7 +5494,7 @@ ${stP("NCAAの資格の審査に通っても、大学に合格したことには
 ${fqR(["g-apply","大学への出願"],["g-reg","NCAAへの登録"])}
 <h2 class="ab-h">決める前に、もう一度</h2>
 <ul class="ab-u"><li>奨学金の書面で、何が入っていて、何が入っていないかを見る。1年ごとの約束か、何年分かの約束かも書いてある</li><li>D1・D2の奨学金の書面に署名できるのは、1校だけ。署名すると、奨学金を出すほかのNCAAの大学は連絡できなくなる</li><li>D1・D2の大学が奨学金を減らす、続けない、取り消すときは、7月1日までに書面で知らせることになっている</li><li>コーチがほかの大学に移っても、その大学で学びたいかを考える</li><li>現地に行けないときは、オンラインの見学を使い、在学中の選手に話を聞けるかをコーチにたずねる</li></ul>
-${fqR(["g-life","寮と生活"],["g-trouble","うまくいかないとき"],["m-aid","奨学金のしくみ"],["m-jpaid","日本の奨学金"],["g-parent","保護者が確かめること"],["g-week","選手の1週間"])}
+${fqR(["g-major","スポーツを学ぶ"],["g-life","寮と生活"],["g-trouble","うまくいかないとき"],["m-aid","奨学金のしくみ"],["m-jpaid","日本の奨学金"],["g-parent","保護者が確かめること"],["g-week","選手の1週間"])}
 <p class="cite nokp">出典：${CH_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2026年12月31日に確認）。しぼり方の順番、くらべるメモ、質問の例文は、このサイトが作ったものです。</p>${gNext()}`;
 
 
@@ -5677,7 +5682,7 @@ ${fqR(["me-years","残りの出場期間を調べる"])}
 <tr><th scope="row">卒業の1年前</th><td>日本とアメリカのどちらで働くかを考え、会社の募集の時期を調べる</td></tr>
 <tr><th scope="row">卒業の90日前から</th><td>アメリカで働くなら、DSOに相談してOPTを申請する</td></tr></tbody></table>
 ${stP("コーチには、What do your players usually do after graduation? と聞けます。「選手は、卒業したあと、どんな道に進むことが多いですか」という意味です。")}
-${fqR(["g-choose","大学の選び方"],["g-mail","コーチへの英語のメール"],["g-parent","保護者の方へ"])}
+${fqR(["g-major","スポーツを学ぶ"],["g-choose","大学の選び方"],["g-mail","コーチへの英語のメール"],["g-parent","保護者の方へ"])}
 <p class="cite nokp">出典：${AF_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2026年12月31日に確認）。プロの割合は2024-25年度の選手数と、2024年か2025年のドラフトの数字です。OPTの決まりの出典は「学生ビザで働く」のページにあります。「大学にいる間に、すること」は、このサイトが考えたものです。</p>${gNext()}`;
 
 
@@ -5934,7 +5939,7 @@ ${fqR(["g-eng","大学ごとの英語の点数"],["g-video","動画とプロフ�
 ${stP("そのまま使える質問です。必要なものだけを選んでください。")}
 ${cmBox("コーチへの質問（英語）",IV_MAIL,"en")}
 <ol class="ab-u"><li>入学の審査の部署に、わたしの出願を後押ししてくれますか</li><li>審査の部署は、いつ成績を見てくれますか。どんな書類が必要ですか</li><li>毎年、何人の選手を後押ししますか。わたしは何番目くらいですか</li><li>出願の前に、奨学金の見積もりをもらえますか</li><li>留学生が奨学金を申しこむと、合否に影響しますか</li><li>部員は、実験のある授業や、好きな専攻を選べますか</li></ol>
-${fqR(["g-mail","コーチへの英語のメール"],["g-cal","種目ごとの解禁日"])}
+${fqR(["g-major","スポーツを学ぶ"],["g-mail","コーチへの英語のメール"],["g-cal","種目ごとの解禁日"])}
 <p class="cite nokp">出典：${IV_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}／<a href="https://college.harvard.edu/admissions/apply/international-applicants" target="_blank" rel="noopener">ハーバード大学「International Applicants」</a>／<a href="https://admission.princeton.edu/apply/standardized-testing" target="_blank" rel="noopener">プリンストン大学「Standardized Testing」</a>／<a href="https://financialaid.stanford.edu/undergrad/how/international.html" target="_blank" rel="noopener">スタンフォード大学「International Students」</a>／表の各大学のページ（2027年1月1日に確認）。大学の名前は、しくみを説明するための例です。特定の大学をすすめるものではありません。時期は、アメリカの最終学年を日本の高校3年生に置き換えています。コーチへの質問は、このサイトが作ったものです。</p>${gNext()}`};
 
 
@@ -6125,6 +6130,66 @@ ${cmBox("キャンプの主催者に聞くメール（英語）",CP_MAIL,"en")}
 <p class="mut2">日本語の意味：1. 日本に住む選手も参加できますか　2. 参加費に何が入っていますか。寮と食事は入っていますか　3. 前の日と後の日も泊まれますか　4. 空港で迎えてくれる人はいますか　5. どんな保険と健康の書類が必要ですか　6. 英語があまり話せませんが、問題ありませんか</p>
 ${fqR(["g-agent","エージェントは必要？"],["g-choose","大学の選び方"])}
 <p class="cite nokp">出典：${CP_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2027年1月1日に確認）。ビザの説明は一般的な情報で、法律の助言ではありません。キャンプの規則は、大学の規則担当の説明によります。くらべ方、順番、例文は、このサイトが作ったものです。</p>${gNext()}`;
+
+
+
+const MJ_SRC=[["NATA「Obtain Certification」","https://www.nata.org/about/athletic-training/obtain-certification"],["CAATE「Professional Programs」","https://caate.net/Programs/Professional/Professional-Programs"],["BOC「Steps to Becoming Certified」","https://bocatc.org/candidates/steps-to-become-certified"],["国土安全保障省「STEM Designated Degree Program List」（2024年7月）","https://www.ice.gov/doclib/sevis/pdf/stemList2024.pdf"],["教育省の統計センター「CIP 31.0505」","https://nces.ed.gov/ipeds/cipcode/cipdetail.aspx?y=56&cip=31.0505"],["ボウリンググリーン州立大学「Sport Management」","https://www.bgsu.edu/education-and-human-development/applied-human-development/sport-management.html"],["イーロン大学「Sport Management」","https://www.elon.edu/u/academics/communications/sport-management/"],["日本スポーツ協会「アスレティックトレーナー」","https://www.japan-sports.or.jp/coach/tabid218.html"],["NSCAジャパン「CSCSの学位の条件」（2024年、英語）","https://nsca-japan.or.jp/cms/wp-content/uploads/2024/07/CSCS_Degree-Requirements.pdf"]];
+const MJ_MAIL=`Subject: Question about the [Sport Management] major - student from Japan
+
+Hello,
+
+My name is [Taro Yamada]. I am a high school student in Japan, and I am interested in the [Sport Management] major. I have a few questions.
+
+1. What is the CIP code of this major? Is it on the STEM list for the OPT extension?
+2. Is an internship required? Can international students do it?
+3. Can students on a varsity team complete this major in four years?
+4. Do I apply to this major when I apply to the university, or after I enroll?
+5. What jobs or graduate schools do your graduates go to?
+
+Thank you,
+[Taro Yamada]`;
+VIEWS["g-major"]=()=>`${gHead("進学ガイド｜スポーツを学ぶ","アメリカの大学で、<br>スポーツを学ぶには？","スポーツマネジメント、運動科学、アスレティックトレーナー。スポーツに関わる専攻のちがいと、資格、卒業後の仕事につながる選び方をまとめました。選手にならない人も読めます。")}
+<h2 class="ab-h">どんな専攻がある？</h2>
+<table class="stack st-t"><thead><tr><th>専攻</th><th>学ぶこと</th><th>つながる仕事の例</th></tr></thead><tbody>
+<tr><th scope="row">スポーツマネジメント（Sport Management）</th><td>チームや大会の運営、チケット、広告、法律、お金</td><td>球団、リーグ、大学の体育局、イベントの会社</td></tr>
+<tr><th scope="row">運動科学・キネシオロジー（Exercise Science / Kinesiology）</th><td>体のしくみ、動き、運動の効果</td><td>体力づくりの指導、研究。医療の大学院に進む人もいる</td></tr>
+<tr><th scope="row">アスレティックトレーニング（Athletic Training）</th><td>けがの予防、手当て、回復の手伝い</td><td>チームや学校のアスレティックトレーナー</td></tr>
+<tr><th scope="row">スポーツメディア（Sports Media / Journalism）</th><td>記事、映像、放送、広報</td><td>記者、映像の制作、チームの広報</td></tr>
+<tr><th scope="row">体育の教育（Physical Education）</th><td>体育の教え方</td><td>学校の先生、コーチ</td></tr></tbody></table>
+<p class="mut2">同じ名前でも、中身は大学によってちがいます。反対に、中身が近くても、名前がちがうことがあります。</p>
+<p>専攻をスポーツにしなくても、スポーツの仕事はできます。経営、統計、コンピューター、会計を学んで、チームで働く道もあります。</p>
+${fqR(["g-after","卒業したあと、どうなる？"],["j-careers","スポーツの仕事などに進んだ先輩"])}
+<h2 class="ab-h">スポーツマネジメントでは、何をする？</h2>
+${stP("ボウリンググリーン州立大学の例では、施設と大会の運営、収入と支出、宣伝と販売、スポーツの法律、スポーツ心理学、eスポーツなどの授業があります。現場での実習が、2回必要です。イーロン大学でも、インターンシップが必修です。")}
+<ul class="ab-u"><li>専門の団体COSMAが、基準を満たした課程を認定している。認定がない大学が、悪いという意味ではない</li><li>留学生が学校の外で実習をするには、始める前に、国際課の許可（CPTなど）がいる。許可の前に始めると、ビザの条件に反する</li></ul>
+<p class="mut2">2つの大学は、授業の例として出しています。すすめるために選んだものではありません。</p>
+${fqR(["g-work","学生ビザで、どんな仕事ならできる？"])}
+<h2 class="ab-h">トレーナーの資格は、どうやってとる？</h2>
+${stP("アメリカの資格「ATC」をとるには、いまは大学院の修士が必要です。認定を受けた課程を修了し、BOCという団体の試験に合格します。大学の4年間だけで資格をとる課程は、2022年の秋のあと、新しい学生を受け入れていません。古い記事には「大学の4年でとれる」と書いてあるものがあるので、注意してください。")}
+<ol class="ab-u"><li>大学で、解剖学、生理学、化学など、大学院が求める科目をとる（専攻は、運動科学でなくてもよい大学院がある。条件は大学院ごとに確かめる）</li><li>認定された修士の課程に出願する。CAATEのサイトで、認定された大学院を探せる</li><li>修士を修了して、BOCの試験を受ける</li><li>働く州の免許や登録の条件を満たす</li></ol>
+${stP("日本で同じ仕事をするときの資格は、別にあります。日本スポーツ協会の「公認アスレティックトレーナー」は、協会の講習会か、協会が課程を認めた日本の大学や専門学校などでとります。アメリカの資格を持つ人の扱いは、このページでは確認できていません。日本で働きたい人は、先に協会に確かめてください。理学療法士は日本の国家資格で、アスレティックトレーナーとは別の資格です。")}
+<h3 class="pr-h3">体力づくりの専門家（CSCS）</h3>
+${stP("筋力トレーニングなどの指導の資格「CSCS」は、いまは大学を卒業した人か、4年生が受けられ、専攻は問われません。決まった学位だけに変える計画があり、始まる年は変わることがあります。受ける年の条件を、NSCAジャパンで確かめてください。")}
+<h2 class="ab-h">専攻の名前で、アメリカで働ける期間が変わる？</h2>
+${stP("変わることがあります。学生ビザの人は、卒業のあと、専攻に関係する仕事を12か月までできます（OPT）。国が決めた理系（STEM）の一覧に入っている専攻なら、24か月のばせます。一覧に入っているかは、専攻の名前ではなく「CIPコード」という番号で決まります。")}
+<table class="stack st-t"><thead><tr><th>専攻の番号</th><th>理系の一覧</th></tr></thead><tbody>
+<tr><th scope="row">26.0908 運動生理学とキネシオロジー</th><td>入っている</td></tr>
+<tr><th scope="row">26.0913 バイオメカニクス（体の動きの力学）</th><td>入っている</td></tr>
+<tr><th scope="row">31.0505 運動科学とキネシオロジー</th><td>入っていない</td></tr>
+<tr><th scope="row">31.0504 スポーツとフィットネスの運営（スポーツマネジメント）</th><td>入っていない</td></tr></tbody></table>
+${stP("「Kinesiology」という同じ名前でも、大学が26.0908で登録しているか、31.0505で登録しているかで、結果が変わります。出願の前に、専攻の番号を大学に聞いてください。番号は、入学のあとにもらうI-20にも書いてあります。")}
+<p class="mut2">一覧は2024年7月に新しくなったものです。一覧も、働ける期間の決まりも、変わることがあります。</p>
+<h2 class="ab-h">競技をしながら、学べる？</h2>
+${stP("学べますが、実習が多い専攻は、練習や遠征と重なることがあります。とくにアスレティックトレーニングの実習は、チームの活動と同じ時間になりやすいです。コーチには「この専攻を選んだ部員はいますか」と聞いてください。")}
+<ul class="ab-u"><li>必修の授業が、練習の時間と重ならないか</li><li>実習を、シーズンではない学期や夏にできるか</li><li>専攻を変えると、卒業に必要な単位の進み方が足りなくなり、試合に出られなくなることがある。変える前に、学業の担当者に相談する</li></ul>
+${fqR(["g-elig","試合に出るための条件"],["g-week","選手の1週間"],["g-choose","大学の選び方"])}
+<h2 class="ab-h">選手にならなくても、チームに関われる？</h2>
+${stP("関われる大学があります。多くの大学の運動部では、学生のマネージャー、映像の撮影、データの分析、試合の運営などを、学生が手伝っています。募集は、体育局のページや、学内の仕事の案内で探します。給料が出る仕事は、留学生の学内の仕事の決まりに入るので、始める前に国際課に聞いてください。")}
+<h2 class="ab-h">出願の前に、大学に聞くメールは？</h2>
+${cmBox("専攻について聞くメール（英語）",MJ_MAIL,"en")}
+<p class="mut2">日本語の意味：1. この専攻のCIPコードは何ですか。OPTをのばせるSTEMの一覧に入っていますか　2. インターンシップは必修ですか。留学生もできますか　3. 運動部の学生が、4年でこの専攻を卒業できますか　4. 専攻は、出願のときに選びますか、入学のあとですか　5. 卒業生は、どんな仕事や大学院に進みますか</p>
+${fqR(["g-apply","出願の方法"],["g-eng","英語は、どのくらい必要？"])}
+<p class="cite nokp">出典：${MJ_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2027年1月1日に確認）。仕事の例、両立の確かめ方、例文は、このサイトがまとめたものです。</p>${gNext()}`;
 
 
 
@@ -6637,7 +6702,7 @@ function countUp(el){const t=el.firstChild;if(!t||t.nodeType!==3)return;const m=
 const GROUPS=[
  {id:"home",jp:"ホーム",subs:[["home","ホーム"]]},
  {id:"me",jp:"マイプラン",sj:"プラン",subs:[["me","進学プラン"],["me-board","わたしの進捗"],["me-years","残りの出場期間"],...(typeof ACC_ON==="function"&&ACC_ON()?[["a-acc","アカウント"]]:[])]},
- {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-parent","保護者の方へ"],["g-teach","先生・指導者の方へ"],["g-women","女子選手の方へ"],["g-junior","中学生の方へ"],["g-agent","エージェント"],["g-suisen","スポーツ推薦"],["g-div","D1・D2・D3"],["g-naia","NAIA"],["g-juco","短大から"],["g-transfer","編入・単位"],["g-hs","高校から行く"],["g-road","道のり"],["g-elig","出場資格"],["g-eng","英語"],["g-choose","大学の選び方"],["g-ivy","難関大学"],["g-cal","解禁日"],["g-mail","コーチへのメール"],["g-video","動画とプロフィール"],["g-tryout","トライアウト"],["g-camp","短期留学・キャンプ"],["g-reg","NCAAへの登録"],["g-apply","大学への出願"],["g-visa","ビザ・お金"],["g-depart","渡米の準備"],["g-week","選手の1週間"],["g-care","けがと保険"],["g-life","寮と生活"],["g-trouble","うまくいかないとき"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-after","卒業したあと"],["g-faq","よくある質問"],["g-terms","用語集"]]},
+ {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-parent","保護者の方へ"],["g-teach","先生・指導者の方へ"],["g-women","女子選手の方へ"],["g-junior","中学生の方へ"],["g-agent","エージェント"],["g-suisen","スポーツ推薦"],["g-div","D1・D2・D3"],["g-naia","NAIA"],["g-juco","短大から"],["g-transfer","編入・単位"],["g-hs","高校から行く"],["g-road","道のり"],["g-elig","出場資格"],["g-eng","英語"],["g-choose","大学の選び方"],["g-major","スポーツを学ぶ"],["g-ivy","難関大学"],["g-cal","解禁日"],["g-mail","コーチへのメール"],["g-video","動画とプロフィール"],["g-tryout","トライアウト"],["g-camp","短期留学・キャンプ"],["g-reg","NCAAへの登録"],["g-apply","大学への出願"],["g-visa","ビザ・お金"],["g-depart","渡米の準備"],["g-week","選手の1週間"],["g-care","けがと保険"],["g-life","寮と生活"],["g-trouble","うまくいかないとき"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-after","卒業したあと"],["g-faq","よくある質問"],["g-terms","用語集"]]},
  {id:"money",jp:"お金",sj:"お金",subs:[["m-aid","奨学金"],["m-jpaid","日本の奨学金"],["m-pay","収益分配・NIL"],["m-calc","費用の計算"],["m-cost","大学ごとの学費"]]},
  {id:"sports",jp:"種目",sj:"種目",subs:[["sp","種目一覧"],...SPORD.map(s=>["sp-"+s.k,s.ja])]},
  {id:"people",jp:"先輩",sj:"先輩",subs:[["j-people","現役の先輩"],["j-pros","プロ・日本代表"],["j-careers","競技以外の道"],["j-staff","大学で働くスタッフ"],["j-map","出身校マップ"],["j-orgs","高校・クラブ"],["j-track","進学のルート"],["j-schools","受け入れ大学"],["j-japan","日本出身の人数"],["j-asia","アジア出身の人数"]]},
