@@ -3711,3 +3711,14 @@ button[data-bn][aria-current=page]{background:#f1f3f6!important}
 
 .cfn-a,.cfn-a *{white-space:normal;overflow-wrap:normal}
 
+
+#hdr nav.l2 button.l2all{color:var(--ink);padding-right:14px;position:sticky;left:-12px;margin-left:-12px;padding-left:24px;z-index:2;background:linear-gradient(#fff,#fff) 0 0/100% calc(100% - 1px) no-repeat}
+@media(max-width:760px){#hdr nav.l2 button.l2all{left:-6px;margin-left:-6px;padding-left:15px}}
+#hdr nav.l2 button.l2all::after{content:"";position:absolute;right:0;top:14px;bottom:14px;width:1px;background:var(--line)}
+#mega{clip-path:inset(0 0 -100px 0);max-height:calc(100vh - 120px);overflow-y:auto}
+.mg-g{max-width:1240px;margin:0 auto;padding:8px 20px 16px}
+.mg-g .gm-r{padding:2px 0}.mg-g .gm-r:first-child{border-top:0}
+.mg-g .gm-r ul{grid-template-columns:repeat(6,minmax(0,1fr))}.mg-g .gm-r button{min-height:34px;padding:4px 0;font-size:13.5px}
+@media(max-width:1100px){.mg-g .gm-r ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mut2+h3{margin-top:26px}
+
