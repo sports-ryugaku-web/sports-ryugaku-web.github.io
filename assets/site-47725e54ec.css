@@ -3697,3 +3697,6 @@ button[data-bn][aria-current=page]{background:#f1f3f6!important}
 
 @media(max-width:340px){.orgd-n b{font-size:14px}}
 
+.wo-n{width:100%;table-layout:fixed}.wo-n th:first-child{width:38%}.wo-n td,.wo-n thead th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.wo-n th,.wo-n td{padding-left:4px;padding-right:4px}.wo-n thead th{font-size:12px;white-space:nowrap}}
+
