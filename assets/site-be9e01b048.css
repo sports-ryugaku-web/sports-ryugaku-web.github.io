@@ -3667,7 +3667,7 @@ button[data-bn][aria-current=page]{background:#f1f3f6!important}
 .eg-b i{display:block;height:18px;background:var(--line2,#eef1f5)}.eg-b em{display:block;height:100%;background:var(--nv)}.eg-b b{text-align:right}.eg-b b small{font-weight:500;margin-left:2px}
 .eg-t td small{display:inline;margin-left:6px;color:var(--mut)}.eg-t td,.eg-t th{white-space:nowrap}
 .mq-f.eg-f{grid-template-columns:180px 200px minmax(0,1fr)}.eg-f input[type=number]{width:100%;min-height:44px}
-#egl .mq-u{white-space:normal;overflow-wrap:anywhere}
+#egl .mq-u,.mv-tbl .mq-u{white-space:normal;overflow-wrap:anywhere}
 @media (max-width:760px){.mq-f.eg-f{grid-template-columns:1fr}.eg-t{width:100%;min-width:0}.eg-t th,.eg-t td{padding-left:8px;padding-right:4px}.eg-t td small{display:block;margin:0}}
 
 
@@ -3701,4 +3701,5 @@ button[data-bn][aria-current=page]{background:#f1f3f6!important}
 @media(max-width:640px){.wo-n th,.wo-n td{padding-left:4px;padding-right:4px}.wo-n thead th{font-size:12px;white-space:nowrap}}
 
 .phero::after{-webkit-mask-image:none;mask-image:none}
+.eg-t th small{margin-left:6px;font-weight:400;color:var(--mut)}.tw+.mut2{margin-top:12px}
 
