@@ -285,6 +285,7 @@ rules:[
  {sec:"tbd",what:"転校は、4年制大学どうしで1回目だけ出場資格を失わない（大学スポーツ法案）",note:"2回目は、転校した次の1年、試合に出られません。ヘッドコーチの退任、競技の廃止、大学院への進学などは例外です（第112条）。いまのD1は、学業などの条件を満たせば、前に転校したことがあっても、すぐ試合に出られます。NCAAは、署名のあとの最初の転校を1回目に数えると説明しています。これまでの転校は数えませんが、2026-27年度の途中に転校する人は1回使ったと数えられると報じられています（12月28日、ESPN）。大統領の署名待ちで、まだ成立していません。",div:["D1","D2","D3"],eff:"法案が成立したとき",status:"verified-primary",src:"S. 4668 確定版の本文／ESPN（12月28日）",url:"https://www.govinfo.gov/content/pkg/BILLS-119s4668enr/html/BILLS-119s4668enr.htm",date:"2026-12-23",pages:["g-transfer"]}
 ],
 log:[
+ {date:"2027-01-01",route:"m-save",what:"「費用をおさえる」のページを作りました。短大・州立・私立の費用のちがい、奨学金の組み合わせ、短大から始めた場合の差、学内で働く決まりと、大学に聞く英語のメールをのせています。"},
  {date:"2027-01-01",route:"g-drug",what:"「薬とサプリ」のページを作りました。NCAAが2026-27年度に禁止している薬の種類と、日本のかぜ薬や漢方薬の注意、検査の流れ、日本から薬を持っていく手続きをのせています。"},
  {date:"2027-01-01",route:"g-offer",what:"「オファーと署名」のページを作りました。奨学金のオファーが来てから署名するまでの順番と、書面で見るところ、コーチに聞く質問と返事の英語の例文をのせています。"},
  {date:"2027-01-01",route:"g-compare",what:"「日本の大学とくらべる」のページを作りました。スポーツ留学のよい点と大変な点を、日本の大学で競技を続けるときとくらべ、1年間の費用の平均ものせています。"},
@@ -498,6 +499,7 @@ const SEO_T={
 "m-aid":"アメリカの大学のスポーツ奨学金はどこまで出る？NCAAの区分と競技ごとの違い",
 "m-pay":"NCAAの収益分配とNIL：大学からお金はもらえるか",
 "m-calc":"アメリカの大学へのスポーツ留学の費用：自分で払う額を計算する",
+"m-save":"アメリカ留学の費用を安くする方法：奨学金の組み合わせ・短大・学内の仕事（スポーツ留学）",
 "m-jpaid":"アメリカの大学への留学に使える日本の奨学金：給付型・教育ローンと締め切り（スポーツ留学）",
 "m-cost":"アメリカの大学の学費：大学ごとの1年間の費用（NCAA加盟校など）",
 "sp":"アメリカの大学スポーツの種目一覧（NCAA）：留学生の割合と日本出身の選手",
@@ -577,6 +579,7 @@ const SEO_D={
 "m-aid":"アメリカの大学のスポーツ奨学金は、どこまで出る？「全額」にふくまれるもの、D1・D2・D3・NAIA・短大のちがい、競技ごとの平均、留学生がもらえる競技以外の奨学金、税金を日本語で説明します。",
 "m-pay":"アメリカの大学スポーツでは、大学が選手にお金を払えるようになりました。収益分配とNILのしくみ、競技ごとの全体の分布と、学生ビザの留学生が受け取る前に確かめることを説明します。",
 "m-calc":"アメリカの大学へのスポーツ留学は、いくらかかる？大学・住まい方・奨学金の形を選ぶと、1年間と卒業までに自分で払う額の目安を、円とドルで計算できます。無料で、入れた数字は送られません。",
+"m-save":"アメリカの大学への留学費用をおさえる方法をまとめました。短大・州立・私立の1年間の費用のくらべ方、成績の奨学金と運動部の奨学金、短大から始めた場合の差、学内で働く決まりと、大学に聞く英語のメール。",
 "m-jpaid":"高校生がアメリカの大学に進むときに使える日本の奨学金は？JASSO、柳井正財団、笹川奨学金などの条件・金額・締め切りと、運動部の奨学金といっしょに受けられるか、短大から行くときの注意、教育ローンをまとめました。",
 "m-cost":"アメリカの大学の学費は、いくら？NCAAなどに入っている大学の、2024-25年度の学費・寮と食事・年間の費用を、高い順・安い順や区分で比べられます。奨学金をもらう前の公表価格です。",
 "j-track":"日本からアメリカの大学（NCAA）に進んだ選手は、どんな道を通った？日本から直接、短大を経由、米国の他大学から移籍、日本の大学からの4つのルートの人数を、公式の名簿をもとに数えました。",
@@ -1517,7 +1520,7 @@ const GMAP=[
  ["準備を始める",[["g-road","高1からの道のり"],["g-elig","成績と出場資格"],["g-eng","英語の点数"],["g-choose","大学の選び方"],["g-major","スポーツを学ぶ"],["g-ivy","難関大学とスポーツ"]]],
  ["コーチに連絡する",[["g-cal","コーチと話せる日"],["g-mail","英語のメール"],["g-video","動画の作り方"],["g-tryout","トライアウト"],["g-camp","短期留学・キャンプ"]]],
  ["手続きをする",[["g-reg","NCAAへの登録"],["g-apply","大学への出願"],["g-visa","ビザ・お金"],["g-depart","渡米の準備"]]],
- ["お金を調べる",[["m-calc","費用の計算"],["m-cost","大学ごとの学費"],["m-aid","運動部の奨学金"],["m-jpaid","日本の奨学金"]]],
+ ["お金を調べる",[["m-calc","費用の計算"],["m-cost","大学ごとの学費"],["m-save","費用をおさえる"],["m-aid","運動部の奨学金"],["m-jpaid","日本の奨学金"]]],
  ["入学後を知る",[["g-week","選手の1週間"],["g-care","けがと保険"],["g-drug","薬とサプリ"],["g-life","寮と生活"],["g-trouble","うまくいかないとき"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-after","卒業したあと"]]],
  ["立場から読む",[["g-parent","保護者の方へ"],["g-teach","先生・指導者へ"],["g-women","女子選手の方へ"],["g-junior","中学生の方へ"]]],
  ["疑問を調べる",[["g-agent","エージェントは必要？"],["g-faq","よくある質問"],["g-terms","用語集"]]]];
@@ -2717,7 +2720,7 @@ const PHK=Object.fromEntries(PH.map(p=>[p.key,p]));
  
 const PH_GRP={me:["library"],guide:["stadium1"],sports:["hero1"],people:["hero1","campus2"],learn:["graduation","library"],news:["stadium2"],data:["stadium2"],bill:["stadium1"],check:["campus2"]};
  
-const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-eng":["library"],"g-parent":["campus2"],"g-suisen":["stadium2"],"g-juco":["campus2"],"g-naia":["library"],"g-mail":["campus2"],"g-reg":["library"],"g-week":["campus2"],"g-video":["stadium2"],"g-care":["campus2"],"g-apply":["library"],"g-teach":["campus2"],"g-choose":["campus2"],"g-hs":["travel"],"g-after":["graduation"],"g-agent":["library"],"g-depart":["travel"],"g-women":["campus2"],"g-junior":["library"],"g-ivy":["library"],"g-drug":["travel"],"g-offer":["library"],"g-compare":["campus2"],"g-late":["travel"],"g-major":["travel"],"g-camp":["travel"],"g-life":["library"],"g-trouble":["travel"],"g-tryout":["stadium2"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
+const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-eng":["library"],"g-parent":["campus2"],"g-suisen":["stadium2"],"g-juco":["campus2"],"g-naia":["library"],"g-mail":["campus2"],"g-reg":["library"],"g-week":["campus2"],"g-video":["stadium2"],"g-care":["campus2"],"g-apply":["library"],"g-teach":["campus2"],"g-choose":["campus2"],"g-hs":["travel"],"g-after":["graduation"],"g-agent":["library"],"g-depart":["travel"],"g-women":["campus2"],"g-junior":["library"],"g-ivy":["library"],"m-save":["campus2"],"g-drug":["travel"],"g-offer":["library"],"g-compare":["campus2"],"g-late":["travel"],"g-major":["travel"],"g-camp":["travel"],"g-life":["library"],"g-trouble":["travel"],"g-tryout":["stadium2"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
  
 const PH_ALIAS={"m-xc":["m-track","m-xc2"],"w-xc":["w-track"],"m-track":["m-xc"],"w-track":["w-xc"]};
  
@@ -3301,6 +3304,7 @@ const QS={
  "m-aid":"奨学金は、どこまで出る？",
  "m-pay":"大学やNILから、お金はもらえる？",
  "m-calc":"自分で払うのは、いくら？",
+ "m-save":"アメリカ留学の費用を、おさえるには？",
  "m-jpaid":"日本の奨学金で、アメリカの大学に行ける？",
  "m-cost":"大学ごとの学費は、いくら？",
  sp:"種目ごとに、留学生はどれくらい？",
@@ -4449,7 +4453,7 @@ VIEWS["m-aid"]=()=>{const S=MSPK();
  <li>奨学金を出すか、いくら出すかを決めるのは、大学のコーチと大学です。「奨学金を保証する」という約束は、だれにもできません。</li>
  <li>料金の総額、返金の条件、何をしてくれるかを、書面で受け取ってください。</li>
  <li>「これまでの実績」は、どの選手が、どの大学に、どんな条件で入ったかまで聞いてください。</li></ul></div>
- ${fqR(["g-offer","オファーと署名"],["g-ivy","運動部の奨学金がない難関大学"],["g-women","女子の奨学金と種目"],["g-agent","エージェントは必要？"],["m-jpaid","日本の奨学金・教育ローン"],["m-calc","自分で払う額を計算する"])}
+ ${fqR(["m-save","費用をおさえる"],["g-offer","オファーと署名"],["g-ivy","運動部の奨学金がない難関大学"],["g-women","女子の奨学金と種目"],["g-agent","エージェントは必要？"],["m-jpaid","日本の奨学金・教育ローン"],["m-calc","自分で払う額を計算する"])}
  ${mcite("ncaasch","ff","d1man","d2sch","d3aid","ivy","naiah","njcaa","roster","sport","iie","fsa","nacubo","irs421","irs14","treaty")}${gNext()}`};
 
 VIEWS["m-pay"]=()=>{const S=MSPK().filter(s=>s.rs||s.nil);
@@ -4787,6 +4791,7 @@ ${fqS("日本の大学に行くのと、どちらがいい？","人によって�
 ${fqS("奨学金のオファーが来たら、すぐ返事をする？","先に書面を受け取り、期間、入っている費用、なくなる条件を、家族と読んでください。口での約束だけでは決まりません。D1とD2の書面に署名できるのは1校だけです。",["g-offer","オファーと署名"])}
 ${fqS("日本のかぜ薬やプロテインを、飲んでもいい？","飲む前に、大学のトレーナーに見せてください。日本のかぜ薬や漢方薬には、NCAAが禁止している成分が入っているものがあります。NCAAが認めたサプリは、1つもありません。治療の薬は、自分の判断でやめないでください。",["g-drug","薬とサプリ"])}
 ${fqS("アイビーリーグの大学に、スポーツで入れる？","コーチに出願を後押ししてもらえることはあります。でも、合格を決めるのは入学の審査をする部署です。運動部の奨学金はなく、家計にもとづく奨学金だけです。",["g-ivy","難関大学とスポーツ"])}
+${fqS("留学の費用を、安くする方法はある？","あります。費用の安い大学も候補に入れ、成績の奨学金と運動部の奨学金、日本の奨学金を組み合わせます。短大から始めて、4年制の大学に移る方法もあります。くらべるときは、公表の費用ではなく、奨学金を引いたあとに自分で払う額を見てください。",["m-save","費用をおさえる"],["m-cost","大学ごとの学費"])}
 ${fqS("日本の奨学金は使える？","使えるものがあります。返さなくてよい奨学金と、借りるものがあり、大学に合格する前に締め切られるものが多くあります。運動部の奨学金といっしょに受けられるかは、団体ごとにちがいます。",["m-jpaid","日本の奨学金"])}
 ${fqS("留学中に、アルバイトはできる？","学生ビザ（F-1）では、学内の仕事ができます。授業期間は週20時間までです。許可なく学外で働くと、在留資格の違反になります。始める前に、必ず大学の留学生担当（DSO）に確かめてください。",["g-work","学生ビザで働く"])}
 <h2 class="ab-h">コーチとの連絡</h2>
@@ -4927,7 +4932,7 @@ ${stP("日本で就職する、アメリカで働く、大学院に進む、競�
 ${fqR(["g-after","卒業したあと"])}
 <h2 class="ab-h">いつまでに、何を？</h2>
 ${stP("出場の資格には、中学3年生からの成績が関わります。高校3年生で気づいても、直せないことがあります。早めに一度、成績の条件だけでも見ておいてください。")}
-${fqR(["g-offer","オファーと署名"],["g-compare","日本の大学とくらべる"],["g-life","寮と生活"],["g-trouble","うまくいかないとき"],["g-week","選手の1週間"],["g-road","高1から渡米まで"],["g-elig","出場資格（成績）"],["g-eng","英語の点数"],["g-faq","よくある質問"])}
+${fqR(["m-save","費用をおさえる"],["g-offer","オファーと署名"],["g-compare","日本の大学とくらべる"],["g-life","寮と生活"],["g-trouble","うまくいかないとき"],["g-week","選手の1週間"],["g-road","高1から渡米まで"],["g-elig","出場資格（成績）"],["g-eng","英語の点数"],["g-faq","よくある質問"])}
 <p class="cite nokp">出典：${PA_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2026年12月31日に確認）。留学生35人の研究は、<button type="button" class="lnk0" data-go="l-papers">論文の一覧</button>のWardほか（1998）。「オファーが来たら、大学に聞くこと」と、連絡のしかたの提案は、このサイトが考えたものです。</p>${gNext()}`};
 
 
@@ -4993,7 +4998,7 @@ ${stP("高校までの成績が、D1の条件を満たしているかどうか�
 <tr><th scope="row">D1の条件を満たしている</th><td>フルタイムで1学期以上在籍（夏の学期は入らない）し、GPA 2.0以上</td></tr>
 <tr><th scope="row">満たしていない</th><td>短大を卒業し、GPA 2.0以上。移った先で認められる英語6単位、数学3単位、自然科学3単位も必要</td></tr></tbody></table>
 ${stP("これは、試合に出る資格の条件です。入学の許可は、移る先の大学が別に決めます。D2やNAIAには、それぞれの条件があります。高校の成績がD1の条件に足りなかった人にも、やり直す道がある、ということです。")}
-${fqR(["g-elig","高校の成績の条件"],["g-naia","NAIAの条件"],["g-suisen","コーチのスカウトのしくみ"])}
+${fqR(["m-save","費用をおさえる"],["g-elig","高校の成績の条件"],["g-naia","NAIAの条件"],["g-suisen","コーチのスカウトのしくみ"])}
 <h2 class="ab-h">短大を選ぶときに、聞いておくこと</h2>
 <ul class="ab-u"><li>自分の種目は、何部か。奨学金はあるか</li><li>この数年で、4年制の大学に移った選手は何人いるか。どこに移ったか</li><li>取る授業の単位は、行きたい大学で認められるか</li><li>寮はあるか。なければ、どこから通うか</li><li>留学生の担当は、だれか</li></ul>
 <p class="cite nokp">出典：${JU_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2026年12月31日に確認。改正案は12月5日に確認）。日本の短大の扱いと、出場期間の数え方は、<button type="button" class="lnk0" data-go="g-transfer">編入・単位</button>のページの出典によります。「聞いておくこと」は、このサイトが考えたものです。</p>${gNext()}`};
@@ -5514,7 +5519,7 @@ ${stP("NCAAの資格の審査に通っても、大学に合格したことには
 ${fqR(["g-apply","大学への出願"],["g-reg","NCAAへの登録"])}
 <h2 class="ab-h">決める前に、もう一度</h2>
 <ul class="ab-u"><li>奨学金の書面で、何が入っていて、何が入っていないかを見る。1年ごとの約束か、何年分かの約束かも書いてある</li><li>D1・D2の奨学金の書面に署名できるのは、1校だけ。署名すると、奨学金を出すほかのNCAAの大学は連絡できなくなる</li><li>D1・D2の大学が奨学金を減らす、続けない、取り消すときは、7月1日までに書面で知らせることになっている</li><li>コーチがほかの大学に移っても、その大学で学びたいかを考える</li><li>現地に行けないときは、オンラインの見学を使い、在学中の選手に話を聞けるかをコーチにたずねる</li></ul>
-${fqR(["g-offer","オファーと署名"],["g-major","スポーツを学ぶ"],["g-life","寮と生活"],["g-trouble","うまくいかないとき"],["m-aid","奨学金のしくみ"],["m-jpaid","日本の奨学金"],["g-parent","保護者が確かめること"],["g-week","選手の1週間"])}
+${fqR(["m-save","費用をおさえる"],["g-offer","オファーと署名"],["g-major","スポーツを学ぶ"],["g-life","寮と生活"],["g-trouble","うまくいかないとき"],["m-aid","奨学金のしくみ"],["m-jpaid","日本の奨学金"],["g-parent","保護者が確かめること"],["g-week","選手の1週間"])}
 <p class="cite nokp">出典：${CH_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2026年12月31日に確認）。しぼり方の順番、くらべるメモ、質問の例文は、このサイトが作ったものです。</p>${gNext()}`;
 
 
@@ -5606,7 +5611,7 @@ ${fqR(["m-aid","運動部の奨学金のしくみ"],["g-parent","オファーが
 <tr><th scope="row">JASSO 第二種奨学金（海外）</th><td>学生本人。卒業したあと、利子をつけて返す。成績と家計の基準がある</td><td>月2万〜12万円。入学のときに10万〜50万円を足せる</td><td>入学する前の年度の8月ごろから、高校を通して。期限は学校ごとにちがう。入学してから申しこむ方法もある</td></tr>
 <tr><th scope="row">国の教育ローン（日本政策金融公庫）</th><td>おもに保護者。世帯の年収に上限がある（子ども1人なら790万円、海外留学の資金なら990万円まで）</td><td>海外留学は子ども1人につき450万円まで。利率は年4.60％（2026年11月の時点）。20年以内に返す</td><td>1年中いつでも。合格の前でもよい</td></tr></tbody></table>
 ${stP("JASSOの第二種奨学金は、入学したあとに振り込まれます。ビザの手続きや最初の学費には間に合わないので、その分は別に用意してください。借りる前に、毎月いくら、何年間返すのかを、家族で計算しておきましょう。")}
-${fqR(["g-late","卒業後・社会人から"],["g-camp","短期留学・キャンプ"],["m-calc","自分で払う額を計算する"],["m-cost","大学ごとの学費"],["g-visa","ビザ・お金"])}
+${fqR(["m-save","費用をおさえる"],["g-late","卒業後・社会人から"],["g-camp","短期留学・キャンプ"],["m-calc","自分で払う額を計算する"],["m-cost","大学ごとの学費"],["g-visa","ビザ・お金"])}
 <p class="cite nokp">出典：${JA_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2026年12月31日に確認）。金額や日程は年度ごとに変わります。応募の前に、必ず公式の要項で確かめてください。</p>${gNext()}`;
 
 
@@ -5912,7 +5917,7 @@ ${fqR(["g-reg","NCAAへの登録のしかた"])}
 ${fqR(["me-years","残りの出場期間を計算する"],["g-agent","エージェントは必要？"])}
 <h2 class="ab-h">保護者の方が、いま確かめることは？</h2>
 ${stP("費用です。1年間の費用と、奨学金をもらったあとに家庭で払う額を、早いうちに見ておくと、大学と区分を選びやすくなります。奨学金だけで全額をまかなえる人は、多くありません。")}
-${fqR(["g-drug","薬とサプリ"],["g-compare","日本の大学とくらべる"],["m-calc","自分で払う額を計算する"],["m-jpaid","日本の奨学金"],["g-parent","保護者の方へ"])}
+${fqR(["m-save","費用をおさえる"],["g-drug","薬とサプリ"],["g-compare","日本の大学とくらべる"],["m-calc","自分で払う額を計算する"],["m-jpaid","日本の奨学金"],["g-parent","保護者の方へ"])}
 <p class="cite nokp">出典：${JR_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2027年1月1日に確認）。評定のめやすと、中学3年生の単位は、NCAAの換算表と数え方をもとに、このサイトが計算したものです。学年は、日本の中学3年生をアメリカの9年生として置き換えています。高校選び、英語の練習、SNSの項目は、このサイトからの提案です。体のことは、医師に相談してください。</p>${gNext()}`;
 
 
@@ -6309,7 +6314,7 @@ ${stP("できます。ただし、NCAAのD1とD2では、日本の大学に入�
 ${fqR(["g-transfer","日本の大学から行く"],["g-late","卒業後・社会人から行く"],["g-camp","短期留学・キャンプ"])}
 <h2 class="ab-h">両方を、同時に準備できる？</h2>
 <ul class="ab-u"><li>学校の成績と英語は、どちらの道でも役に立つ。高校1年生から続ける</li><li>映像と記録は、日本の大学の部にも、アメリカのコーチにも使える</li><li>日本の推薦入試には、合格したら必ず入学する約束のものがある。アメリカの返事を待っている間に申しこむときは、条件を先生と確かめる</li><li>締め切りを1枚の紙に並べて書く。返事の時期がちがうので、いつまでにどちらかを決めるかを、家族で話しておく</li></ul>
-${fqR(["g-road","進学までの道のり"],["g-parent","保護者の方へ"],["g-choose","大学の選び方"])}
+${fqR(["m-save","費用をおさえる"],["g-road","進学までの道のり"],["g-parent","保護者の方へ"],["g-choose","大学の選び方"])}
 <p class="cite nokp">出典：${CPR_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2027年1月1日に確認）。アメリカの大学の費用と規則の出典は、それぞれのページにあります。よい点、大変な点、質問は、このサイトがまとめたものです。</p>${gNext()}`};
 
 
@@ -6412,6 +6417,58 @@ ${stP("団体ごとに、表も検査もちがいます。NAIAは、全国大会
 ${cmBox("薬とサプリを確かめるメール（英語）","Subject: Medicine and supplement check - [Taro Yamada]\n\nDear [Mr. / Ms. Last name],\n\nMy name is [Taro Yamada]. I will join the [men's soccer] team in [August 2027]. I live in Japan.\n\nCould you please check these products for NCAA banned substances?\n\n1. [Generic name of medicine, amount], for [condition], every day\n2. [Product name], a cold medicine sold in Japan\n3. [Product name], a protein powder\n\nI have attached photos of the labels.\n\nI also have two questions:\n- Do I need a medical exception for any of them? What records do you need from my doctor in Japan?\n- Who should I ask before I take a new medicine?\n\nI will not take any new product until I hear from you.\n\nThank you,\n[Taro Yamada]","en")}
 <p class="mut2">日本語の意味：NCAAの禁止物質が入っていないか、次の商品を見てもらえますか。1. [薬の成分名と量]、[病名]の治療で毎日。2. 日本で売っているかぜ薬。3. プロテイン。ラベルの写真をつけました。例外の申請がいる薬はありますか。日本の医師から、どんな記録が必要ですか。新しい薬を飲む前に、だれに聞けばよいですか。お返事があるまで、新しいものは飲みません。</p>
 <p class="cite nokp">出典：${DRG_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2027年1月1日に確認）。禁止の表は、年度の途中でも変わることがあります。このページは、薬を使ってよいかを判断するものではありません。体と薬のことは、医師、薬剤師、大学のトレーナーに相談してください。最初にすること、英語のメールは、このサイトがまとめたものです。</p>${gNext()}`;
+
+
+
+const SAV_SRC=[["米国教育省「IPEDS」（2024-25年度の費用）","https://nces.ed.gov/ipeds/"],["University of Alabama in Huntsville「Freshman International Student Academic Scholarships」（2027-28年度）","https://www.uah.edu/admissions/undergraduate/financial-aid/scholarships/international-student-scholarships"],["南フロリダ大学「International Scholarships」（2027年入学）","https://www.usf.edu/admissions/international/admission-information/cost-of-attendance/scholarships.aspx"],["米国国土安全保障省「Working in the United States」","https://studyinthestates.dhs.gov/students/working"],["米国国土安全保障省「Financial Ability」","https://studyinthestates.dhs.gov/students/prepare/financial-ability"],["コロラド州立大学「Employment for F-1 and J-1 Students」","https://international.colostate.edu/isss/resources/employment/employment-for-f-1-and-j-1-students/"],["タウソン大学「Types of Student Employment」","https://www.towson.edu/careercenter/campus-jobs/types.html"]];
+ 
+const svS=()=>{const L=Object.values(MU1()).filter(u=>muCoa(u)),md=a=>{const b=a.map(muCoa).sort((x,y)=>x-y);return Math.round(b[b.length>>1]/100)*100},n=x=>x.toLocaleString("en-US");
+ const two=L.filter(u=>u[15]==="2-year"),four=L.filter(u=>u[15]!=="2-year"),pub=four.filter(u=>u[3]==="pub"),np=four.filter(u=>u[3]==="np"),st={};
+ four.forEach(u=>{(st[u[2]]=st[u[2]]||[]).push(u)});
+ const S=Object.entries(st).filter(([,v])=>v.length>=10).map(([k,v])=>[k,md(v),v.length]).sort((a,b)=>a[1]-b[1]);
+ return{n,S,two:[two.length,md(two)],four:[four.length,md(four)],pub:[pub.length,md(pub)],np:[np.length,md(np)],low:four.filter(u=>muCoa(u)<30000).length}};
+const SAV_ST={AL:"アラバマ州",WV:"ウェストバージニア州",GA:"ジョージア州",OK:"オクラホマ州",FL:"フロリダ州",KY:"ケンタッキー州",MO:"ミズーリ州",TN:"テネシー州",TX:"テキサス州",KS:"カンザス州",WI:"ウィスコンシン州",OH:"オハイオ州",NC:"ノースカロライナ州",VA:"バージニア州",IL:"イリノイ州",CO:"コロラド州",SC:"サウスカロライナ州",IA:"アイオワ州",OR:"オレゴン州",IN:"インディアナ州",PA:"ペンシルベニア州",NY:"ニューヨーク州",WA:"ワシントン州",CA:"カリフォルニア州",MA:"マサチューセッツ州"};
+VIEWS["m-save"]=()=>{const s=svS(),n=s.n,sn=k=>SAV_ST[k]||k;return`${gHead("お金｜費用をおさえる","アメリカ留学の費用を、<br>おさえるには？","いちばん大きいのは、どの大学を選ぶかと、奨学金をいくつ組み合わせられるかです。入学してからの節約より、出願の前に決まる額のほうが、ずっと大きくなります。")}
+<h2 class="ab-h">どんな方法がある？</h2>
+<table class="stack st-t"><thead><tr><th>方法</th><th>いつ決まるか</th><th>することと注意</th></tr></thead><tbody>
+<tr><th scope="row">費用の安い大学も候補に入れる</th><td>高校2年〜3年の夏</td><td>州と、公立か私立かで、大きくちがう</td></tr>
+<tr><th scope="row">成績の奨学金をもらう</th><td>出願のとき</td><td>高校の成績で決まる大学がある。締切が早い</td></tr>
+<tr><th scope="row">運動部の奨学金をもらう</th><td>コーチと話すとき</td><td>一部だけの人が多い。D3にはない</td></tr>
+<tr><th scope="row">日本の奨学金に応募する</th><td>高校3年の春〜秋</td><td>返さなくてよいものから調べる</td></tr>
+<tr><th scope="row">短大から始める</th><td>進路を決めるとき</td><td>2年後に、4年制の大学に移る</td></tr>
+<tr><th scope="row">学内で働く</th><td>入学のあと</td><td>学費を払う計画には入れない</td></tr></tbody></table>
+${fqR(["m-calc","自分で払う額を計算する"],["m-jpaid","日本の奨学金"],["m-aid","運動部の奨学金"])}
+<h2 class="ab-h">費用は、どこでもこんなに高い？</h2>
+${stP(`いいえ。このサイトで調べた大学の、1年間の費用の真ん中の額は、次のとおりです。学費、寮と食事、教科書、生活費を合わせた2024-25年度の公表価格で、奨学金をもらう前の額です。渡航費と保険は入っていません。`)}
+<table class="stack st-t"><thead><tr><th>種類</th><th>調べた数</th><th>1年間の費用（真ん中の額）</th></tr></thead><tbody>
+${[["短大",s.two],["4年制の公立（州立など）",s.pub],["4年制の私立",s.np]].map(([t,x])=>`<tr><th scope="row">${t}</th><td>${x[0]}校</td><td>約${n(x[1])}ドル</td></tr>`).join("")}</tbody></table>
+${stP(`4年制でも、1年間の費用が3万ドルより少ない大学が、${s.low}校あります。州でもちがいます。10校以上を調べた州で、真ん中の額が低いのは、${s.S.slice(0,4).map(x=>`${sn(x[0])}（約${n(x[1])}ドル）`).join("、")}です。高いのは、${s.S.slice(-3).reverse().map(x=>`${sn(x[0])}（約${n(x[1])}ドル）`).join("、")}です。`,"同じ州の中でも、大学によって大きくちがいます。州の数字だけで決めず、大学ごとの表で、1校ずつ見てください。")}
+${fqR(["m-cost","大学ごとの学費"],["g-choose","大学の選び方"])}
+<h2 class="ab-h">値段が高い大学は、あきらめる？</h2>
+${stP("まだ、あきらめないでください。くらべるのは、公表の費用ではなく、奨学金を引いたあとに自分で払う額です。次は、仮の数字で作った例です。")}
+<table class="stack st-t"><thead><tr><th>仮の例</th><th>1年間の費用</th><th>奨学金の合計</th><th>自分で払う額</th></tr></thead><tbody>
+<tr><th scope="row">A大学（私立）</th><td>60,000ドル</td><td>35,000ドル</td><td><b>25,000ドル</b></td></tr>
+<tr><th scope="row">B大学（州立）</th><td>32,000ドル</td><td>4,000ドル</td><td><b>28,000ドル</b></td></tr></tbody></table>
+${stP("この例では、公表の費用が高いA大学のほうが、自分で払う額は少なくなります。奨学金は、毎年同じ額とはかぎりません。2年目からの条件と、学費が上がったときにどうなるかも聞いてください。")}
+<h2 class="ab-h">成績で、どのくらい安くなる？</h2>
+${stP("留学生にも、高校の成績で奨学金を出す大学があります。金額や条件は、大学ごとにちがいます。次の2校は、制度の例です。勧めているわけではありません。")}
+<ul class="ab-u"><li><b>成績で金額が決まる例</b>：<a href="https://www.uah.edu/admissions/undergraduate/financial-aid/scholarships/international-student-scholarships" target="_blank" rel="noopener">アラバマ大学ハンツビル校</a>の2027-28年度は、高校の成績の平均（GPA）が3.0〜3.49で年5,000ドル、3.5以上で年10,000ドル。別の申しこみはいらない</li><li><b>州外の学生向けの学費を減らす例</b>：南フロリダ大学は、1月15日までに出願の書類をそろえた人を、自動で審査する。もらえる人数にはかぎりがあり、寮や食事には使えない</li></ul>
+${stP("公立の大学は、州の外から来る学生の学費を高くしていることが多く、留学生もふつう、その高い額になります。大学のサイトで「international」「merit scholarship」「out-of-state tuition waiver」という言葉をさがしてください。","運動部の奨学金と、成績の奨学金をいっしょにもらえるかは、団体と大学の決まりによります。コーチに、合計でいくらになるかを書面で出してもらってください。")}
+${fqR(["g-elig","成績と出場資格"],["g-offer","オファーと署名"])}
+<h2 class="ab-h">短大から始めると、いくらちがう？</h2>
+${stP(`上の表の真ん中の額で計算すると、4年制の大学に4年間通うと、約${n(s.four[1]*4)}ドルです。短大に2年、そのあと4年制に2年なら、約${n(s.two[1]*2+s.four[1]*2)}ドルです。差は、約${n((s.four[1]-s.two[1])*2)}ドルです。`,"これは、奨学金も値上がりも入れていない、目安の計算です。短大でとった単位が認められずに、卒業が1年のびると、差はほとんどなくなります。移りたい大学に、どの授業の単位が認められるかを、先に聞いてください。")}<p class="mut2">計算は${conf("","d")}です。4年制の額は、公立と私立を合わせた${s.four[0]}校の真ん中の額（約${n(s.four[1])}ドル）を使っています。</p>
+${fqR(["g-juco","短大から始める"],["g-transfer","大学を移る"])}
+<h2 class="ab-h">大学で働いて、学費を払える？</h2>
+${stP("学費を払う計画には、入れないでください。F-1ビザの学生が働けるのは、ふつう学校の中だけで、授業がある間は週20時間までです。練習と試合がある選手は、その時間をとるのもむずかしくなります。ビザのための書類でも、入学の前に、お金が用意できていることを見せます。","寮の学生をまとめる係（Resident Assistant）になると、部屋代や食事代がかからない大学があります。たとえばタウソン大学は、部屋と食事のほかに、週25ドルを出します。ただし、これも「働くこと」に数えられ、週20時間の中に入ります。")}
+<ul class="ab-u"><li>お金の代わりに、部屋や食べ物をもらうのも、働くことになる</li><li>始める前に、大学の留学生担当に必ず確かめる。許可なく学校の外で働くと、ビザの資格を失うおそれがある</li><li>選手は、コーチと規則の担当者にも聞く。奨学金の上限に関わることがある</li></ul>
+${fqR(["g-visa","ビザ・お金"],["g-week","選手の1週間"])}
+<h2 class="ab-h">入学してから、減らせるものは？</h2>
+<ul class="ab-u"><li><b>4年で卒業する</b>：いちばん大きい。1学期のびるだけで、その分の学費と生活費がかかる。毎学期、卒業に必要な単位を担当の先生と確かめる</li><li><b>教科書</b>：図書館で借りる、中古や電子版、レンタルを使う。授業の初日に、どの版がいるかを聞いてから買う</li><li><b>食事のプラン</b>：合宿や遠征でどのくらい食堂を使わないかを先輩に聞き、合う回数を選ぶ</li><li><b>保険</b>：大学の保険に入るのが決まりの大学と、ほかの保険でもよい大学がある。安さだけで選ばず、競技のけがに使えるかを見る</li><li><b>帰国の回数</b>：冬休みに帰るか、寮に残れるかを、入学の前に聞く</li></ul>
+${fqR(["g-life","寮と生活"],["g-care","けがと保険"])}
+<h2 class="ab-h">大学に、英語でどう聞く？</h2>
+${cmBox("奨学金と費用を聞くメール（英語）","Subject: Scholarships for international students - [Taro Yamada]\n\nDear Admissions Office,\n\nMy name is [Taro Yamada]. I am a high school student in Japan, and I plan to start in [August 2028]. I also hope to play [men's soccer].\n\nI have a few questions about cost:\n\n1. Which merit scholarships are open to international students? Do I need a separate application?\n2. What is the deadline to be considered?\n3. Is there an out-of-state tuition waiver for international students?\n4. Can I combine a merit scholarship with an athletic scholarship?\n5. Can each scholarship be renewed every year? What GPA do I need to keep it?\n6. What is the total cost of attendance for an international student, including health insurance?\n\nThank you for your help.\n\nBest regards,\n[Taro Yamada]","en")}
+<p class="mut2">日本語の意味：1. 留学生がもらえる成績の奨学金はどれですか。別の申しこみがいりますか。2. 審査の締切はいつですか。3. 州外の学費を減らす制度は、留学生にもありますか。4. 成績の奨学金と運動部の奨学金を、いっしょにもらえますか。5. 毎年続けてもらえますか。続けるのに必要な成績は。6. 健康保険もふくめて、留学生の1年間の費用は全部でいくらですか。</p>
+<p class="cite nokp">出典：${SAV_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2027年1月1日に確認）。費用の真ん中の額は、IPEDSの数字からこのサイトが計算しました。奨学金の条件と金額は毎年変わります。出願の前に、大学のページで確かめてください。方法の順番、入学してから減らせるもの、英語のメールは、このサイトがまとめたものです。</p>${gNext()}`};
 
 
 
@@ -6925,7 +6982,7 @@ const GROUPS=[
  {id:"home",jp:"ホーム",subs:[["home","ホーム"]]},
  {id:"me",jp:"マイプラン",sj:"プラン",subs:[["me","進学プラン"],["me-board","わたしの進捗"],["me-years","残りの出場期間"],...(typeof ACC_ON==="function"&&ACC_ON()?[["a-acc","アカウント"]]:[])]},
  {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-parent","保護者の方へ"],["g-teach","先生・指導者の方へ"],["g-women","女子選手の方へ"],["g-junior","中学生の方へ"],["g-agent","エージェント"],["g-suisen","スポーツ推薦"],["g-offer","オファーと署名"],["g-compare","日本の大学とくらべる"],["g-div","D1・D2・D3"],["g-naia","NAIA"],["g-juco","短大から"],["g-transfer","編入・単位"],["g-late","卒業後・社会人から"],["g-hs","高校から行く"],["g-road","道のり"],["g-elig","出場資格"],["g-eng","英語"],["g-choose","大学の選び方"],["g-major","スポーツを学ぶ"],["g-ivy","難関大学"],["g-cal","解禁日"],["g-mail","コーチへのメール"],["g-video","動画とプロフィール"],["g-tryout","トライアウト"],["g-camp","短期留学・キャンプ"],["g-reg","NCAAへの登録"],["g-apply","大学への出願"],["g-visa","ビザ・お金"],["g-depart","渡米の準備"],["g-week","選手の1週間"],["g-care","けがと保険"],["g-drug","薬とサプリ"],["g-life","寮と生活"],["g-trouble","うまくいかないとき"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-after","卒業したあと"],["g-faq","よくある質問"],["g-terms","用語集"]]},
- {id:"money",jp:"お金",sj:"お金",subs:[["m-aid","奨学金"],["m-jpaid","日本の奨学金"],["m-pay","収益分配・NIL"],["m-calc","費用の計算"],["m-cost","大学ごとの学費"]]},
+ {id:"money",jp:"お金",sj:"お金",subs:[["m-aid","奨学金"],["m-jpaid","日本の奨学金"],["m-pay","収益分配・NIL"],["m-calc","費用の計算"],["m-cost","大学ごとの学費"],["m-save","費用をおさえる"]]},
  {id:"sports",jp:"種目",sj:"種目",subs:[["sp","種目一覧"],...SPORD.map(s=>["sp-"+s.k,s.ja])]},
  {id:"people",jp:"先輩",sj:"先輩",subs:[["j-people","現役の先輩"],["j-pros","プロ・日本代表"],["j-careers","競技以外の道"],["j-staff","大学で働くスタッフ"],["j-map","出身校マップ"],["j-orgs","高校・クラブ"],["j-track","進学のルート"],["j-schools","受け入れ大学"],["j-japan","日本出身の人数"],["j-asia","アジア出身の人数"]]},
  {id:"learn",jp:"留学生活",sj:"生活",subs:[["l-top","適応の壁"],["l-model","慣れる過程"],["l-cope","備え・対処"],["l-papers","論文一覧"],["l-time","日本との時差"]]},
