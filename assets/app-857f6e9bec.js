@@ -286,6 +286,7 @@ rules:[
  {sec:"tbd",what:"転校は、4年制大学どうしで1回目だけ出場資格を失わない（大学スポーツ法案）",note:"2回目は、転校した次の1年、試合に出られません。ヘッドコーチの退任、競技の廃止、大学院への進学などは例外です（第112条）。いまのD1は、学業などの条件を満たせば、前に転校したことがあっても、すぐ試合に出られます。NCAAは、署名のあとの最初の転校を1回目に数えると説明しています。これまでの転校は数えませんが、2026-27年度の途中に転校する人は1回使ったと数えられると報じられています（12月28日、ESPN）。大統領の署名待ちで、まだ成立していません。",div:["D1","D2","D3"],eff:"法案が成立したとき",status:"verified-primary",src:"S. 4668 確定版の本文／ESPN（12月28日）",url:"https://www.govinfo.gov/content/pkg/BILLS-119s4668enr/html/BILLS-119s4668enr.htm",date:"2026-12-23",pages:["g-transfer"]}
 ],
 log:[
+ {date:"2027-01-02",route:"g-terms",what:"用語集に17の言葉を足しました。コミット、ウォークオン、デッド期間、マーチマッドネス、DSOなどです。アメリカの短大のページにも、「JUCOとは」の説明を足しました。"},
  {date:"2027-01-02",route:"g-div",what:"「D1・D2・D3の違い」のページを作り直しました。NCAA・D1・D2・D3とは何かの短い説明と、大学の数、奨学金を受ける選手の割合、大学の大きさの表を足しました。"},
  {date:"2027-01-02",route:"g-two",what:"「2つの競技をしたい人へ」のページを作りました。2つ以上の競技をする選手の割合、季節の組み合わせ、D1の練習時間の規則と、両方のコーチへの伝え方をのせています。"},
  {date:"2027-01-02",route:"g-rec",what:"「推薦状の頼み方」のページを作りました。だれに、いつ頼むか、先生が書く用紙の中身、先生に渡すメモ、頼む文の例と、英語に訳すときの決まりをのせています。"},
@@ -613,7 +614,7 @@ const SEO_T={
 "g-work":"学生ビザで働けるのはどんな仕事？CPT・OPTの決まり",
 "g-nil":"留学生のNIL：学生ビザで気をつけること",
 "g-faq":"スポーツ留学のよくある質問：成績・英語・費用・奨学金・コーチへの連絡",
-"g-terms":"NCAA・スポーツ留学の用語集",
+"g-terms":"NCAA・スポーツ留学の用語集：コミット、ロスター、JUCO、NILとは",
 "m-aid":"アメリカの大学のスポーツ奨学金はどこまで出る？NCAAの区分と競技ごとの違い",
 "m-pay":"NCAAの収益分配とNIL：大学からお金はもらえるか",
 "m-calc":"アメリカの大学へのスポーツ留学の費用：自分で払う額を計算する",
@@ -741,6 +742,7 @@ const SEO_D={
 "g-reg":"NCAA Eligibility Centerへの登録を、日本の高校生に合わせて日本語で説明します。3種類のアカウントの選び方と料金、中学3年からの成績証明書と英訳、学校からの送り方、先生に渡せるお願いの文、最後の審査の申しこみまで。",
 "g-mail":"アメリカの大学のコーチに、高校生から送る英語のメールの例文です。はじめて送るとき、返事がないとき、返事をもらったときの3つ。NCAAが書くようすすめていること、返事が来ない理由、送る前に確かめることも説明します。",
 "g-naia":"NAIAは、NCAAとは別の、アメリカの大学スポーツの団体です。高校の成績の条件（GPA 2.3など）、運動部の奨学金と1年間の費用、出場できる年数、登録のしかたを、NCAAとくらべて説明します。",
+"g-terms":"NCAAとアメリカのスポーツ留学で出てくる言葉を、やさしい日本語で説明します。D1・D2・D3、JUCO、NIL、ロスター、コミット、ウォークオン、公式訪問、デッド期間、DSOなど。NCAAの公式の資料で意味を確かめました。",
 "g-juco":"アメリカの短大（ジュニアカレッジ）でスポーツを続け、NCAAの4年制大学に移る道の説明です。NJCAAの1部・2部・3部のちがい、奨学金、1年間の費用、成績の条件、出場できる年数がわかります。",
 "g-suisen":"アメリカの大学に、日本のようなスポーツ推薦はある？コーチのスカウト（リクルート）、大学の合格、NCAAの出場資格のちがいと、声がかからなかったときの入り方（ウォークオン）を説明します。",
 "g-parent":"子どもに「アメリカの大学でスポーツを続けたい」と言われたら。用意するお金、けがの治療費をだれが払うか、成績を親が見られるか、業者と契約する前の注意、大学に聞くことを、保護者の方に向けてまとめました。",
@@ -3392,6 +3394,23 @@ const GLO=[
  ["cpt","CPT",["CPT"],"Curricular Practical Training","在学中に、学位の一部として認められた実習として働ける仕組み。大学の許可が必要です。","cfr214","g-work",3],
  ["opt","OPT",["OPT"],"Optional Practical Training","専攻に関わる分野で、主に卒業後に働ける仕組み。移民局（USCIS）の許可が必要です。","cfr214","g-work",3],
  ["naces","NACES",["NACES"],"National Association of Credential Evaluation Services","外国の学校の成績や単位を、米国の基準に置きかえて評価する機関の団体。WES、ECEなどが加盟しています。","intl","g-transfer",3],
+ ["march", "マーチマッドネス", [], "March Madness", "NCAAのバスケットボールの全米大会の呼び名。3月に始まるので、こう呼ばれます。D1の男子は76チームが出て、負けたら終わりの方式で優勝を決めます。", ["NCAA.com「76チームの選び方」", "https://www.ncaa.com/news/basketball-men/article/2026-05-07/how-field-76-di-mens-teams-picked-march-madness-each-season"], "g-conf", 0],
+ ["saac", "選手の会（SAAC）", [], "Student-Athlete Advisory Committee", "選手の代表が集まり、大学の運動部に意見を伝える会。D1の大学は、この会を置くことが規則で決まっています。", ["NCAA D1の規則集 2026-27年", "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/ualbanysports.com/documents/2026/9/15/NCAA_Division_I_Manual_2026-27.pdf"], "g-week", 0],
+ ["emerg", "新しく広げている種目", [], "Emerging Sports", "NCAAが、女子の競技の機会をふやすために後押ししている種目。女子のフラッグフットボールやラグビーなどがあります。大学の数がふえると、NCAAの大会ができることがあります。", "cbsa", "sp", 0],
+ ["full", "フルタイム（全日制）", [], "Full-time", "1つの学期に、決められた数の授業をとること。ふつうは1学期に12単位以上です。選手の出場資格にも、学生ビザにも関わります。", "cbsa", "g-class", 1],
+ ["irl", "照会リスト", [], "Institutional Request List", "大学が、さそいたい選手をNCAAに伝える名簿。ここに名前がのると、NCAAが成績とアマチュア資格の審査を進めます。", "cbsa", "g-reg", 1],
+ ["walkon", "ウォークオン", [], "Walk-on", "大学から特にさそわれず、運動部の奨学金を受けずに、チームに入る選手のこと。", "cbsa", "g-walk", 2],
+ ["pwo", "プリファード・ウォークオン（PWO）", [], "Preferred Walk-on", "奨学金は出せないが、チームに入ってほしいとコーチから言われた選手のこと。NCAAのガイドは、名簿に入ることが約束された選手と説明しています。約束の中身は、書面で確かめてください。", "cbsa", "g-walk", 2],
+ ["commit", "コミット（口での約束）", [], "Verbal Commitment", "奨学金の書面に署名する前に、「この大学で競技します」と口で約束すること。選手にも大学にも、守る義務はありません。", "cbsa", "g-offer", 2],
+ ["nli", "NLI（入学の意思の書類）", [], "National Letter of Intent", "選手が入学を約束し、ほかの大学のさそいを止めるために署名していた書類。2024年10月になくなり、奨学金のオファーの書面への署名に変わりました。", "nli", "g-offer", 2],
+ ["coa", "年間の費用（COA）", [], "Cost of Attendance", "大学が計算する、1年間にかかるお金の合計。授業料、寮や食事などの生活費、教科書、交通費などがふくまれます。", ["NCAA D1の規則集 2026-27年", "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/ualbanysports.com/documents/2026/9/15/NCAA_Division_I_Manual_2026-27.pdf"], "m-aid", 2],
+ ["uov", "非公式訪問", [], "Unofficial Visit", "選手や家族が、自分のお金で大学を見に行くこと。大学がお金を出すと、公式訪問になります。", "cbsa", "g-visit", 2],
+ ["contact", "コンタクト期間", [], "Contact Period", "コーチが、大学の外でも選手や家族と会って話せる期間。プレーを見ることもできます。", "cbsa", "g-cal", 2],
+ ["evalp", "評価期間", [], "Evaluation Period", "コーチが、大学の外で選手のプレーや成績を調べられる期間。大学の外で、選手と会って話すことはできません。", "cbsa", "g-cal", 2],
+ ["quiet", "クワイエット期間", [], "Quiet Period", "コーチが、大学の中でだけ選手と会える期間。大学の外で会うことや、プレーを見に行くことはできません。", "cbsa", "g-cal", 2],
+ ["dead", "デッド期間", [], "Dead Period", "コーチが、大学の中でも外でも、選手と会えない期間。大学の見学もできません。電話やメールはできます。", ["NCAA D1の規則集 2026-27年", "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/ualbanysports.com/documents/2026/9/15/NCAA_Division_I_Manual_2026-27.pdf"], "g-cal", 2],
+ ["dso", "DSO（留学生の担当者）", [], "Designated School Official", "大学で、留学生のビザや在留資格の相談を受ける担当者。授業を減らしたいとき、転校したいとき、働きたいときは、先にこの人に相談します。", ["米国の国土安全保障省「Study in the States」", "https://studyinthestates.dhs.gov/students/study/maintaining-status"], "g-visa", 3],
+ ["sevis", "SEVIS", [], "Student and Exchange Visitor Information System", "米国の政府が、留学生の記録を管理するシステム。大学の担当者（DSO）が、住所や授業の様子などを登録します。", ["米国の国土安全保障省「Study in the States」", "https://studyinthestates.dhs.gov/students/study/maintaining-status"], "g-visa", 3],
  ["fr","Fr.（1年）",["Fr."],"Freshman","大学1年生。公式ロスターの学年の表記です。",null,null,4],
  ["so","So.（2年）",["So."],"Sophomore","大学2年生。",null,null,4],
  ["jr","Jr.（3年）",["Jr."],"Junior","大学3年生。",null,null,4],
@@ -3456,7 +3475,7 @@ function glWatch(){["#main","#pdlg"].forEach(s=>{const e=document.querySelector(
 
  
 function glCard(k,full){const g=GLK[k];if(!g)return"";const s=glSrc(g[5]);
- return`<div class="glc"><p class="glk">${GLC[g[7]]}${g[8]?`・${DIVJ[g[8]]}`:""}</p><p class="glt">${g[1]}</p>${g[3]&&g[3]!==g[1]?`<p class="glf">${g[3]}</p>`:""}<p class="gld">${glNum(g[4])}</p>
+ return`<div class="glc"><p class="glk">${GLC[g[7]]}${g[8]?`・${DIVJ[g[8]]}`:""}</p>${full?`<h3 class="glt">${g[7]<4?g[1].replace(/^(.+?)(（.+）)?$/,"$1とは$2"):g[1]}</h3>`:`<p class="glt">${g[1]}</p>`}${g[3]&&g[3]!==g[1]?`<p class="glf">${g[3]}</p>`:""}<p class="gld">${glNum(g[4])}</p>
  ${s?`<p class="gls">出典：<a href="${s[1]}" target="_blank" rel="noopener">${glNum(s[0])}</a></p>`:""}${g[6]&&!full?`<button class="glgo" data-go="${g[6]}">くわしいページへ ›</button>`:""}</div>`}
 let GLP=null;
 function glKeys(raw){if(GLK[raw])return[raw];const T=raw.split(" "),R=[];let c="";for(const t of T){c=c?c+" "+t:t;if(GLK[c]){R.push(c);c=""}}return R}
@@ -5438,6 +5457,8 @@ ${fqR(["g-level","全国大会に出ていない人へ"],["g-ama","賞金・ス�
 const JU_SRC=[["NJCAA「Handbook：Bylaws 2026-27」","https://ardor-prod-media.s3.us-east-2.amazonaws.com/files/404933495157163011/6b815aea7cf842719e5deeefd7dc9310-NJCAA-Handbook---Bylaws---2026-27-9-9-26.pdf"],["NCAA 改正案 2026-40（2026年6月24日採択）","https://web3.ncaa.org/lsdbi/search/proposalView?id=109325"],["NCAA「Two-Year College Transfers」","https://www.ncaa.org/eligibility-center/transfer-rules-and-eligibility/two-year-college-transfers/"]];
 const juMid=t=>{const v=Object.values(MU1()).filter(u=>(u[15]==="2-year")===t).map(muCoa).filter(Boolean).sort((a,b)=>a-b),n=v.length;return{n,m:Math.round((n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2)/100)*100}};
 VIEWS["g-juco"]=()=>{const a=juMid(true),b=juMid(false),d=x=>x.toLocaleString("en-US"),all=JSUM.route.reduce((t,x)=>t+x[1],0),jc=(JSUM.route.find(x=>x[0]==="短大経由")||[])[1];return `${gHead("進学ガイド｜短大から行く","アメリカの短大から、NCAAの大学に進める？","進めます。アメリカの短大（ジュニアカレッジ、JUCO）で競技と勉強をしてから、4年制の大学に移る道です。短大のスポーツのしくみ、費用、奨学金、移るときの条件をまとめました。")}
+<h2 class="ab-h">アメリカの短大（JUCO）とは？</h2>
+${stP("JUCO（ジューコ）は、アメリカの2年制の大学のことです。地域の人のための「コミュニティカレッジ」が多く、卒業すると「準学士（Associate）」の学位がとれます。運動部がある短大も多く、2年間プレーしてから、4年制の大学に移ることができます。")}
 <h2 class="ab-h">どのくらいの人が、この道で行った？</h2>
 ${stP(`このサイトの名鑑には、NCAAでプレーする日本出身の選手が${all}人います。そのうち${jc}人が、アメリカの短大を経た人でした（2026年12月、各大学の公式の名簿で調査）。`,"この道が使えるのは、アメリカの短大に入った場合です。日本の短大からNCAAに移るときは、アメリカの短大ではなく、4年制大学からの転校と同じ扱いになります。")}
 ${fqR(["j-track","進学のルート"],["g-transfer","日本の大学・短大から行く"])}
@@ -8140,7 +8161,7 @@ VIEWS["g-walk"]=()=>`${gHead("進学ガイド｜奨学金なしで入部","運�
 <table class="stack st-t"><thead><tr><th>入り方</th><th>どう決まる？</th><th>気をつけること</th></tr></thead><tbody>
 <tr><th scope="row">コーチに呼ばれて入る</th><td>入学の前に、コーチから「奨学金は出せないが、チームに入ってほしい」と言われる</td><td>約束の中身を、メールで残す。毎年、チームに残れるとはかぎらない</td></tr>
 <tr><th scope="row">入学してから、テストを受ける</th><td>大学の学生になってから、トライアウトに出る</td><td>開かないチームもある。受かる保証はない</td></tr></tbody></table>
-${stP("はじめの入り方は「preferred walk-on」と呼ばれることがあります。D1の規則集には出てこない言葉で、コーチによって意味がちがいます。「登録の人数に入っているか」を必ず聞いてください。")}
+${stP("はじめの入り方は「preferred walk-on」と呼ばれることがあります。D1の規則集には出てこない言葉で、コーチによって意味がちがいます。NCAAの2026-27年のガイドは、「名簿に入ることが約束された選手」と説明しています。「登録の人数に入っているか」を必ず聞いてください。")}
 ${fqR(["g-tryout","トライアウト"],["g-offer","オファーと署名"])}
 <h2 class="ab-h">人数の上限で、むずかしくなっている？</h2>
 ${stP("選手への支払いをめぐる裁判の和解に参加したD1の大学には、2025年7月から、チームに登録できる人数の上限があります。奨学金のない選手も、この人数に入ります。参加していない大学には、この上限はありません。")}
