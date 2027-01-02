@@ -286,6 +286,7 @@ rules:[
  {sec:"tbd",what:"転校は、4年制大学どうしで1回目だけ出場資格を失わない（大学スポーツ法案）",note:"2回目は、転校した次の1年、試合に出られません。ヘッドコーチの退任、競技の廃止、大学院への進学などは例外です（第112条）。いまのD1は、学業などの条件を満たせば、前に転校したことがあっても、すぐ試合に出られます。NCAAは、署名のあとの最初の転校を1回目に数えると説明しています。これまでの転校は数えませんが、2026-27年度の途中に転校する人は1回使ったと数えられると報じられています（12月28日、ESPN）。大統領の署名待ちで、まだ成立していません。",div:["D1","D2","D3"],eff:"法案が成立したとき",status:"verified-primary",src:"S. 4668 確定版の本文／ESPN（12月28日）",url:"https://www.govinfo.gov/content/pkg/BILLS-119s4668enr/html/BILLS-119s4668enr.htm",date:"2026-12-23",pages:["g-transfer"]}
 ],
 log:[
+ {date:"2027-01-02",route:"m-tax",what:"「アメリカの税金」のページを作りました。収入がなくても出す書類、締め切り、運動部の奨学金にかかる税、家族からの仕送り、学内の給料、大学に聞く英語のメールをのせています。"},
  {date:"2027-01-02",route:"g-yaku",what:"「日本の役所の手続き」のページを作りました。海外への転出届、マイナンバーカード、健康保険、国民年金、在外選挙、在留届、帰国したときの届け出をのせています。"},
  {date:"2027-01-02",route:"g-staff",what:"「チームを支える学生」のページを作りました。マネージャー、映像、データの分析などの仕事、募集の条件、留学生の時間の上限、応募の英語のメールをのせています。"},
  {date:"2027-01-02",route:"u-news",find:"いま、何が起きている",what:"2022年に高校を卒業した選手が、1月12日まで転校の届け出ができる特例（12月28日、NCAAのD1理事会）を足しました。いま米国の大学にいる選手の話です。"},
@@ -528,6 +529,7 @@ const SEO_T={
 "g-walk":"ウォークオンとは？奨学金なしでアメリカの大学の運動部に入る方法（スポーツ留学）",
 "g-staff":"アメリカの大学の運動部でマネージャー・分析・トレーナー補助をするには（留学生）",
 "g-yaku":"留学前の役所の手続き：海外転出届・年金・健康保険・マイナンバーカード（アメリカの大学）",
+"m-tax":"留学生のアメリカの税金：Form 8843・1040-NRの締め切りと、スポーツ奨学金にかかる税",
 "g-ivy":"アイビーリーグにスポーツで入れる？奨学金と合格のしくみ（ハーバードなど難関大学）",
 "g-junior":"中学生からのスポーツ留学の準備：アメリカの大学をめざすなら、いつ何をする？",
 "g-women":"女子のスポーツ留学：アメリカの大学の種目・奨学金・安全と相談先",
@@ -636,6 +638,7 @@ const SEO_D={
 "g-walk":"ウォークオン（walk-on）は、運動部の奨学金なしでチームに入る選手のことです。入り方のちがい、D1の登録人数の上限、入学後のトライアウトにいる書類、費用の考え方、コーチに聞く英語のメールをまとめました。",
 "g-staff":"選手にならなくても、アメリカの大学の運動部に関われます。学生マネージャー、映像、データ分析、トレーナーの手伝いの仕事と募集の条件、留学生の週20時間の上限、応募の英語のメールをまとめました。",
 "g-yaku":"アメリカの大学に4年間留学する前に、日本の役所でする手続きをまとめました。海外への転出届、マイナンバーカードの継続利用、健康保険の扶養、20歳からの国民年金、在外選挙、在留届、帰国したときの届け出。",
+"m-tax":"アメリカの大学に通う留学生の税金をまとめました。収入がなくても出す書式8843、申告書1040-NR、締め切り、運動部の奨学金のうち税がかかる寮と食事の分、家族からの仕送り、学内の給料、大学に聞く英語のメール。",
 "g-ivy":"ハーバードなどアイビーリーグの大学に、スポーツで入れる？運動部の奨学金がないこと、家計にもとづく奨学金と留学生の審査、コーチの後押しと合格の関係、高校3年生の7月から3月までの時期をまとめました。",
 "g-junior":"アメリカの大学（NCAA）でスポーツをしたい中学生が、いまからできる準備。中学3年生の成績から審査されること、高校の選び方、英語、試合の記録の残し方、けがの予防、コーチへの連絡、無料の登録をまとめました。",
 "g-women":"女子選手がアメリカの大学（NCAA）にスポーツ留学するときに知っておきたいこと。サッカーやバレーボールなど種目ごとのチームの数、男子との奨学金のちがい、男女の平等の決まり、月経や体のこと、困ったときの相談先をまとめました。",
@@ -1604,7 +1607,7 @@ const GMAP=[
  ["準備を始める",[["g-road","高1からの道のり"],["g-elig","成績と出場資格"],["g-ama","賞金・スポンサー"],["g-eng","英語の点数"],["g-engup","英語が足りないとき"],["g-sat","SAT・ACT"],["g-choose","大学の選び方"],["g-area","地域と気候"],["g-major","スポーツを学ぶ"],["g-ivy","難関大学とスポーツ"]]],
  ["コーチに連絡する",[["g-cal","コーチと話せる日"],["g-mail","英語のメール"],["g-call","コーチとの面談"],["g-visit","大学の見学"],["g-video","動画の作り方"],["g-sns","SNSとコーチ"],["g-tryout","トライアウト"],["g-walk","奨学金なしで入部"],["g-camp","短期留学・キャンプ"]]],
  ["手続きをする",[["g-reg","NCAAへの登録"],["g-apply","大学への出願"],["g-essay","出願のエッセイ"],["g-docs","英文の書類"],["g-visa","ビザ・お金"],["g-yaku","日本の役所の手続き"],["g-depart","渡米の準備"]]],
- ["お金を調べる",[["m-calc","費用の計算"],["m-cost","大学ごとの学費"],["m-save","費用をおさえる"],["m-loan","ローンと送金"],["m-aid","運動部の奨学金"],["m-jpaid","日本の奨学金"]]],
+ ["お金を調べる",[["m-calc","費用の計算"],["m-cost","大学ごとの学費"],["m-save","費用をおさえる"],["m-loan","ローンと送金"],["m-tax","アメリカの税金"],["m-aid","運動部の奨学金"],["m-jpaid","日本の奨学金"]]],
  ["入学後を知る",[["g-week","選手の1週間"],["g-voice","選手2万人の声"],["g-talk","練習で使う英語"],["g-keep","入学後の成績"],["g-dont","してはいけないこと"],["g-watch","日本から試合を見る"],["g-family","家族が会いに行く"],["g-care","けがと保険"],["g-drug","薬とサプリ"],["g-food","食事と体づくり"],["g-life","寮と生活"],["g-trouble","うまくいかないとき"],["g-cut","部がなくなったら"],["g-return","日本の大学に戻る"],["g-staff","チームを支える学生"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-natl","日本代表とNCAA"],["g-after","卒業したあと"]]],
  ["立場から読む",[["g-parent","保護者の方へ"],["g-teach","先生・指導者へ"],["g-women","女子選手の方へ"],["g-junior","中学生の方へ"]]],
  ["疑問を調べる",[["g-agent","エージェントは必要？"],["g-faq","よくある質問"],["g-terms","用語集"]]]];
@@ -2810,7 +2813,7 @@ const PHK=Object.fromEntries(PH.map(p=>[p.key,p]));
  
 const PH_GRP={me:["library"],guide:["stadium1"],sports:["hero1"],people:["hero1","campus2"],learn:["graduation","library"],news:["stadium2"],data:["stadium2"],bill:["stadium1"],check:["campus2"]};
  
-const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-eng":["library"],"g-parent":["campus2"],"g-suisen":["stadium2"],"g-juco":["campus2"],"g-naia":["library"],"g-mail":["campus2"],"g-reg":["library"],"g-week":["campus2"],"g-video":["stadium2"],"g-care":["campus2"],"g-apply":["library"],"g-teach":["campus2"],"g-choose":["campus2"],"g-hs":["travel"],"g-after":["graduation"],"g-agent":["library"],"g-depart":["travel"],"g-women":["campus2"],"g-junior":["library"],"g-ivy":["library"],"g-yaku":["travel"],"g-staff":["stadium2"],"g-walk":["campus2"],"g-dont":["stadium1"],"g-keep":["library"],"g-talk":["stadium2"],"g-voice":["hero1"],"g-natl":["stadium1"],"g-food":["campus2"],"g-cut":["stadium2"],"g-family":["travel"],"g-watch":["stadium1"],"g-sns":["campus2"],"g-return":["library"],"g-tg":["campus2"],"g-conf":["stadium2"],"g-ama":["stadium2"],"g-marks":["stadium1"],"g-essay":["library"],"m-loan":["travel"],"g-sat":["library"],"g-visit":["campus2"],"g-area":["travel"],"g-engup":["library"],"g-docs":["library"],"g-call":["library"],"m-save":["campus2"],"g-drug":["travel"],"g-offer":["library"],"g-compare":["campus2"],"g-late":["travel"],"g-major":["travel"],"g-camp":["travel"],"g-life":["library"],"g-trouble":["travel"],"g-tryout":["stadium2"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
+const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-eng":["library"],"g-parent":["campus2"],"g-suisen":["stadium2"],"g-juco":["campus2"],"g-naia":["library"],"g-mail":["campus2"],"g-reg":["library"],"g-week":["campus2"],"g-video":["stadium2"],"g-care":["campus2"],"g-apply":["library"],"g-teach":["campus2"],"g-choose":["campus2"],"g-hs":["travel"],"g-after":["graduation"],"g-agent":["library"],"g-depart":["travel"],"g-women":["campus2"],"g-junior":["library"],"g-ivy":["library"],"m-tax":["library"],"g-yaku":["travel"],"g-staff":["stadium2"],"g-walk":["campus2"],"g-dont":["stadium1"],"g-keep":["library"],"g-talk":["stadium2"],"g-voice":["hero1"],"g-natl":["stadium1"],"g-food":["campus2"],"g-cut":["stadium2"],"g-family":["travel"],"g-watch":["stadium1"],"g-sns":["campus2"],"g-return":["library"],"g-tg":["campus2"],"g-conf":["stadium2"],"g-ama":["stadium2"],"g-marks":["stadium1"],"g-essay":["library"],"m-loan":["travel"],"g-sat":["library"],"g-visit":["campus2"],"g-area":["travel"],"g-engup":["library"],"g-docs":["library"],"g-call":["library"],"m-save":["campus2"],"g-drug":["travel"],"g-offer":["library"],"g-compare":["campus2"],"g-late":["travel"],"g-major":["travel"],"g-camp":["travel"],"g-life":["library"],"g-trouble":["travel"],"g-tryout":["stadium2"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
  
 const PH_ALIAS={"m-xc":["m-track","m-xc2"],"w-xc":["w-track"],"m-track":["m-xc"],"w-track":["w-xc"]};
  
@@ -3383,6 +3386,7 @@ const QS={
  "g-walk":"運動部の奨学金がなくても、入部できる？",
  "g-staff":"選手にならなくても、運動部に関われる？",
  "g-yaku":"留学の前に、日本の役所で何をする？",
+ "m-tax":"留学生も、アメリカで税の書類を出す？",
  "g-ivy":"アイビーリーグなどの難関大学",
  "g-junior":"中学生のうちにできること",
  "g-women":"女子選手のスポーツ留学",
@@ -4933,6 +4937,7 @@ ${fqS("選手ではなく、マネージャーとして運動部に入れる？"
 ${fqS("運動部の奨学金がなくても、アメリカの大学の運動部に入れる？","入れることがあります。奨学金なしでチームに入る選手を「ウォークオン」といいます。D1には、登録できる人数に上限のある大学があり、入学したあとのトライアウトを開かないチームもあります。",["g-walk","奨学金なしで入部"])}
 ${fqS("アイビーリーグの大学に、スポーツで入れる？","コーチに出願を後押ししてもらえることはあります。でも、合格を決めるのは入学の審査をする部署です。運動部の奨学金はなく、家計にもとづく奨学金だけです。",["g-ivy","難関大学とスポーツ"])}
 ${fqS("留学の費用を、安くする方法はある？","あります。費用の安い大学も候補に入れ、成績の奨学金と運動部の奨学金、日本の奨学金を組み合わせます。短大から始めて、4年制の大学に移る方法もあります。くらべるときは、公表の費用ではなく、奨学金を引いたあとに自分で払う額を見てください。",["m-save","費用をおさえる"],["m-cost","大学ごとの学費"])}
+${fqS("運動部の奨学金に、アメリカの税はかかる？","授業料などの分にはかかりません。寮と食事の分にはかかり、留学生の場合は、ふつう14%を大学が先に引きます。収入がない年も、書式8843という書類を出します。",["m-tax","アメリカの税金"])}
 ${fqS("留学のために、教育ローンは使える？","使えます。国の教育ローンは、海外留学なら子ども1人につき450万円までです。ただし、ビザのための残高証明を作る目的では借りられません。学生本人が借りるJASSOの奨学金は、入学したあとに振り込まれます。",["m-loan","ローンと送金"],["m-jpaid","日本の奨学金"])}
 ${fqS("日本の奨学金は使える？","使えるものがあります。返さなくてよい奨学金と、借りるものがあり、大学に合格する前に締め切られるものが多くあります。運動部の奨学金といっしょに受けられるかは、団体ごとにちがいます。",["m-jpaid","日本の奨学金"])}
 ${fqS("留学中に、アルバイトはできる？","学生ビザ（F-1）では、学内の仕事ができます。授業期間は週20時間までです。許可なく学外で働くと、在留資格の違反になります。始める前に、必ず大学の留学生担当（DSO）に確かめてください。",["g-work","学生ビザで働く"])}
@@ -6510,7 +6515,7 @@ ${cmBox("断るメール（英語）","Dear Coach [Last name],\n\nThank you for 
 <p class="mut2">日本語の意味：オファーと、時間をとってくださったことに感謝します。家族と話して、別の大学に進むことに決めました。関心を持ってくださり、ありがとうございました。チームのご活躍をお祈りします。</p>
 <h2 class="ab-h">D3・NAIA・短大でも、同じ？</h2>
 <ul class="ab-u"><li><b>D3</b>：運動部の奨学金がない。競技の奨学金に署名することもない。学業や家計による奨学金の知らせは、大学の奨学金の担当から届く</li><li><b>NAIA・短大</b>：NCAAとは別の団体なので、書面の名前も、署名の決まりもちがう。コーチに「どの書面に、いつ署名しますか」と聞く</li></ul>
-${fqR(["g-walk","奨学金なしで入部"],["g-cut","部がなくなったら"],["g-naia","NAIAとは？"],["g-juco","短大から行く"],["g-div","D1・D2・D3のちがい"])}
+${fqR(["m-tax","アメリカの税金"],["g-walk","奨学金なしで入部"],["g-cut","部がなくなったら"],["g-naia","NAIAとは？"],["g-juco","短大から行く"],["g-div","D1・D2・D3のちがい"])}
 <p class="cite nokp">出典：${OFR_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2027年1月1日に確認）。大学の名前は、実際の決まりの例として出しています。D1の書面のオファーの日付の出典は、<button type="button" class="lnk0" data-go="g-cal">コーチと連絡できる日</button>のページにあります。通話の質問、メールの例文、急いで返事を求められたときの進め方は、このサイトがまとめたものです。</p>${gNext()}`;
 
 
@@ -7054,7 +7059,7 @@ ${stP("入れられることがあります。日本に住まなくなった子�
 ${stP("学費を大学に直接送ったときに、その記録が使えるかは、送る前に税務署か勤め先に聞いてください。","生活費や学費を、いるときに、いる分だけ渡すなら、ふつうは贈与税はかかりません。まとめて渡して貯金や投資に回すと、かかることがあります。")}
 <h2 class="ab-h">借りる前に、家族で決めることは？</h2>
 <ul class="ab-u"><li>4年間で、いくらまで借りるか。奨学金がへったときの分も考える</li><li>だれが、毎月いくら、何年間返すか</li><li>とちゅうで帰国したときも、返せるか</li><li>円安になったら、どこをへらすか</li></ul>
-${fqR(["g-yaku","日本の役所の手続き"],["g-trouble","うまくいかないとき"],["g-parent","保護者の方へ"],["g-work","学生ビザで働く"])}
+${fqR(["m-tax","アメリカの税金"],["g-yaku","日本の役所の手続き"],["g-trouble","うまくいかないとき"],["g-parent","保護者の方へ"],["g-work","学生ビザで働く"])}
 <h2 class="ab-h">大学に、英語でどう聞く？</h2>
 ${cmBox("学費の払い方を聞くメール（英語）",LOAN_Q,"en")}
 <p class="mut2">日本語の意味：日本から入学します。家族が日本の銀行から払うので、教えてください。1. 最初の支払いの締め切りはいつで、奨学金を引くといくらですか。2. 外国からの銀行の送金で払えますか。どの支払いのページを使えばよいですか。3. 月ごとに分けて払えますか。手数料はかかりますか。4. 支払いがおくれると、どうなりますか。5. 払った人と学生の名前が入った領収書をもらえますか。</p>
@@ -7898,7 +7903,7 @@ ${cmBox("チームを手伝いたいと伝えるメール（英語）",STAF_E1,"
 <p class="mut2">日本語の意味：[年月]に[大学]に入学する予定の、日本の[名前]です。[チーム]を[マネージャー・映像・分析]として手伝いたいです。1年生の留学生も応募できますか。いつ、どう応募しますか。シーズン中とそれ以外で、週に何時間ですか。給料は出ますか。日本では[高校で2年間マネージャー]をしていました。</p>
 <h2 class="ab-h">高校生のうちに、できることは？</h2>
 <ul class="ab-u"><li><b>したことを記録する</b>：何人のチームで、何を、どのくらいの期間したか。出願のエッセイや活動の欄にも使える</li><li><b>作ったものを残す</b>：編集した映像や、まとめた表。ほかの人の顔や名前が入るものは、許可をもらってから見せる</li><li><b>種目の英語を覚える</b>：練習で使う道具や動きの言葉</li></ul>
-${fqR(["g-talk","練習で使う英語"],["g-essay","出願のエッセイ"],["g-apply","大学への出願"])}
+${fqR(["m-tax","アメリカの税金"],["g-talk","練習で使う英語"],["g-essay","出願のエッセイ"],["g-apply","大学への出願"])}
 <p class="cite nokp">出典：マネージャーの決まり：<a href="${DN_MAN}" target="_blank" rel="noopener">NCAA「Division I Manual 2026-27」11.02.5・17.2.2.6（オールバニ大学のサイト）</a>／留学生の仕事：<a href="https://studyinthestates.dhs.gov/students/working" target="_blank" rel="noopener">国土安全保障省「Working in the United States」</a>・<a href="https://www.ice.gov/sevis/employment" target="_blank" rel="noopener">移民・関税執行局「Employment」</a>／募集の例：<a href="https://goexplorers.com/sports/2021/4/6/student-manager-program" target="_blank" rel="noopener">ラサール大学</a>・<a href="https://jmusports.com/sports/2020/6/8/team-student-manager-program" target="_blank" rel="noopener">ジェームズ・マディソン大学</a>・<a href="https://fightingillini.com/sports/2025/3/7/athletictraining_studentaideprogram" target="_blank" rel="noopener">イリノイ大学</a>・<a href="https://okstate.com/sports/2023/6/20/sports-medicine-student-aide" target="_blank" rel="noopener">オクラホマ州立大学</a>・<a href="https://www.syracuse.edu/stories/sport-analytics-optimization/" target="_blank" rel="noopener">シラキュース大学</a>／映像と記録の仕事：<a href="https://today.ucsd.edu/story/producer-photographer-statistician-these-tritons-do-it-all" target="_blank" rel="noopener">カリフォルニア大学サンディエゴ校</a>（いずれも2027年1月2日に確認。英語）。大学の名前は例で、すすめるものではありません。応募の進め方と、高校生のうちにできることは、このサイトの考えです。</p>
 ${gNext()}`;
 
@@ -7949,8 +7954,51 @@ ${fqR(["g-return","日本の大学に戻る"],["g-after","卒業したあと"])}
 <h2 class="ab-h">役所で、何を聞く？</h2>
 ${stP("下の文を写して、自分に合うところだけを使ってください。窓口で見せてもかまいません。")}
 ${cmBox("市区町村の窓口で聞くこと",YK_MEMO,"ja")}
-${fqR(["g-visa","ビザ・お金"],["m-loan","ローンと送金"],["g-parent","保護者の方へ"])}
+${fqR(["m-tax","アメリカの税金"],["g-visa","ビザ・お金"],["m-loan","ローンと送金"],["g-parent","保護者の方へ"])}
 <p class="cite nokp">出典：年金：日本年金機構<a href="https://www.nenkin.go.jp/service/kokunen/kanyu/20140627-02.html" target="_blank" rel="noopener">「国民年金の任意加入の手続き」</a>・<a href="https://www.nenkin.go.jp/service/kokunen/menjo/20150514.html" target="_blank" rel="noopener">「学生納付特例制度」</a>、<a href="https://www.city.ota.tokyo.jp/seikatsu/kokunen/nenkin/kanyusoushitsu/kokuminnenkinzaigaininni.html" target="_blank" rel="noopener">大田区「在外任意加入制度」</a>／扶養：同<a href="https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/kyojuyoken.html" target="_blank" rel="noopener">「従業員の家族が海外居住の場合の手続き」</a>／<a href="https://www.kyoukaikenpo.or.jp/g3/cat310/sb3120/r138/" target="_blank" rel="noopener">協会けんぽ「海外療養費」</a>／住民票と国民健康保険：<a href="https://www.city.okayama.jp/faq/faq_detail.php?co=ser&frmId=843" target="_blank" rel="noopener">岡山市</a>・<a href="https://www.city.edogawa.tokyo.jp/e053/qa/kurashi/kokuho/kokuho10.html" target="_blank" rel="noopener">江戸川区</a>／<a href="https://laws.e-gov.go.jp/law/342AC0000000081" target="_blank" rel="noopener">住民基本台帳法 第22条・第24条</a>／マイナンバーカード：<a href="https://www.city.bunkyo.lg.jp/b013/p007528.html" target="_blank" rel="noopener">文京区</a>・<a href="https://www.city.kobe.lg.jp/a53715/mnc/mnc_kokugaitensyutu.html" target="_blank" rel="noopener">神戸市</a>・<a href="https://www.city.hiroshima.lg.jp/living/koseki/1021127/1003324.html" target="_blank" rel="noopener">広島市</a>／<a href="https://www.soumu.go.jp/senkyo/senkyo_s/naruhodo/naruhodo05.html" target="_blank" rel="noopener">総務省「在外選挙制度」</a>／<a href="https://www.ezairyu.mofa.go.jp/RRnet/index.html" target="_blank" rel="noopener">外務省「在留届」</a>／住民税：<a href="https://www.city.minoh.lg.jp/zeimu/kaigai.html" target="_blank" rel="noopener">箕面市</a>・<a href="https://www.city.kumamoto.jp/kiji00326380/index.html" target="_blank" rel="noopener">熊本市</a>／<a href="https://www.police.pref.kanagawa.jp/assets/entry/83005_02.pdf" target="_blank" rel="noopener">神奈川県警察「海外滞在者の運転免許証の更新等」</a>（いずれも2027年1月2日に確認）。市区町村の名前は例です。扱いは市区町村や健康保険組合でちがうので、必ず自分の窓口で確かめてください。日本の国籍を持つ人に向けた説明です。窓口で聞くことは、このサイトが作りました。年金や税の助言ではありません。</p>
+${gNext()}`;
+
+
+
+const UTAX_E1=`Hello, my name is [Name]. I am an F-1 student from Japan on the [sport] team.
+I have some questions about taxes:
+- Is the housing and meal part of my athletic scholarship taxable?
+- Will tax be withheld, and will it be charged to my student account?
+- When will I receive Form 1042-S (or W-2)?
+- Do I need an ITIN or a Social Security number?
+- Do you offer tax filing help for international students?
+Thank you for your help.`;
+VIEWS["m-tax"]=()=>`${gHead("お金｜アメリカの税金","留学生も、<br>アメリカで税の書類を出す？","出します。学生ビザの人は、アメリカで収入がなくても、毎年1枚の書類を出します。運動部の奨学金には、税がかかる部分もあります。入学の前に知っておくことをまとめました。")}
+<h2 class="ab-h">だれが、何を出す？</h2>
+<table class="stack st-t"><thead><tr><th>その年のこと</th><th>出す書類</th><th>2026年分の締め切り</th></tr></thead><tbody>
+<tr><th scope="row">アメリカでの収入がない</th><td>書式8843（Form 8843）</td><td>2027年6月15日</td></tr>
+<tr><th scope="row">税がかかる奨学金をもらった。給料はない</th><td>申告書（Form 1040-NR）と、書式8843</td><td>2027年6月15日</td></tr>
+<tr><th scope="row">大学の中で働いて、給料をもらった</th><td>申告書（Form 1040-NR）と、書式8843</td><td>2027年4月15日</td></tr></tbody></table>
+${stP("出す先は、IRS（アメリカの税金の役所）です。1月から12月までの分を、次の年の春に出します。たとえば2027年8月に入学した人がはじめて出すのは、2028年の春です。","州にも申告がいることがあります。州によって決まりがちがうので、大学の留学生の担当者に聞いてください。")}
+<p class="mut2">学生ビザ（F-1）で、アメリカにいる期間が通算5年までの人の、ふつうの場合です。それより長い人は、扱いが変わることがあります。</p>
+<h2 class="ab-h">運動部の奨学金に、税はかかる？</h2>
+<table class="stack st-t"><thead><tr><th>奨学金の使い道</th><th>税</th></tr></thead><tbody>
+<tr><th scope="row">授業料、必ずかかる大学の費用、授業で必要な教科書など</th><td>かからない（学位をとるために通う人）</td></tr>
+<tr><th scope="row">寮と食事、交通費など</th><td>かかる</td></tr></tbody></table>
+${stP("学生ビザの人の場合、大学が先に税を引いて、国におさめます。割合は、ふつう14%です。","たとえば、寮と食事の分が年1万ドルなら、14%で1,400ドルです。現金をもらっていなくても、その分を大学に払うよう求められることがあります。オールバニ大学は、引かれた分だけ学生の口座に入る奨学金が減り、残りは学生が払うと、選手に説明しています。")}
+<p class="mut2">計算は、このサイトが作った例です。年の途中で入学した人は、その年の分だけになります。${conf("","d")}</p>
+${stP("「全額の奨学金」と言われても、この税の分は自分で用意することがあります。オファーをもらったら、税を引いたあとに、いくら払うことになるかを聞いてください。")}
+${fqR(["g-offer","オファーと署名"],["m-aid","運動部の奨学金"],["m-calc","費用の計算"])}
+<h2 class="ab-h">日本の家族からの仕送りは？</h2>
+${stP("生活や勉強のために、アメリカの外から受け取るお金には、アメリカの税はかかりません。日本とアメリカの間の条約（租税条約）の19条で決まっています。","アメリカの大学が出す奨学金は、アメリカの外からのお金ではないので、この19条の対象にはならないと読めます。条約が使えるかどうかは、大学の担当者に確かめてください。")}
+${fqR(["m-loan","ローンと送金"],["m-jpaid","日本の奨学金"])}
+<h2 class="ab-h">大学の中で働いたときは？</h2>
+${stP("給料にも、所得税がかかります。ただし、学生ビザの人は、アメリカにいる期間が5年までなら、社会保障とメディケアの税（給料から引かれる、アメリカの年金や医療のための税）は、ふつうかかりません。給料の明細で引かれていたら、給料の担当に伝えてください。","企業の宣伝などの収入（NIL）は、税のほかに、ビザの決まりがあります。お金を受け取る前に、必ず留学生の担当者に聞いてください。")}
+${fqR(["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-staff","チームを支える学生"])}
+<h2 class="ab-h">いつ、何をする？</h2>
+<ol class="ab-u"><li><b>入学したとき</b>：大学から求められた税の書類を出す。番号がない人は、納税者番号（ITIN）か社会保障番号（SSN）の申しこみ方を聞く</li><li><b>1年を通して</b>：奨学金の書面、給料の明細、アメリカに出入りした日を残す。書式8843には、アメリカにいた日数を書く</li><li><b>年が明けたら</b>：大学から届く書類（奨学金は Form 1042-S、給料は W-2）をなくさない</li><li><b>春</b>：大学の、留学生向けの申告の説明会や案内をさがす。アメリカ人向けの説明やソフトは、合わないことがある</li><li><b>締め切りまで</b>：書類を出し、写しを残す。郵便で出すときは、出した日がわかるようにする</li></ol>
+<h2 class="ab-h">出し忘れたら？</h2>
+${stP("気づいたときに、早く出してください。カリフォルニア大学バークレー校は、税の決まりを守ることは在留資格を保つことの一部で、前の年の分もできるだけ早く出すよう案内しています。まず、留学生の担当者に話しましょう。")}
+<h2 class="ab-h">大学に、どう聞く？</h2>
+${cmBox("奨学金と税について聞くメール（英語）",UTAX_E1,"en")}
+<p class="mut2">日本語の意味：日本から来た、学生ビザの[種目]部の選手です。運動部の奨学金の、寮と食事の分に税はかかりますか。税は引かれて、学生の口座に請求されますか。1042-S（またはW-2）はいつ届きますか。ITINや社会保障番号はいりますか。留学生の申告を助けてくれるサービスはありますか。</p>
+${fqR(["g-yaku","日本の役所の手続き"],["g-visa","ビザ・お金"],["g-parent","保護者の方へ"])}
+<p class="cite nokp">出典：IRS：<a href="https://www.irs.gov/pub/irs-pdf/f8843.pdf" target="_blank" rel="noopener">「Form 8843」（2026年分）</a>・<a href="https://www.irs.gov/individuals/international-taxpayers/foreign-students-and-scholars" target="_blank" rel="noopener">「Foreign students, scholars…」</a>・<a href="https://www.irs.gov/taxtopics/tc421" target="_blank" rel="noopener">「奨学金の税」（Topic 421）</a>・<a href="https://www.irs.gov/individuals/international-taxpayers/withholding-federal-income-tax-on-scholarships-fellowships-and-grants-paid-to-nonresident-aliens" target="_blank" rel="noopener">「奨学金から引く税」</a>・<a href="https://www.irs.gov/individuals/international-taxpayers/foreign-student-liability-for-social-security-and-medicare-taxes" target="_blank" rel="noopener">「社会保障とメディケアの税」</a>・<a href="https://www.irs.gov/instructions/i1040nr" target="_blank" rel="noopener">「1040-NRの書き方」（2025年分）</a>／<a href="https://www.mof.go.jp/tax_policy/summary/international/tax_convention/USA_ST_en.pdf" target="_blank" rel="noopener">財務省「日米租税条約」19条（英語の統合版）</a>／大学の案内：<a href="https://www.albany.edu/hr/intl-athletes.php" target="_blank" rel="noopener">オールバニ大学（選手向け）</a>・<a href="https://internationaloffice.berkeley.edu/noincometaxfiling" target="_blank" rel="noopener">カリフォルニア大学バークレー校</a>（いずれも2027年1月2日に確認）。給料がある人の2026年分の締め切りは、書き方の説明にある「4か月目の15日」から計算しました。この内容は、税の助言ではありません。申告は、大学の担当者か、税の専門家に確かめてください。</p>
 ${gNext()}`;
 
 
@@ -8465,7 +8513,7 @@ const GROUPS=[
  {id:"home",jp:"ホーム",subs:[["home","ホーム"]]},
  {id:"me",jp:"マイプラン",sj:"プラン",subs:[["me","進学プラン"],["me-board","わたしの進捗"],["me-years","残りの出場期間"],...(typeof ACC_ON==="function"&&ACC_ON()?[["a-acc","アカウント"]]:[])]},
  {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-parent","保護者の方へ"],["g-teach","先生・指導者の方へ"],["g-women","女子選手の方へ"],["g-junior","中学生の方へ"],["g-agent","エージェント"],["g-suisen","スポーツ推薦"],["g-offer","オファーと署名"],["g-compare","日本の大学とくらべる"],["g-div","D1・D2・D3"],["g-conf","カンファレンス"],["g-marks","記録の目安"],["g-tg","テニスとゴルフの目安"],["g-naia","NAIA"],["g-juco","短大から"],["g-transfer","編入・単位"],["g-late","卒業後・社会人から"],["g-hs","高校から行く"],["g-road","道のり"],["g-elig","出場資格"],["g-ama","賞金・スポンサー"],["g-eng","英語"],["g-engup","英語が足りないとき"],["g-sat","SAT・ACT"],["g-choose","大学の選び方"],["g-area","地域と気候"],["g-major","スポーツを学ぶ"],["g-ivy","難関大学"],["g-cal","解禁日"],["g-mail","コーチへのメール"],["g-call","コーチとの面談"],["g-visit","大学の見学"],["g-video","動画とプロフィール"],["g-sns","SNSとコーチ"],["g-tryout","トライアウト"],["g-walk","奨学金なしで入部"],["g-camp","短期留学・キャンプ"],["g-reg","NCAAへの登録"],["g-apply","大学への出願"],["g-essay","出願のエッセイ"],["g-docs","英文の書類"],["g-visa","ビザ・お金"],["g-yaku","日本の役所の手続き"],["g-depart","渡米の準備"],["g-week","選手の1週間"],["g-voice","選手2万人の声"],["g-talk","練習で使う英語"],["g-keep","入学後の成績"],["g-dont","してはいけないこと"],["g-watch","日本から試合を見る"],["g-family","家族が会いに行く"],["g-care","けがと保険"],["g-drug","薬とサプリ"],["g-food","食事と体づくり"],["g-life","寮と生活"],["g-trouble","うまくいかないとき"],["g-cut","部がなくなったら"],["g-return","日本の大学に戻る"],["g-staff","チームを支える学生"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-natl","日本代表とNCAA"],["g-after","卒業したあと"],["g-faq","よくある質問"],["g-terms","用語集"]]},
- {id:"money",jp:"お金",sj:"お金",subs:[["m-aid","奨学金"],["m-jpaid","日本の奨学金"],["m-pay","収益分配・NIL"],["m-calc","費用の計算"],["m-cost","大学ごとの学費"],["m-save","費用をおさえる"],["m-loan","ローンと送金"]]},
+ {id:"money",jp:"お金",sj:"お金",subs:[["m-aid","奨学金"],["m-jpaid","日本の奨学金"],["m-pay","収益分配・NIL"],["m-calc","費用の計算"],["m-cost","大学ごとの学費"],["m-save","費用をおさえる"],["m-loan","ローンと送金"],["m-tax","アメリカの税金"]]},
  {id:"sports",jp:"種目",sj:"種目",subs:[["sp","種目一覧"],...SPORD.map(s=>["sp-"+s.k,s.ja])]},
  {id:"people",jp:"先輩",sj:"先輩",subs:[["j-people","現役の先輩"],["j-pros","プロ・日本代表"],["j-careers","競技以外の道"],["j-staff","大学で働くスタッフ"],["j-map","出身校マップ"],["j-orgs","高校・クラブ"],["j-track","進学のルート"],["j-schools","受け入れ大学"],["j-japan","日本出身の人数"],["j-asia","アジア出身の人数"]]},
  {id:"learn",jp:"留学生活",sj:"生活",subs:[["l-top","適応の壁"],["l-model","慣れる過程"],["l-cope","備え・対処"],["l-papers","論文一覧"],["l-time","日本との時差"]]},
