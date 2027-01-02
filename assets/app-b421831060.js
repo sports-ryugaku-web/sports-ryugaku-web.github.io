@@ -286,6 +286,7 @@ rules:[
  {sec:"tbd",what:"転校は、4年制大学どうしで1回目だけ出場資格を失わない（大学スポーツ法案）",note:"2回目は、転校した次の1年、試合に出られません。ヘッドコーチの退任、競技の廃止、大学院への進学などは例外です（第112条）。いまのD1は、学業などの条件を満たせば、前に転校したことがあっても、すぐ試合に出られます。NCAAは、署名のあとの最初の転校を1回目に数えると説明しています。これまでの転校は数えませんが、2026-27年度の途中に転校する人は1回使ったと数えられると報じられています（12月28日、ESPN）。大統領の署名待ちで、まだ成立していません。",div:["D1","D2","D3"],eff:"法案が成立したとき",status:"verified-primary",src:"S. 4668 確定版の本文／ESPN（12月28日）",url:"https://www.govinfo.gov/content/pkg/BILLS-119s4668enr/html/BILLS-119s4668enr.htm",date:"2026-12-23",pages:["g-transfer"]}
 ],
 log:[
+ {date:"2027-01-02",route:"g-gpa",what:"「評定とGPA」のページを作りました。日本の5段階の評定をGPAに直す表と、NCAA・NAIA・大学での計算のちがいをまとめています。「プレップスクール」と「通信制・定時制」のページで、成績の説明へのリンクが、競技の記録のページにつながっていたのも直しました。"},
  {date:"2027-01-02",route:"g-coach",what:"「コーチになる」のページを作りました。大学院で学びながらチームで働く道、入る条件、手当と給料、卒業したあとのビザをまとめています。"},
  {date:"2027-01-02",route:"g-sm",what:"「スポーツマネジメント」のページを作りました。大学と大学院のちがい、入る条件と学費の例、実習とビザの許可、卒業したあとに働ける期間をまとめています。"},
  {date:"2027-01-02",route:"g-at",what:"「トレーナーになる」のページを作りました。アメリカの資格ATCをとるまでの年数、大学院に入る条件と費用の例、卒業したあとに働ける期間をまとめています。"},
@@ -600,6 +601,7 @@ const SEO_T={
 "g-at":"アメリカでアスレティックトレーナー（ATC）になるには：留学の条件・年数・費用",
 "g-sm":"スポーツマネジメント留学：アメリカの大学・大学院の条件、費用、就職",
 "g-coach":"アメリカの大学でコーチになるには：大学院・GAの条件、給料、ビザ（コーチング留学）",
+"g-gpa":"評定平均をGPAに換算する方法：日本の高校の成績とアメリカの大学・NCAA",
 "g-ivy":"アイビーリーグにスポーツで入れる？奨学金と合格のしくみ（ハーバードなど難関大学）",
 "g-junior":"中学生からのスポーツ留学の準備：アメリカの大学をめざすなら、いつ何をする？",
 "g-women":"女子のスポーツ留学：アメリカの大学の種目・奨学金・安全と相談先",
@@ -741,6 +743,7 @@ const SEO_D={
 "g-at":"アスレティックトレーナー留学を考える人へ。アメリカの資格ATCに必要な大学院の修士、入学の条件（成績・科目・見学の時間・英語）、2年間の費用の例、卒業後に働ける期間と給料、日本で働くときの注意をまとめました。",
 "g-sm":"アメリカでスポーツマネジメントを学びたい人へ。大学と大学院のちがい、入学の条件（成績・英語）、学費の例、アシスタントシップ、実習とビザの許可、卒業後に働ける期間、大学に聞く英語のメールの例をまとめました。",
 "g-coach":"アメリカの大学のコーチを目指す人へ。選手のあとに手伝う、大学院生アシスタント（GA）として働くなどの道、コーチングを学ぶ大学院の条件、手当と給料、働くためのビザ、日本の資格、コーチに送る英語のメールの例をまとめました。",
+"g-gpa":"日本の高校の評定平均（5段階）を、アメリカの4点満点のGPAに直す方法をまとめました。換算の表、NCAA・NAIA・大学での計算のちがい、同じ成績で数字がどう変わるかの例、必要なGPA、書類やメールへの書き方をのせています。",
 "g-ivy":"ハーバードなどアイビーリーグの大学に、スポーツで入れる？運動部の奨学金がないこと、家計にもとづく奨学金と留学生の審査、コーチの後押しと合格の関係、高校3年生の7月から3月までの時期をまとめました。",
 "g-junior":"アメリカの大学（NCAA）でスポーツをしたい中学生が、いまからできる準備。中学3年生の成績から審査されること、高校の選び方、英語、試合の記録の残し方、けがの予防、コーチへの連絡、無料の登録をまとめました。",
 "g-women":"女子選手がアメリカの大学（NCAA）にスポーツ留学するときに知っておきたいこと。サッカーやバレーボールなど種目ごとのチームの数、男子との奨学金のちがい、男女の平等の決まり、月経や体のこと、困ったときの相談先をまとめました。",
@@ -1727,7 +1730,7 @@ document.addEventListener("click",e=>{if(!e.target.closest("[data-kvs]"))return;
 const GMAP=[
  ["しくみを知る",[["g-suisen","スポーツ推薦"],["g-offer","オファーと署名"],["g-compare","日本の大学とくらべる"],["g-world","ほかの国とくらべる"],["g-div","D1・D2・D3"],["g-naia","NAIA"],["g-conf","カンファレンス"],["g-marks","記録の目安"],["g-level","全国大会に出ていない人へ"],["g-tg","テニスとゴルフの目安"]]],
  ["行き方を選ぶ",[["g-juco","短大から行く"],["g-transfer","編入・単位"],["g-late","卒業後・社会人から"],["g-hs","高校から行く"],["g-tsushin","通信制・高卒認定から"],["g-pg","PG年（卒業後の1年）"],["g-when","入学の時期"],["g-club","クラブと学内リーグ"],["g-two","2つの競技をしたい人へ"],["g-camp","短期留学・キャンプ"]]],
- ["準備を始める",[["g-road","高1からの道のり"],["g-elig","成績と出場資格"],["g-ama","賞金・スポンサー"],["g-eng","英語の点数"],["g-engup","英語が足りないとき"],["g-sat","SAT・ACT"],["g-choose","大学の選び方"],["g-roster","チームのページの読み方"],["g-area","地域と気候"],["g-major","スポーツを学ぶ"],["g-at","トレーナーになる"],["g-sm","スポーツマネジメント"],["g-coach","コーチになる"],["g-ivy","難関大学とスポーツ"]]],
+ ["準備を始める",[["g-road","高1からの道のり"],["g-elig","成績と出場資格"],["g-gpa","評定とGPA"],["g-ama","賞金・スポンサー"],["g-eng","英語の点数"],["g-engup","英語が足りないとき"],["g-sat","SAT・ACT"],["g-choose","大学の選び方"],["g-roster","チームのページの読み方"],["g-area","地域と気候"],["g-major","スポーツを学ぶ"],["g-at","トレーナーになる"],["g-sm","スポーツマネジメント"],["g-coach","コーチになる"],["g-ivy","難関大学とスポーツ"]]],
  ["コーチに連絡する",[["g-cal","コーチと話せる日"],["g-mail","英語のメール"],["g-call","コーチとの面談"],["g-visit","大学の見学"],["g-video","動画の作り方"],["g-sns","SNSとコーチ"],["g-tryout","トライアウト"],["g-walk","奨学金なしで入部"]]],
  ["手続きをする",[["g-reg","NCAAへの登録"],["g-apply","大学への出願"],["g-result","合否のあと"],["g-essay","出願のエッセイ"],["g-docs","英文の書類"],["g-rec","推薦状の頼み方"],["g-visa","ビザ・お金"],["g-dual","アメリカ国籍・永住権の人"],["g-yaku","日本の役所の手続き"],["g-depart","渡米の準備"],["g-prep","渡米までの練習"],["g-arrive","着いてから2週間"],["g-bank","銀行・カード・スマホ"]]],
  ["お金を調べる",[["m-calc","費用の計算"],["m-cost","大学ごとの学費"],["m-save","費用をおさえる"],["m-loan","ローンと送金"],["m-tax","アメリカの税金"],["m-aid","運動部の奨学金"],["m-jpaid","日本の奨学金"]]],
@@ -2956,7 +2959,7 @@ const PHK=Object.fromEntries(PH.map(p=>[p.key,p]));
  
 const PH_GRP={me:["library"],guide:["stadium1"],sports:["hero1"],people:["hero1","campus2"],learn:["graduation","library"],news:["stadium2"],data:["stadium2"],bill:["stadium1"],check:["campus2"]};
  
-const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-eng":["library"],"g-parent":["campus2"],"g-suisen":["stadium2"],"g-juco":["campus2"],"g-naia":["library"],"g-mail":["campus2"],"g-reg":["library"],"g-week":["campus2"],"g-video":["stadium2"],"g-care":["campus2"],"g-apply":["library"],"g-teach":["campus2"],"g-choose":["campus2"],"g-hs":["travel"],"g-after":["graduation"],"g-agent":["library"],"g-depart":["travel"],"g-women":["campus2"],"g-junior":["library"],"g-ivy":["library"],"g-coach":["campus2"],"g-sm":["graduation"],"g-at":["stadium1"],"g-exp":["campus2"],"g-world":["travel"],"g-two":["stadium2"],"g-rec":["library"],"g-level":["stadium1"],"g-prep":["stadium2"],"g-result":["campus2"],"g-bank":["library"],"g-quit":["campus2"],"g-scam":["library"],"g-emerg":["travel"],"g-apart":["campus2"],"g-safe":["campus2"],"g-gameday":["stadium1"],"g-para":["campus2"],"g-dual":["travel"],"g-kyoin":["graduation"],"g-injury":["stadium2"],"g-tsushin":["library"],"g-pg":["campus2"],"g-newcoach":["stadium1"],"g-arrive":["travel"],"g-roster":["stadium2"],"g-club":["campus2"],"g-when":["travel"],"g-mind":["campus2"],"g-class":["library"],"g-break":["stadium1"],"g-grad":["graduation"],"m-tax":["library"],"g-yaku":["travel"],"g-staff":["stadium2"],"g-walk":["campus2"],"g-dont":["stadium1"],"g-keep":["library"],"g-talk":["stadium2"],"g-voice":["hero1"],"g-natl":["stadium1"],"g-food":["campus2"],"g-cut":["stadium2"],"g-family":["travel"],"g-watch":["stadium1"],"g-sns":["campus2"],"g-return":["library"],"g-tg":["campus2"],"g-conf":["stadium2"],"g-ama":["stadium2"],"g-marks":["stadium1"],"g-essay":["library"],"m-loan":["travel"],"g-sat":["library"],"g-visit":["campus2"],"g-area":["travel"],"g-engup":["library"],"g-docs":["library"],"g-call":["library"],"m-save":["campus2"],"g-drug":["travel"],"g-offer":["library"],"g-compare":["campus2"],"g-late":["travel"],"g-major":["travel"],"g-camp":["travel"],"g-life":["library"],"g-trouble":["travel"],"g-tryout":["stadium2"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
+const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-eng":["library"],"g-parent":["campus2"],"g-suisen":["stadium2"],"g-juco":["campus2"],"g-naia":["library"],"g-mail":["campus2"],"g-reg":["library"],"g-week":["campus2"],"g-video":["stadium2"],"g-care":["campus2"],"g-apply":["library"],"g-teach":["campus2"],"g-choose":["campus2"],"g-hs":["travel"],"g-after":["graduation"],"g-agent":["library"],"g-depart":["travel"],"g-women":["campus2"],"g-junior":["library"],"g-ivy":["library"],"g-gpa":["library"],"g-coach":["campus2"],"g-sm":["graduation"],"g-at":["stadium1"],"g-exp":["campus2"],"g-world":["travel"],"g-two":["stadium2"],"g-rec":["library"],"g-level":["stadium1"],"g-prep":["stadium2"],"g-result":["campus2"],"g-bank":["library"],"g-quit":["campus2"],"g-scam":["library"],"g-emerg":["travel"],"g-apart":["campus2"],"g-safe":["campus2"],"g-gameday":["stadium1"],"g-para":["campus2"],"g-dual":["travel"],"g-kyoin":["graduation"],"g-injury":["stadium2"],"g-tsushin":["library"],"g-pg":["campus2"],"g-newcoach":["stadium1"],"g-arrive":["travel"],"g-roster":["stadium2"],"g-club":["campus2"],"g-when":["travel"],"g-mind":["campus2"],"g-class":["library"],"g-break":["stadium1"],"g-grad":["graduation"],"m-tax":["library"],"g-yaku":["travel"],"g-staff":["stadium2"],"g-walk":["campus2"],"g-dont":["stadium1"],"g-keep":["library"],"g-talk":["stadium2"],"g-voice":["hero1"],"g-natl":["stadium1"],"g-food":["campus2"],"g-cut":["stadium2"],"g-family":["travel"],"g-watch":["stadium1"],"g-sns":["campus2"],"g-return":["library"],"g-tg":["campus2"],"g-conf":["stadium2"],"g-ama":["stadium2"],"g-marks":["stadium1"],"g-essay":["library"],"m-loan":["travel"],"g-sat":["library"],"g-visit":["campus2"],"g-area":["travel"],"g-engup":["library"],"g-docs":["library"],"g-call":["library"],"m-save":["campus2"],"g-drug":["travel"],"g-offer":["library"],"g-compare":["campus2"],"g-late":["travel"],"g-major":["travel"],"g-camp":["travel"],"g-life":["library"],"g-trouble":["travel"],"g-tryout":["stadium2"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
  
 const PH_ALIAS={"m-xc":["m-track","m-xc2"],"w-xc":["w-track"],"m-track":["m-xc"],"w-track":["w-xc"]};
  
@@ -3590,6 +3593,7 @@ const QS={
  "g-at":"アメリカで、アスレティックトレーナーになるには？",
  "g-sm":"アメリカで、スポーツマネジメントを学ぶには？",
  "g-coach":"アメリカの大学で、コーチになるには？",
+ "g-gpa":"評定平均は、GPAだといくつ？",
  "g-ivy":"アイビーリーグなどの難関大学",
  "g-junior":"中学生のうちにできること",
  "g-women":"女子選手のスポーツ留学",
@@ -4380,6 +4384,7 @@ const SR_KW={
 "g-at":"トレーナー トレーナー留学 トレーナーになりたい アスレティックトレーナー アスレチックトレーナー ATC AT留学 スポーツトレーナー BOC CAATE 資格 けがの手当て メディカル",
 "g-sm":"スポーツマネジメント スポーツマネージメント スポーツビジネス スポーツ経営 球団で働く スポーツ業界 大会の運営 インターン MBA 裏方 フロント",
 "g-coach":"コーチになる コーチング留学 コーチング 指導者 監督 監督になる 大学院生アシスタント GA アシスタントコーチ 指導者留学 コーチの給料",
+"g-gpa":"gpa 評定 評定平均 評定平均値 内申 内申点 通知表 換算 計算 成績 学習成績の状況 調査書 5段階 4.0 オール3 オール4",
 "g-docs":"調査書 英訳 成績証明書 卒業証明書 英文 翻訳 書類 推薦状 証明書 ワクチン 予防接種 診断書",
 "g-visa":"ビザ visa f1 i20 大使館 領事館 面接予約 在留 残高証明 opt 永住 ビザ面接 落ちる",
 "g-dual":"二重国籍 ハーフ ミックス 米国籍 アメリカ国籍 グリーンカード 永住権 市民権 帰国子女 アメリカ生まれ",
@@ -5269,6 +5274,7 @@ ${fqS("アメリカのほかに、スポーツ留学できる国はある？","�
 ${fqS("スポーツ留学の体験談は、どこで読める？","アメリカの大学に留学した選手10人の話を、研究をもとにまとめました。英語、授業、人との関係、食事で困ったことがわかります。",["g-exp","留学した選手の体験談"])}
 ${fqS("スポーツマネジメントは、大学と大学院のどちらで学ぶ？","どちらでも学べます。競技を続けながら学ぶなら大学、日本の大学を出てから1〜2年で学ぶなら大学院です。",["g-sm","スポーツマネジメント"])}
 ${fqS("アメリカの大学で、コーチになれる？","道はあります。大学院で学びながら、大学院生アシスタントとしてチームで働く人がいます。卒業したあとも働くには、ビザがいります。",["g-coach","コーチになる"])}
+${fqS("評定平均4.0は、GPAだといくつ？","目安は3.0です。評定の平均から1を引きます。ただし、NCAAは体育や芸術を入れず、主要な教科だけで計算します。",["g-gpa","評定とGPA"])}
 ${fqS("寮には、必ず入る？","1年生に、寮に住むことを義務づけている大学があります。冬休みなどに閉まる寮もあるので、休みの間の過ごし方を、行く前に決めておきます。",["g-life","寮と生活"])}
 ${fqS("短期のスポーツ留学はできる？","できます。大学が開くキャンプは、参加費を払えば、だれでも申しこめます。14日以上の計画なら、返さなくてよい奨学金「トビタテ！留学JAPAN」に応募できることもあります。",["g-camp","短期留学・キャンプ"])}
 ${fqS("アスレティックトレーナーの資格は、アメリカの大学の4年間でとれる？","いまは、とれません。認定された大学院の修士を修了して、試験に合格する必要があります。大学の4年間では、大学院が求める科目をとっておきます。",["g-at","トレーナーになる"],["g-major","スポーツを学ぶ"])}
@@ -5532,7 +5538,7 @@ ${stP("高校を卒業していて、下の①か②のどちらかを満たせ�
 <table class="stack st-t"><thead><tr><th>満たし方</th><th>条件</th></tr></thead><tbody>
 <tr><th scope="row">① GPAだけ</th><td>高校の全体のGPAが2.3以上（4点満点）</td></tr>
 <tr><th scope="row">② 3つのうち2つ</th><td>GPA 2.0以上／SAT 970点以上かACT 18点以上／卒業のときの成績が学年の上位半分</td></tr></tbody></table>
-${stP("NCAAのD1やD2のように、16のコア科目だけでGPAを計算する決まりはありません。日本の評定をGPAにどう直すかは、NAIAの審査で決まります。学年の順位を使うときは、高校に、順位と学年の人数を書いた手紙を出してもらいます。","これは、試合に出るための条件です。大学に入学する条件は別で、英語の点数も大学ごとに決まっています。")}
+${stP("NCAAのD1やD2のように、16のコア科目だけでGPAを計算する決まりはありません。日本の評定は、5を4点、4を3点、3を2点のように直し、単位の数で重みをつけて平均します（NAIAの2021年11月の資料）。学年の順位を使うときは、高校に、順位と学年の人数を書いた手紙を出してもらいます。","これは、試合に出るための条件です。大学に入学する条件は別で、英語の点数も大学ごとに決まっています。")}
 ${e.length>4?stP(`このサイトで調べたNAIAの大学のうち、TOEFL iBTの点数を公表している${e.length}校では、真ん中の点数は${egN(egQ(e,.5),1)}点でした。`):""}
 ${fqR(["g-eng","英語の点数（NAIAでしぼれます）"],["g-elig","NCAAの成績の条件"])}
 <h2 class="ab-h">奨学金はある？ 費用は？</h2>
@@ -5546,7 +5552,7 @@ ${stP("できます。日本の大学に何学期か通った人は、直近の2
 ${fqR(["g-transfer","日本の大学から行く"],["g-juco","アメリカの短大から行く"])}
 <h2 class="ab-h">コーチとは、いつから話せる？</h2>
 ${stP("NAIAは、高校生との連絡には時期の制限がなく、選手からもいつでも連絡できる、と説明しています。NCAAのD1のような、種目ごとの解禁日はありません。自分からメールを送って、返事をもらうこともできます。")}
-${fqR(["g-ama","賞金・スポンサー"],["g-marks","記録の目安"],["g-sat","SAT・ACT"],["g-late","卒業後・社会人から"],["g-mail","英語のメールの例文"],["g-cal","NCAAの解禁日"])}
+${fqR(["g-gpa","評定とGPA"],["g-ama","賞金・スポンサー"],["g-marks","記録の目安"],["g-sat","SAT・ACT"],["g-late","卒業後・社会人から"],["g-mail","英語のメールの例文"],["g-cal","NCAAの解禁日"])}
 <h2 class="ab-h">登録は、どうする？</h2>
 ${stP("NCAAに登録していても、NAIAには別の登録が必要です。審査が終わる前でも、奨学金の約束や練習はできますが、試合には出られません。")}
 <ul class="ab-u"><li>PlayNAIA.org に登録し、170ドルを払う（留学生の額。返金はない）</li><li>InCred という成績の評価を申しこむ（別の料金がかかる）</li><li>高校の成績と卒業の証明を、日本語の原本の写しと、一語ずつ訳した英語の両方で出す</li><li>高校を卒業したあとに出た試合や大会を、すべて書く</li></ul>
@@ -5683,7 +5689,7 @@ ${stP("書類を出しただけでは、審査は終わりません。入学の�
 ${fqR(["g-elig","成績とアマチュア資格の条件"],["g-road","高1から渡米まで"])}
 <h2 class="ab-h">よくあるまちがい</h2>
 <ul class="ab-u"><li>アカウントを2つ作ってしまう。ログインできないときは、パスワードの再設定を使います</li><li>1つしかない原本を送ってしまう。送った書類は返ってきません</li><li>NCAAに登録しただけで、大学に合格したと思ってしまう。大学への出願は別です</li><li>コーチに誘われていない人（ウォークオン）は、登録しなくてよいと思ってしまう。D1・D2では必要です</li><li>NAIAの大学も、これで大丈夫だと思ってしまう。NAIAには別の登録があります</li></ul>
-${fqR(["g-docs","英文の書類"],["g-naia","NAIAの登録"],["g-suisen","合格までのしくみ"])}
+${fqR(["g-gpa","評定とGPA"],["g-docs","英文の書類"],["g-naia","NAIAの登録"],["g-suisen","合格までのしくみ"])}
 <p class="cite nokp">出典：${ER_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2026年12月31日に確認。75ドルは、2025-26年度のガイドによる）。「お願いの文」と「よくあるまちがい」の選び方は、このサイトが考えたものです。</p>${gNext()}`;
 
 
@@ -5971,7 +5977,7 @@ ${fqR(["g-elig","アマチュア資格のくわしい説明"],["g-parent","保�
 ${fqR(["g-road","高1から渡米まで"],["g-video","動画とプロフィール"],["g-apply","大学への出願"])}
 <h2 class="ab-h">生徒を守るために</h2>
 <ul class="ab-u"><li>「必ず奨学金がとれる」とうたう業者の話は、その場で決めさせず、保護者といっしょに確かめる</li><li>試合の動画を生徒に渡すときは、ほかの選手や相手の学校の了解をどうとるかを、学校で決めておく</li><li>大学のコーチとのやりとりは、保護者も知っている形にする</li><li>成績や連絡先を、本人と保護者の了解なしに、ほかの人に渡さない</li></ul>
-${fqR(["g-tsushin","通信制・高卒認定から"],["g-when","入学の時期"],["g-essay","出願のエッセイ"],["g-sat","SAT・ACT"],["g-docs","英文の書類"],["g-drug","薬とサプリ"],["g-compare","日本の大学とくらべる"],["g-major","スポーツを学ぶ"],["g-camp","短期留学・キャンプ"],["g-agent","エージェントは必要？"],["g-start","はじめての方へ"])}
+${fqR(["g-gpa","評定とGPA"],["g-tsushin","通信制・高卒認定から"],["g-when","入学の時期"],["g-essay","出願のエッセイ"],["g-sat","SAT・ACT"],["g-docs","英文の書類"],["g-drug","薬とサプリ"],["g-compare","日本の大学とくらべる"],["g-major","スポーツを学ぶ"],["g-camp","短期留学・キャンプ"],["g-agent","エージェントは必要？"],["g-start","はじめての方へ"])}
 <p class="cite nokp">出典：${TE_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2026年12月31日に確認）。推薦状の見本、学年ごとの表、「生徒を守るために」は、このサイトが考えたものです。</p>${gNext()}`;
 
 
@@ -6434,7 +6440,7 @@ ${fqR(["g-reg","NCAAへの登録のしかた"])}
 ${fqR(["me-years","残りの出場期間を計算する"],["g-agent","エージェントは必要？"])}
 <h2 class="ab-h">保護者の方が、いま確かめることは？</h2>
 ${stP("費用です。1年間の費用と、奨学金をもらったあとに家庭で払う額を、早いうちに見ておくと、大学と区分を選びやすくなります。奨学金だけで全額をまかなえる人は、多くありません。")}
-${fqR(["g-sns","SNSとコーチ"],["g-ama","賞金・スポンサー"],["g-engup","英語が足りないとき"],["m-save","費用をおさえる"],["g-drug","薬とサプリ"],["g-compare","日本の大学とくらべる"],["m-calc","自分で払う額を計算する"],["m-jpaid","日本の奨学金"],["g-parent","保護者の方へ"])}
+${fqR(["g-gpa","評定とGPA"],["g-sns","SNSとコーチ"],["g-ama","賞金・スポンサー"],["g-engup","英語が足りないとき"],["m-save","費用をおさえる"],["g-drug","薬とサプリ"],["g-compare","日本の大学とくらべる"],["m-calc","自分で払う額を計算する"],["m-jpaid","日本の奨学金"],["g-parent","保護者の方へ"])}
 <p class="cite nokp">出典：${JR_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2027年1月1日に確認）。評定のめやすと、中学3年生の単位は、NCAAの換算表と数え方をもとに、このサイトが計算したものです。学年は、日本の中学3年生をアメリカの9年生として置き換えています。高校選び、英語の練習、SNSの項目は、このサイトからの提案です。体のことは、医師に相談してください。</p>${gNext()}`;
 
 
@@ -7139,7 +7145,7 @@ ${fqR(["g-elig","NCAAの成績の条件"],["m-save","成績でもらえる奨学
 <h2 class="ab-h">大学に、英語でどう聞く？</h2>
 ${cmBox("成績証明書について聞くメール（英語）",DCS_Q,"en")}
 <p class="mut2">日本語の意味：学校は、日本語と英語の成績証明書を出せます。1. 英語のものだけで足りますか。日本語のものもいりますか。2. 訳がいるときは、だれが訳せますか。学校の先生でもよいですか。3. 学校から直接送りますか。メールでよいですか。4. 中学3年の成績はいりますか。5. 成績を外部の会社に評価してもらう必要がありますか。</p>
-${fqR(["g-rec","推薦状の頼み方"],["g-tsushin","通信制・高卒認定から"],["g-essay","出願のエッセイ"],["m-loan","ローンと送金"],["g-mail","コーチへの英語のメール"],["g-road","高1から渡米まで"])}
+${fqR(["g-gpa","評定とGPA"],["g-rec","推薦状の頼み方"],["g-tsushin","通信制・高卒認定から"],["g-essay","出願のエッセイ"],["m-loan","ローンと送金"],["g-mail","コーチへの英語のメール"],["g-road","高1から渡米まで"])}
 <p class="cite nokp">出典：${DCS_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2027年1月1日に確認。NCAAの2つの資料は2026年12月31日に確認）。大学と県の名前は、ちがいを見せるための例で、勧めるものではありません。書類の英語の名前、お願いの文、成績の説明の見本、送るときの工夫、英語のメールは、このサイトが考えたものです。</p>${gNext()}`;
 
 
@@ -8888,7 +8894,7 @@ ${stP("生まれた月によって、へることがあります。D1では、�
 ${fqR(["me-years","残りの出場期間を計算する"],["g-late","卒業後・社会人から"])}
 <h2 class="ab-h">成績は、あとから足せる？</h2>
 ${stP("D1では、コア科目は、もとの同級生が卒業する日までに終えるのが決まりです。決められた年数で高校を卒業した人は、そのあと1年のあいだにとったコア科目を、1つだけ足せます。PG年に5科目とっても、D1の審査に使えるのは1つです。","その科目も、NCAAが認めた科目でなければ数えられません。日本の成績とアメリカの成績が両方ある人は、審査の決まりが変わることもあるので、入る前にNCAAに聞いてください。D2は、決まりを別に確かめます。","大学の入学の審査では、PG年の成績も見られます。大学に合格するための成績と、NCAAの審査は、分けて考えてください。")}
-${fqR(["g-elig","成績と出場資格"],["g-reg","NCAAへの登録"],["g-marks","内申・評定とGPA"])}
+${fqR(["g-elig","成績と出場資格"],["g-reg","NCAAへの登録"],["g-gpa","評定とGPA"])}
 <h2 class="ab-h">いくらかかる？ いつ出願する？</h2>
 <table class="stack st-t"><thead><tr><th>学校（例）</th><th>寮に入る人の費用</th><th>出願のしめきり</th><th>英語の試験</th></tr></thead><tbody>
 <tr><th scope="row"><span class="nouni">フィリップス・アカデミー</span></th><td>79,800ドル（2026-27年度）</td><td>2月1日</td><td>合格した留学生の多くは、TOEFL iBTで100以上</td></tr>
@@ -8931,7 +8937,7 @@ ${fqR(["g-div","D1・D2・D3のちがい"],["g-naia","NAIAとは？"],["g-juco",
 <h2 class="ab-h">通信制の人は、何を確かめる？</h2>
 <ul class="ab-u"><li><b>コア科目の数</b>：D1とD2は、英語、数学、理科、社会などを16単位分、審査する。卒業に必要な74単位をとっていても、体育や専門の科目が多いと、足りないことがある</li><li><b>科目の学び方</b>：D1の規則では、先生とのやりとり、進め方、授業の時間、課題への助言などが、科目の審査の対象になる。レポート、スクーリング、試験の記録を残しておく</li><li><b>成績の書き方</b>：5段階の評定と、とった年度がわかる成績証明書を、英語で出せるか</li><li><b>途中で学校を変えた人</b>：前の高校の成績も必要になる。2つの学校に、早めに頼む</li></ul>
 ${stP("サポート校は、高校の勉強を助ける施設で、高校そのものではありません。卒業証書や成績証明書は、籍のある通信制の高校に頼みます。","高1や高2のうちに、科目の一覧をつくって、足りない分野を選んでおくと、あとで困りません。")}
-${fqR(["g-elig","成績と出場資格"],["g-marks","内申・評定とGPA"],["g-docs","英文の書類"])}
+${fqR(["g-elig","成績と出場資格"],["g-gpa","評定とGPA"],["g-docs","英文の書類"])}
 <h2 class="ab-h">4年かけて卒業するときは？</h2>
 ${stP("日本の法律では、定時制と通信制の高校は、3年以上で卒業すると決められています。4年で卒業することも、めずらしくありません。","一方、NCAAの「日本」のページは、中3の始まりから4年、つまり高3の3月ごろまでに卒業する形を、もとにしています。D1では、コア科目も、もとの同級生が卒業する日までに終えるのが決まりです。そのあとの1年で足せるのは、1科目だけです。","4年の課程に入っている人の扱いは、資料にはっきり書かれていません。4年目の科目がいる人は、進学先を決める前に、NCAAに確かめてください。")}
 ${fqR(["g-reg","NCAAへの登録"],["g-pg","PG年（卒業後の1年）"])}
@@ -10248,6 +10254,68 @@ ${gNext()}`;
 
 
 
+const GPC_M=`Hello,
+My name is [Name], and I am a high school student in Japan.
+My school uses a 5-point scale. 5 is the highest grade, and 1 is failing.
+1. How do you convert Japanese grades to a GPA?
+2. Do you use all subjects, or only core subjects?
+3. Which school years do you look at?
+4. Is there a minimum GPA for admission and for scholarships?
+Thank you,
+[Name]`;
+const GPC_SRC=[["文部科学省「令和8年度大学入学者選抜実施要項」（PDF）","https://www.mext.go.jp/content/20261009-mxt_daigakuc02-000050144_4.pdf"],["NCAA「Japan」（PDF、英語）","https://s3.amazonaws.com/fs.ncaa.org/Docs/eligibility_center/International_Information/Guide/Countries/Japan.pdf"],["NCAA「単位の数え方」（PDF、英語）","https://s3.amazonaws.com/fs.ncaa.org/Docs/eligibility_center/ECMIP/Academic_Certification_International/Intl_AwardCreditPolicy.pdf"],["NAIA「Japan」（PDF、英語）","https://play.mynaia.org/media/1226/naiaec_intldirectory_japan.pdf"],["テキサス州立大学（英語）","https://admissions.txst.edu/future-students/international/secondary-credentials/list-by-country/japan.html"],["College Board「BigFuture」（英語）","https://bigfuture.collegeboard.org/plan-for-college/get-started/how-to-convert-gpa-4.0-scale"]];
+VIEWS["g-gpa"]=()=>`${gHead("進学ガイド｜評定とGPA","評定平均は、GPAだといくつ？","日本の5段階の評定を、アメリカの4点満点のGPAに直すと、いくつになるかの目安です。NCAA、NAIA、大学で、計算のしかたがちがうことも説明します。")}
+<h2 class="ab-h">評定をGPAに直すと？</h2>
+${stP("GPAは、成績の平均を表す、アメリカの数字です。いちばんよい成績を4点にする数え方が、よく使われます。日本の評定は、次のように直されます。")}
+<table class="st-t"><thead><tr><th>日本の評定</th><th>アメリカの成績</th><th>点数</th></tr></thead><tbody>
+<tr><th scope="row">評定5</th><td>A</td><td>4点</td></tr>
+<tr><th scope="row">評定4</th><td>B</td><td>3点</td></tr>
+<tr><th scope="row">評定3</th><td>C</td><td>2点</td></tr>
+<tr><th scope="row">評定2</th><td>D</td><td>1点</td></tr>
+<tr><th scope="row">評定1</th><td>F（不合格）</td><td>0点</td></tr></tbody></table>
+${stP("NCAA、NAIA、テキサス州立大学が、この表と同じ直し方をしています。この表では、点数は、いつも「評定から1を引いた数」です。だから、評定の平均から1を引くと、GPAの目安になります。たとえば、平均4.0ならGPA 3.0、平均3.5ならGPA 2.5くらいです。")}
+<p class="mut2">「1を引く」は、上の表から、このサイトが計算した目安です。ちがう直し方をする大学もあります。</p>
+<h2 class="ab-h">調査書の平均を、そのまま使える？</h2>
+${stP("使えないことが多くあります。計算に入れる科目と、科目の重さが、ちがうからです。")}
+<table class="stack st-t"><thead><tr><th>だれの計算か</th><th>入れる科目</th><th>科目の重さ</th></tr></thead><tbody>
+<tr><th scope="row">日本の調査書（全体の学習成績の状況）</th><td>体育や芸術もふくむ、すべての科目</td><td>どの科目も同じ</td></tr>
+<tr><th scope="row">NCAA（D1・D2）</th><td>英語・国語、数学、理科、社会など。体育、芸術、家庭、情報は入らない</td><td>1年間で、英語・国語・数学は1.0、理科・社会は0.5</td></tr>
+<tr><th scope="row">NAIA</th><td>高校3年間の、すべての科目</td><td>単位の数が多い科目ほど、重い</td></tr>
+<tr><th scope="row">大学の入学</th><td>大学によってちがう。体育などを外す大学もある</td><td>大学によってちがう</td></tr></tbody></table>
+<p class="mut2">「評定平均」は、いまの調査書では「学習成績の状況」という名前です。</p>
+<h2 class="ab-h">同じ成績でも、どのくらい変わる？</h2>
+${stP("例の生徒の、1年分の成績で計算します。本物の生徒の成績ではありません。")}
+<ul class="ab-u"><li><b>主要な教科</b>：現代の国語は4（2単位）、英語コミュニケーションⅠは3（3単位）、数学Ⅰは3（3単位）、物理基礎は3（2単位）、歴史総合は4（2単位）</li><li><b>ほかの教科</b>：体育は5（3単位）、音楽Ⅰは5（2単位）</li></ul>
+<table class="stack st-t"><thead><tr><th>計算のしかた</th><th>評定の平均</th><th>GPAの目安</th></tr></thead><tbody>
+<tr><th scope="row">日本の調査書と同じ平均</th><td>3.9</td><td>2.9くらい</td></tr>
+<tr><th scope="row">NAIAの考え方</th><td>3.82</td><td>2.8くらい</td></tr>
+<tr><th scope="row">NCAAの考え方</th><td>3.38</td><td>2.4くらい</td></tr></tbody></table>
+${stP("体育と音楽が入らないので、NCAAの計算では下がりました。実技の教科が得意な人は、調査書の平均だけを見て安心しないでください。",`本当の審査では、NCAAは中学3年生からの4年分を見て、必要な16単位に、よい成績から当てはめます。自分の数字は、下の「成績と出場資格」で計算できます。`)}
+${fqR(["g-elig","成績と出場資格（自分の評定で計算）"],["g-junior","中学生のうちに"])}
+<h2 class="ab-h">いくつあれば、足りる？</h2>
+<table class="stack st-t"><thead><tr><th>何のための成績か</th><th>必要なGPA</th><th>日本の評定の平均だと</th></tr></thead><tbody>
+<tr><th scope="row">NCAA D1で試合に出る</th><td>コア科目で2.3以上</td><td>コア科目の平均で3.3以上</td></tr>
+<tr><th scope="row">NCAA D2で試合に出る</th><td>コア科目で2.2以上</td><td>コア科目の平均で3.2以上</td></tr>
+<tr><th scope="row">NAIAで試合に出る</th><td>2.3以上。2.0以上なら、ほかの条件と組み合わせる</td><td>単位で重みをつけた平均で3.3以上</td></tr>
+<tr><th scope="row">大学に入る（テキサス州立大学の例）</th><td>最近の3年で2.74以上。満たしても、合格とは決まらない</td><td>平均で3.74以上</td></tr></tbody></table>
+${stP("試合に出る条件と、大学に合格する条件は別です。D3は、試合に出るための共通の成績の基準がなく、大学が決めます。奨学金には、もっと高い成績がいることがあります。")}
+${fqR(["g-naia","NAIAとは"],["g-ivy","難関大学"],["m-save","費用をおさえる"])}
+<h2 class="ab-h">アメリカの人のGPAは、どのくらい？</h2>
+${stP("SATを行う団体、College Boardのサイトは、アメリカの高校全体の平均を3.0と説明しています。上の目安で直すと、日本の評定の平均で4.0くらいです。","むずかしい授業に点を足して、4.0をこえるGPAを出す高校もあります。大学のページに4.0より高い数字があっても、数え方がちがうだけかもしれません。")}
+<h2 class="ab-h">書類には、自分で直して書く？</h2>
+<ul class="ab-u"><li><b>成績証明書</b>：自分でGPAやA・B・Cに直さない。5段階のまま、英語で出してもらう</li><li><b>コーチへのメール</b>：「4.2 on Japan's 5-point scale」のように、5段階だとわかるように書く。平均4.2を、GPA 4.2と書くと、まちがいになる</li><li><b>出願の書類</b>：大学が「直さないで」と書いていないかを、先に見る</li></ul>
+${fqR(["g-docs","英文の書類"],["g-mail","コーチへのメール"],["g-video","プロフィールの作り方"])}
+<h2 class="ab-h">大学に、どう聞く？</h2>
+${cmBox("成績の直し方を大学に聞くメールの例",GPC_M,"en")}
+<p class="mut2">日本語の意味：日本の高校生です。学校の成績は5段階で、5がいちばんよく、1は不合格です。1．日本の成績を、どうGPAに直しますか。2．全部の科目ですか、主要な科目だけですか。3．どの学年の成績を見ますか。4．入学と奨学金に必要な、いちばん低いGPAはいくつですか。</p>
+<h2 class="ab-h">よくある質問</h2>
+${fqS("10段階や100点の成績のときは？","上の表は、5段階の成績のものです。高校が5段階のほかの成績をつけているときは、つけ方の説明を英語で用意して、大学とNCAAに聞いてください。",["g-docs","英文の書類"])}
+${fqS("いまの成績が低い人は、どうする？","NCAAは、体育などを除いた主要な教科を見ます。まず、英語・国語・数学の評定を上げると、いちばん効きます。成績の条件がちがうNAIAや、短大から始める道もあります。",["g-juco","短大から始める"],["g-naia","NAIAとは"])}
+<p class="cite nokp">出典：${GPC_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(" ／ ")}（すべて2027年1月2日に確認。NAIAの資料は2021年11月の版）。大学は例で、すすめるものではありません。最後に決めるのは、NCAA、NAIA、大学です。</p>
+${gNext()}`;
+
+
+
 const SH_NET=[
  {k:"x",t:"X",c:"#000",g:"𝕏",u:(url,tx)=>`https://x.com/intent/tweet?text=${encodeURIComponent(tx)}&url=${encodeURIComponent(url)}`},
  {k:"facebook",t:"Facebook",c:"#0866ff",g:"f",u:url=>`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`},
@@ -10757,7 +10825,7 @@ function countUp(el){const t=el.firstChild;if(!t||t.nodeType!==3)return;const m=
 const GROUPS=[
  {id:"home",jp:"ホーム",subs:[["home","ホーム"]]},
  {id:"me",jp:"マイプラン",sj:"プラン",subs:[["me","進学プラン"],["me-board","わたしの進捗"],["me-years","残りの出場期間"],...(typeof ACC_ON==="function"&&ACC_ON()?[["a-acc","アカウント"]]:[])]},
- {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-parent","保護者の方へ"],["g-teach","先生・指導者の方へ"],["g-women","女子選手の方へ"],["g-junior","中学生の方へ"],["g-agent","エージェント"],["g-scam","詐欺にあわないために"],["g-suisen","スポーツ推薦"],["g-offer","オファーと署名"],["g-compare","日本の大学とくらべる"],["g-world","ほかの国とくらべる"],["g-div","D1・D2・D3"],["g-naia","NAIA"],["g-conf","カンファレンス"],["g-marks","記録の目安"],["g-level","全国大会に出ていない人へ"],["g-tg","テニスとゴルフの目安"],["g-juco","短大から"],["g-transfer","編入・単位"],["g-late","卒業後・社会人から"],["g-hs","高校から行く"],["g-tsushin","通信制・高卒認定から"],["g-pg","PG年（卒業後の1年）"],["g-when","入学の時期"],["g-club","クラブと学内リーグ"],["g-two","2つの競技をしたい人へ"],["g-camp","短期留学・キャンプ"],["g-road","道のり"],["g-elig","出場資格"],["g-ama","賞金・スポンサー"],["g-eng","英語"],["g-engup","英語が足りないとき"],["g-sat","SAT・ACT"],["g-choose","大学の選び方"],["g-roster","チームのページの読み方"],["g-area","地域と気候"],["g-major","スポーツを学ぶ"],["g-at","トレーナーになる"],["g-sm","スポーツマネジメント"],["g-coach","コーチになる"],["g-ivy","難関大学"],["g-cal","解禁日"],["g-mail","コーチへのメール"],["g-call","コーチとの面談"],["g-visit","大学の見学"],["g-video","動画とプロフィール"],["g-sns","SNSとコーチ"],["g-tryout","トライアウト"],["g-walk","奨学金なしで入部"],["g-reg","NCAAへの登録"],["g-apply","大学への出願"],["g-result","合否のあと"],["g-essay","出願のエッセイ"],["g-docs","英文の書類"],["g-rec","推薦状の頼み方"],["g-visa","ビザ・お金"],["g-dual","アメリカ国籍・永住権の人"],["g-yaku","日本の役所の手続き"],["g-depart","渡米の準備"],["g-prep","渡米までの練習"],["g-arrive","着いてから2週間"],["g-bank","銀行・カード・スマホ"],["g-week","選手の1週間"],["g-gameday","試合の日と遠征"],["g-class","大学の授業"],["g-keep","入学後の成績"],["g-talk","練習で使う英語"],["g-dont","してはいけないこと"],["g-voice","選手2万人の声"],["g-exp","留学した選手の体験談"],["g-staff","チームを支える学生"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-natl","日本代表とNCAA"],["g-life","寮と生活"],["g-apart","寮を出る・車に乗る"],["g-food","食事と体づくり"],["g-care","けがと保険"],["g-injury","けがや手術をした人"],["g-para","障害がある人の留学"],["g-drug","薬とサプリ"],["g-mind","心の調子とホームシック"],["g-safe","いじめやハラスメント"],["g-emerg","緊急のとき"],["g-break","長い休みの過ごし方"],["g-family","家族が会いに行く"],["g-watch","日本から試合を見る"],["g-trouble","うまくいかないとき"],["g-quit","部をやめる・休学する"],["g-newcoach","コーチが代わったら"],["g-cut","部がなくなったら"],["g-return","日本の大学に戻る"],["g-grad","大学院で続ける"],["g-after","卒業したあと"],["g-kyoin","体育の先生になる"],["g-faq","よくある質問"],["g-terms","用語集"]]},
+ {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-parent","保護者の方へ"],["g-teach","先生・指導者の方へ"],["g-women","女子選手の方へ"],["g-junior","中学生の方へ"],["g-agent","エージェント"],["g-scam","詐欺にあわないために"],["g-suisen","スポーツ推薦"],["g-offer","オファーと署名"],["g-compare","日本の大学とくらべる"],["g-world","ほかの国とくらべる"],["g-div","D1・D2・D3"],["g-naia","NAIA"],["g-conf","カンファレンス"],["g-marks","記録の目安"],["g-level","全国大会に出ていない人へ"],["g-tg","テニスとゴルフの目安"],["g-juco","短大から"],["g-transfer","編入・単位"],["g-late","卒業後・社会人から"],["g-hs","高校から行く"],["g-tsushin","通信制・高卒認定から"],["g-pg","PG年（卒業後の1年）"],["g-when","入学の時期"],["g-club","クラブと学内リーグ"],["g-two","2つの競技をしたい人へ"],["g-camp","短期留学・キャンプ"],["g-road","道のり"],["g-elig","出場資格"],["g-gpa","評定とGPA"],["g-ama","賞金・スポンサー"],["g-eng","英語"],["g-engup","英語が足りないとき"],["g-sat","SAT・ACT"],["g-choose","大学の選び方"],["g-roster","チームのページの読み方"],["g-area","地域と気候"],["g-major","スポーツを学ぶ"],["g-at","トレーナーになる"],["g-sm","スポーツマネジメント"],["g-coach","コーチになる"],["g-ivy","難関大学"],["g-cal","解禁日"],["g-mail","コーチへのメール"],["g-call","コーチとの面談"],["g-visit","大学の見学"],["g-video","動画とプロフィール"],["g-sns","SNSとコーチ"],["g-tryout","トライアウト"],["g-walk","奨学金なしで入部"],["g-reg","NCAAへの登録"],["g-apply","大学への出願"],["g-result","合否のあと"],["g-essay","出願のエッセイ"],["g-docs","英文の書類"],["g-rec","推薦状の頼み方"],["g-visa","ビザ・お金"],["g-dual","アメリカ国籍・永住権の人"],["g-yaku","日本の役所の手続き"],["g-depart","渡米の準備"],["g-prep","渡米までの練習"],["g-arrive","着いてから2週間"],["g-bank","銀行・カード・スマホ"],["g-week","選手の1週間"],["g-gameday","試合の日と遠征"],["g-class","大学の授業"],["g-keep","入学後の成績"],["g-talk","練習で使う英語"],["g-dont","してはいけないこと"],["g-voice","選手2万人の声"],["g-exp","留学した選手の体験談"],["g-staff","チームを支える学生"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-natl","日本代表とNCAA"],["g-life","寮と生活"],["g-apart","寮を出る・車に乗る"],["g-food","食事と体づくり"],["g-care","けがと保険"],["g-injury","けがや手術をした人"],["g-para","障害がある人の留学"],["g-drug","薬とサプリ"],["g-mind","心の調子とホームシック"],["g-safe","いじめやハラスメント"],["g-emerg","緊急のとき"],["g-break","長い休みの過ごし方"],["g-family","家族が会いに行く"],["g-watch","日本から試合を見る"],["g-trouble","うまくいかないとき"],["g-quit","部をやめる・休学する"],["g-newcoach","コーチが代わったら"],["g-cut","部がなくなったら"],["g-return","日本の大学に戻る"],["g-grad","大学院で続ける"],["g-after","卒業したあと"],["g-kyoin","体育の先生になる"],["g-faq","よくある質問"],["g-terms","用語集"]]},
  {id:"money",jp:"お金",sj:"お金",subs:[["m-aid","奨学金"],["m-jpaid","日本の奨学金"],["m-pay","収益分配・NIL"],["m-calc","費用の計算"],["m-cost","大学ごとの学費"],["m-save","費用をおさえる"],["m-loan","ローンと送金"],["m-tax","アメリカの税金"]]},
  {id:"sports",jp:"種目",sj:"種目",subs:[["sp","種目一覧"],...SPORD.map(s=>["sp-"+s.k,s.ja])]},
  {id:"people",jp:"先輩",sj:"先輩",subs:[["j-people","現役の先輩"],["j-pros","プロ・日本代表"],["j-careers","競技以外の道"],["j-staff","大学で働くスタッフ"],["j-map","出身校マップ"],["j-orgs","高校・クラブ"],["j-track","進学のルート"],["j-schools","受け入れ大学"],["j-japan","日本出身の人数"],["j-asia","アジア出身の人数"]]},
