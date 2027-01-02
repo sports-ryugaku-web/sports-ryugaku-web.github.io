@@ -286,6 +286,11 @@ rules:[
  {sec:"tbd",what:"転校は、4年制大学どうしで1回目だけ出場資格を失わない（大学スポーツ法案）",note:"2回目は、転校した次の1年、試合に出られません。ヘッドコーチの退任、競技の廃止、大学院への進学などは例外です（第112条）。いまのD1は、学業などの条件を満たせば、前に転校したことがあっても、すぐ試合に出られます。NCAAは、署名のあとの最初の転校を1回目に数えると説明しています。これまでの転校は数えませんが、2026-27年度の途中に転校する人は1回使ったと数えられると報じられています（12月28日、ESPN）。大統領の署名待ちで、まだ成立していません。",div:["D1","D2","D3"],eff:"法案が成立したとき",status:"verified-primary",src:"S. 4668 確定版の本文／ESPN（12月28日）",url:"https://www.govinfo.gov/content/pkg/BILLS-119s4668enr/html/BILLS-119s4668enr.htm",date:"2026-12-23",pages:["g-transfer"]}
 ],
 log:[
+ {date:"2027-01-02",route:"g-div",what:"「D1・D2・D3の違い」のページを作り直しました。NCAA・D1・D2・D3とは何かの短い説明と、大学の数、奨学金を受ける選手の割合、大学の大きさの表を足しました。"},
+ {date:"2027-01-02",route:"g-two",what:"「2つの競技をしたい人へ」のページを作りました。2つ以上の競技をする選手の割合、季節の組み合わせ、D1の練習時間の規則と、両方のコーチへの伝え方をのせています。"},
+ {date:"2027-01-02",route:"g-rec",what:"「推薦状の頼み方」のページを作りました。だれに、いつ頼むか、先生が書く用紙の中身、先生に渡すメモ、頼む文の例と、英語に訳すときの決まりをのせています。"},
+ {date:"2027-01-02",route:"j-schools",what:"受け入れ大学のページに、種目ごとのチームの数と、州ごとの大学の一覧を足しました。250校の名前と種目を、文字で読めます。"},
+ {date:"2027-01-02",route:"sp",what:"種目ごとのページの最初に、その種目でアメリカの大学に行く方法をのせました。チームの数、求められる力、奨学金、入学の条件が、すぐわかります。"},
  {date:"2027-01-02",route:"c-index",what:"サイト内の検索を直しました。「怪我したらどうなる」「コーチから返信が来ない」のような話し言葉や、ちがう書き方でも、くわしいページがいちばん上に出ます。"},
  {date:"2027-01-02",route:"g-level",what:"「全国大会に出ていない人へ」のページを作りました。日本出身の選手の高校での成績、種目ごとのチームの数、陸上の入部のめやすの記録と、県大会の成績を英語で伝える言い方をのせています。"},
  {date:"2027-01-02",route:"g-prep",what:"「渡米までの練習」のページを作りました。部活を引退してから渡米までの時期ごとにすること、大学の夏の練習メニューの例、着いてすぐの気をつけ方、暑さへの慣れ方と、コーチへの英語のメールをのせています。"},
@@ -520,7 +525,7 @@ const SEO_T={
 "g-road":"アメリカの大学へのスポーツ留学：高1から渡米まで、いつ何をするか（NCAA）",
 "g-elig":"アメリカの大学スポーツに出る条件：NCAAの出場資格・GPA・コア科目",
 "g-cal":"NCAAのリクルート解禁日：コーチと連絡できるのはいつから（種目別）",
-"g-div":"NCAAとは？D1・D2・D3の違いと、NAIA・短大との比べ方",
+"g-div":"NCAAとは？D1・D2・D3の違い：大学の数、奨学金、大きさ（アメリカの大学スポーツ）",
 "g-transfer":"日本の大学からアメリカの大学（NCAA）へ：編入の単位と出場できる年数",
 "g-tryout":"アメリカの大学のトライアウト：高校生は受けられる？キャンプ・ウォークオンとのちがい",
 "g-trouble":"スポーツ留学で失敗・後悔しないために｜奨学金・転校・帰国と相談先",
@@ -582,6 +587,8 @@ const SEO_T={
 "g-result":"アメリカの大学の合否：合格・保留・補欠・不合格のあと、どうする？",
 "g-prep":"部活の引退からアメリカ留学まで：どう練習する？夏のメニューと体力テスト",
 "g-level":"全国大会に出ていなくてもアメリカの大学でスポーツはできる？実績の伝え方",
+"g-rec":"アメリカの大学の推薦状の頼み方：だれに、いつ、英語の訳と文の例",
+"g-two":"アメリカの大学で2つの競技はできる？D1・D2・D3の割合と、コーチへの伝え方",
 "g-ivy":"アイビーリーグにスポーツで入れる？奨学金と合格のしくみ（ハーバードなど難関大学）",
 "g-junior":"中学生からのスポーツ留学の準備：アメリカの大学をめざすなら、いつ何をする？",
 "g-women":"女子のスポーツ留学：アメリカの大学の種目・奨学金・安全と相談先",
@@ -654,7 +661,7 @@ const SEO_D={
 "g-road":"アメリカの大学（NCAA）へのスポーツ留学は、いつ何をすればいい？日本の高校1年生から8月の入学まで、成績の準備、コーチへの連絡、NCAAへの登録、ビザの申請を、学年の順にまとめています。",
 "g-elig":"アメリカの大学（NCAA）で試合に出るための条件を日本語で説明します。D1はコア科目16単位でGPA 2.3以上、D2は2.2以上。日本の高校の評定の換算、卒業の証明、アマチュア資格、登録の費用も。",
 "g-cal":"アメリカの大学（NCAA）のコーチから、いつ連絡が来る？メール・電話、対面、公式訪問、奨学金のオファーの解禁日を種目ごとに一覧にしました。卒業する年を選ぶと、実際の日付で出ます。",
-"g-div":"NCAAのD1・D2・D3は、強さだけのちがいではありません。運動部の奨学金があるか、学業の基準、出場できる期間、コーチと話せる時期、留学生の割合を、NAIA・短大とも比べて日本語で説明します。",
+"g-div":"NCAAとは、D1とは、D2とは、D3とは何かを、やさしく説明します。大学の数（361・296・416校）、運動部の奨学金を受ける選手の割合、大学の大きさ、成績の条件を、NCAAの2026-27年の資料でくらべました。",
 "g-transfer":"日本の大学や短大から、アメリカの大学（NCAA）に編入してプレーできる？5年の出場期間がいつ始まるか、何年残るか、日本の単位がどう移るか、移ってすぐ試合に出るための条件を説明します。",
 "g-tryout":"アメリカの大学の運動部のトライアウトやセレクションに、日本の高校生は参加できる？D1・D2・D3・NAIA・短大ごとの決まり、大学のキャンプとのちがい、コーチに聞く英語のメールの例文、申しこむ前に確かめることをまとめました。",
 "g-trouble":"アメリカのスポーツ留学がうまくいかないときの決まりと相談先。試合に出られない、奨学金が減る、授業や心がつらい、大学を移りたい、日本に戻りたいときに、だれに、何を、どの順番で相談するかをまとめました。",
@@ -716,6 +723,8 @@ const SEO_D={
 "g-result":"アメリカの大学から合否の結果が届いたあとの動き方をまとめました。合格したあとの申込金と返事の期限、合格が取り消される理由、保留（Deferred）と補欠（Waitlisted）のちがい、不合格のときの次の道、コーチに伝える英語のメールをのせています。",
 "g-prep":"高校の部活を引退してから、アメリカの大学で最初の練習が始まるまでの過ごし方をまとめました。時期ごとにすること、大学から届く夏の練習メニューの例、着いてすぐの1週間の気をつけ方、暑さに慣れる日数、コーチに体力テストを聞く英語のメールをのせています。",
 "g-level":"全国大会に出ていない高校生が、アメリカの大学で競技できるかをまとめました。日本出身の選手の高校での成績、種目ごとのチームの数、陸上の入部のめやすの記録、県大会の成績を英語で伝える言い方と、コーチへのメールの例をのせています。",
+"g-rec":"アメリカの大学への出願に使う推薦状を、だれに、いつ、どう頼むかをまとめました。大学ごとのちがい、先生が書く用紙の中身、先生に渡すメモ、日本語で頼む文の例、英語に訳すときの決まりをのせています。",
+"g-two":"アメリカの大学で2つの部に入れるかをまとめました。2つ以上の競技をする選手の割合、重なりにくい季節の組み合わせ、D1の練習時間と出場できる年数の規則、大学の決まりの例、両方のコーチに伝える英語のメールの例をのせています。",
 "g-ivy":"ハーバードなどアイビーリーグの大学に、スポーツで入れる？運動部の奨学金がないこと、家計にもとづく奨学金と留学生の審査、コーチの後押しと合格の関係、高校3年生の7月から3月までの時期をまとめました。",
 "g-junior":"アメリカの大学（NCAA）でスポーツをしたい中学生が、いまからできる準備。中学3年生の成績から審査されること、高校の選び方、英語、試合の記録の残し方、けがの予防、コーチへの連絡、無料の登録をまとめました。",
 "g-women":"女子選手がアメリカの大学（NCAA）にスポーツ留学するときに知っておきたいこと。サッカーやバレーボールなど種目ごとのチームの数、男子との奨学金のちがい、男女の平等の決まり、月経や体のこと、困ったときの相談先をまとめました。",
@@ -757,7 +766,7 @@ function seoDesc(r){
  if(r==="u-log")return `「${SITE_NAME}」の更新履歴です。NCAAの規則の改正、留学生に関わる法案、費用や奨学金の情報を、いつ、どのページで直したかを新しい順に並べています。`;
  const s=r.startsWith("sp-")&&typeof SP4!=="undefined"&&SP4.find(x=>"sp-"+x.k===r);if(!s)return "";
  const all=s.ay&&sum2(s.ay[5]),it=spIntl(s),jp=s.jp&&s.jp[5];
- return `アメリカの大学（NCAA）の${s.ja}でプレーしたい中高生へ。`+(all&&it!=null?`2021-22年度のD1・D2の選手${all.toLocaleString("en-US")}人のうち、留学生は${it.toLocaleString("en-US")}人（${(it/all*100).toFixed(1)}%）`+(jp?`、日本出身は${jp}人です。`:"です。"):"")+`${it!=null?"国別の人数と推移、":""}日本出身の選手${spHasAid(s.k)?"、奨学金の上限":""}についてまとめています。`}
+ return `アメリカの大学（NCAA）の${s.ja}でプレーしたい中高生へ。`+(SPTM[s.k]?`NCAAには${(SPTM[s.k][0]+SPTM[s.k][1]+SPTM[s.k][2]).toLocaleString("en-US")}のチームがあります。`:"")+(all&&it!=null?`2021-22年度のD1・D2の選手${all.toLocaleString("en-US")}人のうち、留学生は${it.toLocaleString("en-US")}人（${(it/all*100).toFixed(1)}%）`+(jp?`、日本出身は${jp}人です。`:"です。"):"")+`行き方${spHasAid(s.k)?"、奨学金":""}、日本出身の選手をまとめています。`}
 
  
 const $=s=>document.querySelector(s);
@@ -1420,6 +1429,24 @@ function spAid(s){const k=s.k,m=MSPK().find(x=>x.k===({"w-gymnastics":"w-gym"}[k
  <p class="mut2">${m.d1f!=null||m.d2f!=null?`平均は、上限を平均の部員数で割った計算です。実際にもらっている額ではありません${conf("","d","m_sport")}。${k==="football"?"D1の数字は、上の区分のFBSのものです。":""}`:""}「和解」は、2025年に決まったNCAAの裁判の和解のことです。参加した大学では、奨学金の人数の上限がなくなり、部員数の上限に変わりました。${m.na==null?"NAIAの規則集の表には、この種目の上限はありません。":""}</p>
  ${fqR(["m-aid","奨学金のしくみと、税金の注意"],["m-calc","自分で払う額を計算する"])}
  ${mcite("roster","d2sch","naiah","sport")}`}
+
+
+const SPTM={"baseball":[300,261,383,44.0],"m-basketball":[356,307,411,18.3],"m-xc":[321,273,387,15.7],"m-fencing":[23,1,12,18.8],"m-golf":[301,209,292,11.0],"m-gymnastics":[12,0,3,21.4],"m-icehockey":[59,10,87,29.2],"m-lacrosse":[75,82,235,42.6],"m-skiing":[11,6,17,13.0],"m-soccer":[206,211,410,34.8],"m-swim":[133,77,232,22.9],"m-tennis":[237,149,297,10.9],"m-track":[295,239,339,39.8],"m-volleyball":[26,44,128,17.6],"m-waterpolo":[28,8,17,23.5],"m-wrestling":[79,75,127,32.2],"w-basketball":[354,307,421,15.5],"w-beach":[68,24,10,18.5],"w-bowling":[38,37,20,9.7],"w-xc":[353,294,401,14.7],"w-fencing":[28,1,16,16.9],"w-fieldhockey":[79,39,164,23.4],"w-golf":[273,195,242,8.3],"w-gymnastics":[62,4,18,21.4],"w-icehockey":[35,8,78,25.4],"w-lacrosse":[127,117,281,26.5],"w-rowing":[92,15,40,47.2],"w-skiing":[11,6,17,12.9],"w-soccer":[341,268,420,30.3],"softball":[301,283,399,22.3],"w-swim":[195,100,251,23.8],"w-tennis":[304,205,331,9.7],"w-track":[345,266,350,34.9],"w-volleyball":[338,296,421,18.8],"w-waterpolo":[36,10,18,20.8],"equestrian":[19,3,24,31.0],"w-wrestling":[3,35,57,18.3],"football":[257,167,242,null]};
+const SPTM_URL="https://ncaaorg.s3.amazonaws.com/research/sportpart/2025RES_SportsSponsorshipParticipationRatesReport.pdf";
+ 
+function spHow(s,n){const k=s.k,t=SPTM[k],m=MSPK().find(x=>x.k===({"w-gymnastics":"w-gym"}[k]||k))||SP15.find(x=>x.k===k),
+ lv=/-(track|xc|swim)$/.test(k)?["g-marks","記録の目安"]:/-(tennis|golf)$/.test(k)?["g-tg","テニスとゴルフの目安"]:["g-level","全国大会に出ていない人へ"],
+ where=["D1",...(m&&m.d2!=null&&m.d2n!==0?["D2"]:[]),...(m&&m.na!=null?["NAIA"]:[])].join("・"),R=[];
+ if(t)R.push(["チームの数",`NCAAに${n0(t[0]+t[1]+t[2])}チーム（D1が${t[0]}、${t[1]?`D2が${t[1]}、`:""}D3が${t[2]}）。${t[3]?`部員は平均${Math.round(t[3])}人`:""}`]);
+ R.push(["求められる力",/-(track|xc|swim)$/.test(k)?"大学によってちがう。自己ベストと、大会の標準記録をくらべる":/-(tennis|golf)$/.test(k)?"大学によってちがう。UTRや平均スコアを、チームの選手とくらべる":"大学によってちがう。記録や試合の映像を送って、コーチに見てもらう"]);
+ if(m)R.push(["奨学金",`${where}の大学で出ることがある。一部だけの人も多い。D3には、運動部の奨学金はない`]);
+ R.push(["入学の条件","高校の成績と英語の点数。D1とD2は、NCAAの資格の審査もある"]);
+ R.push(["日本出身の選手",n?`このサイトの名鑑に${n}人（2026年12月）`:"このサイトの名鑑には、まだいない"]);
+ return `<section class="sphow"><h2 class="dh">${s.ja}で、<span class="nw">アメリカの大学に行くには？</span></h2>
+ <p class="body">自分の力に合うチームをさがし、コーチに英語でメールと映像を送って、大学に出願します。日本の高校からでも、自分でコーチに連絡できます。</p>
+ <table class="stack st-t"><thead><tr><th>知りたいこと</th><th>答え</th></tr></thead><tbody>${R.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</tbody></table>
+ ${fqR(lv,["g-mail","英語のメール"],["g-video","動画の作り方"],["m-calc","費用の計算"])}
+ ${t?`<p class="cite nokp">チームの数の出典：<a href="${SPTM_URL}" target="_blank" rel="noopener">NCAA「Sports Sponsorship and Participation Rates Report」2024-25年度（英語・PDF）</a>（2027年1月2日に確認）。${/-track$/.test(k)?"屋外の陸上の数です。":/fencing|skiing/.test(k)?"男女いっしょのチームもふくみます。":""}</p>`:""}</section>`}
 function spView(k){const s=SPK[k],sh=spShare(s),i=SPORD.indexOf(s),dir=spDir(s),cur=dir.filter(a=>a.st==="cur").length;
  const jp=s.jp?s.jp[5]:null,ch=s.iy?Math.round((spIntl(s)/spIntl(s,0)-1)*100):null;
  const prev=SPORD[i-1],next=SPORD[i+1];
@@ -1429,6 +1456,7 @@ function spView(k){const s=SPK[k],sh=spShare(s),i=SPORD.indexOf(s),dir=spDir(s),
   <div><b class="v">${ch>0?"+":""}${ch}<small>%</small></b><span>5年での増減（<span class="nw">2016-17年度</span>から）</span></div>
   <div class="jpk"><b class="v">${jp}<small>人</small></b><span>日本出身（D1・D2、<span class="nw">2021-22年度</span>${s.jr?`、<span class="nw">${s.nc}か国・地域中</span> <span class="nw">${s.jr}位</span>`:""}）</span></div>`
   :`<div class="wide"><b class="v">—</b><span>${s.ja}は、NCAAの国別データ（2016-17〜2021-22年度）に含まれていません。${s.k==="w-wrestling"?"女子レスリングは2025-26年度からNCAAの選手権種目になりました。":"NCAAが「新しく育てる種目（Emerging Sports）」として扱っている種目です。"}</span></div>`}</div>
+ ${spHow(s,dir.length)}
  ${dataKey(`この種目の日本出身は、NCAA集計では${jp!=null?jp+"人（2021-22年度、D1・D2）":"数字なし"}、名鑑では${dir.length}人（2026年12月、D1〜D3）です。上の「留学生の割合」も「出身国」の集計なので、データの章（在籍するD1の全選手、${NCY}年度）の割合とは数字が合いません。`)}
  <div class="stage" id="stage">
   <div class="stg-ctl">
@@ -1681,10 +1709,10 @@ document.addEventListener("click",e=>{if(!e.target.closest("[data-kvs]"))return;
 
 const GMAP=[
  ["しくみを知る",[["g-suisen","スポーツ推薦"],["g-offer","オファーと署名"],["g-compare","日本の大学とくらべる"],["g-div","D1・D2・D3"],["g-naia","NAIA"],["g-conf","カンファレンス"],["g-marks","記録の目安"],["g-level","全国大会に出ていない人へ"],["g-tg","テニスとゴルフの目安"]]],
- ["行き方を選ぶ",[["g-juco","短大から行く"],["g-transfer","編入・単位"],["g-late","卒業後・社会人から"],["g-hs","高校から行く"],["g-tsushin","通信制・高卒認定から"],["g-pg","PG年（卒業後の1年）"],["g-when","入学の時期"],["g-club","クラブと学内リーグ"],["g-camp","短期留学・キャンプ"]]],
+ ["行き方を選ぶ",[["g-juco","短大から行く"],["g-transfer","編入・単位"],["g-late","卒業後・社会人から"],["g-hs","高校から行く"],["g-tsushin","通信制・高卒認定から"],["g-pg","PG年（卒業後の1年）"],["g-when","入学の時期"],["g-club","クラブと学内リーグ"],["g-two","2つの競技をしたい人へ"],["g-camp","短期留学・キャンプ"]]],
  ["準備を始める",[["g-road","高1からの道のり"],["g-elig","成績と出場資格"],["g-ama","賞金・スポンサー"],["g-eng","英語の点数"],["g-engup","英語が足りないとき"],["g-sat","SAT・ACT"],["g-choose","大学の選び方"],["g-roster","チームのページの読み方"],["g-area","地域と気候"],["g-major","スポーツを学ぶ"],["g-ivy","難関大学とスポーツ"]]],
  ["コーチに連絡する",[["g-cal","コーチと話せる日"],["g-mail","英語のメール"],["g-call","コーチとの面談"],["g-visit","大学の見学"],["g-video","動画の作り方"],["g-sns","SNSとコーチ"],["g-tryout","トライアウト"],["g-walk","奨学金なしで入部"]]],
- ["手続きをする",[["g-reg","NCAAへの登録"],["g-apply","大学への出願"],["g-result","合否のあと"],["g-essay","出願のエッセイ"],["g-docs","英文の書類"],["g-visa","ビザ・お金"],["g-dual","アメリカ国籍・永住権の人"],["g-yaku","日本の役所の手続き"],["g-depart","渡米の準備"],["g-prep","渡米までの練習"],["g-arrive","着いてから2週間"],["g-bank","銀行・カード・スマホ"]]],
+ ["手続きをする",[["g-reg","NCAAへの登録"],["g-apply","大学への出願"],["g-result","合否のあと"],["g-essay","出願のエッセイ"],["g-docs","英文の書類"],["g-rec","推薦状の頼み方"],["g-visa","ビザ・お金"],["g-dual","アメリカ国籍・永住権の人"],["g-yaku","日本の役所の手続き"],["g-depart","渡米の準備"],["g-prep","渡米までの練習"],["g-arrive","着いてから2週間"],["g-bank","銀行・カード・スマホ"]]],
  ["お金を調べる",[["m-calc","費用の計算"],["m-cost","大学ごとの学費"],["m-save","費用をおさえる"],["m-loan","ローンと送金"],["m-tax","アメリカの税金"],["m-aid","運動部の奨学金"],["m-jpaid","日本の奨学金"]]],
  ["入学後の授業と競技",[["g-week","選手の1週間"],["g-gameday","試合の日と遠征"],["g-class","大学の授業"],["g-keep","入学後の成績"],["g-talk","練習で使う英語"],["g-dont","してはいけないこと"],["g-voice","選手2万人の声"],["g-staff","チームを支える学生"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-natl","日本代表とNCAA"]]],
  ["入学後のくらしと体",[["g-life","寮と生活"],["g-apart","寮を出る・車に乗る"],["g-food","食事と体づくり"],["g-care","けがと保険"],["g-injury","けがや手術をした人"],["g-para","障害がある人の留学"],["g-drug","薬とサプリ"],["g-mind","心の調子とホームシック"],["g-safe","いじめやハラスメント"],["g-emerg","緊急のとき"],["g-break","長い休みの過ごし方"],["g-family","家族が会いに行く"],["g-watch","日本から試合を見る"]]],
@@ -1986,20 +2014,38 @@ GYR.rtab=el=>{el.innerHTML=rtabHTML();const t=el;[...t.tBodies[0].rows].forEach(
  
 VIEWS["g-div"]=()=>{const S=JSUM,t=k=>TOT[k][TOT[k].length-1];
  const C=[["","D1","D2","D3","NAIA"],["学業の基準","コア16単位・GPA 2.3","コア16単位・GPA 2.2","各大学が決める","GPA 2.3など"],["運動部の奨学金","あり（和解参加校は人数の上限なし）","あり","なし","あり"],["出場できる期間","5年<span class=\"nw\">（年齢ベース）</span>","5年<span class=\"nw\">（年齢ベース）</span>","4シーズン","10学期で5シーズン<span class=\"nw\">（2027年秋から）</span>"],["資格の認定","NCAA Eligibility Center","NCAA Eligibility Center","留学生はアマチュア資格のみ","PlayNAIA＋InCred（留学生）"],["コーチの連絡","種目ごとに日付が決まる","いつでも可。対面は高2の6月15日から","資料はいつで⁠も⁠。対面は高1の修了後","時期の決まりなし"],["留学生（"+NCY+"年度）",`${n0(t("d1")[0])}人`,`${n0(t("d2")[0])}人`,`${n0(t("d3")[0])}人`,"—"],["名鑑の日本出身選手",`${S.div.I}人`,`${S.div.II}人`,`${S.div.III}人`,"（対象外）"]];
- return`${gHead("04｜D1・D2・D3の違い","強さだけで、<br>選ばない","NCAAは3つのディビジョンに分かれています。違いは競技のレベルだけではありません。奨学金、学業の基準、出場できる期間、コーチと話せる時期まで変わります。")}
+ return`${gHead("進学ガイド｜D1・D2・D3の違い","NCAAとは？ D1・D2・D3の違い","NCAAは、アメリカの大学スポーツの団体です。入っている大学は、D1・D2・D3の3つに分かれています。強さだけでなく、奨学金、大学の大きさ、成績の条件もちがいます。")}
+ <h2 class="ab-h">NCAAとは？</h2>
+ ${stP("NCAA（全米大学体育協会）は、アメリカの大学スポーツの大会を開き、選手の規則を作る団体です。約1,070の大学が入っていて、50万人以上の選手がいます。","「D」はディビジョン（Division）の頭文字で、「区分」という意味です。日本の「1部・2部」とちがい、毎年の成績で入れかわることはありません。大学が、自分に合う区分を選んで入ります。")}
+ <h2 class="ab-h">D1とは？</h2>
+ ${stP("D1は、大きな大学が多く、運動部に使うお金も、奨学金の数も、いちばん多い区分です。361の大学があり、選手の70%が運動部の奨学金を受けています。テレビで見る大学スポーツの多くは、D1の試合です。")}
+ <h2 class="ab-h">D2とは？</h2>
+ ${stP("D2は、学生が2,000人くらいの大学が多い区分です。296の大学があり、選手の77%が運動部の奨学金を受けています。1つの部の奨学金を、何人かで分ける形が中心です。そのため、学費の一部だけをもらう人が多くいます。")}
+ <h2 class="ab-h">D3とは？</h2>
+ ${stP("D3には、運動部の奨学金がありません。そのかわり、成績や家庭の事情で決まる奨学金があり、選手の80%が受けています。小さな大学が多く、416校あります。勉強と競技の両方を大事にする区分で、大学の数も選手の数も、3つのうちでいちばん多くなっています。")}
+ <h2 class="ab-h">数字でくらべると？</h2>
+ <div class="tbl"><table class="stack dvt dvn3"><thead><tr><th></th><th>D1</th><th>D2</th><th>D3</th></tr></thead><tbody>${[["大学の数","361校","296校","416校"],["選手の数","約19万9千人","約14万人","約21万人"],["学部の学生の数（まん中の大学）","8,900人","2,100人","1,600人"],["学生のうち、選手の割合","24人に1人","9人に1人","5人に1人"],["1つの大学の部の数（平均）","19","17","20"],["運動部の奨学金を受ける選手","70%","77%","なし"]].map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join("")}</tr>`).join("")}</tbody></table></div>
+ <p class="mut2">NCAAの2026-27年のガイドの数字です（大学の数は2026-27年度、ほかは2025-26年度。2027年1月2日に確認）。2つ以上の競技をする選手は、くり返し数えていることがあります。</p>
+ <h2 class="ab-h">留学生は、どこに多い？</h2>
  <div class="dv3">${[["I",t("d1"),"留学生の数も割合も、3つのうちで最も大きい。運動部の奨学金がある"],["II",t("d2"),"運動部の奨学金がある。学業の基準はD1より少し低いGPA 2.2"],["III",t("d3"),"運動部の奨学金がない。学業と競技の両立を重んじる"]].map(([d,x,txt],i)=>`<div class="dvc" style="--i:${i}"><p class="dvn">DIVISION <b>${d}</b></p><b class="v">${f1(x[0]/x[1]*100)}<small>%</small></b><span>選手全体に占める留学生（${NCY}年度）</span><p>${txt}</p><small>留学生 ${n0(x[0])}人／選手 ${n0(x[1])}人</small></div>`).join("")}</div>
+ <h2 class="ab-h">成績や連絡の決まりは、どうちがう？</h2>
  <div class="tbl"><table class="stack dvt"><thead><tr>${C[0].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${C.slice(1).map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join("")}</tr>`).join("")}</tbody></table></div>
  <p class="mut2">留学生の数はNCAA Demographics Database（${NCY}年度）。名鑑は2026年11月の調べで、D3を含みます。NAIAは「International Student-Athleteガイド」。D3の出場期間は、2027年1月のNCAA総会で年齢ベースのルールが審議される予定です。</p>
- <h2>アメリカの短大（JUCO）を経る道</h2>
+ <h2 class="ab-h">NAIAや短大は、どうちがう？</h2>
+ ${stP("NAIAは、NCAAとは別の団体です。約250の大学が入っていて、運動部の奨学金があります。短大（2年制の大学）のスポーツには、NJCAAなどの別の団体があり、短大からNCAAの大学へ移る人もいます。")}
+ <h2 class="ab-h">アメリカの短大（JUCO）を経る道</h2>
  <p class="body">名鑑の日本出身選手${S.records}人のうち、<b>${S.route[1][1]}人</b>がアメリカの短大を経てNCAAの大学に来ていました。高校から直接は${S.route[0][1]}人、ほかのNCAA校から移った人が${S.route[2][1]}人、日本の大学から移った人は${S.route[3][1]}人でした。D1では2026年6月に、米国の短大から移るときの基準が緩和され、GPA 2.0以上になりました（2026-27年度から）。ただし、<b>日本の短大はこの道に乗りません</b>。日本の短大・大学は、4年制大学からの転校として扱われます。</p>
  <div class="route" style="--cols:${S.route.map(r=>Math.max(r[1],80)+"fr").join(" ")}">${S.route.map((r,i)=>`<div style="--w:${(r[1]/S.records*100).toFixed(1)}%;--i:${i}" class="rt${i}"><b>${r[1]}人</b><span>${r[0]}</span></div>`).join("")}</div>
  <button class="lnk" data-go="g-juco">アメリカの短大から行く場合</button>
  <button class="lnk" data-go="g-naia">NAIAの大学に行く場合</button>
  <button class="lnk" data-go="g-transfer">日本の大学・短大から行く場合</button>
- <h2>大学を選ぶときに</h2>
+ <h2 class="ab-h">どの区分を選べばいい？</h2>
+ ${stP("種目や大学によっては、D2やD3の部が、D1の部より強いこともあります。区分の名前だけで決めず、次の3つを見てください。")}
+ <ul class="ab-u"><li><b>試合に出られそうか</b>：名簿の人数と、自分のポジションや種目の記録をくらべる</li><li><b>払えるか</b>：奨学金を引いたあとの、1年の費用を出す。D3は、成績で決まる奨学金を聞く</li><li><b>学びたいことがあるか</b>：専攻と、留学生への支えを見る</li></ul>
  <p class="body">D1の留学生は、大学を選ぶ理由として「奨学金の額」と「ヘッドコーチの人柄」を最も重く見ていました。米国の選手は「就職につながる学位」と「大学の評判」を上位に挙げていました（Popp ほか、2011年、D1の15校・355人の調査）。学業や卒業後の進路も、同じくらい比べてください。</p>
+ ${fqR(["g-choose","大学の選び方"],["g-level","全国大会に出ていない人へ"],["m-cost","費用の計算"])}
  <button class="lnk" data-go="l-top">留学生活</button>
- ${cite("demo")}${gcite("cbsa","age","age3","naia","naiapr","saf","lsdbi")}${gNext()}`};
+ <p class="cite nokp">出典：<a href="https://ncaaorg.s3.amazonaws.com/compliance/recruiting/NCAA_RecruitingFactSheet.pdf" target="_blank" rel="noopener">NCAA Recruiting Facts（2024年10月、英語・PDF）</a></p>${cite("demo")}${gcite("cbsa","age","age3","naia","naiapr","saf","lsdbi")}${gNext()}`};
 
  
 VIEWS["g-transfer"]=()=>`${gHead("05｜日本の大学から・単位","日本の大学に入った日から、<br>時計は進んでいる","日本の大学や短大で学んでからNCAAに移る道もあります。ただし2026年の新しいルールでは、日本の大学へのフルタイム入学で、5年の出場期間が始まります。")}
@@ -2893,7 +2939,7 @@ const PHK=Object.fromEntries(PH.map(p=>[p.key,p]));
  
 const PH_GRP={me:["library"],guide:["stadium1"],sports:["hero1"],people:["hero1","campus2"],learn:["graduation","library"],news:["stadium2"],data:["stadium2"],bill:["stadium1"],check:["campus2"]};
  
-const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-eng":["library"],"g-parent":["campus2"],"g-suisen":["stadium2"],"g-juco":["campus2"],"g-naia":["library"],"g-mail":["campus2"],"g-reg":["library"],"g-week":["campus2"],"g-video":["stadium2"],"g-care":["campus2"],"g-apply":["library"],"g-teach":["campus2"],"g-choose":["campus2"],"g-hs":["travel"],"g-after":["graduation"],"g-agent":["library"],"g-depart":["travel"],"g-women":["campus2"],"g-junior":["library"],"g-ivy":["library"],"g-level":["stadium1"],"g-prep":["stadium2"],"g-result":["campus2"],"g-bank":["library"],"g-quit":["campus2"],"g-scam":["library"],"g-emerg":["travel"],"g-apart":["campus2"],"g-safe":["campus2"],"g-gameday":["stadium1"],"g-para":["campus2"],"g-dual":["travel"],"g-kyoin":["graduation"],"g-injury":["stadium2"],"g-tsushin":["library"],"g-pg":["campus2"],"g-newcoach":["stadium1"],"g-arrive":["travel"],"g-roster":["stadium2"],"g-club":["campus2"],"g-when":["travel"],"g-mind":["campus2"],"g-class":["library"],"g-break":["stadium1"],"g-grad":["graduation"],"m-tax":["library"],"g-yaku":["travel"],"g-staff":["stadium2"],"g-walk":["campus2"],"g-dont":["stadium1"],"g-keep":["library"],"g-talk":["stadium2"],"g-voice":["hero1"],"g-natl":["stadium1"],"g-food":["campus2"],"g-cut":["stadium2"],"g-family":["travel"],"g-watch":["stadium1"],"g-sns":["campus2"],"g-return":["library"],"g-tg":["campus2"],"g-conf":["stadium2"],"g-ama":["stadium2"],"g-marks":["stadium1"],"g-essay":["library"],"m-loan":["travel"],"g-sat":["library"],"g-visit":["campus2"],"g-area":["travel"],"g-engup":["library"],"g-docs":["library"],"g-call":["library"],"m-save":["campus2"],"g-drug":["travel"],"g-offer":["library"],"g-compare":["campus2"],"g-late":["travel"],"g-major":["travel"],"g-camp":["travel"],"g-life":["library"],"g-trouble":["travel"],"g-tryout":["stadium2"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
+const PH_RT={"me-years":["campus2"],"u-rules":["stadium2"],"u-log":["library"],"g-road":["hero1"],"g-start":["graduation"],"g-eng":["library"],"g-parent":["campus2"],"g-suisen":["stadium2"],"g-juco":["campus2"],"g-naia":["library"],"g-mail":["campus2"],"g-reg":["library"],"g-week":["campus2"],"g-video":["stadium2"],"g-care":["campus2"],"g-apply":["library"],"g-teach":["campus2"],"g-choose":["campus2"],"g-hs":["travel"],"g-after":["graduation"],"g-agent":["library"],"g-depart":["travel"],"g-women":["campus2"],"g-junior":["library"],"g-ivy":["library"],"g-two":["stadium2"],"g-rec":["library"],"g-level":["stadium1"],"g-prep":["stadium2"],"g-result":["campus2"],"g-bank":["library"],"g-quit":["campus2"],"g-scam":["library"],"g-emerg":["travel"],"g-apart":["campus2"],"g-safe":["campus2"],"g-gameday":["stadium1"],"g-para":["campus2"],"g-dual":["travel"],"g-kyoin":["graduation"],"g-injury":["stadium2"],"g-tsushin":["library"],"g-pg":["campus2"],"g-newcoach":["stadium1"],"g-arrive":["travel"],"g-roster":["stadium2"],"g-club":["campus2"],"g-when":["travel"],"g-mind":["campus2"],"g-class":["library"],"g-break":["stadium1"],"g-grad":["graduation"],"m-tax":["library"],"g-yaku":["travel"],"g-staff":["stadium2"],"g-walk":["campus2"],"g-dont":["stadium1"],"g-keep":["library"],"g-talk":["stadium2"],"g-voice":["hero1"],"g-natl":["stadium1"],"g-food":["campus2"],"g-cut":["stadium2"],"g-family":["travel"],"g-watch":["stadium1"],"g-sns":["campus2"],"g-return":["library"],"g-tg":["campus2"],"g-conf":["stadium2"],"g-ama":["stadium2"],"g-marks":["stadium1"],"g-essay":["library"],"m-loan":["travel"],"g-sat":["library"],"g-visit":["campus2"],"g-area":["travel"],"g-engup":["library"],"g-docs":["library"],"g-call":["library"],"m-save":["campus2"],"g-drug":["travel"],"g-offer":["library"],"g-compare":["campus2"],"g-late":["travel"],"g-major":["travel"],"g-camp":["travel"],"g-life":["library"],"g-trouble":["travel"],"g-tryout":["stadium2"],"g-visa":["travel"],"g-transfer":["campus2"],"l-papers":["library"]};
  
 const PH_ALIAS={"m-xc":["m-track","m-xc2"],"w-xc":["w-track"],"m-track":["m-xc"],"w-track":["w-xc"]};
  
@@ -3173,17 +3219,28 @@ function schStList(){const box=$("#stlist");if(!box)return;if(!SZ){box.hidden=tr
  box.hidden=false;box.innerHTML=`<p class="stl-h">${usStJa(SZ)}の大学<span>${L.length}校</span></p>${L.length?`<div class="stl">${L.map(k=>{const x=SCHX[k];return`<button type="button" class="stl-b" data-sch="${k}"><span class="stl-n"><b>${schIds(k).length}</b>人</span><span class="stl-t"><b>${x.nm}</b><small>${DIVJ[x.dv]}${x.cf?"・"+x.cf:""}</small></span></button>`}).join("")}</div>`:`<p class="mut2">いまの絞り込みに合う大学は、この州にはありません。</p>`}`}
 document.addEventListener("click",e=>{const z=e.target.closest("[data-stz]");if(z&&z.closest("#smw")){e.preventDefault();const st=z.dataset.stz;schZoom(st===SZ&&z.tagName==="BUTTON"?null:st);if(z.tagName==="BUTTON"){const m=$("#smap");if(m)m.scrollIntoView({behavior:MOT()?"smooth":"auto",block:"center"})}return}
  if(e.target.closest("#smback")){e.preventDefault();schZoom(null)}});
+ 
+function schLists(S){const sp={};Object.values(TMX).forEach(t=>{if(SPK[t.sp])(sp[t.sp]=sp[t.sp]||{I:0,II:0,III:0,n:0},sp[t.sp][SCHX[t.sk].dv]++,sp[t.sp].n++)});
+ const by={};S.forEach(k=>{const st=schStOf(k);if(st)(by[st]=by[st]||[]).push(k)});
+ const ja=st=>st==="BC"?"カナダのブリティッシュコロンビア州":usStJa(st),sps=k=>[...new Set(SCHX[k].tm.map(t=>TMX[t]&&SPK[TMX[t].sp]?SPK[TMX[t].sp].ja:"").filter(Boolean))].join("、");
+ return`<h2 class="dh">どの種目の先輩が、多くの大学にいる？</h2>
+ <p class="body">日本出身の選手がいるチームの数を、種目ごとに数えました。種目の名前を押すと、その種目でアメリカの大学に行く方法が見られます。</p>
+ <ul class="ab-u sch-sp">${Object.entries(sp).sort((a,b)=>b[1].n-a[1].n||SPK[a[0]].ja.localeCompare(SPK[b[0]].ja,"ja")).map(([k,x])=>`<li><button type="button" class="lnk sm" data-go="sp-${k}">${SPK[k].ja}</button><br><b class="nw">${x.n}チーム</b>：${[["D1",x.I],["D2",x.II],["D3",x.III]].filter(d=>d[1]).map(d=>`${d[0]}が${d[1]}`).join("、")}</li>`).join("")}</ul>
+ <h2 class="dh">州ごとの大学の一覧</h2>
+ <p class="body">州の名前を押すと、大学の名前と、日本出身の選手がいる種目が出ます（2026年12月時点）。大学の名前を押すと、くわしい画面が開きます。</p>
+ <div class="sch-ls">${Object.entries(by).sort((a,b)=>b[1].length-a[1].length||ja(a[0]).localeCompare(ja(b[0]),"ja")).map(([st,L])=>`<details class="mv-tbl nouni"><summary>${ja(st)}（${L.length}校）</summary><ul class="ab-u">${L.sort((a,b)=>SCHX[a].nm.localeCompare(SCHX[b].nm)).map(k=>`<li><button type="button" class="lnk sm" data-sch="${k}">${SCHX[k].nm}</button><br>${DIVJ[SCHX[k].dv]}・${sps(k)}</li>`).join("")}</ul></details>`).join("")}</div>`}
 VIEWS["j-schools"]=()=>{const S=Object.keys(SCHX),nT=Object.keys(TMX).length,nC=Object.values(TMX).filter(t=>t.co).length,div={I:0,II:0,III:0};S.forEach(k=>div[SCHX[k].dv]++);
  const mx=Math.max(...S.map(k=>schIds(k).length));
  return`<p class="chn">先輩</p><h1 class="ch1">全米${S.length}の大学、${nT}のチームに、日本出身の先輩がいる</h1>
  <p class="body">名鑑の選手が在籍している大学です（2026年12月時点）。入学のしやすさや、大学の評価を示すものではありません。大学のAthletics（運動部全体）、チーム、ヘッドコーチ（大学公式のプロフィールへのリンク）、そのチームの日本出身の選手が分かります。大学を押すと、詳しい画面が開きます。</p>
  <div class="kpis4 skp"><div><b class="v">${S.length}<small>校</small></b><span>日本出身の選手がいる大学（名鑑・2026年12月）</span></div><div><b class="v">${div.I}<small>校</small></b><span>D1</span></div><div><b class="v">${div.II}<small>校</small></b><span>D2</span></div><div><b class="v">${div.III}<small>校</small></b><span>D3</span></div></div>
  ${schMapHTML(S,mx)}
- <div class="pctl"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input id="sq" type="search" placeholder="大学名・州・カンファレンス・コーチ名で探す" aria-label="大学名・州・カンファレンス・コーチ名で探す" autocomplete="off"></label>
+ <div class="sch-pick"><div class="pctl"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input id="sq" type="search" placeholder="大学名・州・カンファレンス・コーチ名で探す" aria-label="大学名・州・カンファレンス・コーチ名で探す" autocomplete="off"></label>
  <div class="prow"><div class="seg" role="group" aria-label="ディビジョンで絞り込む">${[["","すべて"],["I","D1"],["II","D2"],["III","D3"]].map(([k,t])=>`<button aria-pressed="${k===SF.d}" data-sd="${k}">${t}</button>`).join("")}<span class="segi" data-h="1" aria-hidden="true"></span></div>
  <div class="seg" role="group" aria-label="並べ方">${[["n","人数順"],["a","ABC順"]].map(([k,t])=>`<button aria-pressed="${k===SF.o}" data-so="${k}">${t}</button>`).join("")}<span class="segi" data-h="1" aria-hidden="true"></span></div><span class="pcount" id="scount" aria-live="polite"></span></div>
  <div class="chips" role="group" aria-label="種目で絞り込む">${[["","すべての種目"],...JTOP.map(s=>[s,s]),["他","その他の種目"]].map(([k,t])=>`<button aria-pressed="${k===SF.sp}" data-ssp="${k}">${t}</button>`).join("")}</div></div>
- <div class="sgrid" id="sgrid"></div><button class="pmore" id="smore" hidden>もっと見る</button>
+ <div class="sgrid" id="sgrid"></div><button class="pmore" id="smore" hidden>もっと見る</button></div>
+ ${schLists(S)}
  <p class="mut2">大学・チーム・ヘッドコーチの情報は、各大学のAthleticsの公式サイトで確認しました（毎週更新）。${nC?`<span class="nw nokp">${nT}チーム</span>のうち<span class="nw nokp">${nC}チームで</span>、ヘッドコーチを確認できています。`:""}コーチの経歴は、公式の経歴をもとに運営者がまとめた日本語の要約です（原文は各大学の公式サイトで確かめてください）。写真と連絡先は、各大学の公式サイトで見られます。</p>
  ${nextBtn()}`};
 function schSetup(){if(!$("#sgrid"))return;SF.n=60;$("#sq").value=SF.q;schRender();let t=0;$("#sq").addEventListener("input",e=>{clearTimeout(t);t=setTimeout(()=>{SF.q=e.target.value;SF.n=60;schRender()},160)})}
@@ -3492,6 +3549,8 @@ const QS={
  "g-result":"合格、補欠、不合格。結果が届いたら、どうする？",
  "g-prep":"部活を引退してから渡米まで、どう練習する？",
  "g-level":"全国大会に出ていなくても、アメリカの大学で競技できる？",
+ "g-rec":"アメリカの大学に出す推薦状は、だれに、どう頼む？",
+ "g-two":"アメリカの大学で、2つの競技はできる？",
  "g-ivy":"アイビーリーグなどの難関大学",
  "g-junior":"中学生のうちにできること",
  "g-women":"女子選手のスポーツ留学",
@@ -3515,7 +3574,7 @@ const QS={
  "g-road":"進学までに、いつ何をする？",
  "g-elig":"試合に出るための条件は？",
  "g-cal":"コーチと話せるのは、いつから？",
- "g-div":"D1・D2・D3は、何が違う？",
+ "g-div":"NCAAとは？ D1・D2・D3の違い",
  "g-transfer":"日本の大学からでも行ける？",
  "g-visa":"学生ビザで、何ができる？",
  "g-work":"学生ビザで、どんな仕事ならできる？",
@@ -3569,10 +3628,10 @@ const QS={
  "c-privacy":"入れた情報は、どう扱われる？",
  "c-remove":"載っている情報を、消してほしいときは？"};
  
-const ANS=new Set(["g-div","g-transfer","j-people","j-pros","j-careers","j-staff","j-map","j-orgs","j-track","j-schools","j-japan","j-asia","l-model","d-growth","d-sports","d-rookies","d-world","d-rules","d-top","d-cap","b-now"]);
+const ANS=new Set(["g-transfer","j-people","j-pros","j-careers","j-staff","j-map","j-orgs","j-track","j-schools","j-japan","j-asia","l-model","d-growth","d-sports","d-rookies","d-world","d-rules","d-top","d-cap","b-now"]);
 function nameApply(p){if(!p||cur==="home")return;const r=RT[cur];if(!r)return;const G=GROUPS.find(g=>g.id===r.g),sport=cur.startsWith("sp-");
  const ey=p.querySelector(".chn");if(ey)ey.textContent=sport?G.jp:`${G.jp}｜${r.jp}`;
- const h=p.querySelector("h1");if(h&&QS[cur]){const old=h.textContent.replace(/\s+/g," ").trim(),oldH=h.innerHTML.trim();h.textContent=QS[cur];
+ const h=p.querySelector("h1");if(h&&QS[cur]){const old=h.textContent.replace(/\s+/g," ").trim(),oldH=h.innerHTML.trim();h.textContent=QS[cur];if(cur==="g-div")h.innerHTML=h.innerHTML.replace("D1・D2・D3の違い",'<span class="nw">D1・D2・D3の違い</span>');
    
   if(ANS.has(cur)&&old&&old!==QS[cur])h.insertAdjacentHTML("afterend",`<p class="ans"><b>答え</b><span>${oldH}</span></p>`)}
   
@@ -4237,7 +4296,7 @@ const SR_KW={
 "g-suisen":"推薦 スカウト スカウトされ 特待生 特待 スポーツ入試 推薦入試 声がかかる リクルート",
 "g-offer":"オファー 契約 署名 サイン 条件交渉 内定 口約束 取り消し nli",
 "g-compare":"日本の大学 比較 違い ちがい メリット デメリット どっちがいい 行くべき 後悔 大学と迷",
-"g-div":"ディビジョン division 区分 d1 d2 d3 1部 2部 3部 一部 二部 強さの違い ncaaとは",
+"g-div":"ディビジョン division 区分 d1 d2 d3 1部 2部 3部 一部 二部 強さの違い ncaaとは d1とは d2とは d3とは ディビジョンとは 何校 大学の数",
 "g-naia":"ncaaじゃない ncaa以外 naia",
 "g-conf":"カンファレンス リーグ big10 bigten acc sec big12 所属リーグ",
 "g-marks":"記録 タイム 標準記録 自己ベスト 水泳 競泳 陸上 何秒 速さ 距離 レベル どのくらい速い",
@@ -4275,6 +4334,8 @@ const SR_KW={
 "g-apply":"出願 願書 申し込み 申込み 受験 締め切り 締切 コモンアプリ commonapp 推薦状 出願料 入学手続き",
 "g-result":"合格 不合格 落ちた 落ちたら 補欠合格 保留 ウェイトリスト 結果 合否 滑り止め すべり止め 合格発表 合格取り消し",
 "g-essay":"エッセイ 作文 志望理由 志望動機 小論文 自己pr 自己紹介文",
+"g-rec":"推薦状 推薦書 推薦文 推薦 レター 頼み方 先生に頼む 担任 監督の推薦 recommendation",
+"g-two":"2つの競技 二つの競技 2競技 複数競技 掛け持ち かけもち 兼部 二刀流 両立 マルチスポーツ 別の競技 転向 競技変更",
 "g-docs":"調査書 英訳 成績証明書 卒業証明書 英文 翻訳 書類 推薦状 証明書 ワクチン 予防接種 診断書",
 "g-visa":"ビザ visa f1 i20 大使館 領事館 面接予約 在留 残高証明 opt 永住 ビザ面接 落ちる",
 "g-dual":"二重国籍 ハーフ ミックス 米国籍 アメリカ国籍 グリーンカード 永住権 市民権 帰国子女 アメリカ生まれ",
@@ -5158,6 +5219,8 @@ ${fqS("アメリカの銀行の口座は、留学生でも作れる？","作れ�
 ${fqS("補欠（Waitlisted）になったら、どうする？","待つかどうかを答えてから、ほかの大学へ申込金を払って、席を取っておきます。補欠の人に合格が出るのは、多くの入学者が決まる5月1日のあとが多いです。I-20とビザの時間がいるので、いつまで待つかを決めておきましょう。",["g-result","合否のあと"])}
 ${fqS("部活を引退してから渡米まで、どう練習すればいい？","まず休んで、けがを治します。秋から少しずつ体を戻し、4月か5月に、大学のコーチに夏の練習メニューと体力テストの中身を聞きましょう。着いてからの1週間は、自分で練習を足さないことが大切です。",["g-prep","渡米までの練習"])}
 ${fqS("全国大会に出ていなくても、入れる？","できる可能性はあります。NCAAの規則に、全国大会に出たことという条件はありません。強さはチームによって大きくちがうので、記録や映像で、自分の力に合うチームをさがします。",["g-level","全国大会に出ていない人へ"])}
+${fqS("推薦状は、だれに頼む？","多くは、授業を受けた教科の先生です。部活動のコーチの推薦状を受け取るかどうかは、大学ごとにちがいます。推薦状がいらない大学もあります。",["g-rec","推薦状の頼み方"])}
+${fqS("2つの部に入れる？","入れる大学があります。D3に多く、両方のコーチが認めることが前提です。D1の規則では、2つの競技をしても、活動は合わせて1日4時間、週20時間までです。",["g-two","2つの競技をしたい人へ"])}
 ${fqS("寮には、必ず入る？","1年生に、寮に住むことを義務づけている大学があります。冬休みなどに閉まる寮もあるので、休みの間の過ごし方を、行く前に決めておきます。",["g-life","寮と生活"])}
 ${fqS("短期のスポーツ留学はできる？","できます。大学が開くキャンプは、参加費を払えば、だれでも申しこめます。14日以上の計画なら、返さなくてよい奨学金「トビタテ！留学JAPAN」に応募できることもあります。",["g-camp","短期留学・キャンプ"])}
 ${fqS("アスレティックトレーナーの資格は、アメリカの大学の4年間でとれる？","いまは、とれません。認定された大学院の修士を修了して、試験に合格する必要があります。大学の4年間では、大学院が求める科目をとっておきます。",["g-major","スポーツを学ぶ"])}
@@ -5803,7 +5866,7 @@ ${fqR(["g-depart","合格してから渡米まで"],["g-visa","ビザ・お金"]
 <h2 class="ab-h">コーチに、英語で聞くには？</h2>
 ${stP("コーチから誘いがあったら、どの締め切りで出すか、入試の担当に勧誘のことを伝えるか、SATやACTがいるか、合格がいつわかるか、日本の成績証明のことをだれに聞くかをたずねましょう。角かっこの中を書きかえてください。")}
 ${cmBox("出願について聞くメール",AP_ASK,"en")}
-${fqR(["g-result","合否のあと"],["g-essay","出願のエッセイ"],["g-sat","SAT・ACT"],["g-docs","英文の書類"],["g-choose","大学の選び方"],["g-mail","コーチへの英語のメール"],["g-video","動画とプロフィール"])}
+${fqR(["g-rec","推薦状の頼み方"],["g-result","合否のあと"],["g-essay","出願のエッセイ"],["g-sat","SAT・ACT"],["g-docs","英文の書類"],["g-choose","大学の選び方"],["g-mail","コーチへの英語のメール"],["g-video","動画とプロフィール"])}
 <p class="cite nokp">出典：${AP_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2026年12月31日に確認）。大学の名前は、ちがいを見せるための例で、勧めるものではありません。締め切りと金額は毎年変わるので、必ず大学の公式ページで確かめてください。英語のメールは、このサイトが考えたものです。</p>${gNext()}`;
 
 
@@ -5843,6 +5906,7 @@ ${fqR(["g-reg","NCAAへの登録（生徒に渡されるお願いの文）"],["g
 ${stP("推薦状がいるかどうか、だれが何通書くかは、大学ごとに決まっています。先生だけでなく、部活動の指導者に頼める大学もあります。Common Appという出願のサイトでは、生徒が先生を招待してから、先生が自分のアカウントを作って出します。","競技の成績だけでなく、授業での様子や、まわりの人との関わりが伝わる出来事を1つか2つ書くと、人がらが伝わります。下の見本の角かっこの中を書きかえてください。")}
 ${cmBox("推薦状の見本（英語）",TE_REC,"en")}
 <ul class="ab-u"><li>事実だけを書く。順位や記録は、確かめてから書く</li><li>病気や家庭の事情は、本人と保護者の了解なしに書かない</li><li>学校の用紙と、学校のメールアドレスを使う</li></ul>
+${fqR(["g-rec","生徒が見る「推薦状の頼み方」と、用紙の中身"])}
 <h2 class="ab-h">部活動や大会で、気をつけることは？</h2>
 ${stP("NCAAは、選手がプロのような扱いを受けていないかを審査します。次のことは、審査で聞かれます。すべてが禁止というわけではありませんが、内容によっては、出られる期間がへることがあります。")}
 <ul class="ab-u"><li>大会で賞金を受け取った</li><li>プロのチームと契約した、練習や試験に参加した</li><li>プロの選手といっしょに試合に出た</li><li>代理人（エージェント）と書面で契約した</li><li>競技をすることで、お金や特別な扱いを受けた</li><li>高校を卒業したあと、大学に入らずに試合に出つづけた</li></ul>
@@ -7025,7 +7089,7 @@ ${fqR(["g-elig","NCAAの成績の条件"],["m-save","成績でもらえる奨学
 <h2 class="ab-h">大学に、英語でどう聞く？</h2>
 ${cmBox("成績証明書について聞くメール（英語）",DCS_Q,"en")}
 <p class="mut2">日本語の意味：学校は、日本語と英語の成績証明書を出せます。1. 英語のものだけで足りますか。日本語のものもいりますか。2. 訳がいるときは、だれが訳せますか。学校の先生でもよいですか。3. 学校から直接送りますか。メールでよいですか。4. 中学3年の成績はいりますか。5. 成績を外部の会社に評価してもらう必要がありますか。</p>
-${fqR(["g-tsushin","通信制・高卒認定から"],["g-essay","出願のエッセイ"],["m-loan","ローンと送金"],["g-mail","コーチへの英語のメール"],["g-road","高1から渡米まで"])}
+${fqR(["g-rec","推薦状の頼み方"],["g-tsushin","通信制・高卒認定から"],["g-essay","出願のエッセイ"],["m-loan","ローンと送金"],["g-mail","コーチへの英語のメール"],["g-road","高1から渡米まで"])}
 <p class="cite nokp">出典：${DCS_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("／")}（2027年1月1日に確認。NCAAの2つの資料は2026年12月31日に確認）。大学と県の名前は、ちがいを見せるための例で、勧めるものではありません。書類の英語の名前、お願いの文、成績の説明の見本、送るときの工夫、英語のメールは、このサイトが考えたものです。</p>${gNext()}`;
 
 
@@ -7354,7 +7418,7 @@ ${stP("むずかしい単語がなくても、何を見て、何をしたかが�
 <h2 class="ab-h">どの順番で書く？</h2>
 <ol class="ab-u"><li><b>材料を出す</b>（1週間）：うれしかった日、くやしかった日、考えが変わった日を、日本語で20個書く</li><li><b>1つにしぼる</b>：ほかの人には書けない話を選ぶ。設問は、あとで合うものを選んでよい</li><li><b>英語で下書きする</b>（2週間）：短い文で書く。日本語で全部書いてから訳すと、長くて固い英語になりやすい</li><li><b>声に出して読む</b>：自分が話さない言い方を直す</li><li><b>人に見てもらう</b>：英語の先生などに、わかりにくい所を聞く。書き直すのは自分</li><li><b>願書に入れて見直す</b>：貼りつけると記号が変わることがある</li></ol>
 ${stP("高校3年の秋に出願する人は、高校3年の夏休みのはじめに始めると、直す時間がとれます。")}
-${fqR(["g-road","高1から渡米まで"],["g-docs","英文の書類"],["g-teach","先生が書く推薦状の見本"])}
+${fqR(["g-rec","推薦状の頼み方"],["g-road","高1から渡米まで"],["g-docs","英文の書類"],["g-teach","先生が書く推薦状の見本"])}
 <h2 class="ab-h">AIや翻訳を、使ってもいい？</h2>
 ${stP("AIが作った文を、自分の文として出してはいけません。Common Appの決まりでは、ほかの人の文や、AIが作った中身を自分のものとして出すことは、不正にあたります。","どこまで使ってよいかは、大学ごとにちがいます。カリフォルニア工科大学の決まりを、例として見てみましょう。")}
 <table class="stack st-t"><thead><tr><th>使い方</th><th>カリフォルニア工科大学の考え</th></tr></thead><tbody>
@@ -8569,7 +8633,7 @@ ${fqR(["g-visa","ビザ・お金"],["g-work","学生ビザで働く"],["g-class"
 <ol class="ab-u"><li>大学の名前と「club sports」で検索し、レクリエーションの部署（Campus Recreation）のページを開く</li><li>種目の一覧から、自分の種目を選ぶ。男子・女子・男女いっしょの区別も見る</li><li>会費、練習の曜日、トライアウトの日を書きとめる</li><li>最近の試合の結果とSNSを見て、いまも活動しているかを確かめる。クラブは、学生が集まらずに休むことがある</li><li>役員に、英語でメールを送る</li></ol>
 ${cmBox("クラブの役員に送るメール（英語）",CLB_M,"en")}
 <p class="mut2">日本語の意味：日本の学生で、[2028]年8月に[大学]に入学します。[サッカー]を、高校まで[6]年間しました。トライアウトはいつで、1年生も受けられますか。会費はいくらで、何がふくまれますか。練習は週に何日で、遠征はどのくらいありますか。プレーするのに、自分の医療保険がいりますか。</p>
-${fqR(["g-choose","大学の選び方"],["g-apply","大学への出願"],["g-staff","チームを支える学生"])}
+${fqR(["g-two","2つの競技をしたい人へ"],["g-choose","大学の選び方"],["g-apply","大学への出願"],["g-staff","チームを支える学生"])}
 <p class="cite nokp">出典：3つの形のちがいと、クラブの費用・練習：<a href="https://www.towson.edu/studentlife/activities/recreation/campusrec/sports/clubs/faq.html" target="_blank" rel="noopener">タウソン大学</a>・<a href="https://bc.edu/bc-web/offices/rec/sports/club-sports/faq.html" target="_blank" rel="noopener">ボストンカレッジ</a>・<a href="https://uwlax.edu/recsports/sport-clubs/sport-club-faq" target="_blank" rel="noopener">ウィスコンシン大学ラクロス校</a>・<a href="https://urec.sl.ua.edu/sports/sports-club/sport-club-frequently-asked-questions/" target="_blank" rel="noopener">アラバマ大学</a>・<a href="https://recsports.indiana.edu/activites/club-sports.html" target="_blank" rel="noopener">インディアナ大学</a>・<a href="https://coastal.edu/recreation/clubsports/faqs" target="_blank" rel="noopener">コースタルカロライナ大学</a>／5年の数え方：<a href="${DN_MAN}" target="_blank" rel="noopener">NCAA「Division I 2026-27 Manual」</a>（12.6）（いずれも2027年1月2日に確認）。例文と、探し方の順番は、このサイトが作りました。</p>
 ${gNext()}`;
 
@@ -8631,7 +8695,7 @@ ${fqR(["g-cut","部がなくなったら"],["g-choose","大学の選び方"])}
 ${stP("名簿と日程を見たことを1文入れると、同じ文を多くの大学に送ったメールではないと伝わります。選手の名前は出さず、人数と学年だけを書きます。")}
 ${cmBox("名簿を見てから送るメール（英語）",RST_M,"en")}
 <p class="mut2">日本語の意味：メールの前に、[2026]年の名簿と日程を見ました。[ゴールキーパー]が[3]人いて、[2]人が4年生だと知りました。私は[ゴールキーパー]で、[2028]年3月に日本の高校を卒業します。[2028]年の秋に入る[ゴールキーパー]を探していますか。このポジションでは、どのくらいの力の選手を探していますか。</p>
-${fqR(["g-mail","コーチへの英語のメール"],["g-cal","コーチと話せる日"],["g-video","動画の作り方"])}
+${fqR(["g-two","2つの競技をしたい人へ"],["g-mail","コーチへの英語のメール"],["g-cal","コーチと話せる日"],["g-video","動画の作り方"])}
 <p class="cite nokp">出典：ページの項目と略語：<a href="https://bceagles.com/sports/mens-soccer/roster" target="_blank" rel="noopener">ボストンカレッジの名簿</a>・<a href="https://bceagles.com/sports/mens-soccer/stats" target="_blank" rel="noopener">成績</a>・<a href="https://goheels.com/sports/womens-soccer/roster" target="_blank" rel="noopener">ノースカロライナ大学の名簿</a>（男子・女子サッカー。読み方の例で、すすめているのではありません）／人数の上限：<a href="${DN_MAN}" target="_blank" rel="noopener">NCAA「Division I 2026-27 Manual」</a>（17.2。和解に参加する大学の決まり）（いずれも2027年1月2日に確認）。架空の名簿、数え方、例文は、このサイトが作りました。</p>
 ${gNext()}`;
 
@@ -9749,8 +9813,136 @@ ${fqR(["g-roster","チームのページの読み方"],["g-choose","大学の選
 <h2 class="ab-h">コーチに、どう聞く？</h2>
 ${cmBox("全国大会に出ていない人が送るメールの例",LVL_M,"en")}
 <p class="mut2">日本語の意味：わたしは日本の○○高校の○○（ポジション）で、○年3月に卒業します。チームは県大会（150チーム）でベスト16でした。全国大会には出ていません。／（陸上や競泳の人）自己ベストは100mで11秒05（2026年6月）、1年前は11秒42です。／試合の全部の映像と、よい場面の映像のリンクです。／GPAは3.6、英語の試験は○点です。／この力は、求めているレベルに近いですか。足りないなら、夏までに何を伸ばせばよいですか。［ ］の中は例なので、自分のことに書きかえてください。</p>
-${fqR(["g-mail","英語のメール"],["g-call","コーチとの面談"],["g-tryout","トライアウト"])}
+${fqR(["g-two","2つの競技をしたい人へ"],["g-mail","英語のメール"],["g-call","コーチとの面談"],["g-tryout","トライアウト"])}
 <p class="cite nokp">出典：${LVL_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(" ／ ")}（いずれも2027年1月2日に確認）。大学は例で、すすめるものではありません。記録のめやすは、年ごとやチームの事情で変わります。アイオワ大学のページには、更新した日が書かれていません。英語の言い方、さがし方の順番は、このサイトの考えです。</p>
+${gNext()}`;
+
+
+
+const RCO_J=`○○先生
+
+お世話になっております。○年○組の○○です。
+アメリカの大学に出願するため、英語の推薦状を書いていただけないでしょうか。
+
+・出願する大学：○○大学（ほか○校）
+・大学の締め切り：○月○日。○月○日までに出していただけると助かります
+・出し方：大学から先生に届くメールの案内にそって、先生に直接送っていただきます
+・お願いしたい理由：○○の授業を2年間受け、○○に取り組んだ様子を見ていただいたからです
+
+わたしの記録をまとめたメモと、用紙の日本語の説明をお渡しします。
+英語で書くことがむずかしいときは、日本語で書いていただき、別の先生に訳していただく方法もあります。
+むずかしいときは、えんりょなくおっしゃってください。
+
+○○（名前）`;
+const RCO_E=`Hello,
+My name is [Name]. I am a high school student in Japan, and I am applying for fall [year].
+I have three questions about letters of recommendation.
+1. How many letters do you need, and who should write them?
+2. Do you accept a letter from my high school coach?
+3. My teacher will write in Japanese. Who may translate the letter, and do you need the original as well?
+Thank you,
+[Name]`;
+const RCO_F="https://college.harvard.edu/sites/default/files/2026-08/";
+const RCO_SRC=[["Common App 先生が書く用紙 2026-27年（英語・PDF）",RCO_F+"FY_teacher%20evaluation.pdf"],["Common App 学校の報告書 2026-27年（英語・PDF）",RCO_F+"FY_school%20report.pdf"],["Common App そのほかの推薦者の用紙 2026-27年（英語・PDF）",RCO_F+"FY_other%20recommendation.pdf"],["Common App 推薦者の種類（英語）","https://www.commonapp.org/counselors-and-recommenders"],["ハーバード大学 出願に必要なもの（英語）","https://college.harvard.edu/admissions/apply/first-year-applicants"],["ハーバード大学 海外からの出願（英語）","https://college.harvard.edu/admissions/apply/international-applicants"],["ペンシルベニア大学（英語）","https://ask.admissions.upenn.edu/support/solutions/articles/157000361227-do-my-letters-of-recommendation-need-to-be-in-english-"],["コネチカット大学（英語）","https://admissions.uconn.edu/apply/international/first-year/"],["シンシナティ大学（英語）","https://admissions.uc.edu/information/international/requirements/freshman.html"],["オレゴン大学（英語）","https://admissions.uoregon.edu/international-freshmen-requirements"],["カリフォルニア大学（英語）","https://admission.universityofcalifornia.edu/counselors/preparing-freshman-students/index.html"]];
+VIEWS["g-rec"]=()=>`${gHead("進学ガイド｜推薦状の頼み方","アメリカの大学に出す推薦状は、だれに、どう頼む？","いるかどうかは、大学ごとにちがいます。いるときは、授業を受けた先生に早めに頼みます。先生に渡すメモと、頼む文の例をのせました。")}
+<h2 class="ab-h">推薦状は、どの大学でもいる？</h2>
+${stP("いいえ。かならずいる大学、出しても出さなくてもよい大学、送らないでほしいという大学があります。次の5つは例です。")}
+<table class="stack st-t"><thead><tr><th>大学の例</th><th>決まり</th></tr></thead><tbody>
+<tr><th scope="row">ハーバード大学</th><td>先生2人の推薦状と、学校からの手紙がいる</td></tr>
+<tr><th scope="row">コネチカット大学</th><td>2通。出さなくてもよいが、あるほうが望ましい</td></tr>
+<tr><th scope="row">シンシナティ大学</th><td>出さなくてもよいが、あるほうが望ましい。親や家族が書いたものは認めない</td></tr>
+<tr><th scope="row">オレゴン大学</th><td>出さなくてもよい。特別な事情で成績が下がったときは、先生などの推薦状を2通出す</td></tr>
+<tr><th scope="row">カリフォルニア大学</th><td>大学から求められたとき以外は、送らない</td></tr></tbody></table>
+${stP("まず、出願する大学の留学生向けのページで、何通いるか、だれが書くかを確かめましょう。運動部のコーチに誘われている人も、大学への出願の書類は同じように必要です。")}
+${fqR(["g-apply","大学への出願"],["g-docs","英文の書類"])}
+<h2 class="ab-h">だれに頼めばいい？</h2>
+${stP("Common Appという出願のサイトでは、書く人が3つに分かれています。")}
+<table class="stack st-t"><thead><tr><th>書く人</th><th>日本の高校なら</th><th>書くこと</th></tr></thead><tbody>
+<tr><th scope="row">教科の先生（Teacher）</th><td>英語、数学、理科、社会などの授業を受けた先生</td><td>授業での様子、考える力、取り組み方</td></tr>
+<tr><th scope="row">学校の担当者（Counselor）</th><td>担任や進路指導の先生など。頼めるのは1人</td><td>学校の説明、成績、学校生活の様子</td></tr>
+<tr><th scope="row">そのほかの人（Other recommender）</th><td>部活動の監督やコーチ、アルバイト先の人など</td><td>チームの中での様子、人がら</td></tr></tbody></table>
+<ul class="ab-u"><li>部活動のコーチの推薦状は、受け取らない大学もある。教科の先生の代わりになるとは考えない</li><li>有名な人より、あなたをよく知っている先生に頼む</li><li>監督が教科も教えているときは、どちらの立場で書くかを決めてもらう</li></ul>
+<h2 class="ab-h">先生は、何を書く？</h2>
+${stP("Common Appの2026-27年の用紙では、先生は次のことを書きます。日本の推薦書とちがい、クラスのほかの生徒とくらべた評価もつけます。")}
+<ul class="ab-u"><li>あなたを知っている期間と、どんな関わりか</li><li>あなたをあらわす、最初にうかぶ言葉</li><li>教えた授業の名前と、むずかしさ</li><li>勉強、やる気、リーダーシップ、失敗したときの態度、人への思いやりなど、15の項目の評価。「上位10%」「上位5%」などから選ぶ。わからない項目は「No basis（判断できない）」を選べる</li><li>1,000語までの文章</li></ul>
+${stP("英語の見本と、先生に気をつけてほしいことは、先生向けのページにあります。このページといっしょに見てもらいましょう。")}
+${fqR(["g-teach","先生が書く推薦状の見本"])}
+<h2 class="ab-h">いつ、どうやって頼む？</h2>
+${stP("締め切りの2か月前を目安に頼みましょう。11月1日が締め切りなら、9月のはじめです。夏休みの前に一度相談しておくと、先生も準備ができます。")}
+<ol class="ab-u"><li>大学のページで、通数、書く人、締め切りを確かめる</li><li>先生に会って、書いてもらえるかを聞く。断りやすい聞き方をする</li><li>引き受けてもらえたら、メモを渡す</li><li>出願のサイトに、先生の名前とメールアドレスを入れる。先生に案内のメールが届く</li><li>締め切りの2週間前に、届いているかを先生に聞く</li><li>出してもらったら、お礼を言う。結果が出たら、合否にかかわらず伝える</li></ol>
+${stP("先生のメールアドレスは、学校のものを入れてよいかを先に聞きます。案内のメールが英語なので、迷惑メールに入っていないかも見てもらいましょう。")}
+${cmBox("先生に頼む文の例",RCO_J,"ja")}
+<h2 class="ab-h">先生に渡すメモには、何を書く？</h2>
+<ul class="ab-u"><li>出願する大学の名前、締め切り、出し方</li><li>勉強したい専攻と、その理由</li><li>先生の授業でがんばったこと。レポートや発表など、先生が思い出せること</li><li>部活動の役わり、大会の結果、練習の日数</li><li>苦労したことと、どう乗りこえたか。書いてほしくないことも伝える</li><li>英語でのあなたの名前のつづり。パスポートと同じにする</li></ul>
+${stP("文章を自分で書いて、先生に名前だけ書いてもらうことは、しないでください。先生が見たことを、先生の言葉で書いてもらうものです。")}
+<h2 class="ab-h">日本語で書いてもらっても、いい？</h2>
+${stP("英語にして出します。ペンシルベニア大学は、推薦状は英語でなければならず、ほかの言葉で書いたものは英語に訳し、内容を秘密にするよう求めています。","訳す人の決まりも、大学ごとにちがいます。ハーバード大学の決まりは次のとおりです。")}
+<ul class="ab-u"><li>本人が訳してはいけない</li><li>専門の業者でなくてもよい。英語の先生が訳したものでもよい</li><li>訳した人の名前、あなたとの関係、連絡先、資格を書く</li><li>もとの日本語の推薦状もいっしょに出す</li><li>AIを使って訳したときは、使った道具の名前と、全体を見直したことを書く</li></ul>
+${cmBox("大学に、推薦状の決まりを聞くメールの例",RCO_E,"en")}
+<p class="mut2">日本語の意味：わたしは日本の高校生で、○年の秋の入学に出願します。推薦状について、3つ質問があります。1．何通必要で、だれが書けばよいですか。2．高校の部活動のコーチの推薦状も受け取りますか。3．先生は日本語で書きます。だれが訳してよいですか。もとの推薦状もいりますか。</p>
+<h2 class="ab-h">推薦状は、自分で読める？</h2>
+${stP("ふつうは、先生が大学に直接出します。シンシナティ大学のように、本人が送った推薦状を受け取らない大学もあります。","Common Appでは、推薦状を見る権利を「放棄する（waive）」か「放棄しない（do not waive）」かを選びます。この選択は、出願するすべての大学に使われます。推薦状か願書がひとつでも出されたあとは、変えられません。意味を先生と保護者に話してから選びましょう。")}
+<h2 class="ab-h">よくある質問</h2>
+${fqS("先生に断られたら？","ほかの先生に頼みます。英語がむずかしいという理由なら、日本語で書いて英語の先生に訳してもらう方法を伝えましょう。大学が認めるかは、先に確かめます。",["g-teach","先生に見せるページ"])}
+${fqS("もう卒業した人は？","卒業した高校の先生に頼めるか、いまのコーチや上司でもよいかを、大学に聞きます。",["g-late","卒業してから目指す"])}
+${fqS("コーチに送るメールにも、推薦状をつける？","かならずつけるものではありません。まず、映像、記録、成績を送りましょう。高校の監督の連絡先を書いておくと、コーチが直接聞けます。監督に、書いてよいかを先に聞いてください。",["g-mail","英語のメール"])}
+<p class="cite nokp">出典：${RCO_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(" ／ ")}（いずれも2027年1月2日に確認）。大学は例で、すすめるものではありません。頼む時期、渡すメモ、文の例は、このサイトが考えたものです。</p>
+${gNext()}`;
+
+
+
+const TWS_M=`Dear Coach [Last name],
+My name is [Name], and I will graduate from [High School] in Japan in March [year].
+I play [soccer] in the fall, and I also run [the 400m: 50.10] in the spring. I would like to do both in college, with [soccer] as my main sport.
+1. Do any of your current players compete in another sport?
+2. Would you support it if the other coach agrees?
+3. How would practice work when the two seasons overlap?
+I am also writing to Coach [Last name] of the [track and field] team.
+Thank you for your time,
+[Name]`;
+const TWS_SRC=[["NCAA D1の規則集 2026-27年（英語・PDF）",DN_MAN],["リンフィールド大学（英語）","https://magazine.linfield.edu/?p=420"],["ジョン・キャロル大学（英語）","https://jcusports.com/news/2026/5/14/mens-track-field-its-so-worth-it-the-story-of-blue-streaks-finding-track-field-as-a-second-sport.aspx"],["ギャロデット大学（英語）","https://gallaudetbison.com/sports/2022/8/15/department-sahandbook-athleticpolicy.aspx"],["チャップマン大学（英語）","https://athletics.chapman.edu/sports/2023/6/15/information-FAQs.aspx"],["クレアモント・マッケナ大学など3大学のチーム（英語）","https://cmsathletics.org/sports/2024/5/15/recruiting-faqs.aspx"]];
+VIEWS["g-two"]=()=>`${gHead("進学ガイド｜2つの競技をしたい人へ","アメリカの大学で、2つの競技はできる？","できる大学があります。とくにD3では、秋と春で別の部に入る学生がいます。ただし、両方のコーチが認めることが前提です。")}
+<h2 class="ab-h">2つの部に入ってもいい？</h2>
+${stP("NCAAのD1の規則には、2つ以上の競技をする学生のための決まりがあり、2つの部に入ることを前提にしています。入れるかどうかは、大学とコーチしだいです。","実際に2つ以上の競技をしている人は、多くありません。リンフィールド大学の2018年ごろの記事では、次の割合でした。")}
+<table class="stack st-t"><thead><tr><th>区分</th><th>2つ以上の競技をする選手の割合</th></tr></thead><tbody>
+<tr><th scope="row">D1</th><td>0.5%</td></tr><tr><th scope="row">D2</th><td>1.9%</td></tr><tr><th scope="row">D3</th><td>6.3%</td></tr></tbody></table>
+<p class="mut2">いまの割合は、ちがうかもしれません。クロスカントリーと陸上の両方に出る人を、どう数えたかは書かれていません。</p>
+${stP("チャップマン大学（D3）は、D3の特長として「2つ以上の競技をする機会がある」ことをあげています。")}
+${fqR(["g-div","D1・D2・D3のちがい"],["g-club","クラブと学内リーグ"])}
+<h2 class="ab-h">どの組み合わせなら、やりやすい？</h2>
+${stP("アメリカの大学のスポーツは、季節ごとに分かれています。大会の季節が重ならない競技を選ぶと、続けやすくなります。次は、NCAAの大会がある季節です。")}
+<table class="stack st-t"><thead><tr><th>季節</th><th>おもな競技</th></tr></thead><tbody>
+<tr><th scope="row">秋</th><td>サッカー、女子バレーボール、クロスカントリー、フィールドホッケー、アメリカンフットボール</td></tr>
+<tr><th scope="row">冬</th><td>バスケットボール、レスリング、競泳、屋内の陸上、アイスホッケー</td></tr>
+<tr><th scope="row">春</th><td>野球、ソフトボール、屋外の陸上、ラクロス、テニス、ゴルフ、ビーチバレー</td></tr></tbody></table>
+<ul class="ab-u"><li><b>クロスカントリーと陸上の長距離</b>：1人の監督が両方を見る大学がある。走る練習もつながりやすい</li><li><b>サッカーと陸上</b>：ジョン・キャロル大学（D3）には、秋はサッカー、そのあとは陸上に時間を使う選手がいる</li><li><b>バレーボールとビーチバレー</b>：秋と春に分かれる。両方の部があるかを確かめる</li></ul>
+${stP("季節が終わっても、体力づくりや春の練習がある部が多くあります。大会が重ならなくても、練習は重なることがあります。")}
+<h2 class="ab-h">練習の時間は、2倍になる？</h2>
+${stP("D1の規則では、2倍にはできません。競技が2つでも、運動部の活動は合わせて1日4時間、週20時間までです。")}
+<table class="stack st-t"><thead><tr><th>D1の規則</th><th>2つの競技をする人の場合</th></tr></thead><tbody>
+<tr><th scope="row">活動の時間</th><td>2つを合わせて、1日4時間、週20時間まで</td></tr>
+<tr><th scope="row">追加の休み</th><td>競技の数にかかわらず、授業がある期間に、合わせて14日以上</td></tr>
+<tr><th scope="row">部員の数</th><td>参加する競技の、それぞれの名簿に入る</td></tr>
+<tr><th scope="row">出場できる期間</th><td>1人について5年。2つの競技をしても、10年にはならない</td></tr></tbody></table>
+${stP("裁判の和解に参加したD1の大学には、部員の数の上限があります。2つの名簿の両方で1人分を使うので、コーチがなやむ理由になります。","5年の期間は、大学に通いはじめた学期か、19歳の誕生日のあとの学年の、早いほうから数えます。D2、D3、NAIA、短大の規則は、大学の担当者に確かめてください。")}
+${fqR(["g-elig","成績と出場資格"],["g-week","選手の1週間"])}
+<h2 class="ab-h">大学は、どんな決まりを作っている？</h2>
+${stP("ギャロデット大学（D3）の手引きには、次のように書かれています。大学によって、決まりはちがいます。")}
+<ul class="ab-u"><li>2つ以上の競技をすることを、コーチは認め、すすめる</li><li>シーズン中の部を優先する。別の部の、シーズン外の練習に出ることを、入部の条件にしない</li><li>成績によっては、競技の数を減らすことがある</li><li>シーズンの途中で部をやめて、すぐに別の部に入ることはできない</li></ul>
+<h2 class="ab-h">プロになった競技と、別の競技はできる？</h2>
+${stP("D1の規則では、ある競技でプロになった人も、別の競技なら大学の代表として出られます。別の競技で、大学の奨学金を受けることもできます。たとえば、日本でプロとして野球をした人が、大学で陸上をするような場合です。自分にあてはまるかは、NCAAか大学の担当者に確かめてください。")}
+${fqR(["g-ama","アマチュア資格"],["g-late","卒業してから目指す"])}
+<h2 class="ab-h">コーチに、いつ、どう伝える？</h2>
+<ol class="ab-u"><li>おもな競技を1つ決める。奨学金や入部の話は、その競技のコーチと進める</li><li>大学の2つの部の名簿を見くらべる。両方に名前がある選手がいれば、前例がある</li><li>それぞれの部のコーチに連絡する。クレアモント・マッケナ大学など3大学のチームは、希望する競技ごとに質問票を出すよう案内している</li><li>もう1つの競技のことを、かくさずに伝える。入学を決める前に、両方のコーチの答えを文字でもらう</li><li>奨学金が出る競技のコーチに、もう1つの競技でけがをしたときの扱いを聞く</li></ol>
+${cmBox("2つの競技をしたいと伝えるメールの例",TWS_M,"en")}
+<p class="mut2">日本語の意味：わたしは○○で、○年3月に日本の高校を卒業します。秋は（サッカー）、春は（400m 50秒10）をしています。大学でも両方したく、おもな競技は（サッカー）です。1．いまの選手に、別の競技もしている人はいますか。2．もう一方のコーチが認めれば、応援してもらえますか。3．2つのシーズンが重なるとき、練習はどうなりますか。（陸上部）のコーチにも連絡しています。</p>
+${fqR(["g-mail","英語のメール"],["g-roster","チームのページの読み方"])}
+<h2 class="ab-h">2つするか、1つにするか</h2>
+<ul class="ab-u"><li>1年目は、授業と英語になれるだけでも大変。1年目は1つにして、2年目から足す方法もある</li><li>休む時期が短くなる。けがや体調のことを、トレーナーに相談する</li><li>F-1ビザの学生は、決められた数の授業をとり続ける。競技を理由に減らせない</li><li>もう1つは、クラブや学内リーグで楽しむ方法もある</li></ul>
+<h2 class="ab-h">よくある質問</h2>
+${fqS("日本の高校で、1つの部にしか入っていません。それでも2つ目をできますか？","できる場合があります。ジョン・キャロル大学の陸上部には、サッカー、野球、バスケットボールなどから陸上を始めた選手がいます。足の速さやジャンプの力を、記録で見せましょう。",["g-walk","奨学金なしで入部"])}
+${fqS("2つの競技で、奨学金も2つもらえますか？","2つの部から別々にもらえると考えないほうが安全です。出る額と、どちらの部が出すかを、書面で確かめてください。",["g-offer","オファーの読み方"])}
+<p class="cite nokp">出典：${TWS_SRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(" ／ ")}（いずれも2027年1月2日に確認）。大学は例で、すすめるものではありません。組み合わせの考え方、伝える手順、メールの例は、このサイトが考えたものです。</p>
 ${gNext()}`;
 
 
@@ -10264,7 +10456,7 @@ function countUp(el){const t=el.firstChild;if(!t||t.nodeType!==3)return;const m=
 const GROUPS=[
  {id:"home",jp:"ホーム",subs:[["home","ホーム"]]},
  {id:"me",jp:"マイプラン",sj:"プラン",subs:[["me","進学プラン"],["me-board","わたしの進捗"],["me-years","残りの出場期間"],...(typeof ACC_ON==="function"&&ACC_ON()?[["a-acc","アカウント"]]:[])]},
- {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-parent","保護者の方へ"],["g-teach","先生・指導者の方へ"],["g-women","女子選手の方へ"],["g-junior","中学生の方へ"],["g-agent","エージェント"],["g-scam","詐欺にあわないために"],["g-suisen","スポーツ推薦"],["g-offer","オファーと署名"],["g-compare","日本の大学とくらべる"],["g-div","D1・D2・D3"],["g-naia","NAIA"],["g-conf","カンファレンス"],["g-marks","記録の目安"],["g-level","全国大会に出ていない人へ"],["g-tg","テニスとゴルフの目安"],["g-juco","短大から"],["g-transfer","編入・単位"],["g-late","卒業後・社会人から"],["g-hs","高校から行く"],["g-tsushin","通信制・高卒認定から"],["g-pg","PG年（卒業後の1年）"],["g-when","入学の時期"],["g-club","クラブと学内リーグ"],["g-camp","短期留学・キャンプ"],["g-road","道のり"],["g-elig","出場資格"],["g-ama","賞金・スポンサー"],["g-eng","英語"],["g-engup","英語が足りないとき"],["g-sat","SAT・ACT"],["g-choose","大学の選び方"],["g-roster","チームのページの読み方"],["g-area","地域と気候"],["g-major","スポーツを学ぶ"],["g-ivy","難関大学"],["g-cal","解禁日"],["g-mail","コーチへのメール"],["g-call","コーチとの面談"],["g-visit","大学の見学"],["g-video","動画とプロフィール"],["g-sns","SNSとコーチ"],["g-tryout","トライアウト"],["g-walk","奨学金なしで入部"],["g-reg","NCAAへの登録"],["g-apply","大学への出願"],["g-result","合否のあと"],["g-essay","出願のエッセイ"],["g-docs","英文の書類"],["g-visa","ビザ・お金"],["g-dual","アメリカ国籍・永住権の人"],["g-yaku","日本の役所の手続き"],["g-depart","渡米の準備"],["g-prep","渡米までの練習"],["g-arrive","着いてから2週間"],["g-bank","銀行・カード・スマホ"],["g-week","選手の1週間"],["g-gameday","試合の日と遠征"],["g-class","大学の授業"],["g-keep","入学後の成績"],["g-talk","練習で使う英語"],["g-dont","してはいけないこと"],["g-voice","選手2万人の声"],["g-staff","チームを支える学生"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-natl","日本代表とNCAA"],["g-life","寮と生活"],["g-apart","寮を出る・車に乗る"],["g-food","食事と体づくり"],["g-care","けがと保険"],["g-injury","けがや手術をした人"],["g-para","障害がある人の留学"],["g-drug","薬とサプリ"],["g-mind","心の調子とホームシック"],["g-safe","いじめやハラスメント"],["g-emerg","緊急のとき"],["g-break","長い休みの過ごし方"],["g-family","家族が会いに行く"],["g-watch","日本から試合を見る"],["g-trouble","うまくいかないとき"],["g-quit","部をやめる・休学する"],["g-newcoach","コーチが代わったら"],["g-cut","部がなくなったら"],["g-return","日本の大学に戻る"],["g-grad","大学院で続ける"],["g-after","卒業したあと"],["g-kyoin","体育の先生になる"],["g-faq","よくある質問"],["g-terms","用語集"]]},
+ {id:"guide",jp:"進学ガイド",sj:"ガイド",subs:[["g-start","はじめての方へ"],["g-parent","保護者の方へ"],["g-teach","先生・指導者の方へ"],["g-women","女子選手の方へ"],["g-junior","中学生の方へ"],["g-agent","エージェント"],["g-scam","詐欺にあわないために"],["g-suisen","スポーツ推薦"],["g-offer","オファーと署名"],["g-compare","日本の大学とくらべる"],["g-div","D1・D2・D3"],["g-naia","NAIA"],["g-conf","カンファレンス"],["g-marks","記録の目安"],["g-level","全国大会に出ていない人へ"],["g-tg","テニスとゴルフの目安"],["g-juco","短大から"],["g-transfer","編入・単位"],["g-late","卒業後・社会人から"],["g-hs","高校から行く"],["g-tsushin","通信制・高卒認定から"],["g-pg","PG年（卒業後の1年）"],["g-when","入学の時期"],["g-club","クラブと学内リーグ"],["g-two","2つの競技をしたい人へ"],["g-camp","短期留学・キャンプ"],["g-road","道のり"],["g-elig","出場資格"],["g-ama","賞金・スポンサー"],["g-eng","英語"],["g-engup","英語が足りないとき"],["g-sat","SAT・ACT"],["g-choose","大学の選び方"],["g-roster","チームのページの読み方"],["g-area","地域と気候"],["g-major","スポーツを学ぶ"],["g-ivy","難関大学"],["g-cal","解禁日"],["g-mail","コーチへのメール"],["g-call","コーチとの面談"],["g-visit","大学の見学"],["g-video","動画とプロフィール"],["g-sns","SNSとコーチ"],["g-tryout","トライアウト"],["g-walk","奨学金なしで入部"],["g-reg","NCAAへの登録"],["g-apply","大学への出願"],["g-result","合否のあと"],["g-essay","出願のエッセイ"],["g-docs","英文の書類"],["g-rec","推薦状の頼み方"],["g-visa","ビザ・お金"],["g-dual","アメリカ国籍・永住権の人"],["g-yaku","日本の役所の手続き"],["g-depart","渡米の準備"],["g-prep","渡米までの練習"],["g-arrive","着いてから2週間"],["g-bank","銀行・カード・スマホ"],["g-week","選手の1週間"],["g-gameday","試合の日と遠征"],["g-class","大学の授業"],["g-keep","入学後の成績"],["g-talk","練習で使う英語"],["g-dont","してはいけないこと"],["g-voice","選手2万人の声"],["g-staff","チームを支える学生"],["g-work","学生ビザで働く"],["g-nil","留学生のNIL"],["g-natl","日本代表とNCAA"],["g-life","寮と生活"],["g-apart","寮を出る・車に乗る"],["g-food","食事と体づくり"],["g-care","けがと保険"],["g-injury","けがや手術をした人"],["g-para","障害がある人の留学"],["g-drug","薬とサプリ"],["g-mind","心の調子とホームシック"],["g-safe","いじめやハラスメント"],["g-emerg","緊急のとき"],["g-break","長い休みの過ごし方"],["g-family","家族が会いに行く"],["g-watch","日本から試合を見る"],["g-trouble","うまくいかないとき"],["g-quit","部をやめる・休学する"],["g-newcoach","コーチが代わったら"],["g-cut","部がなくなったら"],["g-return","日本の大学に戻る"],["g-grad","大学院で続ける"],["g-after","卒業したあと"],["g-kyoin","体育の先生になる"],["g-faq","よくある質問"],["g-terms","用語集"]]},
  {id:"money",jp:"お金",sj:"お金",subs:[["m-aid","奨学金"],["m-jpaid","日本の奨学金"],["m-pay","収益分配・NIL"],["m-calc","費用の計算"],["m-cost","大学ごとの学費"],["m-save","費用をおさえる"],["m-loan","ローンと送金"],["m-tax","アメリカの税金"]]},
  {id:"sports",jp:"種目",sj:"種目",subs:[["sp","種目一覧"],...SPORD.map(s=>["sp-"+s.k,s.ja])]},
  {id:"people",jp:"先輩",sj:"先輩",subs:[["j-people","現役の先輩"],["j-pros","プロ・日本代表"],["j-careers","競技以外の道"],["j-staff","大学で働くスタッフ"],["j-map","出身校マップ"],["j-orgs","高校・クラブ"],["j-track","進学のルート"],["j-schools","受け入れ大学"],["j-japan","日本出身の人数"],["j-asia","アジア出身の人数"]]},

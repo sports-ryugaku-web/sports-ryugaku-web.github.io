@@ -3725,3 +3725,9 @@ button[data-bn][aria-current=page]{background:#f1f3f6!important}
 
 .cv5 small,.gc-x{color:#5b6b7c}
 
+
+@media (max-width:700px){table.stack.dvn3 tr{grid-template-columns:repeat(3,minmax(0,1fr))} table.stack.dvn3 td:last-child{grid-column:auto}}
+
+
+.route>.rt0{background:#1f5fae}.route>.rt1{background:#b4471e}.route>.rt2{background:#54626f}
+
